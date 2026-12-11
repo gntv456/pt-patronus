@@ -95,3 +95,36 @@ func TestSummarizeCountsUnknown(t *testing.T) {
 		t.Errorf("无不明卡时不应计数：%+v", s2)
 	}
 }
+
+// TestMatchNameFuzzyGuard 模糊匹配最小长度守卫：任一方短于 fuzzyMinLen 时
+// Contains 不作数——「HD」不得命中「HDHome/HDT」，避免把不同站标「可添加」；
+// 双方都够长时保留模糊能力（「HDHome 宇宙」×「HDHome」仍可命中）。
+func TestMatchNameFuzzyGuard(t *testing.T) {
+	card := SaveptSiteCard{Name: "HD", URL: "https://hd.pt", Domain: "hd.pt"}
+	// 域名与卡不同（mirror-*），确保走名称匹配链路而非 URL/域名精确
+	sites := []models.Site{
+		{ID: 1, Name: "HDHome", BaseURL: "https://mirror-hdhome.example"},
+		{ID: 2, Name: "HDT", BaseURL: "https://mirror-hdt.example"},
+	}
+	if mt := matchOne(&card, &sites[0]); mt != MatchNone {
+		t.Errorf("「HD」×「HDHome」应不匹配（双方过短），got %q", mt)
+	}
+	if mt := matchOne(&card, &sites[1]); mt != MatchNone {
+		t.Errorf("「HD」×「HDT」应不匹配（双方过短），got %q", mt)
+	}
+	// 一方 ≥ fuzzyMinLen 但另一方过短：仍不匹配（守卫要求双方达标）
+	short := SaveptSiteCard{Name: "HD", URL: "https://x.pt", Domain: "x.pt"}
+	if mt := matchOne(&short, &sites[0]); mt != MatchNone {
+		t.Errorf("「HD」(短) vs「HDHome」(长) 应不匹配，got %q", mt)
+	}
+	// 双方都 ≥ fuzzyMinLen 的包含关系才模糊命中
+	med := SaveptSiteCard{Name: "HDHome 宇宙", URL: "https://x.pt", Domain: "x.pt"}
+	if mt := matchOne(&med, &sites[0]); mt != MatchNameFuzzy {
+		t.Errorf("「HDHome 宇宙」×「HDHome」应模糊命中，got %q", mt)
+	}
+	// 全等（与域名无关）应 name_exact
+	eq := SaveptSiteCard{Name: "HDHome", URL: "https://elsewhere.example", Domain: "elsewhere.example"}
+	if mt := matchOne(&eq, &sites[0]); mt != MatchNameExact {
+		t.Errorf("全等应 name_exact，got %q", mt)
+	}
+}

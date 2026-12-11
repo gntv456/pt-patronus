@@ -1,0 +1,14 @@
+# schema: nexusphp。首页页脚 "Powered by NexusPHP"（2026-12-11 实测），内站；
+# selectors/user_info 由 EnsureDefaults 自填校准默认，待 live smoke。
+aka:
+    - 凤凰PT
+description: 凤凰PT（pt.521.best），小体积压制 / WEB-DL 电影为主的中文 PT 站（NexusPHP 架构；ptseek 快照 2026-09-04）。
+id: fhpt
+name: 凤凰PT
+schema: nexusphp
+tags:
+    - 影视
+    - 小体积
+timezone_offset: "+0800"
+urls:
+    - https://pt.521.best/

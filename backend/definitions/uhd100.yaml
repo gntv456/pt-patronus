@@ -1,0 +1,10 @@
+# schema: 。Usenet 发布社区（ptseek 标注 XenForo 论坛架构，非 BitTorrent
+# tracker）；首页 403（CF 盾）无法实测引擎——空 schema 只收元数据，不挂引擎适配。
+aka:
+    - UHD100
+description: UHD100，UHD/蓝光原盘与 Usenet 发布社区（XenForo 论坛架构；ptseek 快照 2026-09-04）。
+id: uhd100
+name: UHD100
+schema: ""
+urls:
+    - https://uhd100.com/

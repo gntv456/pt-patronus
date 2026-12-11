@@ -112,7 +112,9 @@ var ptseekDomainAliases = map[string]string{
 	"bt.byr.cn":          "byr.pt",             // 北邮人（savept 用老域名）
 	"agsvpt.com":         "pt.agsvpt.cn",       // AGSV 末日
 	"pt.cdy.ics":         "pt.cdy.pics",        // 传道院
-	"new.qingwa.pro":     "qingwapt.com",       // 青蛙（卡域名经 extractDomain 已剥 www，目标须同口径）
+	"hddolby.com":        "uhddolby.com",       // HDZone/HDDolby 新域（savept 卡用老域名，
+	// ptseek 元数据在 uhddolby.com 下——不映射则同站出两张卡，一张有详情一张没有）
+	"new.qingwa.pro": "qingwapt.com", // 青蛙（卡域名经 extractDomain 已剥 www，目标须同口径）
 }
 
 // canonicalDomain 域名归一：剥 www 前缀、命中别名表则映射到 savept.icu 侧域名，否则原样返回。

@@ -1,0 +1,14 @@
+# schema: unit3d。/api/torrents 返回 401（UNIT3D API 签名特征）+ soft.css
+# 主题（2026-12-11 实测）；邀请注册（表单含邀请码字段），待 live smoke。
+aka:
+    - RetroToon
+    - RTW
+description: RetroToon World，复古/怀旧动画 PT 站（UNIT3D 架构；动画剧集/剧场版/OVA/原声；ptseek 快照 2026-09-04）。
+id: retrotoon
+name: RetroToon World
+schema: unit3d
+tags:
+    - 动画
+    - 复古
+urls:
+    - https://retrotoon.world/

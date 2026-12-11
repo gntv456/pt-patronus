@@ -5,13 +5,21 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { siteApi, type SiteConnectivityStatus } from '@/api/site'
+import { diagKindKey, diagTarget } from '@/utils/siteDefinitionDiag'
+import { useI18n } from 'vue-i18n'
 import { useFeedback } from '@/composables/useFeedback'
 
+const { t } = useI18n()
 const feedback = useFeedback()
 const items = ref<SiteConnectivityStatus[]>([])
 const loading = ref(false)
 const rechecking = ref(false)
 const controller = ref<AbortController | null>(null)
+// 站点定义诊断（bad_regexp/unknown_key 等静默失效）：连通性「正常」不代表
+// 定义健康——选择器坏掉只是抓空不报错。并排展示让用户看到完整真相。
+const defDiags = ref<
+  Awaited<ReturnType<typeof siteApi.definitionDiagnostics>>
+>([])
 
 const stats = computed(() => {
   const all = items.value
@@ -20,7 +28,13 @@ const stats = computed(() => {
   const disabled = all.filter((s) => s.status === 'disabled').length
   const ok = all.reduce((n, s) => n + (s.success || 0), 0)
   const fail = all.reduce((n, s) => n + (s.fail || 0), 0)
-  return { total: all.length, connected, disconnected, disabled, rate: ok + fail ? Math.round((ok / (ok + fail)) * 100) : 0 }
+  return {
+    total: all.length,
+    connected,
+    disconnected,
+    disabled,
+    rate: ok + fail ? Math.round((ok / (ok + fail)) * 100) : 0,
+  }
 })
 
 function diagnose(s: SiteConnectivityStatus): string {
@@ -36,6 +50,7 @@ async function load() {
   loading.value = true
   try {
     items.value = await siteApi.statuses()
+    defDiags.value = await siteApi.definitionDiagnostics().catch(() => [])
   } catch (e) {
     feedback.error(String(e))
   } finally {
@@ -48,7 +63,8 @@ async function recheck() {
   const ac = new AbortController()
   controller.value = ac
   rechecking.value = true
-  items.value = items.value.map((s) => ({ ...s, status: 'disabled' as const, error: '' }))
+  // 检测中不在本地伪造 status='disabled'（回归：SSE 中断后全部残留「停用」）——
+  // 保留原状态，表格 v-loading + 按钮 loading 已表达进行中；每帧回来原位替换。
   try {
     await siteApi.statusesStream(
       (s) => {
@@ -61,6 +77,8 @@ async function recheck() {
     )
   } catch (e) {
     feedback.error(String(e))
+    // 流断掉后拉一次缓存兜底，避免界面停留在半新半旧的混合态
+    siteApi.statuses().then((st) => (items.value = st)).catch(() => {})
   } finally {
     rechecking.value = false
     controller.value = null
@@ -75,6 +93,22 @@ load()
   <div class="adapter-health" v-loading="loading">
     <el-alert type="info" :closable="false" show-icon class="tip">
       适配器健康来自最近一次站点连通性检测；连续失败通常意味着 Cookie 失效或站点改版。
+    </el-alert>
+    <el-alert
+      v-if="defDiags.length"
+      type="warning"
+      :closable="false"
+      show-icon
+      class="tip"
+    >
+      站点定义有 {{ defDiags.length }} 条配置没有生效（连通性正常也可能抓空）：
+      <ul class="diag-list">
+        <li v-for="(d, i) in defDiags.slice(0, 5)" :key="i">
+          {{ diagTarget(d) || '—' }}：{{ t(diagKindKey(d.kind)) }}
+          — {{ d.detail }}
+        </li>
+      </ul>
+      <span v-if="defDiags.length > 5">另有 {{ defDiags.length - 5 }} 条未列出</span>
     </el-alert>
     <div class="cards">
       <el-card shadow="never"><div class="num">{{ stats.total }}</div><div class="lab">已配置站点</div></el-card>
@@ -119,6 +153,7 @@ load()
 <style scoped>
 .adapter-health { padding: 16px; }
 .tip { margin-bottom: 12px; }
+.diag-list { margin: 4px 0 0; padding-left: 18px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 12px; }
 .num { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .num.ok { color: var(--color-success); }

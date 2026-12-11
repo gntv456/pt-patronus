@@ -1,0 +1,13 @@
+# schema: gazelle。ptseek 标注 Gazelle 架构；电子书/有声书图书馆型站点，
+# 注册页明确仅邀请（2026-09-04 核对）——待 live smoke 校准。
+aka:
+    - Simurg
+description: Simurg（simurg.world），电子书与有声书私有图书馆型 PT 站（Gazelle 架构；ptseek 快照 2026-09-04）。
+id: simurg
+name: Simurg
+schema: gazelle
+tags:
+    - 电子书
+    - 有声书
+urls:
+    - https://simurg.world/

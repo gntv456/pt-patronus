@@ -337,6 +337,7 @@ export default {
       duplicate_id: '站点 id 撞车',
       skipped_subdir: '子目录没读',
       load_failed: '这份定义没被加载',
+      upgrade_required: '需升级应用（min_app_version 不满足，已跳过）',
       other: '其它配置问题',
     },
     recordsTruncated: '仅显示最近 {n} 条记录（共 {total} 条，更早的未读取）',
@@ -4806,5 +4807,4 @@ export default {
     k14: '网络已删除',
     k15: '请输入 compose 文件所在目录',
   },
-
 } as const

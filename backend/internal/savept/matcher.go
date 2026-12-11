@@ -49,12 +49,21 @@ func matchOne(c *SaveptSiteCard, s *models.Site) MatchType {
 		if ln == cn {
 			return MatchNameExact
 		}
-		if strings.Contains(ln, cn) || strings.Contains(cn, ln) {
+		// 模糊匹配须双方都 ≥ fuzzyMinLen：PT 站名大量用「HD」「PT」「UHD」等
+		// 两三字母缩写，短名 Contains 长名会把「HD」「HDT」误判成「HDHome」
+		// （回归：卡名 "HD" 命中本地 "HDHome" 被标「可添加」）；双方都够长时
+		// Contains 才有区分度。
+		if len(ln) >= fuzzyMinLen && len(cn) >= fuzzyMinLen &&
+			(strings.Contains(ln, cn) || strings.Contains(cn, ln)) {
 			return MatchNameFuzzy
 		}
 	}
 	return MatchNone
 }
+
+// fuzzyMinLen 名称模糊匹配的最短名长（字节数；中文名 2 字即 6 字节达标）。
+// 低于此值的双方 Contains 判定一律不作数。
+const fuzzyMinLen = 4
 
 func matchRank(m MatchType) int {
 	switch m {

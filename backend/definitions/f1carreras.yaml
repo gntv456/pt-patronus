@@ -1,0 +1,13 @@
+# schema: unit3d。ptseek 标注 UNIT3D（社区画像 codebase=UNIT3D，users≈2750、
+# torrents≈1389），未做登录态实测——挂 unit3d 通用适配器，待 live smoke 校准。
+aka:
+    - F1C
+description: F1Carreras，拉美/西语 PT 站，主打 F1 等赛车赛事内容（ptseek 快照 2026-09-04）。
+id: f1carreras
+name: F1Carreras
+schema: unit3d
+tags:
+    - 体育
+    - 赛车
+urls:
+    - https://f1carreras.xyz/

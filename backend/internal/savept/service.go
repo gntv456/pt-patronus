@@ -91,11 +91,13 @@ func (s *Service) Fetch(ctx context.Context, force bool) (*Result, error) {
 			// ptseek 元数据：详情合并（介绍/特色/人数/种子数/logo）+ 独有站追加占位卡。
 			// 探测占位站连通性是外部副作用（对 ptseek 300+ 站发请求），仅真实抓取路径执行，
 			// 测试上游（s.probeUpstream 同源）时跳过，避免测试对外网发探测流量。
+			// 探测改为后台异步：先把卡片入库渲染（unknown=待探测），结果写 probeOkMap
+			// 供下一轮回填——同步探测 60 站最坏 40s，首屏等不到（回归：首屏超时）。
 			extra := mergePtseekDetails(cards, ptseekOnce())
 			if len(extra) > 0 {
 				newCards := extraCards(extra)
 				if !s.skipProbe {
-					s.probeExtra(ctx, newCards)
+					ProbeStart(ctx, s.hc, newCards)
 				}
 				cards = append(cards, newCards...)
 			}
@@ -207,105 +209,4 @@ func (s *Service) applyPlatformDetails(cards []SaveptSiteCard) {
 			}
 		}
 	}
-}
-
-// probeExtra 并发探测 ptseek 独有站的连通性（仅这些卡：savept.icu 原有卡片的状态
-// 以数据源为准，不覆盖）。GET 首页：任何完整 HTTP 响应（含 403/5xx——PT 站普遍有 CF 盾）
-// 都算「站还活着」；DNS 失败/连接超时/TLS 握手失败或 404/410（域名停放）算不通 → 标 HealthClosed
-// （前端渲染为死亡站点）。探测结果进程级缓存：存活站每 10 轮抽查一次，死亡站每轮重试捕捉复活。
-const (
-	probeConcurrency = 12
-	probeTimeout     = 8 * time.Second
-	// probeBatch 单轮请求最多探测的站点数：独有站有 140 个，全探测最坏
-	// 140/12×8s≈93s，监护室首屏等不到（前端会直接超时报错），剩下的留给下一轮补。
-	probeBatch = 60
-)
-
-var (
-	probeMu       sync.Mutex
-	probeOkMap    = map[string]bool{}
-	probeAttempts = 0
-)
-
-// probeExtra 探测占位卡连通性并回写 Status/StatusText。
-func (s *Service) probeExtra(ctx context.Context, cards []SaveptSiteCard) {
-	if s.hc == nil || len(cards) == 0 {
-		return
-	}
-	probeAttempts++
-	type job struct {
-		idx int
-		dom string
-		url string
-	}
-	jobs := make([]job, 0, len(cards))
-	probeMu.Lock()
-	for i := range cards {
-		d := cards[i].Domain
-		if d == "" {
-			continue
-		}
-		if ok := probeOkMap[d]; ok && probeAttempts%10 != 1 {
-			cards[i].Status = HealthHealthy
-			cards[i].StatusText = "运行中"
-			continue
-		}
-		jobs = append(jobs, job{idx: i, dom: d, url: cards[i].URL})
-	}
-	probeMu.Unlock()
-	if len(jobs) == 0 {
-		return
-	}
-	// 单轮只探 probeBatch 站，剩下的下一轮补：日志报的是真正会发出去的探测数。
-	if len(jobs) > probeBatch {
-		jobs = jobs[:probeBatch]
-	}
-	// 单轮只探 probeBatch 站，剩下的下一轮补：日志报的是真正会发出去的探测数。
-	slog.Info("savept probing extra sites", "count", len(jobs))
-
-	// 并发只做探测，结果收进切片由本 goroutine 统一回写 cards：
-	// 多 goroutine 直接写 cards[j.idx] 是数据竞争（调用方可能同时在读同一切片）。
-	results := make([]struct {
-		idx   int
-		dom   string
-		alive bool
-	}, len(jobs))
-	sem := make(chan struct{}, probeConcurrency)
-	var wg sync.WaitGroup
-	for k, j := range jobs {
-		wg.Add(1)
-		go func(k int, j job) {
-			defer wg.Done()
-			sem <- struct{}{}
-			defer func() { <-sem }()
-			alive := s.probeOne(ctx, j.url)
-			probeMu.Lock()
-			probeOkMap[j.dom] = alive
-			probeMu.Unlock()
-			results[k].idx = j.idx
-			results[k].dom = j.dom
-			results[k].alive = alive
-		}(k, j)
-	}
-	wg.Wait()
-	for _, r := range results {
-		if r.alive {
-			cards[r.idx].Status = HealthHealthy
-			cards[r.idx].StatusText = "运行中"
-		} else {
-			cards[r.idx].Status = HealthUnknown
-			cards[r.idx].StatusText = "探测失败"
-		}
-	}
-}
-
-// probeOne 探测单站：true=存活。任何完整 HTTP 响应都算活（403/503 是 CF 盾不是死站）；
-// 网络层错误（DNS/超时/TLS）算死。注意 404/410 只说明路径不存在，域名可能仍在服务
-// （单页应用/根路径 404 的站都存在），不能据此断言「站点死亡」——历史上曾把 404 的
-// 活站标成 closed（前端渲染为死亡），故 404/410 也按存活处理。
-func (s *Service) probeOne(ctx context.Context, rawURL string) bool {
-	pctx, cancel := context.WithTimeout(ctx, probeTimeout)
-	defer cancel()
-	_, err := s.hc.Get(pctx, rawURL, "", true)
-	return err == nil
 }

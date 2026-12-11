@@ -1,0 +1,15 @@
+# schema: gazelle。ptseek 社区画像 codebase=Gazelle（2025 年建站，users≈1192、
+# torrents≈25240，有分享率/魔力/免费政策，无 H&R）；首页为 Ember.js 自研壳
+# ("This is a mirage")——真实可用性待 live smoke。
+aka:
+    - Phoenix Project
+description: Phoenix Project，macOS/iOS 软件与游戏 PT 站（Gazelle 架构，2025 年建站；ptseek 快照 2026-09-04）。
+id: phoenixproject
+name: Phoenix Project
+schema: gazelle
+tags:
+    - 软件
+    - 游戏
+    - macOS
+urls:
+    - https://phoenixproject.app/

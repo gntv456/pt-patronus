@@ -1,0 +1,13 @@
+# schema: gazelle。ptseek 标注 Gazelle；站点 403（CF 盾）无法实测——
+# 挂 Gazelle 通用适配器，待 live smoke 校准。
+aka:
+    - PiXELHD
+description: PiXELHD，小体积高清压制 / MP4 影视 PT 站（Gazelle 架构；ptseek 快照 2026-09-04）。
+id: pixelhd
+name: PiXELHD
+schema: gazelle
+tags:
+    - 影视
+    - 小体积
+urls:
+    - https://pixelhd.me/

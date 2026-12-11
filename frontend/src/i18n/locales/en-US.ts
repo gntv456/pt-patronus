@@ -294,6 +294,7 @@ export default {
       duplicate_id: 'duplicate site id',
       skipped_subdir: 'subdirectory not read',
       load_failed: 'this definition file was not loaded',
+      upgrade_required: 'app upgrade required (min_app_version unmet)',
       other: 'other config issue',
     },
     title: 'Sites',
@@ -4842,5 +4843,4 @@ export default {
     k14: '网络已删除',
     k15: '请输入 compose 文件所在目录',
   },
-
 } as const

@@ -5,6 +5,7 @@ package entertainment
 
 import (
 	"fmt"
+	"os"
 	"testing"
 	"time"
 )
@@ -23,8 +24,11 @@ func board505ePly26() [][]int {
 	return b
 }
 
-// 探针：MCTS 在必败局面的读数与选点（-run ProbeMCTS 手动跑）。
+// 探针：MCTS 在必败局面的读数与选点（PTPATRONUS_PROBE=1 手动跑，10s+）。
 func TestProbeMCTSDoomedPosition(t *testing.T) {
+	if os.Getenv("PTPATRONUS_PROBE") == "" {
+		t.Skip("探针测试（60s 级读数跑）：设 PTPATRONUS_PROBE=1 手动运行")
+	}
 	board := board505ePly26()
 	for _, budget := range []time.Duration{2 * time.Second, 8 * time.Second} {
 		res := gobangMCTS(board, 2, 1, budget, nil)

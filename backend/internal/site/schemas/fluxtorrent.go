@@ -179,9 +179,9 @@ func (f *FluxTorrent) Search(ctx context.Context, def *site.SiteMetadata,
 // id 数字或字符串均收（json.Number 兼容两边口径）；joinTime 同理——实测见过 Unix 秒与
 // ISO8601 字符串两种口径，用自定义类型 fluxTime 归一为 time.Time。
 type fluxPTPPData struct {
-	ID           json.Number `json:"id"`
-	Name         string      `json:"name"`
-	Bonus        float64     `json:"bonus"`
+	ID    json.Number `json:"id"`
+	Name  string      `json:"name"`
+	Bonus float64     `json:"bonus"`
 	// BonusPerHour 是时魔（每小时魔力）：服务端 2026-11-17 起在聚合端点下发，
 	// 与站内「我的魔力」同一份预估口径（worker 结算同源）。
 	BonusPerHour float64 `json:"bonusPerHour"`
@@ -191,11 +191,11 @@ type fluxPTPPData struct {
 	Leeching     int     `json:"leeching"`
 	SeedingSize  int64   `json:"seedingSize"`
 	// Uploads 是发布数（本人名下种子数）：服务端 2026-11-17 起下发。
-	Uploads      int         `json:"uploads"`
-	Invites      int         `json:"invites"`
-	LevelName    string      `json:"levelName"`
-	JoinTime     fluxTime    `json:"joinTime"`
-	MessageCount int         `json:"messageCount"`
+	Uploads      int      `json:"uploads"`
+	Invites      int      `json:"invites"`
+	LevelName    string   `json:"levelName"`
+	JoinTime     fluxTime `json:"joinTime"`
+	MessageCount int      `json:"messageCount"`
 	// SeedingPoints 是做种积分（1 分 = 1 小时做种），站点 2026-11 起下发；
 	// 对应 PT-Plugin-Plus / PT-depiler 用户卡的「积分」列。
 	SeedingPoints float64 `json:"seedingPoints"`

@@ -1,0 +1,13 @@
+# schema: nexusphp。首页探测到 login.php 登录入口（2026-12-11 实测），引擎为 NexusPHP；
+# selectors/user_info 若未列出则由 EnsureDefaults 自填校准默认。ptseek 独有站（监护室卡片来源）。
+aka:
+    - TeamHD
+description: TeamHD，俄语 PT 站点，主打俄语高清影视与 Hi-Res 音频（ptseek 快照 2026-09-04）。
+id: teamhd
+name: TeamHD
+schema: nexusphp
+tags:
+    - 影视
+    - 音乐
+urls:
+    - https://teamhd.org/

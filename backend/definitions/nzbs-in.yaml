@@ -1,0 +1,10 @@
+# schema: 。Usenet 索引器（Newznab，非 BitTorrent tracker），无引擎适配——
+# 仅为监护室卡片与站点库收录元数据；不要按 NexusPHP 引擎抓取（ptseek 标注 Newznab）。
+aka:
+    - NZBs.in
+description: NZBs.in，Usenet 索引站（Newznab 协议），提供 NZB 索引而非 BT 种子（ptseek 快照 2026-09-04）。
+id: nzbs-in
+name: NZBs.in
+schema: ""
+urls:
+    - https://v2.nzbs.in/

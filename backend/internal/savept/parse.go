@@ -143,7 +143,9 @@ func extractCards(html string) []SaveptSiteCard {
 			c.Domain = extractDomain(c.URL)
 		}
 		if c.Name == "" {
-			c.Name = stripTags(extractInner(block, "card-title"))
+			// 真实页 fallback 文本可能带首尾空白/换行（fixture 无换行测不出），
+			// 不 Trim 的话线上卡片名称带空白，名称匹配/展示都歪。
+			c.Name = strings.TrimSpace(stripTags(extractInner(block, "card-title")))
 		}
 		if c.Name == "" && c.URL == "" {
 			continue

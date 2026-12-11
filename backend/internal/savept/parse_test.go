@@ -375,3 +375,18 @@ func TestFoundedYearOverrides(t *testing.T) {
 		t.Fatalf("year = %q want 2012 (from community)", cards2[0].Year)
 	}
 }
+
+// TestParseNameFallbackTrim 回归：真实页 card-title fallback 文本带首尾空白/换行
+// （fixture 无换行测不出），不 Trim 的话线上名称带空白，名称匹配/展示都歪。
+func TestParseNameFallbackTrim(t *testing.T) {
+	page := `<a class="card-link" href="https://trim.pt" data-year="2020" data-status="online"><div class="card"><div class="card-title">
+	带空白站名
+</div></div></a>`
+	cards, _ := parseSavept(page)
+	if len(cards) != 1 {
+		t.Fatalf("cards = %d want 1", len(cards))
+	}
+	if cards[0].Name != "带空白站名" {
+		t.Errorf("fallback 名称应 Trim：got %q", cards[0].Name)
+	}
+}

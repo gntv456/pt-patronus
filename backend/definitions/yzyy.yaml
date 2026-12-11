@@ -1,0 +1,15 @@
+# schema: discuz。首页页脚 "Powered by Discuz!"（Discuz! X3.5 论坛，2026-12-11 实测），
+# 自定义种子聚合模块；参考 52pojie 定义——账号信息展示为主，种子搜索能力待实测。
+# 注册需邀请码（ptseek 2026-09 核对）。
+aka:
+    - YzYY
+description: YzYY（yzyy.org），高清视频修复交流社区（Discuz! X3.5 论坛 + 种子聚合；高清修复电影/剧集；ptseek 快照 2026-09-04）。
+id: yzyy
+name: YzYY
+schema: discuz
+tags:
+    - 影视
+    - 高清修复
+timezone_offset: "+0800"
+urls:
+    - https://www.yzyy.org/

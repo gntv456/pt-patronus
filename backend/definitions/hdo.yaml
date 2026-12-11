@@ -1,0 +1,13 @@
+# schema: gazelle。首页静态资源 static/functions/*.js 为 Gazelle 特征
+# （2026-12-11 实测）；法语站，selectors 待 live smoke 校准。
+aka:
+    - HDO
+    - HD-O
+description: HD-Only，法语 PT 站，主打法语高清影视（Gazelle 架构；ptseek 快照 2026-09-04）。
+id: hdo
+name: HD-Only
+schema: gazelle
+tags:
+    - 影视
+urls:
+    - https://hd-only.org/

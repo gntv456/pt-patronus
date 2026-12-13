@@ -14,7 +14,10 @@ ver="${1:?用法: post-release-announcement.sh <版本号>}"
 title="v${ver} 发布公告"
 
 root="$(cd "$(dirname "$0")/../.." && pwd)"
-body="$("$root/.github/scripts/extract-changelog.sh" "$ver")"
+# 用 bash 调用，不直接执行：仓库里的 .sh 没有可执行位（git 模式 100644），直接执行会
+# Permission denied、退出码 126——1.03.33 发版时这条自动化第一次真跑就停在这里，
+# 而它排在发布流程的最后，失败时 Release 已发出、只缺公告。
+body="$(bash "$root/.github/scripts/extract-changelog.sh" "$ver")"
 if [ -z "$body" ]; then
   echo "[announce] CHANGELOG 无 ${ver} 段落，跳过公告"
   exit 0

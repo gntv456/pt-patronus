@@ -6,7 +6,7 @@ services:
     # 版本锁定（收权加固）：默认锁定具体版本号（与 update-manifest 的 docker.image 一致），
     # 升级 = 改这里的版本号再 up -d——可精确回滚（改回旧版本号即可），不会被 latest 漂移。
     # 想跟随最新版：把 tag 改成 latest 并保留 pull_policy: always（失去回滚锚点，自担）。
-    image: ghcr.io/gntv456/pt-patronus:1.03.29
+    image: ghcr.io/gntv456/pt-patronus:1.03.34
     container_name: ptpatronus
     restart: unless-stopped
     # 锁定版本时不需要 always 拉取；改用 latest 跟随时再取消注释：

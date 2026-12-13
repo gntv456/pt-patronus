@@ -1,41 +1,41 @@
 {
-  "latestVersion": "1.03.33",
+  "latestVersion": "1.03.34",
   "minVersion": "0.60.00",
-  "releaseName": "刷流与订阅增强 · 通知外发队列 · 插件页重排 · 安全加固",
-  "releaseNotes": "1.03.33：刷流新增磁盘保护、H&R 保护、促销优先；订阅去重与已获取进度，集数识别补全区间与中文集号写法；外发通知改走持久化队列（警告/成功级延后约 2 分钟合并送达，严重级即时）；插件页重排（单列列表、配置弹窗显示未保存修改并支持放弃）；安全：Telegram 机器人鉴权模式、登录失败限流、站点图标改由服务端代取、站点抓取熔断、内容安全策略上报；修复手机端切换刷流任务开关会清空任务配置、OCR 识别页整页白屏、会话过期登录后不回原页。升级务必保留 ./data 卷。",
+  "releaseName": "修复监控 Agent 无法安装",
+  "releaseNotes": "1.03.34：修复监控 Agent 的一键安装命令在 1.03.22 到 1.03.33 的面板上会失败（报「缺少 agent sha256 校验值」）。升级面板后，在「设备监控 → Agent 管理」里重新复制安装命令即可正常安装；已装好的 Agent 不受影响，不需要重装。暂时不能升级面板时，在安装命令里带上 AGENT_SHA256 可以绕过，做法见发布说明。",
   "isForced": false,
-  "publishedAt": "2026-12-13T07:56:11+08:00",
+  "publishedAt": "2026-12-13T20:00:00+08:00",
   "targets": {
     "docker": {
-      "image": "ghcr.io/gntv456/pt-patronus:1.03.33",
+      "image": "ghcr.io/gntv456/pt-patronus:1.03.34",
       "instructions": "docker compose pull && docker compose up -d"
     },
     "android": {
       "url": "",
-      "sha256": "dfc05473c004a7ef03be578eff525438576bdc87a1102cf2b189fca36002e8e3"
+      "sha256": ""
     },
     "ios": {
       "url": "",
-      "sha256": "d6fccabc099f0a5477566fe0fe18cfb66be7cab63e3f589775ac49472b34d800"
+      "sha256": ""
     },
     "ohos": {
       "url": "",
-      "sha256": "642202f67b1d034fb885e3d9af9ee5b9953f13fe50f246c1672a5b0a1f1e9161"
+      "sha256": ""
     },
     "windows": {
       "url": "",
-      "sha256": "7903959fcc5f727dbb29f16548a93df5d459e177c971b1965d722b5fd85f7b80"
+      "sha256": ""
     },
     "agent-linux-amd64": {
       "url": "",
-      "sha256": "a21101f7ae3b405d6ced2799b968b60af483dcd4238111112a46d1a7981b499f"
+      "sha256": ""
     },
     "agent-linux-arm64": {
       "url": "",
-      "sha256": "f8c5e8fd79d9d9d3753529d68f8f1a3ab8b253100023d9ecbad52fcf488b1fd2"
+      "sha256": ""
     },
     "extension": {
-      "sha256": "c3578fede15a8ee32ba59abdc6d841ecc2e67cf4a7e2274534cc9a5ca13363b2"
+      "sha256": ""
     },
     "macos": {
       "url": "",
@@ -43,11 +43,11 @@
     },
     "server-linux-amd64": {
       "url": "",
-      "sha256": "0612a8c613a5a0d83703755d9e5cc688e9aeac7a36028e3d3f1032bcca11e7f3"
+      "sha256": ""
     },
     "server-linux-arm64": {
       "url": "",
-      "sha256": "393fdac10e5816c7b41ae6503918f2cb74955af8c81d6de6ad36feaf00cdd33c"
+      "sha256": ""
     },
     "linux": {
       "url": "",

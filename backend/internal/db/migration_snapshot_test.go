@@ -15,7 +15,7 @@ import (
 
 func openSnapTestDB(t *testing.T, path string) *gorm.DB {
 	t.Helper()
-	db, err := gorm.Open(sqlite.Open(path + "?_pragma=journal_mode(WAL)"), &gorm.Config{})
+	db, err := gorm.Open(sqlite.Open(path+"?_pragma=journal_mode(WAL)"), &gorm.Config{})
 	if err != nil {
 		t.Fatalf("open: %v", err)
 	}
@@ -44,7 +44,10 @@ func TestSnapshotCapturesPreMigrationState(t *testing.T) {
 	dir := t.TempDir()
 	dbPath := filepath.Join(dir, "app.db")
 	gdb := openSnapTestDB(t, dbPath)
-	type row struct { ID uint `gorm:"primaryKey"`; Val string }
+	type row struct {
+		ID  uint `gorm:"primaryKey"`
+		Val string
+	}
 	if err := gdb.AutoMigrate(&row{}); err != nil {
 		t.Fatalf("migrate: %v", err)
 	}

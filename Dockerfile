@@ -26,7 +26,9 @@ FROM golang:1.26-alpine AS backend
 WORKDIR /src
 # Go 模块代理默认官方；国内网络用 --build-arg GOPROXY_MIRROR=https://goproxy.cn,direct 覆盖
 ARG GOPROXY_MIRROR=https://proxy.golang.org,direct
-ENV CGO_ENABLED=0 GOOS=linux GOPROXY=${GOPROXY_MIRROR}
+# 官方 golang 镜像默认 GOTOOLCHAIN=local：镜像里的 Go 一旦落后于 go.mod 声明的 toolchain
+# （见 backend/go.mod），构建会直接报错。改 auto 后按 go.mod 取工具链，不依赖镜像标签的更新时间。
+ENV CGO_ENABLED=0 GOOS=linux GOPROXY=${GOPROXY_MIRROR} GOTOOLCHAIN=auto
 COPY backend/go.mod backend/go.sum ./
 RUN --mount=type=cache,target=/go/pkg/mod go mod download
 COPY backend/ ./

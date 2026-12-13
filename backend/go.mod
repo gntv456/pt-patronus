@@ -2,6 +2,8 @@ module github.com/hxpt/ptpatronus
 
 go 1.26.0
 
+toolchain go1.26.12
+
 require (
 	github.com/PuerkitoBio/goquery v1.12.0
 	github.com/bluenviron/gortsplib/v5 v5.6.0

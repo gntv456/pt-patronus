@@ -38,6 +38,11 @@ jobs:
         run: go test ./internal/arch/ -run 'TestNoNewLayeringViolations|TestAllowlistNoStale' -count=1 -v
       - name: 站点定义门禁(内置定义可解析、键名合法、id 唯一)
         run: go test ./internal/site/ -run 'TestBuiltin' -count=1 -v
+      # 监控 Agent 一键安装脚本的用例单独成步：它们只在 Linux 上执行，其它系统上会跳过。
+      # 混在全量测试里时，日志只有包名，看不出这组用例是跑了还是被跳过了——
+      # 这组用例守的是「照着面板的命令能不能装上」，需要每次都能从日志里核对逐条结果。
+      - name: 监控 Agent 安装脚本(端到端，逐条显示结果)
+        run: go test ./internal/api/v1/ -run 'TestAgentInstall' -count=1 -v -timeout 10m
       - name: golangci-lint
         # v9（lint v2 需 action v7+；v1.62 是 go1.23 构建，对 go1.26 目标拒载配置）
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0

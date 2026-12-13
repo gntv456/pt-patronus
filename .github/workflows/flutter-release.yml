@@ -20,7 +20,9 @@ jobs:
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with: { flutter-version: '3.41.x', cache: true }
       - run: flutter pub get
-      # release 签名：tag 触发时注入 keystore（需配 secrets；未配则 build.gradle.kts 回退 debug 签名）
+      # release 签名：tag 触发时注入 keystore（需配 secrets）。未配时 build.gradle.kts 找不到
+      # key.properties，release 构建**直接失败**，不会回退 debug 签名——publish-release 依赖本 job，
+      # 所以缺这 4 个 secret 的结果是发版没有客户端安装包。
       - name: Inject release keystore
         if: startsWith(github.ref, 'refs/tags/')
         env:

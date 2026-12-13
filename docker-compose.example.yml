@@ -51,8 +51,10 @@ services:
       COMPOSE_SCAN_DIR: /host/compose
       # 宿主机 compose 项目根（页面反推显示宿主路径用）；按实际放 compose 的目录改
       COMPOSE_ROOT: /opt
-      # agent 自动更新：最新版本号 + 下载地址（含 {arch} 占位）
-      AGENT_LATEST_VERSION: 0.3.1
+      # agent 自动更新：最新版本号 + 下载地址（含 {arch} 占位）。
+      # AGENT_LATEST_VERSION 只用于页面上显示「是否需升级」，要跟着 agent 的版本改
+      # （见 backend/internal/agent/protocol.go 的 AgentVersion）。
+      AGENT_LATEST_VERSION: 0.3.2
       AGENT_DOWNLOAD_URL: https://github.com/gntv456/pt-patronus/releases/latest/download/ptpatronus-agent-linux-{arch}
       # agent 自更新的 sha256：留空则点「升级」必失败——agent 侧拒绝无校验的二进制替换（供应链防线）。
       # 下载地址按 {arch} 展开，各架构哈希不同：多架构机群写成「amd64=<hex> arm64=<hex>」，agent 取本机那条。

@@ -7,7 +7,8 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// release 签名：读 android/key.properties（存在时用 release keystore，否则回退 debug）。
+// release 签名：读 android/key.properties（用 release keystore）。文件不存在时 release 构建
+// 直接失败，不回退 debug 签名——debug 签名的包无法覆盖安装正式版。
 // key.properties 与 *.jks 不提交 git（见 .gitignore）；CI 由 ANDROID_* secrets 注入。
 // 本地首次配置见 mobile/android/key.properties.example。
 val keystoreProperties = Properties()

@@ -22,6 +22,13 @@ if [ -z "$body" ]; then
   echo "[announce] CHANGELOG 无 ${ver} 段落，跳过公告"
   exit 0
 fi
+# 两个仓库 Variable 未配置时不报错：公告是发版的最后一步，排在 Release 之后，
+# 不该因为少两个展示用的配置就让整个 job 标红。脚本会带着 :? 展开直接退出，
+# 与「未配则安静跳过」的约定不符，所以在这里先判。
+if [ -z "${DISCUSSION_REPO_ID:-}" ] || [ -z "${DISCUSSION_ANNOUNCE_CATEGORY_ID:-}" ]; then
+  echo "[announce] 未配置 DISCUSSION_REPO_ID / DISCUSSION_ANNOUNCE_CATEGORY_ID，跳过公告"
+  exit 0
+fi
 body="${body}
 
 ---

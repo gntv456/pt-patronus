@@ -23,6 +23,17 @@ if [[ -z "$DEPLOY_HOST" || -z "$DEPLOY_USER" || -z "$DEPLOY_DIR" ]]; then
 fi
 DEPLOY_PORT="${DEPLOY_PORT:-22}"
 
+# DEPLOY_DIR 被改写成 Windows 路径时直接失败，不能往下走：在本机 Git Bash 里用
+# `gh secret set DEPLOY_DIR --body /root/...` 设值，参数会被 MSYS 改写成
+# C:/Program Files/Git/root/...。scp 照样成功，文件却落到服务器的 /C:/... 下，
+# CI 全程显示成功——1.03.33 发版后到服务器上核对才发现：/C:/ 下积着 1.03.29 起
+# 各版本的产物，目标目录停在 1.03.29。正确设置方式：printf '%s' '/root/<dir>'
+# | gh secret set DEPLOY_DIR（走 stdin，不经参数转换）。
+if [[ "$DEPLOY_DIR" =~ ^[A-Za-z]:[\\/] || "$DEPLOY_DIR" == *"Program Files"* ]]; then
+  echo "::error::DEPLOY_DIR is not a POSIX path (looks MSYS-mangled); reset it via stdin: printf '%s' '/root/<dir>' | gh secret set DEPLOY_DIR"
+  exit 2
+fi
+
 if [[ -z "${DEPLOY_KEY:-}" ]]; then
   echo "::warning::DEPLOY_KEY is not set; skipping upload to private release server"
   exit 0
@@ -53,8 +64,9 @@ touch "$known_hosts"
 
 ssh-keyscan -p "$DEPLOY_PORT" -H "$DEPLOY_HOST" >> "$known_hosts" 2>/dev/null || true
 
-# 双斜杠前缀防 MSYS/Git-Bash 路径改写：单斜杠 /root/... 会被 scp 当相对路径
-# 改写成 C:/Program Files/Git/root/...（2026-11-10 1.03.28 上传事故实测）。
+# 双斜杠前缀让远端路径成为绝对路径（/root/... 与 //root/... 在服务器上等价）。
+# 它只解决「被当成相对路径」这一半：DEPLOY_DIR 本身若已被 MSYS 改写，文件会落到
+# 服务器的 /C:/Program Files/Git/... 下，那一半靠上面的 guard 拦（2026-12-13 实测）。
 remote_dir="//${DEPLOY_DIR%/}/${version}"
 ssh_opts=(
   -i "$key_file"

@@ -130,6 +130,23 @@ func registerCronJobs(
 		if _, err := noticeOp.Cleanup(time.Now().Add(-30 * 24 * time.Hour)); err != nil {
 			slog.Warn("notice cleanup failed", "err", err)
 		}
+		// 已投递的外发条目一并清理（failed 保留供排查，不在此删）。
+		if n, err := noticeSvc.PruneOutbox(time.Now().
+			Add(-7 * 24 * time.Hour)); err != nil {
+			slog.Warn("notice outbox cleanup failed", "err", err)
+		} else if n > 0 {
+			slog.Info("notice outbox cleanup done", "deleted", n)
+		}
+	})
+
+	// 每分钟投递到期的外发通知：入队时的即时投递失败、摘要窗口到期的合并条、
+	// 静默解除后的积压，都靠这一轮带走。danger 级另有入队即投，不依赖本任务的周期。
+	mustCron("notice-outbox-flush", "* * * * *", func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 50*time.Second)
+		defer cancel()
+		if n := noticeSvc.Flush(ctx); n > 0 {
+			slog.Debug("notice outbox flushed", "sent", n)
+		}
 	})
 
 	// 每日 3 点清理 30 天前未下载的 RSS 条目（保留已下载供追溯；无 TTL 会无限膨胀）。

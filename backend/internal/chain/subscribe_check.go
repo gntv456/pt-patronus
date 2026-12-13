@@ -195,8 +195,33 @@ func (c *SubscribeChain) checkWithDefaults(ctx context.Context, sub *models.Subs
 			slog.Warn("subscribe HasAnyHit failed, assume baseline present", "sub", sub.ID, "err", err)
 		}
 	}
+	// 非洗版本轮已推的集：同一集在多个站点各是一条不同的下载链接，按链接去重
+	// 挡不住「同一集从 5 个站各推一次」。洗版不需要它——那边靠「严格更优才放行」
+	// 的门控天然只推一个。识别不出集号的候选不参与（键为空），保持逐条处理。
+	pushedEpisodes := map[string]bool{}
+	// 非洗版剧集：候选覆盖的集已全部获取则不再推（整季包推过后不再逐集重推）。
+	trackGot := !eff.BestVersion && sub.Type == "tv"
+	got := gotEpisodes{}
+	if trackGot {
+		got = c.freshGot(sub)
+	}
+	gotBefore := sub.GotEpisodes
+	// 本轮已推过多集资源的季：区间包与整季包覆盖重叠且分不出谁更全，同季一轮
+	// 只推一个（否则用户同时下两份）。与 pushedEpisodes 分开——那边按字符串键
+	// 去重，「S01E01-E12」与「S01」键不同，互相拦不住。
+	multiPushed := map[int]bool{}
 	for _, cand := range ranked {
 		t, pri := cand.t, cand.pri
+		cov, covOK := torrentCover{}, false
+		if trackGot {
+			cov, covOK = coverOf(t.Title)
+			if covOK && got.alreadyGot(cov) {
+				continue // 覆盖的集已全部获取，不必再推
+			}
+			if covOK && cov.multiEp() && multiPushed[cov.season] {
+				continue // 本轮该季已推过多集资源
+			}
+		}
 		// 洗版门控：候选画质须严格优于已记录最优才推送（避免重复下同级/更低版）。
 		if eff.BestVersion {
 			if sub.Type == "movie" {
@@ -209,6 +234,8 @@ func (c *SubscribeChain) checkWithDefaults(ctx context.Context, sub *models.Subs
 					continue
 				}
 			}
+		} else if epk := roundEpisodeKey(t.Title); epk != "" && pushedEpisodes[epk] {
+			continue // 本轮已为这一集推过更好的候选
 		}
 		key := torrentKey(t.DownloadURL)
 		hit, hitErr := c.op.HitExists(sub.ID, key)
@@ -239,6 +266,11 @@ func (c *SubscribeChain) checkWithDefaults(ctx context.Context, sub *models.Subs
 				_ = c.op.AddHit(&models.SubscriptionHit{
 					SubscriptionID: sub.ID, TorrentKey: key, Title: t.Title, SiteName: t.SiteName,
 				})
+				// 种子已在下载器里（如用户从搜索页直推过）：对用户而言这一集已经有了，
+				// 同样计入已获取——否则它一直显示为缺，与实际不符。
+				if trackGot && covOK {
+					got.markGot(cov)
+				}
 			} else {
 				slog.Warn("subscribe push failed", "title", sub.Title, "site", t.SiteName, "err", err)
 			}
@@ -252,6 +284,20 @@ func (c *SubscribeChain) checkWithDefaults(ctx context.Context, sub *models.Subs
 		c.noticeOnce(ctx, sub, "订阅命中："+sub.Title,
 			fmt.Sprintf("已从 %s 推送：%s", t.SiteName, t.Title), "success")
 		pushed++
+		if trackGot && covOK {
+			got.markGot(cov)
+			if cov.multiEp() {
+				multiPushed[cov.season] = true
+			}
+		}
+		if !eff.BestVersion {
+			if sub.Type == "movie" {
+				break // 非洗版电影推一个即完成，后面的站点不必再推
+			}
+			if epk := roundEpisodeKey(t.Title); epk != "" {
+				pushedEpisodes[epk] = true
+			}
+		}
 		// 洗版进度回填（内存，循环外统一持久化）。
 		if eff.BestVersion {
 			if sub.Type == "movie" {
@@ -268,6 +314,9 @@ func (c *SubscribeChain) checkWithDefaults(ctx context.Context, sub *models.Subs
 
 	if err := c.op.MarkCheckedWithResult(sub.ID, checkErr); err != nil {
 		slog.Warn("subscribe MarkChecked failed", "sub", sub.ID, "err", err)
+	}
+	if trackGot {
+		c.saveGotIfChanged(sub.ID, gotBefore, got)
 	}
 	// 洗版进度持久化 + 完成判定。
 	if eff.BestVersion && pushed > 0 {

@@ -48,6 +48,14 @@ type AuthHandler struct {
 	demoMode     bool                    // 显式开启演示登录（默认关闭）
 	oidc         *auth.OIDCService       // OIDC/SSO（可空：未装配时 OIDC 端点返 503）
 	secureCookie bool                    // 反代 TLS / APP_BASE_URL 为 https 时 cookie 加 Secure
+	// 登录失败计数限流（可空：未装配时不限）。
+	loginFails *middleware.LoginFailLimiter
+}
+
+// SetLoginFailLimiter 注入登录失败计数限流。未注入时登录行为与之前完全一致
+// （只数密码错误并拒绝，不改变成功路径）。
+func (h *AuthHandler) SetLoginFailLimiter(l *middleware.LoginFailLimiter) {
+	h.loginFails = l
 }
 
 // NewAuthHandler 构造。secureCookie 决定登录 cookie 是否带 Secure 属性。

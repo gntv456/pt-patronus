@@ -59,10 +59,13 @@ func registerDownloaderRoutes(guarded *gin.RouterGroup, d *Deps, schedH *v1.Sche
 	}
 
 	notifH := v1.NewNotificationHandler(d.Notif, d.NotifMgr, d.NotifProvider)
+	jobsH := v1.NewJobsHandler(d.Sched)
 	sched := guarded.Group("/schedule")
 	{
 		sched.GET("/config", schedH.GetConfig)
 		sched.PUT("/config", middleware.RequireAdmin(), schedH.SetConfig)
+		// 任务运行状态：只读，所有登录用户可见（「保号跑没跑」普通用户也需要知道）。
+		sched.GET("/jobs", jobsH.List)
 	}
 
 	notif := guarded.Group("/notification")

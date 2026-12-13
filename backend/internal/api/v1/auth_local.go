@@ -46,6 +46,12 @@ func (h *AuthHandler) LocalLogin(c *gin.Context) {
 		respondBindError(c, err)
 		return
 	}
+	// 失败计数达上限：在查库、验密之前就拒绝，省掉一次 bcrypt。
+	if h.loginFails != nil && !h.loginFails.Allow(c.ClientIP(), req.Username) {
+		audit(c, "local_login", "reject", slog.String("reason", "too_many_fails"))
+		errcode.Respond(c, errcode.AuthTooManyFails)
+		return
+	}
 	var u models.User
 	err := h.db.Where("username = ?", req.Username).First(&u).Error
 	switch {
@@ -95,6 +101,9 @@ func (h *AuthHandler) LocalLogin(c *gin.Context) {
 			return
 		}
 		if !security.VerifyPassword(u.PasswordHash, req.Password) {
+			if h.loginFails != nil {
+				h.loginFails.Fail(c.ClientIP(), req.Username)
+			}
 			audit(c, "local_login", "fail",
 				slog.String("reason", "bad_credentials"), slog.String("username", req.Username))
 			errcode.Respond(c, errcode.AuthBadCredentials)
@@ -105,6 +114,9 @@ func (h *AuthHandler) LocalLogin(c *gin.Context) {
 	if err != nil {
 		errcode.Respond(c, errcode.AuthTokenFailed)
 		return
+	}
+	if h.loginFails != nil {
+		h.loginFails.Reset(c.ClientIP(), req.Username)
 	}
 	audit(c, "local_login", "ok", slog.String("user", u.Username))
 	h.setAuthCookie(c, token)

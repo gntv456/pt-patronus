@@ -7,14 +7,15 @@
 // Telegram Bot 配置面板（含 Cookie 保活频率，复用调度表单）。
 // 状态与逻辑来自 useTgBot + useSchedule 组合式函数。
 import DiscardChangesButton from './DiscardChangesButton.vue'
+import TgBotAuthMode from './TgBotAuthMode.vue'
 import { useI18n } from 'vue-i18n'
 import { useTgBot } from '@/composables/useTgBot'
 import { useSchedule } from '@/composables/useSchedule'
 
 const { t } = useI18n()
 
-const { tgCfg, tgForm, tgLoading, tgSaving, saveTgBot,
-  guardKey, loadTgBot } = useTgBot()
+const { tgCfg, tgForm, tgLoading, tgSaving, saveTgBot, guardKey, loadTgBot,
+  tgServerMode, tgDirty, tgModeInvalid } = useTgBot()
 const { schedCfg, schedForm, keepalivePresets } = useSchedule()
 </script>
 
@@ -42,6 +43,12 @@ const { schedCfg, schedForm, keepalivePresets } = useSchedule()
       <el-input v-model="tgForm.api_url" class="mt8" :placeholder="t('tgb.apiUrlPh')"
         ><template #prepend>API URL</template></el-input
       >
+      <TgBotAuthMode
+        v-model="tgForm.auth_mode"
+        :server-mode="tgServerMode"
+        :invalid="tgModeInvalid"
+        :dirty="tgDirty"
+      />
       <div class="ch-head mt8">
         <div class="row-title">{{ t('tgb.groupChat') }}</div>
         <el-switch v-model="tgForm.allow_group_chat" />

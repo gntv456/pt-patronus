@@ -6,6 +6,7 @@ package api
 import (
 	"strings"
 
+	"github.com/hxpt/ptpatronus/internal/api/middleware"
 	"github.com/hxpt/ptpatronus/internal/api/v1"
 	"github.com/hxpt/ptpatronus/internal/auth"
 	"github.com/hxpt/ptpatronus/internal/automation"
@@ -24,7 +25,9 @@ import (
 	"github.com/hxpt/ptpatronus/internal/notification"
 	"github.com/hxpt/ptpatronus/internal/plugins"
 	"github.com/hxpt/ptpatronus/internal/savept"
+	"github.com/hxpt/ptpatronus/internal/scheduler"
 	"github.com/hxpt/ptpatronus/internal/site"
+	"github.com/hxpt/ptpatronus/internal/siteicon"
 	subauto "github.com/hxpt/ptpatronus/internal/subtitle/automation"
 	"github.com/hxpt/ptpatronus/internal/update"
 	"github.com/hxpt/ptpatronus/internal/ws"
@@ -33,18 +36,20 @@ import (
 
 // Deps 聚合路由装配所需的全部依赖。
 type Deps struct {
-	Cfg                *config.Config
-	DB                 *gorm.DB
-	JWT                *security.JWT
-	Act                *auth.Activation
-	Crypto             *security.Crypto
-	TVCache            *auth.TokenVersionCache
-	Tickets            *auth.TicketStore
-	OIDC               *auth.OIDCService
-	SiteOp             *oper.SiteOper
-	SiteCh             *chain.SiteChain
-	Reg                *site.Registry
-	SiteHC             *httpclient.Client
+	Cfg     *config.Config
+	DB      *gorm.DB
+	JWT     *security.JWT
+	Act     *auth.Activation
+	Crypto  *security.Crypto
+	TVCache *auth.TokenVersionCache
+	Tickets *auth.TicketStore
+	OIDC    *auth.OIDCService
+	SiteOp  *oper.SiteOper
+	SiteCh  *chain.SiteChain
+	Reg     *site.Registry
+	SiteHC  *httpclient.Client
+	// RiskConfirm 破坏性操作的两步确认器（Build 内创建；nil 时相关端点只认旧路径）。
+	RiskConfirm        *middleware.RiskConfirmor
 	DLOp               *oper.DownloaderOper
 	DLCh               *chain.DownloadChain
 	DLMgr              *manager.Manager
@@ -98,6 +103,10 @@ type Deps struct {
 	FilterEng          *filter.Engine
 	Plugins            *plugins.Manager
 	Automation         *automation.Service
+	// Sched 定时任务运行状态（任务清单/上次执行/跳过原因）。nil 时相关接口返回空清单。
+	Sched *scheduler.Scheduler
+	// SiteIcons 站点图标代取与缓存（Build 内创建；nil 时图标端点返 503）。
+	SiteIcons *siteicon.Service
 }
 
 // splitOrigins 把逗号分隔的 CORS 配置拆为来源切片（空切片表示开发全开）。

@@ -1,0 +1,19 @@
+# 架构门禁的已知越界白名单（backend/internal/arch）。
+#
+# 规则：低层不得 import 高层。本文件登记历史上已经存在的越界——门禁上线时
+# 不必先做一轮重构。**只许删不许加**：每条被修掉就从这里删一行（留着不删
+# 测试会红，见 TestAllowlistNoStale）；新增越界请改设计，不要往这里加行。
+#
+# 行格式：<from> -> <to>（包名去掉 internal/ 前缀，同一边有多处 import 只写一行）
+# 以 # 开头或空行忽略。
+
+# 错误文案包为了读一个哨兵（downloader.ErrCannotConnect）而 import 下载器包。
+# errtext 自己的 Register 注册表就是为这种场景准备的（chain 已用它登记
+# ErrCookieInvalid 等哨兵）；这条是漏网的历史债，修法是下载器哨兵也走注册。
+errtext -> downloader
+
+# 存储层 import 了监控服务层：oper 的 monitor.go / monitor_alerts.go 为了
+# 使用 monitor.Credentials 类型而反向依赖 monitor（同一个文件里已经用
+# 「隐式实现 monitor.Store 接口」避免了另一半循环）。
+# 修法：把 Credentials 这类被存储层用到的纯数据类型下沉到 db/models。
+db/oper -> monitor

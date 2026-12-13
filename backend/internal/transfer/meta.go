@@ -16,6 +16,7 @@ type Meta struct {
 	Year          int
 	Season        int    // 0=未识别
 	Episode       int    // 0=未识别（季包或电影）
+	EpEnd         int    // 多集/区间的末集（0=单集）
 	Seasons       string // 展示用 "S01"
 	Episodes      string // 展示用 "S01E02" / "E01E02"
 	SeasonEpisode string // 命名用 "S01E02" / "S01"
@@ -25,18 +26,15 @@ type Meta struct {
 }
 
 var (
-	reSeasonEpisode = regexp.MustCompile(`(?i)S(\d{1,2})\s*E(\d{1,3})`)
-	// 季包「S01」：仅当未命中 S01E02 时才尝试（见 ParseMeta 顺序），故无需 lookahead 排除。
-	reSeasonPack  = regexp.MustCompile(`(?i)\bS(\d{1,2})\b`)
-	reEpisodeOnly = regexp.MustCompile(`(?i)\bE(\d{1,3})\b`)
-	reYear        = regexp.MustCompile(`[\(\[]?((?:19|20)\d{2})[\)\]]?`)
+	// 季包「S01」：仅当未命中 S01E02 时才尝试（见 meta_episode.go 的 findEpisode 顺序）。
+	reSeasonPack = regexp.MustCompile(`(?i)\bS(\d{1,2})\b`)
+	reYear       = regexp.MustCompile(`[\(\[]?((?:19|20)\d{2})[\)\]]?`)
 	// 分辨率：4K/2160P/1080P/720P/480P/8K/UHD（统一大写，2160↔4K 归一在 normalize）。
 	reResolution = regexp.MustCompile(`(?i)\b(4K|2160P|1080P|1080I|720P|480P|8K|UHD|H265|H264|HEVC|X264|X265|AVC)\b`)
 	reResNorm    = regexp.MustCompile(`(?i)^(2160P|4K|UHD)$`)
 	// 质量噪声词：从标题里剥离，避免污染搜索关键字。
-	reNoise   = regexp.MustCompile(`(?i)\b(bluray|blu-ray|bdrip|brrip|webrip|web-dl|webdl|web|hdtv|dvdrip|remux|hdr10?|hdr10plus|dts|atmos|truehd|ddp|ddp5|aac|ac3|flac|dual|10bit|hybrid|avc|hevc|x264|x265|h264|h265)\b`)
-	reSep     = regexp.MustCompile(`[._]`)
-	reMultiEp = regexp.MustCompile(`(?i)E(\d{1,3})[-E]?(\d{1,3})`)
+	reNoise = regexp.MustCompile(`(?i)\b(bluray|blu-ray|bdrip|brrip|webrip|web-dl|webdl|web|hdtv|dvdrip|remux|hdr10?|hdr10plus|dts|atmos|truehd|ddp|ddp5|aac|ac3|flac|dual|10bit|hybrid|avc|hevc|x264|x265|h264|h265)\b`)
+	reSep   = regexp.MustCompile(`[._]`)
 	// 动漫常见「标题 - 12」绝对集数：数字后必须紧跟括号/方括号或行尾，
 	// 避免把「Death Race - 2 2008」这类标题里的数字误判成集数。
 	reEpisodeAbsolute = regexp.MustCompile(
@@ -53,24 +51,9 @@ func ParseMeta(filename string) Meta {
 	stem := strings.TrimSuffix(filename, filepath.Ext(filename))
 	stem = reSep.ReplaceAllString(stem, " ")
 
-	// 季集
-	if loc := reSeasonEpisode.FindStringSubmatchIndex(stem); loc != nil {
-		m.Season = atoiSafe(stem[loc[2]:loc[3]])
-		m.Episode = atoiSafe(stem[loc[4]:loc[5]])
-		m.IsTV = true
-	} else if g := reSeasonPack.FindStringSubmatch(stem); g != nil {
-		m.Season = atoiSafe(g[1])
-		m.IsTV = true
-	} else if g := reEpisodeOnly.FindStringSubmatch(stem); g != nil {
-		m.Episode = atoiSafe(g[1])
-		m.IsTV = true
-	} else if g := reEpisodeAbsolute.FindStringSubmatch(stem); g != nil {
-		m.Episode = atoiSafe(g[1])
-		m.IsTV = true
-	}
-	// 多集合并展示 E01E02
-	if g := reMultiEp.FindStringSubmatch(stem); g != nil {
-		m.Episodes = "E" + g[1] + "E" + g[2]
+	// 季集（识别规则见 meta_episode.go）
+	if e, ok := findEpisode(stem); ok {
+		m.applyEpisode(e)
 	}
 
 	// 年份
@@ -105,12 +88,14 @@ func ParseMeta(filename string) Meta {
 	titleCut := stem
 	// 开头 [fansub] 标签不属于片名（组名已在上面取用）。
 	titleCut = reLeadTag.ReplaceAllString(titleCut, " ")
-	for _, re := range []*regexp.Regexp{
-		reSeasonEpisode, reSeasonPack, reEpisodeOnly, reEpisodeAbsolute,
-	} {
+	for _, re := range episodeCutPatterns() {
 		if loc := re.FindStringIndex(titleCut); loc != nil {
 			titleCut = titleCut[:loc[0]]
 		}
+	}
+	// 中文集号（第05集）同样不属于片名。
+	if i := zhEpisodeCut(titleCut); i >= 0 {
+		titleCut = titleCut[:i]
 	}
 	if loc := reYear.FindStringIndex(titleCut); loc != nil {
 		titleCut = titleCut[:loc[0]]
@@ -126,13 +111,6 @@ func ParseMeta(filename string) Meta {
 		m.Title = collapseSpaces(strings.TrimSpace(strings.SplitN(stem, " ", 2)[0]))
 	}
 
-	m.SeasonEpisode = formatSeasonEpisode(m.Season, m.Episode)
-	if m.IsTV {
-		m.Seasons = formatSeason(m.Season)
-		if m.Episodes == "" && m.Episode > 0 {
-			m.Episodes = formatSeasonEpisode(m.Season, m.Episode)
-		}
-	}
 	return m
 }
 

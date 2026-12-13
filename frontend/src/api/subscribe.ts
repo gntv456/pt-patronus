@@ -24,6 +24,8 @@ export interface Subscription {
   site_ids: number[] // 参与站点 id；空=全部活跃站点
   current_priority: number // 电影当前最优 PriOrder（0=未下过）
   episode_priority: string // 剧集按集 PriOrder JSON
+  // 非洗版剧集的「已获取集」：{"S01":[1,2,5],"S02":"pack"}，系统维护，不可编辑
+  got_episodes?: string
   status: string // subscribed | completed | paused
   last_checked_at?: string
   // 上一轮检查里「读不出来的站」留下的原因（空=整轮干净）。订阅卡片靠它区分

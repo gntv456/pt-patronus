@@ -1,0 +1,1 @@
+const n=["bad_regexp","unknown_key","duplicate_id","skipped_subdir","load_failed","upgrade_required"];function a(e){return n.includes(e||"")?`sites.diagKind.${e}`:"sites.diagKind.other"}function r(e){return e&&(e.site||e.file)||""}function t(e,i){return Math.max(0,e-i)}export{r as a,t as b,a as d};

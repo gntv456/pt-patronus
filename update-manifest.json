@@ -1,13 +1,13 @@
 {
-  "latestVersion": "1.03.32",
+  "latestVersion": "1.03.33",
   "minVersion": "0.60.00",
-  "releaseName": "插件加固与数据安全",
-  "releaseNotes": "1.03.32：插件平台安全加固（HTTP 协议健壮性、配置型 URL 与定时提示加固、补齐宿主权限声明、修复深度测试发现的 9 项缺陷、回归测试接入 CI）；Agent 对标 MoviePilot v3 补齐敏感工具二次确认；数据库迁移前自动快照（防升级丢数据）；flux 真实联调修复 ptppUserInfo 契约漂移；UI：主题配色染大面积（页面底/卡片/图表随 accent 换肤）、滚动条自动隐藏、站点页移动版重设计、仪表盘移动版收敛。升级务必保留 ./data 卷。",
+  "releaseName": "刷流与订阅增强 · 通知外发队列 · 插件页重排 · 安全加固",
+  "releaseNotes": "1.03.33：刷流新增磁盘保护、H&R 保护、促销优先；订阅去重与已获取进度，集数识别补全区间与中文集号写法；外发通知改走持久化队列（警告/成功级延后约 2 分钟合并送达，严重级即时）；插件页重排（单列列表、配置弹窗显示未保存修改并支持放弃）；安全：Telegram 机器人鉴权模式、登录失败限流、站点图标改由服务端代取、站点抓取熔断、内容安全策略上报；修复手机端切换刷流任务开关会清空任务配置、OCR 识别页整页白屏、会话过期登录后不回原页。升级务必保留 ./data 卷。",
   "isForced": false,
-  "publishedAt": "2026-11-19T00:00:00+08:00",
+  "publishedAt": "2026-12-13T07:56:11+08:00",
   "targets": {
     "docker": {
-      "image": "ghcr.io/gntv456/pt-patronus:1.03.32",
+      "image": "ghcr.io/gntv456/pt-patronus:1.03.33",
       "instructions": "docker compose pull && docker compose up -d"
     },
     "android": {

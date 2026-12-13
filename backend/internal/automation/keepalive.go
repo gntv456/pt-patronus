@@ -13,6 +13,7 @@ import (
 
 	"github.com/hxpt/ptpatronus/internal/chain"
 	"github.com/hxpt/ptpatronus/internal/notice"
+	"github.com/hxpt/ptpatronus/internal/site"
 )
 
 // runCookieKeepAlive 每小时对启用站点做一次 KeepAlive：
@@ -41,7 +42,7 @@ func (s *Service) runCookieKeepAlive() {
 		return
 	}
 
-	var refreshed, loggedOut, failed int
+	var refreshed, loggedOut, failed, skipped int
 	for i := range sites {
 		st := &sites[i]
 		res, err := s.siteCh.KeepAlive(ctx, st)
@@ -52,10 +53,24 @@ func (s *Service) runCookieKeepAlive() {
 				slog.Debug("cookie-keepalive skipped: unsupported", "site", st.Name)
 				continue
 			}
-			failed++
-			bizmetrics.KeepAliveInc(bizmetrics.KeepAliveFail)
-			slog.Debug("cookie-keepalive failed", "site", st.Name, "err", err)
-		} else if res != nil {
+			// 适配器直接抛「未登录」而不是回 LoggedIn=false（部分 schema 两种写法并存）：
+			// 以前它落进下面的 failed，站点明明已掉线却只涨失败指标、不发掉线告警。
+			// 按分类归一到与 LoggedIn=false 同一条告警路径。
+			if site.IsCredentialError(err) {
+				res = &site.KeepAliveResult{LoggedIn: false}
+			} else if site.IsSkippable(err) {
+				// 熔断冷却/限流拒发：本轮没发出请求，既不是站点故障也不是凭证问题。
+				// 记 skipped 而非 failed——被熔断的站每小时刷一次失败指标，会把真实故障淹掉。
+				skipped++
+				slog.Debug("cookie-keepalive skipped", "site", st.Name,
+					"kind", site.KindOf(err))
+			} else {
+				failed++
+				bizmetrics.KeepAliveInc(bizmetrics.KeepAliveFail)
+				slog.Debug("cookie-keepalive failed", "site", st.Name, "err", err)
+			}
+		}
+		if res != nil {
 			if !res.LoggedIn {
 				loggedOut++
 				bizmetrics.KeepAliveInc(bizmetrics.KeepAliveLoggedOut)
@@ -87,11 +102,13 @@ func (s *Service) runCookieKeepAlive() {
 			case <-ctx.Done():
 				t.Stop()
 				slog.Info("cookie-keepalive interrupted", "done", i+1, "total", len(sites),
-					"refreshed", refreshed, "loggedOut", loggedOut, "failed", failed)
+					"refreshed", refreshed, "loggedOut", loggedOut,
+					"failed", failed, "skipped", skipped)
 				return
 			}
 		}
 	}
 	slog.Info("cookie-keepalive done", "sites", len(sites),
-		"refreshed", refreshed, "loggedOut", loggedOut, "failed", failed)
+		"refreshed", refreshed, "loggedOut", loggedOut,
+		"failed", failed, "skipped", skipped)
 }

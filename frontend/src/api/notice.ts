@@ -69,6 +69,36 @@ export interface NoticeListResponse {
   unread_total?: number
 }
 
+/** 一条生效中的通知静默；source='*' 表示全部来源 */
+export interface NoticeSilence {
+  source: string
+  until: string
+  reason: string
+}
+
+/** 外发队列账面：pending>0 且 oldest_pending 很久 = 渠道挂了，告警堆在队列里 */
+export interface NoticeOutboxStatus {
+  pending: number
+  failed: number
+  /** 最老一条积压的创建时间；无积压时省略 */
+  oldest_pending?: string
+  silenced: NoticeSilence[]
+}
+
+/**
+ * 剥掉 axios 信封。后端动作接口都回 JSON 对象，无泛型时默认按对象解。
+ *
+ * 注意：prettier 的 printWidth 是 120，会把 ≤120 列的表达式合成一行，而门禁是
+ * 80 列——手工折行会被合回去。所以新方法一律先取短别名再调用，让合成一行也不超宽。
+ */
+type Json = Record<string, unknown>
+const unwrap = <T = Json>(p: Promise<{ data: T }>) => p.then((r) => r.data)
+
+/** 立即投递的返回体：sent=本轮发出的消息条数（合并后的摘要算一条）。 */
+interface FlushResult {
+  sent: number
+}
+
 export const noticeApi = {
   // 缺 truncated 字段按「可能被截断」处理：宁可多说一句，不把一页说成整个收件箱。
   listPage: (unread = false) =>
@@ -80,4 +110,15 @@ export const noticeApi = {
   readAll: () => http.post('/notices/read-all').then((r) => r.data),
   clear: () => http.post('/notices/clear').then((r) => r.data),
   delete: (id: number) => http.delete(`/notices/${id}`).then((r) => r.data),
+  outbox: () => unwrap(http.get<NoticeOutboxStatus>('/notices/outbox')),
+  // source 留空 = 全部来源静默；minutes 取 1 分钟 ~ 30 天
+  silence(minutes: number, reason = '', source = '') {
+    const body = { minutes, reason, source }
+    return unwrap(http.post('/notices/silence', body))
+  },
+  unsilence(source = '*') {
+    const cfg = { params: { source } } // delete 的查询参数须走 config
+    return unwrap(http.delete('/notices/silence', cfg))
+  },
+  flush: () => unwrap<FlushResult>(http.post('/notices/outbox/flush')),
 }

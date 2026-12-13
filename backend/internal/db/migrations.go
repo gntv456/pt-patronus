@@ -66,6 +66,11 @@ var Migrations = []Migration{
 		Name:    "rss_non_positive_interval_floor_v1",
 		Fn:      migrateRssNonPositiveIntervalV1,
 	},
+	{
+		Version: 7,
+		Name:    "plugin_instance_unique_v1",
+		Fn:      migratePluginInstanceUniqueV1,
+	},
 }
 
 // migrateCrossSeedUniquePerDownloaderV1 把辅种候选的唯一键从

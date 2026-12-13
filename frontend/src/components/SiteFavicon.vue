@@ -5,7 +5,8 @@
 
 <script setup lang="ts">
 // SiteFavicon — site logo/avatar with multi-source fallback.
-// Tries base/favicon.ico → origin icons → public resolvers → letter block.
+// Same-origin proxy first (server fetch + cache), then the site's own icons,
+// then the letter block. No third-party resolvers (see utils/siteFavicon.ts).
 import { computed, ref, watch } from 'vue'
 import { faviconCandidates } from '@/utils/siteFavicon'
 

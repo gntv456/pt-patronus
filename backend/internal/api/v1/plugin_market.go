@@ -134,6 +134,9 @@ func (h *PluginHandler) CreatePluginInstance(c *gin.Context) {
 }
 
 // SavePluginInstanceConfig PUT /plugins/:id/instances/:key —— 更新分身配置/启停。
+//
+// config 没传 = 不改配置，只切换启停。从前 config 缺省会被编成 "{}" 无条件覆盖：
+// 任何只发 {"enable": true} 的客户端都会把用户配好的分身配置抹掉，且没有任何报错。
 func (h *PluginHandler) SavePluginInstanceConfig(c *gin.Context) {
 	id, key := c.Param("id"), c.Param("key")
 	var in struct {
@@ -144,7 +147,14 @@ func (h *PluginHandler) SavePluginInstanceConfig(c *gin.Context) {
 		respondBindError(c, err)
 		return
 	}
-	if err := h.manager.SavePluginInstanceConfig(id, key, marshalConfig(in.Config), *in.Enable); err != nil {
+	// configJSON 为空 = 不改配置。判断用 len 而不是 nil：客户端显式传 "config": {}
+	// 与缺省在 JSON 里是两个值，但对这个端点含义相同（没有配置可写）。
+	// 真要清空配置应删掉分身重建——不该是切换启用态的副作用。
+	cfgJSON := ""
+	if len(in.Config) > 0 {
+		cfgJSON = marshalConfig(in.Config)
+	}
+	if err := h.manager.SavePluginInstanceConfig(id, key, cfgJSON, *in.Enable); err != nil {
 		// 走分身这条路共用的分档：市场运营层没装配是 DependencyMissing（重试无用，该去开配置），
 		// 其它写失败是 SaveFailed。从前这里一律 400「请求参数有误」，让人去改那个改不了的插件 id。
 		errcode.Respond(c, instanceErr(err))

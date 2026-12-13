@@ -4,12 +4,14 @@
 package api
 
 import (
+	"path/filepath"
 	"strings"
 
 	"github.com/gin-gonic/gin"
 	"github.com/hxpt/ptpatronus/internal/api/errcode"
 	"github.com/hxpt/ptpatronus/internal/api/middleware"
 	"github.com/hxpt/ptpatronus/internal/api/v1"
+	"github.com/hxpt/ptpatronus/internal/siteicon"
 	"github.com/hxpt/ptpatronus/internal/web"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
@@ -34,6 +36,8 @@ func Build(d *Deps) *gin.Engine {
 	engine.Use(middleware.AccessLog())
 	engine.Use(middleware.CORS(splitOrigins(d.Cfg.CORSAllowedOrigins)...))
 	engine.Use(middleware.SecurityHeaders())
+	// CSP 只上报不拦截：先拿线上真实违规数据，不打坏 UI（见 middleware/csp.go）。
+	engine.Use(middleware.CSPReportOnly())
 	engine.Use(middleware.MaxBody(64 << 20)) // 全局 body 上限兜底，防超大 JSON 灌内存 DoS（公开端点亦覆盖）
 	// Prometheus 指标（/metrics 端点注册见下；此处采集全部业务请求）
 	engine.Use(middleware.Prometheus())
@@ -63,6 +67,14 @@ func Build(d *Deps) *gin.Engine {
 
 	authH := v1.NewAuthHandler(d.DB, d.JWT, d.Act, d.TVCache, d.Tickets, d.Cfg.DemoMode, d.OIDC,
 		strings.HasPrefix(d.Cfg.AppBaseURL, "https://"))
+	// 登录失败计数限流：只数密码错误，按 IP 与 IP+用户名双维度（补 IP 令牌桶的不足）。
+	authH.SetLoginFailLimiter(middleware.NewLoginFailLimiter())
+	d.RiskConfirm = middleware.NewRiskConfirmor() // 破坏性操作两步确认
+	// 站点图标代取 + 磁盘缓存（目录建不出来时退化为不缓存，不影响启动）。
+	if d.Cfg.DataDir != "" {
+		d.SiteIcons, _ = siteicon.New(
+			filepath.Join(d.Cfg.DataDir, "site-icons"), d.SiteHC)
+	}
 	sysH := v1.NewSystemHandler(d.Update, d.DB, d.Cfg.DataDir)
 	schedH := v1.NewScheduleHandler(d.Automation, d.Cfg.SnapshotCron, d.Cfg.CookieKeepAliveCron)
 

@@ -28,11 +28,17 @@ type PluginFavorite struct {
 
 // PluginInstance 插件实例（多实例「分神」）：同一插件 ID 的多份独立配置。
 // InstanceKey 形如 "主实例"（默认，plugin_id 原值语义）/ "分身-签到2"。
-// 运行时侧单实例插件（系统备份等）由 Manifest.SingleInstance 声明禁止建分身。
+// 内置插件不可建分身（判定见 Manager.SingleInstance，只看 Manifest.Builtin）。
+//
+// (plugin_id, instance_key) 由唯一索引 uk_plugin_inst 在库侧兜底。应用层是
+// 先查后建：两个并发请求都能通过查重，光靠它挡不住同名实例——而一旦落下，
+// 按 (plugin_id, instance_key) 取配置会随机命中其一（改的是 A、生效的是 B）。
+// 索引名必须与被它取代的普通索引 idx_plugin_inst 不同名：迁移用
+// IF NOT EXISTS，同名会被当成「已存在」静默跳过，唯一约束等于没装。
 type PluginInstance struct {
 	ID          uint      `gorm:"primaryKey" json:"id"`
-	PluginID    string    `gorm:"size:96;index:idx_plugin_inst,priority:1;not null" json:"plugin_id"`
-	InstanceKey string    `gorm:"size:96;index:idx_plugin_inst,priority:2;not null" json:"instance_key"` // 展示名（同一 plugin 内唯一）
+	PluginID    string    `gorm:"size:96;uniqueIndex:uk_plugin_inst,priority:1;not null" json:"plugin_id"`
+	InstanceKey string    `gorm:"size:96;uniqueIndex:uk_plugin_inst,priority:2;not null" json:"instance_key"` // 展示名（同一 plugin 内唯一）
 	Enabled     bool      `gorm:"default:true" json:"enabled"`
 	ConfigJSON  string    `gorm:"type:text;column:config_json" json:"-"`
 	SortOrder   int       `gorm:"index" json:"sort_order"` // 拖拽排序（天序）；小值在前

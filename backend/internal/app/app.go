@@ -22,7 +22,6 @@ import (
 	"github.com/hxpt/ptpatronus/internal/downloader/manager"
 	"github.com/hxpt/ptpatronus/internal/filemanager"
 	"github.com/hxpt/ptpatronus/internal/filter"
-	"github.com/hxpt/ptpatronus/internal/httpclient"
 	"github.com/hxpt/ptpatronus/internal/iyuu"
 	"github.com/hxpt/ptpatronus/internal/notice"
 	"github.com/hxpt/ptpatronus/internal/notification"
@@ -49,6 +48,7 @@ type App struct {
 	cloudCh        *chain.CloudChain    // 云任务执行器停机用（D 阶段填，nil=safe-mode）
 	transferCh     *chain.TransferChain // 整理链（直传云上传兜底路径的停机等待，四轮 P2）
 	wsBCStop       func()               // 停 WS 广播器（含在途下载完成钩子收尾，四轮 P1 修复）
+	noticeStop     func()               // 等在途通知外发收尾（关库前）
 }
 
 // New wires all dependencies and builds the HTTP server (does not start it).
@@ -66,11 +66,7 @@ func New(cfg *config.Config) (*App, error) {
 	j := security.NewJWT(cfg.SecretKey, cfg.JWTExpireMin)
 	act := auth.NewActivation(database, cfg.ActivationSecret)
 
-	// 站点抓取客户端：开重试以容忍 Cloudflare/网络偶发的 connection reset by peer
-	// （实测标准 TLS 能正常连通 CF 站点，reset 多为瞬态，重试即可恢复）。
-	// AllowPrivate 默认关（SSRF 守卫）；ALLOW_PRIVATE_SITES=true 时放行内网/环回站点，
-	// 供自建 tracker（本机 Docker 的 FluxTorrent、NAS 上的 PT 站）接入。
-	hc, err := httpclient.New(httpclient.Options{FollowRedirect: true, MaxRetries: 2, AllowPrivate: cfg.AllowPrivateSites})
+	hc, err := newSiteHTTPClient(database, cfg.AllowPrivateSites)
 	if err != nil {
 		return nil, err
 	}
@@ -115,9 +111,6 @@ func New(cfg *config.Config) (*App, error) {
 	wsCtx, wsCancel := context.WithCancel(context.Background())
 	go wsBC.Run(wsCtx)
 
-	// SystemConfig 运行时可变配置（媒体源凭据 / 通知通道凭据 / IYUU token 共用同一 KV 表，
-	// 按 key 命名空间隔离）。上方已创建 cfgOp，此处供通知 provider 与媒体 provider 复用。
-
 	// 通知：通道凭据走 SystemConfig（UI「设置→通知」热改，回退 env 引导默认），由 provider 统一构建/重建；
 	// NotificationChain 与 notice.Service 共用同一 *Manager，provider rebuild→Replace 全局即时生效。
 	notifMgr := notification.NewManager()
@@ -128,7 +121,8 @@ func New(cfg *config.Config) (*App, error) {
 	// 全局通知中心：站内收件箱（持久化）+ WS 实时推送 + 外发复用 NotificationChain。
 	noticeOp := oper.NewNoticeOper(database)
 	noticeSvc := notice.NewService(noticeOp, wsHub.Broadcast, notifMgr)
-	wsBC.SetNotice(noticeSvc) // 下载器种子完成 diff → 通知中心
+	wireNoticeOutbox(noticeSvc, database) // 外发走持久化队列；danger 入队即投
+	wsBC.SetNotice(noticeSvc)             // 下载器种子完成 diff → 通知中心
 
 	pluginMgr := plugins.NewManager(database, bus, noticeSvc, siteOp, oper.NewPluginKVOper(database))
 	pluginMgr.SetCfgOp(cfgOp)                                   // 插件市场源等 UI 持久化配置（SystemConfig）
@@ -214,6 +208,7 @@ func New(cfg *config.Config) (*App, error) {
 	// 刷流引擎：按规则选种→加入下载器→监控做种→达删除规则自动删种（tag 识别；cron 驱动选种+扫删）
 	brushOp := oper.NewBrushFlowOper(database)
 	brushCh := chain.NewBrushFlowChain(base, siteOp, siteCh, dlCh, brushOp, noticeSvc, filterEng)
+	brushCh.UseSiteChainHR() // 刷流 H&R 保护：按站点考核列表暂停删种（任务级开关，默认关）
 
 	// 保种契约：为站点设分享率/做种数/上传量下限，cron 定时检查 UserInfo 低于阈值则告警
 	contractOp := oper.NewContractOper(database)
@@ -398,5 +393,10 @@ func New(cfg *config.Config) (*App, error) {
 		wsBC:           wsBC,
 	})
 
-	return &App{cfg: cfg, db: database, sched: sched, pluginMgr: pluginMgr, http: srv, monCancel: monCancel, dirwatchCancel: dwCancel, tgbotCancel: tgCancel, cloudCh: cloudCh, transferCh: transferCh, wsBCStop: wsCancel}, nil
+	return &App{
+		cfg: cfg, db: database, sched: sched, pluginMgr: pluginMgr, http: srv,
+		monCancel: monCancel, dirwatchCancel: dwCancel, tgbotCancel: tgCancel,
+		cloudCh: cloudCh, transferCh: transferCh, wsBCStop: wsCancel,
+		noticeStop: noticeSvc.Close,
+	}, nil
 }

@@ -3783,7 +3783,7 @@ export default {
     enableTitle: '启用 Telegram Bot',
     tokenSet: '已配置（留空=不修改）',
     tokenPh: 'BotFather token',
-    idsPh: '允许的用户 ID，逗号分隔；留空=不限',
+    idsPh: '用户 ID，逗号分隔。留空时机器人不响应任何人',
     whitelist: '白名单',
     apiUrlPh: '自定义 Bot API 域名（国内反代）；留空=官方',
     groupChat: '允许群聊响应',

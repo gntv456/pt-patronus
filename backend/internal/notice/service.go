@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"log/slog"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"time"
 
@@ -114,6 +115,12 @@ type Service struct {
 	store  Store
 	bcast  Broadcaster           // WS 实时广播（app.go 适配 ws.Hub.Broadcast）；nil 跳过
 	outbox *notification.Manager // 外发渠道（bark/tg/webhook）；nil 跳过外发
+	// queue 持久化外发队列（见 outbox.go）。非 nil 时外发改为入队 + Flush 定时投递；
+	// nil 时沿用旧路径：进程内直接外发、失败退避重试一次。
+	queue     QueueStore
+	immediate bool           // 入队后立即异步投递（生产开；单测关）
+	flushMu   sync.Mutex     // 串行化 Flush（入队后立即投递与 cron 投递并发）
+	flushWG   sync.WaitGroup // 在途立即投递 goroutine（Close 等待）
 }
 
 // NewService 构造。store 由 oper.NoticeOper 实现；bcast/outbox 可为 nil。
@@ -222,31 +229,36 @@ func (s *Service) Notice(ctx context.Context, in Input, dedup bool) error {
 		}
 	}
 	// 外发渠道（bark/telegram/webhook）。
-	// 二轮 P2-2/P2-3：info 级不外发（站内+WS 已可见；跨站批量 info 曾造成
-	// 50 条 TG 风暴——汇总条走 notif.Notify 直发不受此限）；danger/warning 外发
-	// 失败时进程内退避重试一次（一次性事件如备份结果丢失不可恢复）。
-	if s.outbox != nil && shouldSendExternal(n.Level) {
-		msg := notification.Message{Title: in.Title, Body: in.Body, Level: mapLevel(in.Level)}
-		go func() {
-			results := s.outbox.Notify(context.WithoutCancel(ctx), msg)
-			failed := failedChannels(results)
-			if len(failed) == 0 {
-				return
-			}
-			// 渠道级失败本身在 notification/manager.go:119 已有一条 Warn("notify failed")，
-			// 第一次与重试各打一条——但那两行同形，只说「某渠道发不出去」，既没有这条通知是谁
-			// （notice_id/source/title），也没有说出终局：**重试也没救回来，这条 danger/warning
-			// 告警不会再有下一次机会**。上面注释写明重试是给「备份结果这类一次性事件丢失不可恢复」
-			// 兜底的，兜底失败却要靠运维自己数两行同形日志才能推断出来，等于没有结论。
-			time.Sleep(noticeRetryDelay)
-			// 仅重发失败渠道：整体重发会让已成功渠道（如 TG 成功、Bark 失败）重复收到推送。
-			if retried := s.outbox.NotifyChannels(context.Background(), failed, msg); hasSendFailure(retried) {
-				slog.Error("通知外发重试仍失败：这条告警没有送达任何外部渠道（渠道级明细见前一条 notify failed）",
-					"notice_id", n.ID, "source", n.Source, "title", n.Title, "level", n.Level,
-					"channels", strings.Join(failedChannels(retried), ","), "err", firstSendError(retried))
-			}
-		}()
+	// info 级不外发（站内+WS 已可见；跨站批量 info 曾造成 50 条 TG 风暴——
+	// 汇总条走 notif.Notify 直发不受此限）。
+	if !shouldSendExternal(n.Level) || (s.queue == nil && s.outbox == nil) {
+		return nil
 	}
+	if s.queue != nil {
+		// 持久化队列：入队后由 Flush 投递，重启/渠道临时不可用都不丢。
+		s.Enqueue(n)
+		return nil
+	}
+	// 未接队列（单测/旧装配）：进程内直接外发，失败退避重试一次。
+	// 一次性事件（备份结果）丢失不可恢复，这里兜底重试一次并留终局日志。
+	msg := notification.Message{Title: in.Title, Body: in.Body, Level: mapLevel(in.Level)}
+	go func() {
+		results := s.outbox.Notify(context.WithoutCancel(ctx), msg)
+		failed := failedChannels(results)
+		if len(failed) == 0 {
+			return
+		}
+		// 渠道级失败本身在 notification/manager.go 已有一条 Warn("notify failed")，
+		// 第一次与重试各打一条——但那两行同形，只说「某渠道发不出去」，既没有这条通知是谁
+		// （notice_id/source/title），也没有说出终局：重试也没救回来。
+		time.Sleep(noticeRetryDelay)
+		// 仅重发失败渠道：整体重发会让已成功渠道（如 TG 成功、Bark 失败）重复收到推送。
+		if retried := s.outbox.NotifyChannels(context.Background(), failed, msg); hasSendFailure(retried) {
+			slog.Error("通知外发重试仍失败：这条告警没有送达任何外部渠道（渠道级明细见前一条 notify failed）",
+				"notice_id", n.ID, "source", n.Source, "title", n.Title, "level", n.Level,
+				"channels", strings.Join(failedChannels(retried), ","), "err", firstSendError(retried))
+		}
+	}()
 	return nil
 }
 

@@ -58,7 +58,6 @@ onBeforeUnmount(() => {
         clearable
         :placeholder="t('pld.allPlugins')"
         size="small"
-        style="width: 200px"
         @update:model-value="emit('update:logPlugin', $event as string)"
         @change="emit('refresh')"
       >

@@ -284,5 +284,10 @@ func registerMonitorRoutes(guarded *gin.RouterGroup, d *Deps) {
 		ntc.POST("/clear", noticeH.Clear)
 		ntc.POST("/:id/read", noticeH.Read)
 		ntc.DELETE("/:id", noticeH.Delete)
+		// 外发队列与静默：管理操作（改的是「告警能不能发出去」），仅管理员。
+		ntc.GET("/outbox", middleware.RequireAdmin(), noticeH.OutboxStatus)
+		ntc.POST("/outbox/flush", middleware.RequireAdmin(), noticeH.FlushNow)
+		ntc.POST("/silence", middleware.RequireAdmin(), noticeH.Silence)
+		ntc.DELETE("/silence", middleware.RequireAdmin(), noticeH.Unsilence)
 	}
 }

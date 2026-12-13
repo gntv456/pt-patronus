@@ -32,6 +32,19 @@ func saveEpisodePriority(m map[string]int) string {
 	return string(b)
 }
 
+// roundEpisodeKey 给「本轮已推」去重用的集标识：整季包→"season"，单集→其 SxxExx，
+// 识别不出（电影 / 无季集）→""。返回空串表示该候选不参与同轮去重。
+func roundEpisodeKey(title string) string {
+	keys, seasonPack := episodeKeys(title)
+	if seasonPack {
+		return "season"
+	}
+	if len(keys) == 0 {
+		return ""
+	}
+	return keys[0]
+}
+
 // episodeKeys 从种子标题解析其覆盖的集（SxxExx 形式）。
 // 返回 (keys, seasonPack)：单集→keys=["S01E02"]；整季包（S01 或仅有季号）→seasonPack=true；
 // 电影/不可解析→keys=nil, seasonPack=false。

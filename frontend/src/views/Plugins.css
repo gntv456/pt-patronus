@@ -5,6 +5,13 @@
 }
 
 /* === Header === */
+/* 搜索框定宽、筛选框窄一点：工具条不随内容忽宽忽窄 */
+.head-search {
+  width: 180px;
+}
+.head-filter {
+  width: 104px;
+}
 .head {
   display: flex;
   align-items: center;
@@ -52,129 +59,6 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--sp-1);
-}
-
-/* === Installed Plugin Grid === */
-.plugin-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
-  gap: var(--sp-2);
-}
-.plugin-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-  padding: 12px;
-  border-radius: var(--radius-md);
-  position: relative;
-  overflow: hidden;
-}
-
-.plugin-card-top {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-}
-.plugin-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-control);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--fs-xl);
-  font-weight: 700;
-  color: var(--color-on-accent);
-  flex-shrink: 0;
-  text-transform: uppercase;
-  background: var(--color-surface-2);
-}
-
-.plugin-title-area {
-  flex: 1;
-  min-width: 0;
-}
-.plugin-name-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--sp-1);
-}
-.plugin-name {
-  font-size: var(--fs-body);
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--color-text);
-}
-.plugin-sub {
-  color: var(--color-text-muted);
-  font-size: var(--fs-xs);
-  margin-top: 1px;
-  font-variant-numeric: tabular-nums;
-}
-
-/* === Badges === */
-.badge {
-  display: inline-block;
-  padding: 0 6px;
-  border-radius: var(--radius-2xs);
-  font-size: var(--fs-2xs);
-  font-weight: 500;
-  line-height: 1.7;
-  white-space: nowrap;
-}
-.badge-success {
-  background: var(--color-success-soft);
-  color: var(--pt-success-fg);
-}
-.badge-muted {
-  background: var(--color-surface-2);
-  color: var(--color-text-muted);
-}
-.badge-danger {
-  background: var(--color-danger-soft);
-  color: var(--pt-danger-fg);
-}
-.badge-neutral {
-  background: var(--color-primary-soft);
-  color: var(--pt-info-fg);
-}
-.badge-warning {
-  background: var(--color-warning-soft);
-  color: var(--pt-warn-fg);
-}
-.badge-info {
-  background: var(--color-primary-soft);
-  color: var(--pt-info-fg);
-}
-
-.plugin-desc {
-  color: var(--color-text-secondary);
-  font-size: var(--fs-xs);
-  line-height: 1.5;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  min-height: 2.4em;
-}
-.plugin-error {
-  color: var(--pt-danger-fg);
-  font-size: var(--fs-xs);
-  word-break: break-word;
-  line-height: 1.4;
-}
-.plugin-card-foot {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  margin-top: auto;
-  padding-top: 8px;
-  border-top: 1px solid var(--color-border);
-}
-.plugin-card-foot .foot-spacer {
-  flex: 1;
 }
 
 /* === Market Section === */
@@ -246,82 +130,6 @@
   gap: var(--sp-2);
   min-height: 80px;
 }
-.market-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-  padding: 12px;
-  border-radius: var(--radius-md);
-  position: relative;
-  overflow: hidden;
-}
-
-.mc-top {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-}
-.mc-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-control);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--fs-xl);
-  font-weight: 700;
-  color: var(--color-on-accent);
-  flex-shrink: 0;
-  text-transform: uppercase;
-  background: var(--color-surface-2);
-}
-
-.mc-info {
-  flex: 1;
-  min-width: 0;
-}
-.mc-name {
-  font-size: var(--fs-body);
-  font-weight: 700;
-  color: var(--color-text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.mc-publisher {
-  color: var(--color-text-muted);
-  font-size: var(--fs-xs);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  margin-top: 1px;
-}
-.mc-desc {
-  color: var(--color-text-secondary);
-  font-size: var(--fs-xs);
-  line-height: 1.5;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  min-height: 2.4em;
-}
-.mc-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-1);
-}
-.mc-foot {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--space-2);
-  margin-top: auto;
-  padding-top: 8px;
-  border-top: 1px solid var(--color-border);
-}
-
 /* === Market Source Dialog === */
 .market-source-tip {
   margin-bottom: 12px;
@@ -393,6 +201,9 @@
   font-size: var(--fs-sm);
   line-height: 1.4;
   word-break: break-word;
+}
+.logs-head .el-select {
+  width: 200px;
 }
 .logs-head {
   display: flex;
@@ -475,10 +286,6 @@
   grid-template-columns: 1fr;
   margin-top: 10px;
 }
-.config-group-grid :deep(.pt-field--textarea),
-.config-group-grid :deep(.pt-field--wide) {
-  grid-column: 1 / -1;
-}
 .action-output {
   margin-top: 12px;
 }
@@ -509,9 +316,6 @@
   .head-actions {
     justify-content: flex-start;
   }
-  .plugin-grid {
-    grid-template-columns: 1fr;
-  }
   .market-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -525,25 +329,6 @@
     align-items: flex-start;
     flex-direction: column;
   }
-}
-.more-btn {
-  flex-shrink: 0;
-  min-height: 24px;
-  color: var(--color-text-secondary);
-  border-color: transparent;
-  background: transparent;
-  transition:
-    background var(--dur-fast) var(--ease-out-smooth),
-    color var(--dur-fast) var(--ease-out-smooth),
-    border-color var(--dur-fast) var(--ease-out-smooth);
-}
-.more-btn:hover {
-  color: var(--color-primary);
-  background: var(--color-surface-2);
-  border-color: var(--color-border);
-}
-.more-btn .el-icon {
-  font-size: var(--fs-lg);
 }
 
 /* 卡片不加入场动画：状态过渡由具体属性驱动 */
@@ -648,4 +433,58 @@
   font-size: var(--fs-xs);
   color: var(--color-text-secondary);
   font-variant-numeric: tabular-nums;
+}
+
+/* 分身弹窗：单实例提示 / 新建行 */
+.inst-alert {
+  margin-bottom: var(--sp-3);
+}
+.inst-new {
+  display: flex;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+
+/* 有未保存的修改：贴在弹窗底部的一条提示 */
+.config-dirty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--radius-control);
+  font-size: var(--fs-xs);
+  color: var(--pt-info-fg);
+  background: var(--color-primary-soft);
+}
+
+.config-group-count {
+  margin-left: var(--sp-2);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--pt-info-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+/* === 已安装列表：行式（行内样式见 PluginRow.css） === */
+.plugin-list {
+  overflow: hidden;
+  padding: var(--sp-1) 0;
+}
+.plugin-list :deep(.prow + .prow) {
+  border-top: 1px solid var(--color-border);
+}
+.plugin-list > .el-empty,
+.plugin-list > .empty-state {
+  padding: var(--sp-8) var(--sp-4);
+}
+
+/* 列表上方工具条：批量操作入口 / 选中后的操作 */
+.list-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  min-height: 32px;
 }

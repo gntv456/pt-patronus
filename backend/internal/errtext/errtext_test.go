@@ -28,6 +28,8 @@ func TestText(t *testing.T) {
 		{"包装过的 record not found", fmt.Errorf("oper: %w", gorm.ErrRecordNotFound), NotFound},
 		{"链式两层包装", fmt.Errorf("run: %w", fmt.Errorf("store: %w", gorm.ErrRecordNotFound)), NotFound},
 		{"SSRF 拦截", fmt.Errorf("fetch: %w", httpclient.ErrBlocked), SSRFHint},
+		{"熔断冷却", fmt.Errorf("%w: host=x retry_after=5s", httpclient.ErrCircuitOpen), CircuitOpen},
+		{"限流拒发", httpclient.ErrThrottled, Throttled},
 		{"超时", context.DeadlineExceeded, Timeout},
 		{"站点原文照传", errors.New("该站点登录态已失效，请更新 Cookie"), "该站点登录态已失效，请更新 Cookie"},
 		{"下载器原文照传", errors.New("qBittorrent: 端口被占用"), "qBittorrent: 端口被占用"},

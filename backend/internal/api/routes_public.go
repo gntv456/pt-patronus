@@ -32,6 +32,8 @@ func registerPublicRoutes(api *gin.RouterGroup, d *Deps, authH *v1.AuthHandler, 
 	// readiness 探针：补 DB 连通检查（liveness 之外，供反代/编排摘流量）。
 	api.GET("/system/health/ready", sysH.Readiness)
 	api.GET("/system/info", sysH.Info)
+	// 浏览器 CSP 违规报告（公开：报告不带凭据；只落日志，见 middleware/csp.go）。
+	api.POST("/csp-report", middleware.CSPReport)
 
 	// 公开路由：激活前可达。登录/激活端点加更严限流防爆破。
 	loginLimiter := middleware.NewRateLimiter(loginRPS(d.Cfg), 5)

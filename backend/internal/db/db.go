@@ -86,6 +86,10 @@ func Open(cfg *config.Config) (*gorm.DB, error) {
 		}
 	}
 
+	// 必须在 AutoMigrate 之前：老库里的同名分身会让唯一索引建不出来，
+	// 而 AutoMigrate 失败等于后端起不来（详见 dedupePluginInstances）。
+	dedupePluginInstances(db)
+
 	if err := db.AutoMigrate(
 		&models.User{}, &models.Site{}, &models.SiteStat{}, &models.SiteConnectivity{},
 		&models.Downloader{}, &models.ActivationCode{}, &models.SystemConfig{},
@@ -107,6 +111,8 @@ func Open(cfg *config.Config) (*gorm.DB, error) {
 		&models.TransferHistory{}, &models.DownloadMediaLink{},
 		&models.AgentConversation{}, &models.AgentMessage{},
 		&models.UserPreference{},
+		&models.HostThrottle{},
+		&models.NoticeOutbox{}, &models.NoticeSilence{},
 	); err != nil {
 		return nil, fmt.Errorf("automigrate: %w", err)
 	}

@@ -244,11 +244,16 @@ func (c *Client) GlobalStats(ctx context.Context) (*downloader.GlobalStats, erro
 	var s struct {
 		DownloadSpeed int64 `json:"downloadSpeed"`
 		UploadSpeed   int64 `json:"uploadSpeed"`
+		FreeSpace     int64 `json:"download-dir-free-space"` // 默认保存路径剩余字节
 	}
 	if err := json.Unmarshal(raw, &s); err != nil {
 		return nil, err
 	}
-	stats := &downloader.GlobalStats{DLRate: s.DownloadSpeed, UPRate: s.UploadSpeed}
+	// FreeSpace 为负表示未知（部分版本/配置），按协议归零（0 = 未暴露，不参与磁盘门控）。
+	free := max(s.FreeSpace, 0)
+	stats := &downloader.GlobalStats{
+		DLRate: s.DownloadSpeed, UPRate: s.UploadSpeed, FreeSpace: free,
+	}
 	// TR 无全局体积端点，复用 ListTorrents 累加 totalSize（ut/dl 同模式）
 	ts, err := c.ListTorrents(ctx)
 	if err != nil {

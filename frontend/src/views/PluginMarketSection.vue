@@ -4,21 +4,14 @@
 -->
 
 <script setup lang="ts">
-import { Delete, Download, Plus, Refresh, Setting, Star, StarFilled, Top, Bottom } from '@element-plus/icons-vue'
+import { Delete, Plus, Top, Bottom } from '@element-plus/icons-vue'
 import { computed, watch } from 'vue'
 import { useQueryState } from '@/composables/useUrlState'
 import { useI18n } from 'vue-i18n'
 import type { PluginMarketIndex, PluginMarketItem, ChartRow, PluginInstance } from '@/api/plugin'
-import {
-  marketSourceIssues,
-  shortSource,
-  canInstallMarketItem,
-  compatibilityType,
-  compatibilityLabel,
-  marketInstallLabel,
-  trustType,
-  trustLabel,
-} from './pluginsHelpers'
+import PluginMarketCard from './PluginMarketCard.vue'
+import EmptyState from '@/components/EmptyState.vue'
+import { marketSourceIssues } from './pluginsHelpers'
 const { t } = useI18n()
 
 const props = defineProps<{
@@ -32,8 +25,8 @@ const props = defineProps<{
   marketCategory: string
   marketCategories: string[]
   filteredMarketPlugins: PluginMarketIndex['plugins']
-  avatarColor: (name: string) => string
-  pluginInitial: (name: string) => string
+  /** 市场读取失败的原因；空串 = 没失败。空态据此区分「读不出来」和「真的没有」。 */
+  marketError: string
   // 市场视图（榜单 / 收藏 / 分身）
   marketView: 'all' | 'favorites' | 'charts'
   marketCharts: { disciples: ChartRow[]; newcomers: ChartRow[] } | null
@@ -73,6 +66,10 @@ function createInstance() {
 }
 
 const sourceIssues = computed(() => marketSourceIssues(props.market))
+
+/** 「全部」视图的空态：读不出来要说读不出来，不能说成市场里没有插件。 */
+const emptyTitle = computed(() => (props.marketError ? t('plu.mk.readFail') : t('pms.noMarket')))
+const emptyDesc = computed(() => (props.marketError ? t('plu.mk.readFailWhy', { reason: props.marketError }) : ''))
 
 // 视图模式写回 URL query：刷新 / 分享 / 后退可恢复（skill: deep-linking）。
 const viewQuery = useQueryState('view', 'all')
@@ -169,22 +166,15 @@ watch(
 
     <!-- 收藏视图 -->
     <div v-else-if="marketView === 'favorites'" v-loading="loading" class="market-grid">
-      <div v-for="item in favoritePlugins" :key="item.id" class="market-card solid-card solid-card-hover">
-        <div class="mc-top">
-          <div class="mc-avatar" :style="{ background: avatarColor(item.name) }">{{ pluginInitial(item.name) }}</div>
-          <div class="mc-info">
-            <div class="mc-name">{{ item.name }}</div>
-            <div class="mc-publisher">{{ item.publisher?.name || item.author || t('pms.unknown') }}</div>
-          </div>
-          <el-tag size="small" effect="plain">{{ item.installed ? t('pms.installed') : t('pms.notInstalled') }}</el-tag>
-        </div>
-        <div class="mc-desc">{{ item.description || t('pms.noDesc') }}</div>
-        <div class="mc-foot">
-          <el-button size="small" :icon="item.favorited ? StarFilled : Star" @click="emit('toggleFavorite', item)">
-            {{ item.favorited ? t('pms.unfav') : t('pms.fav') }}
-          </el-button>
-        </div>
-      </div>
+      <PluginMarketCard
+        v-for="item in favoritePlugins"
+        :key="item.id"
+        :item="item"
+        :installing="installing"
+        @install="emit('install', $event)"
+        @toggle-favorite="emit('toggleFavorite', $event)"
+        @open-instances="emit('openInstances', $event)"
+      />
       <el-empty
         v-if="!loading && !favoritePlugins?.length"
         :description="favoritePlugins ? t('pms.favEmpty') : t('pms.favoritesReadFail')"
@@ -209,52 +199,20 @@ watch(
       </div>
 
       <div v-loading="loading" class="market-grid">
-        <div v-for="item in filteredMarketPlugins" :key="item.id" class="market-card solid-card solid-card-hover">
-          <div class="mc-top">
-            <div class="mc-avatar" :style="{ background: avatarColor(item.name) }">{{ pluginInitial(item.name) }}</div>
-            <div class="mc-info">
-              <div class="mc-name">{{ item.name }}</div>
-              <div class="mc-publisher">
-                {{ item.publisher?.name || item.author || shortSource(item.source) || t('pms.unknown') }}
-              </div>
-            </div>
-            <el-tag size="small" effect="plain">v{{ item.version }}</el-tag>
-          </div>
-
-          <div class="mc-desc">{{ item.description || t('pms.noDesc') }}</div>
-
-          <div class="mc-tags">
-            <el-tag size="small" :type="trustType(item.trust_level)">{{ trustLabel(item.trust_level) }}</el-tag>
-            <el-tag v-if="item.category" size="small" effect="plain">{{ item.category }}</el-tag>
-            <el-tag size="small" :type="compatibilityType(item)" effect="plain">{{ compatibilityLabel(item) }}</el-tag>
-            <el-tag v-if="item.install_count" size="small" type="info" effect="plain">{{
-              t('pms.installs', { n: item.install_count })
-            }}</el-tag>
-          </div>
-
-          <div class="mc-foot">
-            <el-button
-              size="small"
-              type="primary"
-              :icon="Download"
-              :disabled="!canInstallMarketItem(item)"
-              :loading="installing === item.id"
-              @click="emit('install', item.id)"
-            >
-              {{ marketInstallLabel(item) }}
-            </el-button>
-            <el-button
-              size="small"
-              :icon="item.favorited ? StarFilled : Star"
-              :aria-label="item.favorited ? t('pms.unfav') : t('pms.fav')"
-              @click="emit('toggleFavorite', item)"
-            />
-            <el-button v-if="item.installed" size="small" :icon="Setting" @click="emit('openInstances', item.id)">{{
-              t('pms.instances')
-            }}</el-button>
-          </div>
-        </div>
-        <el-empty v-if="!loading && !filteredMarketPlugins.length" :description="t('pms.noMarket')" />
+        <PluginMarketCard
+          v-for="item in filteredMarketPlugins"
+          :key="item.id"
+          :item="item"
+          :installing="installing"
+          @install="emit('install', $event)"
+          @toggle-favorite="emit('toggleFavorite', $event)"
+          @open-instances="emit('openInstances', $event)"
+        />
+        <EmptyState v-if="!loading && !filteredMarketPlugins.length" :title="emptyTitle" :description="emptyDesc">
+          <el-button v-if="marketError" size="small" @click="emit('refresh')">
+            {{ t('plu.mk.retry') }}
+          </el-button>
+        </EmptyState>
       </div>
     </template>
   </div>
@@ -273,10 +231,10 @@ watch(
       show-icon
       :title="t('pms.singleTitle')"
       :description="t('pms.singleDesc')"
-      style="margin-bottom: 12px"
+      class="inst-alert"
     />
     <template v-else>
-      <div style="display: flex; gap: 8px; margin-bottom: 12px">
+      <div class="inst-new">
         <el-input v-model="newInstanceKey" :placeholder="t('pms.newInstPh')" size="small" />
         <el-button size="small" type="primary" @click="createInstance()">{{ t('pms.fork') }}</el-button>
       </div>

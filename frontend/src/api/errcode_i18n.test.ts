@@ -152,6 +152,8 @@ describe('映射表覆盖度（#356）', () => {
     'conflict', 'unavailable', 'admin_required', 'not_activated', 'vip_unknown',
     'vip_expired', 'vip_check_disabled', 'challenge_mode', 'auth_server_busy',
     'auth_ticket_failed', 'auth_captcha_failed', 'auth_bad_credentials',
+    'auth_too_many_fails', 'risk_token_invalid', 'risk_token_reused',
+    'risk_content_changed',
     'auth_cookie_required', 'demo_disabled', 'apikey_no_refresh', 'apikey_no_logout',
     'oidc_state_mismatch', 'oidc_provider_unreachable', 'oidc_login_failed',
     'value_too_large', 'value_invalid_json', 'ssrf_blocked', 'forbidden_sql',

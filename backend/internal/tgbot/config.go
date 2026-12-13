@@ -25,8 +25,13 @@ type Config struct {
 	Enabled        bool    `json:"enabled"`
 	BotTokenEnc    string  `json:"bot_token_enc"` // 加密的 BotFather token
 	AllowedUserIDs []int64 `json:"allowed_user_ids"`
-	AllowGroupChat bool    `json:"allow_group_chat"`
-	APIURL         string  `json:"api_url"` // 自定义 Bot API 域名（国内反代）；空→官方
+	// AuthMode 入站鉴权模式，见 auth.go。空串 = 旧配置（Load 归一为 legacy_open）。
+	AuthMode AuthMode `json:"auth_mode,omitempty"`
+	// AuthModeInvalid 存储里的 auth_mode 无法识别、已被按白名单模式处理。
+	// 不持久化（json:"-"）：只在 Load 时由归一结果填上，供界面提示。
+	AuthModeInvalid bool   `json:"-"`
+	AllowGroupChat  bool   `json:"allow_group_chat"`
+	APIURL          string `json:"api_url"` // 自定义 Bot API 域名（国内反代）；空→官方
 }
 
 // ConfigKey SystemConfig 存储键。
@@ -49,6 +54,11 @@ func Load(kv KVStore) Config {
 	if json.Unmarshal([]byte(raw), &c) != nil {
 		return def
 	}
+	// 旧配置没有 auth_mode：归一成 legacy_open（保持「留空=任何人可用」的旧行为，
+	// 但带上「尚未确认」的标记，启动告警 + 界面提示，见 auth.go）。
+	// 无法识别的值：按白名单模式处理，并记下标记让界面说出来。
+	c.AuthMode, c.AuthModeInvalid = normalizeAuthModeChecked(
+		string(c.AuthMode), len(c.AllowedUserIDs) > 0)
 	return c
 }
 
@@ -74,6 +84,8 @@ func Redacted(c Config) map[string]any {
 		"enabled":              c.Enabled,
 		"bot_token_configured": c.BotTokenEnc != "",
 		"allowed_user_ids":     ids,
+		"auth_mode":            c.AuthMode,
+		"auth_mode_invalid":    c.AuthModeInvalid,
 		"allow_group_chat":     c.AllowGroupChat,
 		"api_url":              c.APIURL,
 	}

@@ -13,11 +13,14 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import { useWs } from '@/composables/useWs'
 import { noticeFailReason } from '@/composables/useNotices'
 import { useNoticeMeta, noticeSourceRoute } from '@/composables/useNoticeMeta'
+import { useRelTime } from '@/composables/useRelTime'
 import { noticeApi, type Notice, type NoticeSource } from '@/api/notice'
 import SptIcon from '@/components/SptIcon.vue'
 import EmptyState from '@/components/EmptyState.vue'
+import NoticeOutboxBar from '@/components/NoticeOutboxBar.vue'
 
 const { t } = useI18n()
+const { relTime } = useRelTime()
 const router = useRouter()
 const { notices: wsNotices } = useWs()
 const notices = ref<Notice[]>([])
@@ -41,7 +44,13 @@ const filter = ref<'all' | 'unread'>('all')
 const onlyUnread = computed(() => filter.value === 'unread')
 
 const unreadCount = computed(() => notices.value.filter((n) => !n.read).length)
-const urgentSources = new Set<NoticeSource>(['assess_fail', 'host_offline', 'nas_offline', 'camera_offline', 'site_offline'])
+const urgentSources = new Set<NoticeSource>([
+  'assess_fail',
+  'host_offline',
+  'nas_offline',
+  'camera_offline',
+  'site_offline',
+])
 const urgentUnread = computed(() => notices.value.filter((n) => !n.read && urgentSources.has(n.source)).length)
 
 // 分组折叠：按 source 聚合
@@ -203,16 +212,6 @@ function onBodyClick(n: Notice) {
   if (routeName) router.push({ name: routeName })
 }
 
-function relTime(iso: string): string {
-  const d = new Date(iso)
-  if (isNaN(d.getTime())) return ''
-  const diff = (Date.now() - d.getTime()) / 1000
-  if (diff < 60) return t('notices.relTime.justNow')
-  if (diff < 3600) return t('notices.relTime.minutesAgo', { n: Math.floor(diff / 60) })
-  if (diff < 86400) return t('notices.relTime.hoursAgo', { n: Math.floor(diff / 3600) })
-  return t('notices.relTime.daysAgo', { n: Math.floor(diff / 86400) })
-}
-
 onMounted(load)
 </script>
 
@@ -240,6 +239,9 @@ onMounted(load)
         <el-button v-if="notices.length" type="danger" plain @click="clearAll">{{ t('common.clear') }}</el-button>
       </div>
     </div>
+
+    <!-- 外发队列/静默状态：一切正常时不渲染，不占位 -->
+    <NoticeOutboxBar />
 
     <div v-if="inboxWindow.truncated" class="inbox-note">
       {{
@@ -310,7 +312,6 @@ onMounted(load)
 
     <EmptyState
       v-if="!grouped.length && !loading"
-      
       :title="onlyUnread ? t('notices.emptyUnreadTitle') : t('notices.emptyTitle')"
       :description="t('notices.emptyDesc')"
     />

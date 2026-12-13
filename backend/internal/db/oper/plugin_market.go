@@ -197,15 +197,32 @@ func (o *PluginMarketOper) SaveInstanceConfig(pluginID, instanceKey, configJSON 
 		"enabled":     enabled,
 		"updated_at":  time.Now(),
 	}
+	return o.updateInstance(pluginID, instanceKey, updates)
+}
+
+// SetInstanceEnabled 只改启用态，不触碰 config_json。
+//
+// 与 SaveInstanceConfig 分开而不是传空配置：空配置在这里的语义是「把用户配好的
+// 内容抹掉」。切换启用态是高频操作，必须做不到这件事。
+func (o *PluginMarketOper) SetInstanceEnabled(pluginID, key string,
+	enabled bool) error {
+	return o.updateInstance(pluginID, key, map[string]any{
+		"enabled":    enabled,
+		"updated_at": time.Now(),
+	})
+}
+
+// updateInstance 条件更新一个分身；未命中报 ErrPluginInstanceMissing。
+func (o *PluginMarketOper) updateInstance(pluginID, key string,
+	updates map[string]any) error {
 	res := o.db.Model(&models.PluginInstance{}).
-		Where("plugin_id = ? AND instance_key = ?", pluginID, instanceKey).
+		Where("plugin_id = ? AND instance_key = ?", pluginID, key).
 		Updates(updates)
 	if res.Error != nil {
 		return res.Error
 	}
 	if res.RowsAffected == 0 {
-		return fmt.Errorf("%w: %s/%s",
-			ErrPluginInstanceMissing, pluginID, instanceKey)
+		return fmt.Errorf("%w: %s/%s", ErrPluginInstanceMissing, pluginID, key)
 	}
 	return nil
 }

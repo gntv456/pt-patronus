@@ -1,0 +1,90 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Copyright (C) 2026 The PTPatronus Authors */
+
+/* 通知外发状态条。一切正常时整个组件不渲染（v-if），故这里不设「空态」。 */
+.outbox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border-radius: var(--radius-sm);
+}
+.ob-ic {
+  display: inline-flex;
+  flex: none;
+  margin-top: 2px;
+  color: var(--pt-warn);
+  background: var(--pt-warn-bg);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+}
+.ob-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  font-size: var(--fs-body);
+  color: var(--text-strong);
+}
+.ob-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2);
+}
+.ob-line small {
+  color: var(--text-muted);
+  font-size: var(--fs-md);
+}
+/* 终态失败：重试额度已耗尽，这几条不会再发出去——用危险色，不能和普通积压同色。 */
+.ob-line--bad {
+  color: var(--pt-danger);
+}
+/* 静默是用户自己设的，不是故障：弱化显示。 */
+.ob-line--muted {
+  color: var(--text-muted);
+}
+.ob-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sp-1);
+}
+.ob-btn {
+  background: transparent;
+  border: 1px solid var(--surface-muted);
+  cursor: pointer;
+  padding: 4px 12px;
+  min-height: 30px;
+  border-radius: var(--radius-xs);
+  font-size: var(--fs-md);
+  color: var(--text-strong);
+  transition:
+    background var(--dur-base) var(--ease-out-smooth),
+    border-color var(--dur-base) var(--ease-out-smooth);
+}
+.ob-btn:hover:not(:disabled) {
+  background: var(--surface-muted);
+  border-color: var(--pt-primary);
+  color: var(--pt-primary);
+}
+.ob-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.ob-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+/* 窄屏：操作按钮换到下一行并撑满，避免把文字挤成一字一行。 */
+@media (max-width: 640px) {
+  .outbox {
+    flex-wrap: wrap;
+  }
+  .ob-actions {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+}

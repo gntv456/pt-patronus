@@ -97,7 +97,8 @@ export function usePluginMarketOps(opts: {
   }
   async function toggleInstance(inst: PluginInstance) {
     try {
-      await pluginApi.saveInstance(inst.plugin_id, inst.instance_key, {}, !inst.enabled)
+      // 只传启用态、不传 config：后端就不会动分身已存的配置。
+      await pluginApi.saveInstance(inst.plugin_id, inst.instance_key, !inst.enabled)
       inst.enabled = !inst.enabled
     } catch (e: unknown) {
       ElMessage.error((e as Error).message || t('common.actionFailed'))

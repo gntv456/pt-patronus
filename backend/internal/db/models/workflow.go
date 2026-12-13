@@ -129,6 +129,13 @@ type BrushFlowTask struct {
 	DeleteUploadMB  int64   `json:"delete_upload_mb"`                     // 累计上传达此值删，0=不限
 	DeleteFiles     bool    `gorm:"default:false" json:"delete_files"`    // 删种时是否删文件
 	UseShareLimit   bool    `gorm:"default:false" json:"use_share_limit"` // 开启：RunSweep 时对任务种子设下载器原生 share limit（达标即暂停，即时保护，补充应用层扫删）；复用 DeleteRatio/DeleteSeedHours 作阈值
+	// ProtectHR 开启后：站点 H&R 列表里还有考核未结束的种子时，本轮不删种
+	// （规则删种与体积淘汰都停）。站点 H&R 列表没有 infohash，无法逐颗识别，
+	// 所以整轮暂停；默认关闭，保持既有任务行为。
+	ProtectHR bool `gorm:"default:false" json:"protect_hr"`
+	// PreferPromo 选种排序优先促销：先比促销档位（2X免费 > 免费 > 2X折扣 > 2X > 折扣 > 无），
+	// 同档位内仍按做种人数升序。默认关闭，保持只按做种人数排序的既有行为。
+	PreferPromo bool `gorm:"default:false" json:"prefer_promo"`
 	// 删种增强（0/空=不启用；默认 DeleteLogic=or 保持旧行为）
 	DeleteMinUPRateKB   int64   `json:"delete_min_up_rate_kb"`                 // 上传速度低于此值(KB/s)且已完成做种 → 删
 	DeleteInactiveHours float64 `json:"delete_inactive_hours"`                 // 最后活跃超过此小时 → 删

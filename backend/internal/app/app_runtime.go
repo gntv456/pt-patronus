@@ -296,7 +296,8 @@ func buildHTTPServer(d runtimeDeps) (*http.Server, context.CancelFunc, context.C
 		if token == "" {
 			return
 		}
-		bot := tgbot.New(token, tgc.APIURL, tgc.AllowedUserIDs, tgc.AllowGroupChat, talk, clear)
+		tgbot.WarnIfInsecure(tgc.AuthMode, true)
+		bot := tgbot.NewWithMode(token, tgc.APIURL, tgc.AllowedUserIDs, tgc.AuthMode, tgc.AllowGroupChat, talk, clear)
 		tgCtx, cancel := context.WithCancel(context.Background())
 		tgCancel = func() {
 			tgRunning.Store(false)
@@ -367,6 +368,7 @@ func buildHTTPServer(d runtimeDeps) (*http.Server, context.CancelFunc, context.C
 		FilterEng:  filterEng,
 		Plugins:    pluginMgr,
 		Automation: auto,
+		Sched:      sched,
 	})
 
 	srv := &http.Server{Addr: cfg.HTTPAddr, Handler: engine}
@@ -377,43 +379,4 @@ func buildHTTPServer(d runtimeDeps) (*http.Server, context.CancelFunc, context.C
 // Run starts the HTTP server (blocking).
 func (a *App) Run() error { return a.http.ListenAndServe() }
 
-// Shutdown gracefully stops scheduler + monitor loop + HTTP server.
-func (a *App) Shutdown(ctx context.Context) error {
-	if a.monCancel != nil {
-		a.monCancel()
-	}
-	if a.dirwatchCancel != nil {
-		a.dirwatchCancel()
-	}
-	if a.tgbotCancel != nil {
-		a.tgbotCancel()
-	}
-	if a.sched != nil {
-		// 二轮 P2-4：等待在途 job 收尾（上限 10s）——此前直接丢弃 Stop() 返回的
-		// ctx，滚动发布窗口内旧进程 job（如 brushflow 选种）与新进程并发写同一
-		// 下载器，SkipIfStillRunning 管不到跨进程。
-		select {
-		case <-a.sched.Stop().Done():
-		case <-time.After(10 * time.Second):
-			slog.Warn("scheduler stop timeout, in-flight jobs may overlap with next process")
-		}
-	}
-	if a.pluginMgr != nil {
-		a.pluginMgr.Stop()
-	}
-	// 云任务执行器停机（P2 修复：stop channel 此前永不关闭，执行器 goroutine 泄漏，
-	// 且在途 upload 用 2h Background ctx 拖到 http.Shutdown 超时强杀、任务卡 running）。
-	if a.cloudCh != nil {
-		a.cloudCh.StopCloudTaskExecutor()
-	}
-	// WS 广播器停机（四轮 P1 修复）：Run 内 close(hookQ)+wg.Wait() 会等在途下载
-	// 完成钩子（媒体整理硬链/NFO）收尾后再退，此前 ctx 永不取消导致进程退出时硬杀。
-	if a.wsBCStop != nil {
-		a.wsBCStop()
-	}
-	// 整理链直传云上传兜底路径等待（四轮 P2 修复：fire-and-forget 上传/删本地被硬杀）。
-	if a.transferCh != nil {
-		a.transferCh.WaitCloudUploads(ctx)
-	}
-	return a.http.Shutdown(ctx)
-}
+// Shutdown 见 app_shutdown.go。

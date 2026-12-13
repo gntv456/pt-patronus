@@ -3814,7 +3814,7 @@ export default {
     enableTitle: 'Enable Telegram Bot',
     tokenSet: 'Configured (empty = keep)',
     tokenPh: 'BotFather token',
-    idsPh: 'Allowed user IDs, comma separated; empty = no limit',
+    idsPh: 'User IDs, comma separated. Empty = the bot answers nobody',
     whitelist: 'Whitelist',
     apiUrlPh: 'Custom Bot API domain (for CN reverse proxy); empty = official',
     groupChat: 'Allow group chats',

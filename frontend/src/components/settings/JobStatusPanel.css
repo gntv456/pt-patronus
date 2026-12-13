@@ -1,0 +1,113 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Copyright (C) 2026 The PTPatronus Authors */
+
+/* 定时任务运行状态清单。口径对齐同 tab 的 SchedulePanel（内边距/标题字重）。 */
+.jobs {
+  padding: 16px 18px;
+}
+.jobs-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+.jobs-head > div {
+  min-width: 0;
+}
+.row-title {
+  font-weight: 600;
+}
+.jobs-intro {
+  margin: var(--sp-1) 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+.jobs-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-body);
+}
+.jobs-note--bad {
+  color: var(--pt-danger);
+}
+.jobs-table-wrap {
+  overflow-x: auto;
+}
+.jobs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-md);
+}
+.jobs-table th,
+.jobs-table td {
+  padding: var(--sp-2) var(--sp-3) var(--sp-2) 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--surface-muted);
+  white-space: nowrap;
+}
+.jobs-table th {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+/* 任务名这一列允许换行：attention 是一整句话，不换行会把表撑出屏幕。 */
+.jobs-table .c-job {
+  white-space: normal;
+  min-width: 200px;
+}
+.job-name {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--fs-md);
+}
+.job-attention {
+  display: block;
+  margin-top: 2px;
+  color: var(--pt-warn);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  white-space: normal;
+}
+.c-spec code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.c-state {
+  white-space: normal;
+  min-width: 180px;
+}
+.muted {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+/* 状态圆点：颜色即结论，不靠文字也能一眼扫出异常行。 */
+.state-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: var(--radius-pill);
+  vertical-align: middle;
+  background: var(--text-muted);
+}
+.dot-ok {
+  background: var(--pt-success);
+}
+.dot-error {
+  background: var(--pt-danger);
+}
+.dot-skipped {
+  background: var(--pt-warn);
+}
+.dot-never {
+  background: var(--text-muted);
+}
+/* 出错行整行弱化底色，把视线引到它上面；仅 hover/静态，不闪烁。 */
+.tone-bad {
+  background: var(--pt-danger-bg);
+}
+.tone-warn .job-name {
+  color: var(--pt-warn);
+}

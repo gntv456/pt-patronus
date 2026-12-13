@@ -54,9 +54,14 @@ type Subscription struct {
 	// LastCheckError 上一轮检查里「读不出来的站」留下的原因（空=整轮干净）。
 	// 只有 last_checked_at 时，「3/10 个站 cookie 失效所以什么都没搜到」和「搜了确实没新命中」
 	// 在界面上长得一模一样（订阅逐站失败此前是 `if sr.Error != "" { continue }` 静默丢）。
-	LastCheckError string    `gorm:"type:text" json:"last_check_error,omitempty"`
-	CreatedAt      time.Time `json:"created_at"`
-	UpdatedAt      time.Time `json:"updated_at"`
+	LastCheckError string `gorm:"type:text" json:"last_check_error,omitempty"`
+	// GotEpisodes 非洗版剧集订阅的「已获取集」（JSON：{"S01":[1,2,5],"S02":"pack"}）。
+	// 推送成功后按种子覆盖的集并入；候选覆盖的集已全部有时不再重复推送。
+	// 整季包记为 "pack"，视为该季全部已有。仅用于相对缺集展示与去重，
+	// 不表示剧集的总集数（元数据源不提供）。
+	GotEpisodes string    `gorm:"type:text" json:"got_episodes,omitempty"`
+	CreatedAt   time.Time `json:"created_at"`
+	UpdatedAt   time.Time `json:"updated_at"`
 }
 
 // IntSlice — uint 切片自定义类型：DB 存 JSON 文本（"[]" / "[1,2]"），JSON/API 暴露为 number 数组。

@@ -22,6 +22,9 @@ export interface BrushFlowTask {
   delete_upload_mb: number
   delete_files: boolean
   use_share_limit: boolean
+  protect_hr: boolean // H&R 保护：站点有考核未结束的种子时本轮不删
+  // 选种优先促销：2X免费 > 免费 > 2X折扣 > 2X > 折扣 > 无促销（同档再比做种人数）
+  prefer_promo: boolean
   delete_min_up_rate_kb: number
   delete_inactive_hours: number
   delete_logic: string // 'or' | 'and'

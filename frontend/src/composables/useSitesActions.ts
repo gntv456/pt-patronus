@@ -10,6 +10,7 @@ import {
   type CheckinResult,
   type CheckinRecord,
   type SiteConnectivityStatus,
+  type BatchDeletePreview,
 } from '@/api/site'
 
 function errResp(e: unknown): string | undefined {
@@ -17,7 +18,9 @@ function errResp(e: unknown): string | undefined {
 }
 
 
-const t = (k: string) => i18n.global.t(k)
+// params：具名插值参数（与 useFileOps 同款），不带参数的调用照常。
+const t = (k: string, params?: Record<string, unknown>) =>
+  i18n.global.t(k, params ?? {})
 
 export function useSitesActions(
   sites: Ref<Site[]>,
@@ -168,15 +171,34 @@ export function useSitesActions(
   async function batchRemoveSites(selected: Site[]) {
     if (!selected.length) return
     const names = selected.map((s) => s.name).join('、')
+    // 两步确认：先预览拿到「现在真的会被删」的数量与一次性令牌，再让用户确认。
+    // 选中之后有站点被别处删掉时，如实告诉用户，而不是静默少删一个。
+    const ids = selected.map((s) => s.id)
+    let preview: BatchDeletePreview
     try {
-      await ElMessageBox.confirm(`确认删除选中的 ${selected.length} 个站点？\n${names}`, t('opusesitesactions.k6'), {
-        type: 'warning',
-      })
-    } catch {
-      return // 用户取消
+      preview = await siteApi.batchDeletePreview(ids)
+    } catch (e: any) {
+      ElMessage.error(e?.message || t('opusesitesactions.k7'))
+      return
     }
+    const drift =
+      preview.count === ids.length
+        ? ''
+        : `\n${t('secRisk.drift', { now: preview.count, picked: ids.length })}`
+    const title = t('opusesitesactions.k6')
+    // 用户取消/关闭时 Element Plus 是 reject（类型上 resolve 只可能是 'confirm'）。
+    // 用 then(ok, cancel) 而不是 try/catch：取消的分支在这里一眼可见。
+    const confirmed = await ElMessageBox.confirm(
+      `确认删除选中的 ${preview.count} 个站点？\n${names}${drift}`,
+      title,
+      { type: 'warning' },
+    ).then(
+      () => true,
+      () => false,
+    )
+    if (!confirmed) return
     try {
-      const res = await siteApi.batchDelete(selected.map((s) => s.id))
+      const res = await siteApi.batchDelete(ids, preview.token)
       if (res.failed?.length) {
         ElMessage.warning(`已删除 ${res.deleted} 个，失败 ${res.failed.length} 个`)
       } else {

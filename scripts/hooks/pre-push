@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # scripts/hooks/pre-push — 推送前质量门禁。
 #
-# 三道防线，任一失败即中止推送（CI 另有同款兜底）：
+# 四道防线，任一失败即中止推送（CI 另有同款兜底）：
 #   1. 文件行数门禁（棘轮 baseline，对标 README「单文件 ~400 行」）
-#   2. 后端编译 + vet（go build + go vet）
-#   3. 前端类型检查（vue-tsc --noEmit）
+#   2. 架构门禁（分层依赖方向，CI 里对应「架构门禁」步骤）
+#   3. 后端编译 + vet（go build + go vet）
+#   4. 前端类型检查（vue-tsc --noEmit）
 #
 # 安装（本 clone 生效）:
 #   git config core.hooksPath scripts/hooks
@@ -30,7 +31,20 @@ if command -v python >/dev/null 2>&1 && [[ -d "$ROOT/extension" ]]; then
   python "$ROOT/scripts/check-user-facing-links.py" || FAIL=1
 fi
 
+# 内嵌前端产物新鲜度：backend/internal/web/dist 被跟踪且 embed 进后端二进制，
+# 过期的话直接 go build 出来的二进制仍带着旧前端（起因见 check-embedded-dist.sh 头注）。
+if [[ -d "$ROOT/backend/internal/web/dist" ]]; then
+  echo "▶ 内嵌前端产物新鲜度..."
+  bash "$ROOT/scripts/check-embedded-dist.sh" || FAIL=1
+fi
+
 if command -v go >/dev/null 2>&1 && [[ -d "$ROOT/backend" ]]; then
+  echo "▶ 架构门禁（低层不得 import 高层）..."
+  ( cd "$ROOT/backend" && \
+    go test ./internal/arch/ -run 'TestNoNewLayeringViolations|TestAllowlistNoStale' -count=1 ) || {
+    echo "✗ 分层越界——底层包 import 了上层包。请改设计，不要往 internal/arch/allowlist.txt 加行"
+    FAIL=1
+  }
   echo "▶ 后端 go vet + go build..."
   ( cd "$ROOT/backend" && go vet ./... && go build ./... ) || {
     echo "✗ 后端编译/vet 失败——请修复后再推送"

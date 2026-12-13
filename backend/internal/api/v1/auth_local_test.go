@@ -161,3 +161,44 @@ func postJSONAuth(t *testing.T, r *gin.Engine, path, token, body string) *httpte
 	r.ServeHTTP(w, req)
 	return w
 }
+
+// TestLocalLogin_TooManyFails 密码连错达上限后返回 429（失败计数限流）：
+// 只数错密码——用对密码登录的请求不受影响；正确登录后再错又可以试。
+func TestLocalLogin_TooManyFails(t *testing.T) {
+	r, _, h := localEnv(t)
+	h.SetLoginFailLimiter(middleware.NewLoginFailLimiter())
+	postJSON(t, r, "/auth/local/login", `{"username":"owner","password":"abc12345"}`)
+	for i := 0; i < 5; i++ {
+		rec := postJSON(t, r, "/auth/local/login", `{"username":"owner","password":"wrong999"}`)
+		if rec.Code != http.StatusUnauthorized {
+			t.Fatalf("第 %d 次错密码应 401，code=%d body=%s", i+1, rec.Code, rec.Body.String())
+		}
+	}
+	// 第 6 次：即使密码正确也在验密之前被拒（省一次 bcrypt），提示稍后再试。
+	rec := postJSON(t, r, "/auth/local/login", `{"username":"owner","password":"abc12345"}`)
+	if rec.Code != http.StatusTooManyRequests {
+		t.Fatalf("失败达上限应 429，code=%d body=%s", rec.Code, rec.Body.String())
+	}
+	// 只数密码错误：换一个不存在的用户名不消耗额度，单实例限制照常生效。
+	rec = postJSON(t, r, "/auth/local/login", `{"username":"intruder","password":"xyz98765"}`)
+	if rec.Code != http.StatusForbidden {
+		t.Fatalf("别的用户名不受影响，应 403，code=%d body=%s", rec.Code, rec.Body.String())
+	}
+}
+
+// TestLocalLogin_NoLimiterKeepsBehaviour 未注入限流器时行为与之前完全一致
+// （既有调用方/测试用字面量构造 AuthHandler，不带限流器）。
+func TestLocalLogin_NoLimiterKeepsBehaviour(t *testing.T) {
+	r, _, _ := localEnv(t)
+	postJSON(t, r, "/auth/local/login", `{"username":"owner","password":"abc12345"}`)
+	for i := 0; i < 20; i++ {
+		rec := postJSON(t, r, "/auth/local/login", `{"username":"owner","password":"wrong999"}`)
+		if rec.Code != http.StatusUnauthorized {
+			t.Fatalf("未注入限流器时第 %d 次应 401，code=%d", i+1, rec.Code)
+		}
+	}
+	rec := postJSON(t, r, "/auth/local/login", `{"username":"owner","password":"abc12345"}`)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("对密码应 200，code=%d", rec.Code)
+	}
+}

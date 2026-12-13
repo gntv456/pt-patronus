@@ -6,6 +6,7 @@
 import { computed, h, onMounted, ref, watch, type Ref } from 'vue'
 import { i18n } from '@/i18n'
 import { usePluginMarketOps } from './usePluginMarketOps'
+import { usePluginConfig } from './usePluginConfig'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   pluginApi,
@@ -44,7 +45,6 @@ import {
   normalizePlugin,
   normalizeMarket,
   schemaFields,
-  configGroups,
   defaultsFromSchema,
   fmtTime,
 } from './pluginsHelpers'
@@ -78,12 +78,8 @@ export function usePlugins(options: UsePluginsOptions) {
   const marketLoading = ref(false)
 
   const logsVisible = ref(false)
-  const configVisible = ref(false)
-  const configTarget = ref<PluginInfo | null>(null)
-  const configForm = ref<Record<string, any>>({})
-  // 配置弹窗折叠面板当前展开的分组名(默认全展开)。
-  const configExpanded = ref<string[]>([])
-  const savingConfig = ref(false)
+  // 配置弹窗的状态与操作在 usePluginConfig（密码回填、脏状态、默认展开都在那边）。
+  const config = usePluginConfig(() => load())
 
   const actionVisible = ref(false)
   const actionTarget = ref<PluginInfo | null>(null)
@@ -134,13 +130,6 @@ export function usePlugins(options: UsePluginsOptions) {
     return all
   })
 
-  // 有标题分组 → 折叠面板;无标题字段(通常核心必填项)→ 顶部平铺,不套折叠面板。
-  const configTitledGroups = computed(() => configGroups(configTarget.value?.config_schema).filter((g) => g.name))
-  const configUntitledFields = computed(() => {
-    const untitled = configGroups(configTarget.value?.config_schema).find((g) => !g.name)
-    return untitled ? untitled.fields : []
-  })
-
   async function load() {
     loading.value = true
     try {
@@ -181,13 +170,19 @@ export function usePlugins(options: UsePluginsOptions) {
 
   onMounted(load)
 
+  /** 市场读取失败的原因；空串表示没失败（读到了，或还没读）。
+   *  有了它，空态才能分清「读不出来」和「真的没有」——toast 几秒就没了，
+   *  页面上不能只剩一句「暂无市场数据」。 */
+  const marketError = ref('')
   async function loadMarket() {
     marketLoading.value = true
     try {
       // 不传 source → 后端聚合全部已配置市场源
       market.value = normalizeMarket(await pluginApi.market())
+      marketError.value = ''
     } catch (e: unknown) {
-      ElMessage.error((e as Error).message || t('opuseplugins.k3'))
+      marketError.value = (e as Error).message || t('opuseplugins.k3')
+      ElMessage.error(marketError.value)
     } finally {
       marketLoading.value = false
     }
@@ -230,45 +225,6 @@ export function usePlugins(options: UsePluginsOptions) {
     load,
     loadMarket,
   })
-
-  function openConfig(p: PluginInfo) {
-    configTarget.value = p
-    configForm.value = { ...defaultsFromSchema(p.config_schema), ...(p.config || {}) }
-    // 默认展开所有有标题分组(默认全部可见、可手动收起)。
-    configExpanded.value = configGroups(p.config_schema)
-      .filter((g) => g.name)
-      .map((g) => g.name)
-    configVisible.value = true
-  }
-
-  async function saveConfig() {
-    if (!configTarget.value) return
-    // P1: 校验必填字段
-    const schema = configTarget.value.config_schema || []
-    const missing: string[] = []
-    for (const f of schema) {
-      if (!f.required) continue
-      const val = configForm.value[f.key]
-      if (val === undefined || val === null || val === '' || (Array.isArray(val) && !val.length)) {
-        missing.push(f.label)
-      }
-    }
-    if (missing.length) {
-      ElMessage.warning(`请填写必填项：${missing.join('、')}`)
-      return
-    }
-    savingConfig.value = true
-    try {
-      await pluginApi.saveConfig(configTarget.value.id, configForm.value)
-      configVisible.value = false
-      ElMessage.success(t('opuseplugins.k4'))
-      await load()
-    } catch (e: unknown) {
-      ElMessage.error((e as Error).message || t('common.saveFailed'))
-    } finally {
-      savingConfig.value = false
-    }
-  }
 
   function openAction(p: PluginInfo, a: PluginActionSpec) {
     actionTarget.value = p
@@ -337,13 +293,17 @@ export function usePlugins(options: UsePluginsOptions) {
     marketSourceOfficial,
     market,
     marketLoading,
+    marketError,
     installing,
     logsVisible,
-    configVisible,
-    configTarget,
-    configForm,
-    configExpanded,
-    savingConfig,
+    configVisible: config.visible,
+    configTarget: config.target,
+    configForm: config.form,
+    configExpanded: config.expanded,
+    savingConfig: config.saving,
+    configDirty: config.dirty,
+    configChanged: config.changed,
+    resetConfig: config.reset,
     actionVisible,
     actionTarget,
     actionSpec,
@@ -381,8 +341,8 @@ export function usePlugins(options: UsePluginsOptions) {
     actionHasSchema,
     marketCategories,
     filteredMarketPlugins,
-    configTitledGroups,
-    configUntitledFields,
+    configTitledGroups: config.titledGroups,
+    configUntitledFields: config.untitledFields,
     load,
     loadLogs,
     openLogs,
@@ -398,8 +358,9 @@ export function usePlugins(options: UsePluginsOptions) {
     reloadPlugin,
     uninstallPlugin,
     togglePlugin,
-    openConfig,
-    saveConfig,
+    ...config,
+    openConfig: config.open,
+    saveConfig: config.save,
     openAction,
     handleOpenPluginView,
     runAction,

@@ -1,0 +1,58 @@
+/* schema 字段：标签在上、控件在下、说明在最下。父级的 grid 决定它占几列。 */
+
+.pt-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+/* 多行文本 / 多选独占一整行。
+   这条规则原来写在 Plugins.css 里，用父级的 .config-group-grid + :deep() 选中；
+   但配置弹窗是以非 scoped 方式引入那份样式的，:deep() 在那里不生效，规则一直没匹配上——
+   于是高控件和旁边的矮控件同行等高，右边空出一大块。改由字段自己声明，谁来用都成立。 */
+.pt-field--wide {
+  grid-column: 1 / -1;
+}
+
+.pt-field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.pt-field-req {
+  color: var(--pt-danger);
+  margin-left: 1px;
+}
+
+/* 改过的字段：标签旁一个小点，一眼看出哪些动了（不用逐个比对原值）。 */
+.pt-field-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.pt-field-control {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.pt-field-control :deep(.el-input),
+.pt-field-control :deep(.el-select),
+.pt-field-control :deep(.el-input-number) {
+  width: 100%;
+}
+
+.pt-field-help {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  line-height: 1.45;
+}

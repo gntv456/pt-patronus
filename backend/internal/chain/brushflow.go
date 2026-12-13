@@ -32,6 +32,7 @@ type BrushFlowChain struct {
 	op        *oper.BrushFlowOper
 	notice    *notice.Service
 	filterEng *filter.Engine // 可空（未装配时 filterAndSort 回退硬过滤）
+	hrList    hrFetchFunc    // H&R 列表取数（可空：刷流 H&R 保护，见 brushflow_hr.go）
 
 	// selectMu per-task 选种互斥（P1）：手动触发与 cron 并发时两者可同时读到旧 active
 	// 计数、各自加满 remain，突破 MaxSeeds 至约 2 倍；同一任务串行化后不复现。
@@ -207,6 +208,9 @@ func (c *BrushFlowChain) RunSelect(ctx context.Context, taskID uint) error {
 		c.noteTaskWrite(taskID, "last_select_at", c.op.TouchTask(taskID, "last_select_at"))
 		return nil
 	}
+	// 磁盘余量：每轮读一次，循环内按已加体积递减（见 brushflow_disk.go）。
+	free := c.bfFreeSpace(ctx, task.DownloaderID)
+	skippedDisk := 0
 
 	results, err := c.siteCh.Search(ctx, st, task.Keyword, task.Category, 1)
 	if err != nil {
@@ -222,6 +226,12 @@ func (c *BrushFlowChain) RunSelect(ctx context.Context, taskID uint) error {
 	for _, tor := range cand {
 		if added >= remain {
 			break
+		}
+		// 放不下就跳过、继续看后面的：候选按做种数排序，体积与顺序无关，
+		// 后面可能有更小的种子还放得下。
+		if !bfDiskAdmit(free, bfParseSize(tor.Size)) {
+			skippedDisk++
+			continue
 		}
 		key := bfSeedKey(tor)
 		if key == "" {
@@ -261,6 +271,7 @@ func (c *BrushFlowChain) RunSelect(ctx context.Context, taskID uint) error {
 			lastHistErr = err
 		}
 		added++
+		free -= bfParseSize(tor.Size)
 	}
 	if added > 0 {
 		c.noteTaskWrite(taskID, "total_added", c.op.IncrTaskStats(taskID, int64(added), 0, 0))
@@ -271,6 +282,9 @@ func (c *BrushFlowChain) RunSelect(ctx context.Context, taskID uint) error {
 	// Warn，且末尾无条件清空 select 错误——全失败轮 added=0、时间照刷、诊断被抹掉，
 	// 用户看到的是「任务正常运行」，实际一条都没进下载器。
 	var fails []string
+	if skippedDisk > 0 {
+		fails = append(fails, fmt.Sprintf("磁盘剩余空间不足，跳过 %d 个种子", skippedDisk))
+	}
 	if addFails > 0 {
 		fails = append(fails, fmt.Sprintf("推送下载器失败 %d 条: %v", addFails, lastAddErr))
 	}
@@ -306,6 +320,13 @@ func (c *BrushFlowChain) RunSweep(ctx context.Context, taskID uint) error {
 	list, err := c.dlCh.List(ctx, task.DownloaderID)
 	if err != nil {
 		return fmt.Errorf("读取下载器失败: %w", err)
+	}
+	// H&R 保护：站点还有考核未结束的种子时本轮不删（规则删种与体积淘汰都停）。
+	// 临时去掉全部删除阈值即可——后面的原生 share limit 照常设置，
+	// 那是「达标即暂停」而不是删除，不会触发 H&R。
+	if hold, reason := c.bfHRHold(ctx, task); hold {
+		noteHRHold(taskID, reason)
+		bfStripDeleteRules(task)
 	}
 	var toDelete []string
 	var uploadSum int64

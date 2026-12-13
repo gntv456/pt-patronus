@@ -4,11 +4,15 @@
 package oper
 
 import (
+	"reflect"
+	"strings"
+	"sync"
 	"time"
 
 	"github.com/hxpt/ptpatronus/internal/db/models"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
+	"gorm.io/gorm/schema"
 )
 
 // BrushFlowOper 持久化刷流任务与种子加入历史。
@@ -54,6 +58,118 @@ func (o *BrushFlowOper) UpdateTask(t *models.BrushFlowTask) error {
 		"TotalAdded", "TotalDeleted", "TotalUpload",
 		"CreatedAt", "LastSelectAt", "LastSweepAt", "LastError", "LastErrorFrom",
 	).Save(t).Error
+}
+
+// bfServerOwned 不随编辑写入的列：主键、统计、时间戳、错误信息。
+// 这些由 cron 与 Select/Sweep 维护，客户端不可改。
+var bfServerOwned = map[string]bool{
+	"id": true, "total_added": true, "total_deleted": true, "total_upload": true,
+	"last_select_at": true, "last_sweep_at": true, "last_error": true,
+	"last_error_from": true, "created_at": true, "updated_at": true,
+}
+
+// bfJSONCols 任务上「json tag → GORM 列」的对应，只含用户可编辑的列。
+//
+// 从 model 的 tag 推导而不是手抄一份：给任务加字段时它自动可编辑，
+// 不必记得来这里补；手抄的那份漏一个或抄错一个，那个字段就永远保存不上。
+//
+// 解析成功后缓存；失败不缓存——缓存一个空表的话，此后每次编辑都会变成
+// 「没有可编辑字段 → 不动库」，却照样返回成功，且进程内永不恢复。
+// 失败会让本次编辑报错（可观测），下一次调用重试。
+var bfJSONCols struct {
+	once sync.Once
+	cols map[string]bfCol
+	err  error
+}
+
+func loadBFJSONCols() (map[string]bfCol, error) {
+	bfJSONCols.once.Do(func() {
+		sch, err := schema.Parse(
+			new(models.BrushFlowTask), &sync.Map{}, schema.NamingStrategy{})
+		if err != nil {
+			bfJSONCols.err = err
+			return
+		}
+		cols := map[string]bfCol{}
+		for _, f := range sch.Fields {
+			json := strings.Split(f.StructField.Tag.Get("json"), ",")[0]
+			if json == "" || json == "-" || bfServerOwned[json] || f.DBName == "" {
+				continue
+			}
+			cols[json] = bfCol{db: f.DBName, goName: f.Name}
+		}
+		bfJSONCols.cols = cols
+	})
+	return bfJSONCols.cols, bfJSONCols.err
+}
+
+// bfCol 一个可编辑列：库里的列名与对应的 Go 字段名。
+type bfCol struct {
+	db     string
+	goName string
+}
+
+// UpdateTaskCols 按列更新任务：只写 present 里列出的字段（json tag），
+// 其余保持库里的值。
+//
+// 给 HTTP 面的编辑用。全量 Save 是「替换」语义——请求里没带的字段会被写回零值：
+// 手机端的启用开关只发 {enabled}，一次就把任务的名字/站点/下载器/全部阈值清空；
+// 不认识新字段的旧客户端保存一次，用户打开的 H&R 保护就被静默关掉。
+// 按请求里实际出现的字段写，客户端发什么就改什么。
+//
+// present 中不在可编辑名单里的键（统计、时间戳、id）一律忽略。
+func (o *BrushFlowOper) UpdateTaskCols(
+	id uint, t *models.BrushFlowTask, present []string,
+) error {
+	// 先验存在性（理由同 UpdateTask）。不靠 Updates 的 RowsAffected 判断：
+	// 新值与库里的值完全相同时它也是 0，那是一次合法的「改回原值」，不是任务不存在。
+	var n int64
+	// 每次都从 o.db 起一条新链（bfTaskRow）：*gorm.DB 是可变的链式构建器，
+	// 执行过 Count 的那条再拿去 Updates 会带着被改写的状态执行，直接报内部错误。
+	if err := o.bfTaskRow(id).Count(&n).Error; err != nil {
+		return err
+	}
+	if n == 0 {
+		return gorm.ErrRecordNotFound
+	}
+	cols, err := bfColsOf(t, present)
+	if err != nil {
+		return err
+	}
+	if len(cols) == 0 {
+		return nil // 没有任何可编辑字段：不动库
+	}
+	// 用 map 而不是 struct：map 形式的 Updates 会写零值（enabled=false、阈值改回 0），
+	// struct 形式会跳过它们——那就关不掉开关、也清不掉阈值。
+	return o.bfTaskRow(id).Updates(cols).Error
+}
+
+// bfTaskRow 返回指向单个任务的新查询链。
+func (o *BrushFlowOper) bfTaskRow(id uint) *gorm.DB {
+	return o.db.Model(&models.BrushFlowTask{}).Where("id = ?", id)
+}
+
+// bfColsOf 从已绑定好的任务上取出 present 列出的可编辑列及其值。
+func bfColsOf(
+	t *models.BrushFlowTask, present []string,
+) (map[string]any, error) {
+	editable, err := loadBFJSONCols()
+	if err != nil {
+		return nil, err
+	}
+	cols := map[string]any{}
+	v := reflect.ValueOf(t).Elem()
+	for _, key := range present {
+		c, ok := editable[key]
+		if !ok {
+			continue
+		}
+		fv := v.FieldByName(c.goName)
+		if fv.IsValid() {
+			cols[c.db] = fv.Interface()
+		}
+	}
+	return cols, nil
 }
 
 // DeleteTask 删任务并联删种子历史。

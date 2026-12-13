@@ -141,6 +141,12 @@ func (o *SubscriptionOper) SetBestVersionProgress(id uint, currentPriority int, 
 		Updates(map[string]any{"current_priority": currentPriority, "episode_priority": episodePriority}).Error
 }
 
+// SetGotEpisodes 回填「已获取集」（非洗版剧集订阅；空串=清空）。
+func (o *SubscriptionOper) SetGotEpisodes(id uint, gotEpisodes string) error {
+	return o.db.Model(&models.Subscription{}).Where("id = ?", id).
+		Updates(map[string]any{"got_episodes": gotEpisodes}).Error
+}
+
 // HitExists 该订阅是否已推送过此 torrent_key（去重）。
 func (o *SubscriptionOper) HitExists(subID uint, key string) (bool, error) {
 	var count int64

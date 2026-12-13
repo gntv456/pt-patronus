@@ -8,20 +8,15 @@
 // 从 Subscriptions.vue 迁出；s 为宿主列表项引用，行内编辑直接改 s 并调 API（乐观更新）。
 /* eslint-disable vue/no-mutating-props */
 import type { Subscription, GlobalDefaults } from '@/api/subscribe'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import MediaPoster from '@/components/MediaPoster.vue'
 import SiteFilterDialog from '@/components/SiteFilterDialog.vue'
+import { parseGotEpisodes, progressText } from '@/utils/subscriptionEpisodes'
 
 const { t } = useI18n()
 
-// 状态 → pt-chip 语义变体（W4 标签统一：原 .chip.subscribed/.completed/.paused 三套自定义样式）
-function statusChipClass(status: string): string {
-  if (status === 'subscribed') return 'pt-chip--success'
-  if (status === 'completed') return 'pt-chip--info'
-  return 'pt-chip--muted' // paused / 未知
-}
-
-defineProps<{
+const props = defineProps<{
   s: Subscription
   batchMode: boolean
   selected: boolean
@@ -36,6 +31,19 @@ defineProps<{
   fmtTime: (t?: string) => string
   promoLabel: (v: string) => string
 }>()
+
+// 剧集进度：非洗版剧集才追踪「已获取集」（洗版走画质升级，不适用）。
+const progress = computed(() => {
+  if (props.s.type !== 'tv' || props.effBestVersion(props.s)) return ''
+  return progressText(parseGotEpisodes(props.s.got_episodes), t)
+})
+
+// 状态 → pt-chip 语义变体（W4 标签统一：原 .chip.subscribed/.completed/.paused 三套自定义样式）
+function statusChipClass(status: string): string {
+  if (status === 'subscribed') return 'pt-chip--success'
+  if (status === 'completed') return 'pt-chip--info'
+  return 'pt-chip--muted' // paused / 未知
+}
 
 const emit = defineEmits<{
   (e: 'toggleSelect', id: number): void
@@ -77,6 +85,9 @@ const emit = defineEmits<{
            否则 3/10 个站失效与「确实没有新命中」是同一句文案。 -->
       <div v-if="s.last_check_error" class="small" style="color: var(--el-color-warning)">
         {{ t('subscriptions.checkIssue', { reason: s.last_check_error }) }}
+      </div>
+      <div v-if="progress" class="small text-muted" data-test="sub-progress">
+        {{ progress }}
       </div>
       <div class="res-row">
         <span class="small">{{ t('subscriptions.resFilter') }}</span>

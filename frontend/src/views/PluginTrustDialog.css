@@ -1,0 +1,36 @@
+/* 信任配置弹窗。字段间距与插件配置表单保持一致。 */
+
+.trust-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.trust-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.trust-label {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  line-height: 1.3;
+}
+
+/* 开关 + 文字整行可点：cursor 指向开关，点文字也能切换 */
+.trust-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.trust-tip {
+  margin: 0;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}

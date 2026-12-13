@@ -73,3 +73,27 @@ func VersionSatisfiesMin(appVersion, min string) bool {
 	}
 	return CompareVersions(appVersion, min) >= 0
 }
+
+// WellFormedVersion 报告 v 是否是严格合法的版本串：一到多段纯数字，用点分隔
+// （如 "1" / "1.03" / "1.03.28"）。
+//
+// 与 CompareVersions 的分工：比较器对脏输入「宽松处理、非数字按 0」，这是加载期
+// 需要的（远端定义写坏了也不能让程序崩）。但宽松意味着 "v1.3" / "latest" 会被
+// 算成一个错误的版本，门控于是静默判错。需要「这个版本串本身对不对」的场合
+// （提交前校验、将来的远端源校验）用本函数，不要复用比较器。
+func WellFormedVersion(v string) bool {
+	if v == "" {
+		return false
+	}
+	for _, seg := range strings.Split(v, ".") {
+		if seg == "" {
+			return false // "1..3" / "1." / ".1"
+		}
+		for i := 0; i < len(seg); i++ {
+			if seg[i] < '0' || seg[i] > '9' {
+				return false
+			}
+		}
+	}
+	return true
+}

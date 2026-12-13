@@ -13,10 +13,12 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/hxpt/ptpatronus/internal/api/errcode"
+	"github.com/hxpt/ptpatronus/internal/api/middleware"
 	"github.com/hxpt/ptpatronus/internal/chain"
 	"github.com/hxpt/ptpatronus/internal/db/oper"
 	"github.com/hxpt/ptpatronus/internal/httpclient"
 	"github.com/hxpt/ptpatronus/internal/site"
+	"github.com/hxpt/ptpatronus/internal/siteicon"
 	"gorm.io/gorm"
 )
 
@@ -26,6 +28,10 @@ type SiteHandler struct {
 	siteCh *chain.SiteChain
 	reg    *site.Registry
 	hc     *httpclient.Client // 校准诊断用
+	// risk 批量删除的两步确认（可空：未装配时只认旧的 confirm_risk 路径）。
+	risk *middleware.RiskConfirmor
+	// icons 站点图标代取（可空：未装配时图标端点返 503）。
+	icons *siteicon.Service
 }
 
 // NewSiteHandler 构造 SiteHandler。
@@ -186,13 +192,18 @@ func (h *SiteHandler) BatchDelete(c *gin.Context) {
 	var body struct {
 		IDs         []uint `json:"ids" binding:"required,min=1,max=200,dive"`
 		ConfirmRisk bool   `json:"confirm_risk"`
+		RiskToken   string `json:"risk_token"` // 两步确认令牌（见 site_risk.go）
 	}
 	if err := c.ShouldBindJSON(&body); err != nil {
 		respondBindError(c, err)
 		return
 	}
 	// 四轮 P2 修复：批量硬删（一次最多 200 站）要求 ConfirmRisk（同 Delete）。
-	if !body.ConfirmRisk {
+	// 带令牌走两步确认（令牌与当前将被删的站点绑定、只能用一次）；否则走旧的 confirm_risk。
+	if ok := h.verifyBatchRisk(c, body.IDs, body.RiskToken); !ok {
+		return
+	}
+	if body.RiskToken == "" && !body.ConfirmRisk {
 		errcode.Respond(c, errcode.RiskConfirmationRequired)
 		return
 	}

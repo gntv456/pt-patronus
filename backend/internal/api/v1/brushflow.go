@@ -5,12 +5,16 @@ package v1
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"log/slog"
+	"maps"
 	"net/http"
+	"slices"
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"github.com/gin-gonic/gin/binding"
 	"github.com/hxpt/ptpatronus/internal/api/errcode"
 	"github.com/hxpt/ptpatronus/internal/chain"
 	"github.com/hxpt/ptpatronus/internal/db/models"
@@ -98,22 +102,30 @@ func (h *BrushFlowHandler) Update(c *gin.Context) {
 		return
 	}
 	var t models.BrushFlowTask
-	if err := c.ShouldBindJSON(&t); err != nil {
+	// ShouldBindBodyWith 而不是 ShouldBindJSON：后者直接消费 body，之后再也拿不到
+	// 原始字节来取键名。前者把读到的字节存进 gin.BodyBytesKey（它不会把 body 放回
+	// Request.Body，所以下面也不能用 GetRawData——那会读到空）。
+	if err := c.ShouldBindBodyWith(&t, binding.JSON); err != nil {
 		respondBindError(c, err)
 		return
 	}
+	present := presentJSONKeys(cachedBody(c))
 	t.ID = id
-	// 与 Create 对称：统计/时间戳为服务端管控字段，客户端不可通过全量 Save 覆盖
-	//（前端 toggle/编辑会原样回传旧值，伪造或缺失该字段都会导致统计被清零）。
-	t.TotalAdded = 0
-	t.TotalDeleted = 0
-	t.TotalUpload = 0
-	t.CreatedAt = time.Time{}
-	t.LastSelectAt = nil
-	t.LastSweepAt = nil
-	t.LastError = ""
-	t.LastErrorFrom = ""
-	if err := h.svc.UpdateTask(&t); err != nil {
+	// 只写请求里实际出现的字段（见 oper.UpdateTaskCols）：这里是「改哪些发哪些」，
+	// 没发的字段保持库里的值。此前是全量替换——手机端的启用开关只发 {enabled}，
+	// 一次就把任务的名字/站点/下载器/全部阈值清空；旧客户端保存一次，用户打开的
+	// H&R 保护就被静默关掉。
+	// 显式传了空的名字/站点/下载器：与 Create 同口径拒绝（没传不在此列）。
+	if slices.Contains(present, "name") && t.Name == "" {
+		errcode.Respond(c, errcode.NameRequired)
+		return
+	}
+	if (slices.Contains(present, "site_id") && t.SiteID == 0) ||
+		(slices.Contains(present, "downloader_id") && t.DownloaderID == 0) {
+		errcode.Respond(c, errcode.FieldRequired)
+		return
+	}
+	if err := h.svc.UpdateTaskCols(id, &t, present); err != nil {
 		// 编辑不存在的任务：从前落到 InvalidInput，用户看到的是「参数有误」，
 		// 既没说明记录没了，也掩盖了真正的库错误。
 		if errors.Is(err, gorm.ErrRecordNotFound) {
@@ -128,6 +140,25 @@ func (h *BrushFlowHandler) Update(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, t)
+}
+
+// cachedBody 取 ShouldBindBodyWith 存下的原始请求字节（没存过则 nil）。
+func cachedBody(c *gin.Context) []byte {
+	raw, _ := c.Get(gin.BodyBytesKey)
+	body, _ := raw.([]byte)
+	return body
+}
+
+// presentJSONKeys 返回请求体 JSON 对象的顶层键名（有序）。
+//
+// 用于「改哪些发哪些」：没出现的键不写。非对象（数组、标量、空体、坏 JSON）
+// 返回 nil——那种请求在绑定那一步就已被拒，这里只是不 panic。
+func presentJSONKeys(raw []byte) []string {
+	var probe map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &probe); err != nil {
+		return nil
+	}
+	return slices.Sorted(maps.Keys(probe))
 }
 
 func (h *BrushFlowHandler) Delete(c *gin.Context) {

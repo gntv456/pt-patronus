@@ -186,6 +186,14 @@ const advancedTabs = ref<string[]>([])
           <el-switch v-model="form.use_share_limit" />
           <span class="hint">{{ t('brushflow.f.nativeStopHint') }}</span>
         </el-form-item>
+        <el-form-item :label="t('secHr.label')">
+          <el-switch v-model="form.protect_hr" />
+          <span class="hint">{{ t('secHr.hint') }}</span>
+        </el-form-item>
+        <el-form-item :label="t('secPromo.label')">
+          <el-switch v-model="form.prefer_promo" />
+          <span class="hint">{{ t('secPromo.hint') }}</span>
+        </el-form-item>
           </el-collapse-item>
           <el-collapse-item name="conc">
             <template #title>

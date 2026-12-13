@@ -47,6 +47,15 @@ var (
 		"该账号未设置本地密码：升级实例请在 compose 设 ADMIN_PASSWORD 后重启，或执行 reset-admin --password 初始化", http.StatusConflict)
 	AuthWeakPassword = New("auth_weak_password",
 		"密码至少 8 位且需包含字母和数字", http.StatusBadRequest)
+	AuthTooManyFails = New("auth_too_many_fails",
+		"失败次数过多，请稍后再试", http.StatusTooManyRequests)
+	// 破坏性操作两步确认（预览指纹 + 一次性令牌）。
+	RiskTokenInvalid = New("risk_token_invalid",
+		"确认已失效，请重新预览并确认", http.StatusPreconditionRequired)
+	RiskTokenReused = New("risk_token_reused",
+		"该确认已被使用过，不会重复执行", http.StatusConflict)
+	RiskContentChanged = New("risk_content_changed",
+		"内容与预览时不一致，请重新预览后再确认", http.StatusPreconditionFailed)
 	AuthCookieRequired = New("auth_cookie_required", "cookie 必填", http.StatusBadRequest)
 	DemoDisabled       = New("demo_disabled", "演示登录未启用", http.StatusNotFound)
 	AuthUserRejected   = New("auth_user_rejected", "本实例已绑定首个登录账号，不再接受新账号登录", http.StatusForbidden)
@@ -160,7 +169,15 @@ var (
 	// 否则交接班时以为有人处理过这条告警。
 	MonitorAlertNotFound = New("monitor_alert_not_found", "告警不存在，可能已被清理，请刷新告警列表", http.StatusNotFound)
 	NoticeNotFound       = New("notice_not_found", "通知不存在，可能已被删除，请刷新通知列表", http.StatusNotFound)
-	ContractNotFound     = New("contract_not_found", "保种契约规则不存在，可能已被删除，请刷新契约列表", http.StatusNotFound)
+	// 通知外发静默：解除一条已到期/已解除的规则时报 404，而不是假装成功——
+	// 用户以为「已恢复推送」，实际规则早已不在、告警仍在被拦。
+	NoticeSilenceNotFound = New("notice_silence_not_found",
+		"静默规则不存在：可能已到期或已被解除，请刷新后重试", http.StatusNotFound)
+	// 静默时长非法（非数字/超出范围）。静默是「让告警别响」的操作，
+	// 时长算错会让用户以为只静音 1 小时、实际静音到明年。
+	NoticeSilenceInvalid = New("notice_silence_invalid",
+		"静默时长有误：请填写 1 分钟到 30 天之间的数值", http.StatusBadRequest)
+	ContractNotFound = New("contract_not_found", "保种契约规则不存在，可能已被删除，请刷新契约列表", http.StatusNotFound)
 	// ContractRulesUnreadable：契约页的 GET 没有任何参数，从前清单读失败也回 400「请求参数有误」，
 	// 把服务端读不出来推成用户手滑，且界面接着显示「暂无规则」——两句话都在撒谎。
 	ContractRulesUnreadable = New("contract_rules_unreadable", "保种契约规则清单读不出来：这不是参数问题，列表显示为空也不代表您没建过规则，请稍后重试或查看日志", http.StatusInternalServerError)

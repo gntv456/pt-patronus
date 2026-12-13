@@ -17,11 +17,12 @@ import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { searchApi, type SiteSearchResult } from '@/api/search'
 import { seedbrowseApi, type TorrentDetail } from '@/api/seedbrowse'
-import { mediaApi, type MediaInfo } from '@/api/media'
+import type { MediaInfo } from '@/api/media'
 import { siteApi, type Site } from '@/api/site'
 import { enrichTorrent } from '@/utils/torrentMeta'
 import { useSearchFilter } from '@/composables/useSearchFilter'
 import { useSearchPush } from '@/composables/useSearchPush'
+import { useMediaSearch } from '@/composables/useMediaSearch'
 import SiteFilterDialog from '@/components/SiteFilterDialog.vue'
 import TorrentResultsTable from '@/components/TorrentResultsTable.vue'
 import MediaResultsGrid from '@/components/MediaResultsGrid.vue'
@@ -106,16 +107,7 @@ async function search() {
     }
     return
   }
-  loading.value = true
-  error.value = ''
-  try {
-    mediaResults.value = await mediaApi.search(kw, year.value || 0)
-    searched.value = true
-  } catch (e: unknown) {
-    error.value = (e as Error).message || t('search.searchFailed')
-  } finally {
-    loading.value = false
-  }
+  await mediaSearch.search(kw, year.value || 0)
 }
 
 // —— 确认下载：逻辑在 composable（解构后 ref 在模板自动解包）——
@@ -169,6 +161,13 @@ async function openTorrentDetail(row: { site_id: number; detail_url?: string }) 
 const mediaResults = ref<MediaInfo[]>([])
 const year = ref<number | undefined>(undefined)
 
+// 影视分支是普通 GET、没有流可中断，靠 useLatestRequest 保证连按回车时只有
+// 最后一次请求生效（结果/报错/loading 都不被旧请求覆盖）。种子分支见上。
+const mediaSearch = useMediaSearch(
+  { results: mediaResults, loading, error, searched },
+  t('search.searchFailed'),
+)
+
 // 卡片点击 → 进入媒体详情页，不再跳外站。
 function openMediaDetail(m: MediaInfo) {
   router.push({ path: '/media-detail', query: { source: m.source, id: m.source_id } })
@@ -210,6 +209,7 @@ watch(
 onUnmounted(() => {
   torrentAbort?.abort()
   torrentAbort = null
+  mediaSearch.dispose()
 })
 </script>
 

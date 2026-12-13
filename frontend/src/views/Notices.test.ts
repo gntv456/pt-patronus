@@ -8,6 +8,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createApp, nextTick } from 'vue'
 import { createI18n } from 'vue-i18n'
+import { createPinia } from 'pinia'
 import ElementPlus from 'element-plus'
 import zhCN from '@/i18n/locales/zh-CN'
 
@@ -39,6 +40,12 @@ vi.mock('@/api/notice', () => ({
       if (state.delFail.has(id)) throw new Error(GONE)
       return {}
     }),
+    // 页头下挂了外发状态条（NoticeOutboxBar）：这里给一份「一切正常」的账面，
+    // 状态条不渲染，本文件只验证收件箱取数口径。
+    outbox: vi.fn(async () => ({ pending: 0, failed: 0, silenced: [] })),
+    silence: vi.fn(async () => ({})),
+    unsilence: vi.fn(async () => ({})),
+    flush: vi.fn(async () => ({ sent: 0 })),
   },
 }))
 
@@ -69,6 +76,7 @@ async function mountNotices(): Promise<HTMLElement> {
   const app = createApp((await import('@/views/Notices.vue')).default as never, {})
   app.use(i18n)
   app.use(ElementPlus)
+  app.use(createPinia()) // 页头的外发状态条读 auth store（isAdmin）
   app.directive('a11y-button', {})
   app.mount(el)
   await nextTick()

@@ -168,6 +168,14 @@ export const errcodeI18n = {
       'The login ticket could not be issued. Reload the page to get a new ticket, then sign in again.',
     auth_captcha_failed: 'The captcha could not be loaded. Check whether the site is reachable, then retry.',
     auth_bad_credentials: 'That username or password is not accepted. Check them and try again.',
+    auth_too_many_fails:
+      'Too many failed sign-in attempts. Wait a few minutes, then try again.',
+    risk_token_invalid:
+      'This confirmation has expired. Preview again, then confirm.',
+    risk_token_reused:
+      'This confirmation was already used; nothing was repeated.',
+    risk_content_changed:
+      'The selection changed since the preview. Preview again, then confirm.',
     auth_cookie_required:
       'This operation needs the site login cookie. Sign in to the site from the extension, then retry.',
     demo_disabled: 'Demo mode is on, so this action is disabled. Turn demo mode off in the system settings.',

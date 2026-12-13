@@ -1,0 +1,266 @@
+/* 已安装插件的一行。容器由父级 .plugin-list 提供：外框 + 行间分隔线。 */
+
+.prow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  min-height: 52px;
+  position: relative;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.prow:hover {
+  background: var(--color-surface-2);
+}
+
+.prow.is-selected {
+  background: var(--color-primary-soft);
+}
+
+/* 选择框：平时隐形且不占宽，行 hover / 批量模式 / 已选中时出现。
+   用 width 而不是 display 切换，过渡才平滑。 */
+.prow-check {
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    width var(--dur-base) var(--ease),
+    opacity var(--dur-base) var(--ease);
+}
+
+.prow:hover .prow-check,
+.prow-check.is-always {
+  width: 22px;
+  opacity: 1;
+}
+
+.prow-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.prow-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.prow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  align-self: center;
+  background: var(--color-text-muted);
+}
+
+.prow--ok .prow-dot {
+  background: var(--color-success);
+}
+.prow--warn .prow-dot {
+  background: var(--color-warning);
+}
+.prow--bad .prow-dot {
+  background: var(--color-danger);
+}
+
+.prow-name {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.prow-state {
+  flex: none;
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.prow--warn .prow-state {
+  color: var(--pt-warn-fg);
+}
+.prow--bad .prow-state {
+  color: var(--pt-danger-fg);
+}
+
+.prow-tag {
+  flex: none;
+  font-size: var(--fs-2xs);
+  line-height: 1.6;
+  padding: 0 5px;
+  border-radius: var(--radius-2xs);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+
+.prow-meta {
+  flex: none;
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.prow-desc {
+  margin: 0;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prow-note {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  color: var(--pt-warn-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prow--bad .prow-note {
+  color: var(--pt-danger-fg);
+}
+
+.prow-note span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 入口：插件贡献的页面 / 操作。文字按钮，hover 才出底色。 */
+.prow-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.prow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 160px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--color-text-secondary);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.prow-link:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-primary);
+}
+
+.prow-link > :first-child {
+  flex: none;
+}
+
+.prow-link > :last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prow-end {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.prow-config {
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.prow:hover .prow-config,
+.prow-config:focus-visible {
+  opacity: 1;
+}
+
+.prow-more {
+  color: var(--color-text-secondary);
+  padding: 4px;
+}
+
+.prow-danger {
+  color: var(--pt-danger-fg);
+}
+
+/* 触屏没有 hover：选择框、配置按钮常驻。 */
+@media (hover: none) {
+  .prow-check,
+  .prow-config {
+    width: auto;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .prow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: var(--sp-2);
+    padding: var(--sp-2);
+  }
+  .prow-check {
+    position: absolute;
+    top: 50%;
+    left: var(--sp-1);
+    transform: translateY(-50%);
+    z-index: 1;
+  }
+  .prow:hover .prow-check {
+    width: auto;
+    opacity: 1;
+  }
+  .prow-main {
+    grid-column: 1 / 2;
+  }
+  .prow-links {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  /* 窄屏多为触屏，没有 hover：入口要有边框才看得出是按钮（桌面端靠 hover 底色暗示）。 */
+  .prow-link {
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    margin: 0 var(--sp-1) var(--sp-1) 0;
+  }
+  .prow-end {
+    grid-column: 2 / 3;
+    grid-row: 1;
+    gap: var(--sp-1);
+  }
+  /* 没有 hover，「配置」不能再藏着——否则窄屏上这个入口既看不见也点不到。 */
+  .prow-config {
+    opacity: 1;
+  }
+  .prow-meta {
+    display: none;
+  }
+}

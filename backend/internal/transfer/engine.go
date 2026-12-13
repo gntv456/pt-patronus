@@ -152,18 +152,24 @@ func (e *Engine) recognizeMedia(ctx context.Context, in ProcessInput, videos []F
 		filter = "tv"
 	}
 	results, err := e.recognize.Search(ctx, meta.Title, meta.Year, filter)
+	// 回退搜索用的关键字也要参与择优：那时文件名可能不可靠，种子名才是线索。
+	var fallback string
 	if err != nil || len(results) == 0 {
 		// 回退：用种子名再搜一次（文件名可能是乱码/英文片名）。
-		results, err = e.recognize.Search(ctx, searchKeyword(in, videos, LoadIdentifyWords(e.kv)), 0, filter)
+		fallback = searchKeyword(in, videos, LoadIdentifyWords(e.kv))
+		results, err = e.recognize.Search(ctx, fallback, 0, filter)
 		if err != nil || len(results) == 0 {
 			return nil
 		}
 	}
-	top := results[0]
+	top, _ := pickBestResult(results, meta, fallback)
+	if top == nil {
+		return nil
+	}
 	if mi, err := e.recognize.Detail(ctx, top.Source, top.SourceID); err == nil && mi != nil {
 		return mi
 	}
-	return &top
+	return top
 }
 
 func namingCtxFrom(mi *media.MediaInfo, meta Meta) namingCtx {

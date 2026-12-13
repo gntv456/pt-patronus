@@ -321,9 +321,12 @@ export const pluginApi = {
     http
       .post<PluginInstance>(`/plugins/${encodeURIComponent(id)}/instances`, { instance_key: instanceKey, config })
       .then((r) => r.data),
-  saveInstance: (id: string, key: string, config: Record<string, unknown>, enable: boolean) =>
+  // 不传 config = 只切换启用态，后端不动已存配置。
+  // 从前这里硬编码传 {}，而后端把 config 无条件落库——切换一次启用态，
+  // 分身配置就被抹成空对象（当时无运行时读者所以没人发现）。
+  saveInstance: (id: string, key: string, enable: boolean, config?: Record<string, unknown>) =>
     http
-      .put(`/plugins/${encodeURIComponent(id)}/instances/${encodeURIComponent(key)}`, { config, enable })
+      .put(`/plugins/${encodeURIComponent(id)}/instances/${encodeURIComponent(key)}`, { enable, config })
       .then((r) => r.data),
   deleteInstance: (id: string, key: string) =>
     http.delete(`/plugins/${encodeURIComponent(id)}/instances/${encodeURIComponent(key)}`).then((r) => r.data),

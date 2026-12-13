@@ -16,6 +16,8 @@ import (
 // registerSiteRoutes 注册站点相关路由：站点 CRUD/搜索/签到 + 免费促销/公告/后宫/考核/勋章/私信聚合。
 func registerSiteRoutes(guarded *gin.RouterGroup, d *Deps) {
 	siteH := v1.NewSiteHandler(d.SiteOp, d.SiteCh, d.Reg, d.SiteHC)
+	siteH.SetRiskConfirmor(d.RiskConfirm)
+	siteH.SetIconService(d.SiteIcons)
 	sites := guarded.Group("/sites")
 	{
 		sites.GET("", siteH.List)
@@ -41,12 +43,18 @@ func registerSiteRoutes(guarded *gin.RouterGroup, d *Deps) {
 		sites.GET("/definition-diagnostics", siteH.DefinitionDiagnostics)
 		sites.POST("/inspect", siteH.Inspect)
 		sites.GET("/:id", siteH.Get)
+		// 站点图标由服务端代取：只代取库里已配置的站点（按 id 或按地址查库）。
+		sites.GET("/icon-by-url", siteH.IconByURL)
+		sites.GET("/:id/icon", siteH.Icon)
 		// 写操作（含改密钥）与 DELETE 同级收敛 admin：站点配置影响全局抓取行为。
 		sites.POST("", middleware.RequireAdmin(), siteH.Create)
 		sites.PUT("/:id", middleware.RequireAdmin(), siteH.Update)
 		sites.POST("/:id/cookie", middleware.RequireAdmin(), siteH.UpdateCookie)
 		sites.DELETE("/:id", middleware.RequireAdmin(), siteH.Delete)
 		sites.POST("/batch-delete", middleware.RequireAdmin(), siteH.BatchDelete)
+		// 两步确认的预览（admin）：返回将影响的站点数与一次性确认令牌。
+		sites.POST("/batch-delete/preview", middleware.RequireAdmin(),
+			siteH.BatchDeletePreview)
 		sites.GET("/status", siteH.Status)
 		sites.GET("/status/stream", siteH.StatusStream)
 		sites.POST("/:id/test", siteH.Test)

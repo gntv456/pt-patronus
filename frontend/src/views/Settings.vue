@@ -246,6 +246,9 @@ function onSectionChange(sec: string | number) {
 
       <el-tab-pane :label="t('settings.sections.automation')" name="automation">
         <SchedulePanel />
+        <!-- 任务运行状态：只读，回答「哪个任务没在跑、为什么」。
+             与上方的频率配置是两件事。 -->
+        <JobStatusPanel class="automation-jobs" />
       </el-tab-pane>
 
       <el-tab-pane :label="t('settings.sections.notify')" name="notify">

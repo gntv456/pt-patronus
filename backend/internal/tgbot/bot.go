@@ -32,6 +32,7 @@ type Bot struct {
 	apiURL     string // 空走官方 api.telegram.org
 	client     *http.Client
 	allowed    map[int64]bool
+	authMode   AuthMode // 决定 allowed 是「限制」还是「只是记录」，见 auth.go
 	allowGroup bool
 	talk       TalkFunc
 	clear      ClearFunc
@@ -40,6 +41,19 @@ type Bot struct {
 
 // New 构造。token 为解密后的 BotFather token；talk 必须非 nil；clear 可为 nil。
 func New(token, apiURL string, allowedUserIDs []int64, allowGroup bool, talk TalkFunc, clear ClearFunc) *Bot {
+	return NewWithMode(token, apiURL, allowedUserIDs, "", allowGroup, talk, clear)
+}
+
+// NewWithMode 同 New，但显式指定鉴权模式。mode 为空时按「旧配置」处理（legacy_open），
+// 以兼容不经由 Config 直接构造的调用方。
+func NewWithMode(
+	token, apiURL string,
+	allowedUserIDs []int64,
+	mode AuthMode,
+	allowGroup bool,
+	talk TalkFunc,
+	clear ClearFunc,
+) *Bot {
 	allowed := map[int64]bool{}
 	for _, id := range allowedUserIDs {
 		allowed[id] = true
@@ -49,6 +63,7 @@ func New(token, apiURL string, allowedUserIDs []int64, allowGroup bool, talk Tal
 		apiURL:     strings.TrimSpace(apiURL),
 		client:     &http.Client{Timeout: 65 * time.Second}, // 长轮询 timeout=30，留余量
 		allowed:    allowed,
+		authMode:   normalizeAuthMode(string(mode), len(allowed) > 0),
 		allowGroup: allowGroup,
 		talk:       talk,
 		clear:      clear,
@@ -210,8 +225,8 @@ func (b *Bot) handleUpdate(ctx context.Context, u tgUpdate) {
 	chatID := u.Message.Chat.ID
 	text := u.Message.Text
 
-	// 权限：白名单非空时仅放行白名单用户。
-	if len(b.allowed) > 0 && !b.allowed[uid] {
+	// 权限：见 auth.go。allowlist 模式下空名单 = 不响应任何人（fail-closed）。
+	if !userAllowed(b.authMode, b.allowed, uid) {
 		return
 	}
 	// 群聊：默认不响应（避免噪音）；仅 AllowGroupChat 时响应。

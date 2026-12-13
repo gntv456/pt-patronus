@@ -9,6 +9,7 @@ import { createApp, nextTick } from 'vue'
 import { createI18n } from 'vue-i18n'
 import ElementPlus from 'element-plus'
 import zhCN from '@/i18n/locales/zh-CN'
+import pluginUi from '@/i18n/locales/pluginUi'
 import PluginMarketSection from './PluginMarketSection.vue'
 import { marketSourceIssues } from './pluginsHelpers'
 import type { PluginMarketIndex } from '@/api/plugin'
@@ -104,6 +105,7 @@ describe('榜单与收藏：读不出来 vs 真的没有（渲染层）', () => 
     marketCategory: '',
     marketCategories: [],
     filteredMarketPlugins: [],
+    marketError: '',
     avatarColor: () => '',
     pluginInitial: (n: string) => n.slice(0, 1),
     marketView: 'charts' as const,
@@ -118,7 +120,9 @@ describe('榜单与收藏：读不出来 vs 真的没有（渲染层）', () => 
   const mountSection = async (over: Record<string, unknown> = {}) => {
     const el = document.createElement('div')
     document.body.appendChild(el)
-    const i18n = createI18n({ legacy: false, locale: 'zh-CN', messages: { 'zh-CN': zhCN } })
+    // 界面改版后的文案在独立模块 pluginUi 里（主表卡在行数棘轮上），一并装进来
+    const zh = { ...zhCN, plu: pluginUi.zh.plu }
+    const i18n = createI18n({ legacy: false, locale: 'zh-CN', messages: { 'zh-CN': zh } })
     const app = createApp(PluginMarketSection, { ...base, ...over } as never)
     app.use(i18n)
     app.use(ElementPlus)
@@ -155,5 +159,25 @@ describe('榜单与收藏：读不出来 vs 真的没有（渲染层）', () => 
     expect(empty.text).toContain('空空如也')
     expect(empty.text).not.toContain('不是您没收藏过')
     empty.app.unmount()
+  })
+
+  it('「全部」读不出来（接口 502）⇒ 说「读不出来」并给出重试，不许说「暂无市场数据」', async () => {
+    const { text, app } = await mountSection({
+      marketView: 'all',
+      marketError: '市场源暂时取不到：请检查市场地址',
+    })
+    expect(text).toContain('市场读不出来')
+    expect(text).toContain('市场源暂时取不到')
+    expect(text).not.toContain('暂无市场数据')
+    expect(text).toContain('重试')
+    app.unmount()
+  })
+
+  it('正控：「全部」读到了但真的为空 ⇒ 仍说「暂无市场数据」，不亮读失败', async () => {
+    const clean = await mountSection({ marketView: 'all', marketError: '' })
+    const { text, app } = clean
+    expect(text).toContain('暂无市场数据')
+    expect(text).not.toContain('市场读不出来')
+    app.unmount()
   })
 })

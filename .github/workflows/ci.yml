@@ -32,6 +32,12 @@ jobs:
         run: bash scripts/check_file_length.sh check
       - run: go mod download
       - run: go vet ./...
+      # 分层依赖门禁单独成步：它本质是 go test 里的一条用例，但混在几百行测试输出里
+      # 失败时只会显示包名——单列出来，红了就知道是「底层包 import 了上层包」。
+      - name: 架构门禁(低层不得 import 高层)
+        run: go test ./internal/arch/ -run 'TestNoNewLayeringViolations|TestAllowlistNoStale' -count=1 -v
+      - name: 站点定义门禁(内置定义可解析、键名合法、id 唯一)
+        run: go test ./internal/site/ -run 'TestBuiltin' -count=1 -v
       - name: golangci-lint
         # v9（lint v2 需 action v7+；v1.62 是 go1.23 构建，对 go1.26 目标拒载配置）
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
@@ -138,6 +144,8 @@ jobs:
         run: python backend/tools/plugin_sandbox_protocol_test.py
       - name: Version sync (backend/frontend/mobile/manifest)
         run: node scripts/check-version-sync.mjs
+      - name: Changelog format (headings, order, dates)
+        run: node scripts/check-changelog.mjs
       - name: User-facing links
         run: python scripts/check-user-facing-links.py
           python -m ptpatronus_plugin_sdk.pluginctl market aggregate \
@@ -203,6 +211,10 @@ jobs:
       # 分发包新鲜度：bundle embed 进后端二进制（/system/extension.zip 关于页下发）。
       # 1.03.21 后 extension/ 连改 9 提交 bundle 没重打、无门禁拦截，用户下载到旧代码。
       - run: python scripts/check-extension-bundle.py
+      # 内嵌前端产物新鲜度：backend/internal/web/dist 被 git 跟踪且 embed 进后端二进制。
+      # 只查「仍在向第三方图标服务报告本实例使用的站点」这一具体风险（确定性、不依赖构建）；
+      # 不跑前端构建直接 go build 出来的二进制会带着旧前端，与上一条是同一类问题。
+      - run: bash scripts/check-embedded-dist.sh
 
   e2e:
     name: E2E (Playwright core flow)

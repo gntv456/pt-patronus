@@ -6,15 +6,14 @@
 //   - zh 缺失 → 英文用户回落中文（静默漏译）；en 缺失 → 中文用户切英文缺文案
 //   - 结构错位（一边是字符串一边是对象）同样报出
 // 新增文案只改了一张表时，此测试红——把 key 补到另一张即可。
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 import zhCN from './locales/zh-CN'
 import enUS from './locales/en-US'
-import cameraBridge from './locales/cameraBridge'
+import { deepMerge, extraModules } from './index'
 
-// 摄像头接入指引是独立模块（主表在行数棘轮上，装不下这类易增长的长文案），
-// 实际 messages = 主表 + 指引模块（见 i18n/index.ts 的 loadLocale）。
-// 这里按同样口径比对两边：指引模块自身必须 zh/en 对齐，
-// 否则切到英文的设备监控页会静默回落中文。
+// 附加模块（摄像头接入指引、通知外发/任务状态等）独立于主表——主表在行数棘轮上，
+// 装不下这类易增长的文案。实际 messages = 主表 + 全部附加模块（见 i18n/index.ts）。
+// 这里按同样口径比对两边：每个模块自身也必须 zh/en 对齐，否则切到英文会静默回落中文。
 
 type Node = string | { [k: string]: Node }
 
@@ -32,15 +31,30 @@ function flatten(obj: Node, prefix = ''): Map<string, 'leaf' | 'branch'> {
   return out
 }
 
-// 主表与指引模块合并后再比对——实际 messages 就是这个组合（见 i18n/index.ts 的 loadLocale）。
-// 用 unknown 中转再断言为对象，避免 TS 把联合类型判成 string 拒绝展开。
-const zhKeys = flatten({
-  ...(zhCN as unknown as Record<string, Node>),
-  ...(cameraBridge.zh as unknown as Record<string, Node>),
-})
-const enKeys = flatten({
-  ...(enUS as unknown as Record<string, Node>),
-  ...(cameraBridge.en as unknown as Record<string, Node>),
+// 主表与附加模块合并后再比对——实际 messages 就是这个组合（见 i18n/index.ts）。
+// 必须用 loadLocale 同一个 deepMerge 与同一份 extraModules：模块会往主表已有的
+// 命名空间里加键（如 opsStatus → notices.outbox），浅展开会把主表 notices 的
+// 其余键整个替换掉，比对结果就不再代表真实 messages。
+/** 附加模块默认导出的形状：{ zh: {...}, en: {...} }（与 i18n/index.ts 同口径）。 */
+type LocaleModule = Record<string, Record<string, unknown> | undefined>
+type Messages = Record<string, unknown>
+type Flat = Map<string, 'leaf' | 'branch'>
+
+async function mergedKeys(seg: 'zh' | 'en'): Promise<Flat> {
+  const src = seg === 'zh' ? zhCN : enUS
+  const merged: Messages = { ...(src as unknown as Messages) }
+  for (const load of extraModules) {
+    const mod = (await load()).default as unknown as LocaleModule
+    if (mod[seg]) deepMerge(merged, mod[seg])
+  }
+  return flatten(merged as Node)
+}
+
+let zhKeys: Flat
+let enKeys: Flat
+
+beforeAll(async () => {
+  ;[zhKeys, enKeys] = await Promise.all([mergedKeys('zh'), mergedKeys('en')])
 })
 
 describe('i18n 翻译表一致性', () => {

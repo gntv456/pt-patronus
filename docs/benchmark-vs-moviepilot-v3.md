@@ -25,11 +25,19 @@ MP v3：「数据库结构迁移前可以自动创建备份」「备份管理、
 
 **整改**：新增 `backend/internal/db/migration_snapshot.go`，在 AutoMigrate 前用 SQLite `VACUUM INTO` 生成事务一致性物理快照到 `data/backups/pre-migration/`，保留最近 5 份；空库跳过、快照失败仅告警不阻断启动。3 项单测覆盖（空库跳过 / 快照含迁移前数据且不被后续变更污染 / trim 保留 5 份）。
 
-### D2（复核：已具备，无需整改）插件虚拟分身 / 来源绑定 —— 中
+### D2（复核：部分具备，运行时尚未接通）插件虚拟分身 / 来源绑定 —— 中
 
 MP v3：同一插件源码可创建多个独立实例（配置/数据/事件隔离），记录来源市场、支持换源。
 
-**实测确认**：我们后端已有 `CreatePluginInstance / DeletePluginInstance / SavePluginInstanceConfig / ReorderPluginInstances` 全套 API（`market_charts.go`），前端 `Plugins.vue` 有完整分身管理 UI（创建/启停/删除/排序）。能力已覆盖，无需整改。
+**现状（更正）**：此前的复核结论是「能力已覆盖，无需整改」，依据是 `CreatePluginInstance / DeletePluginInstance / SavePluginInstanceConfig / ReorderPluginInstances` 四个 API 与 `Plugins.vue` 的分身管理界面都已存在。该结论把「增删改查的入口存在」等同于「能力具备」，不成立：
+
+- **数据层已具备**：`plugin_instances` 表承载每个分身独立的配置，`(plugin_id, instance_key)` 由唯一索引 `uk_plugin_inst` 在库侧兜底（此前只有应用层先查后建，并发下会落下同名分身）。
+- **运行时未接通**：运行路径只读 `plugin_states.config_json`，没有任何代码读取分身配置。建出来的分身目前只是库里的一行——`Manager.runtime(id, cfg)` 按插件 ID 取配置，定时任务名、事件订阅、进程槽位、Host API 寻址、KV 命名空间全部以插件 ID 为键，没有实例维度。
+- **对照 MP v3 的三项隔离**：配置隔离只到存储层（运行时不读）；数据（KV）与事件完全没有实例维度——`plugin_kvs` 唯一键是 `(plugin_id, key)`，两个分身共用一个 key 空间。
+
+**剩余工作**（未做，需要先定运行时模型）：一实例一进程还是单进程内多实例、实例标识用自增 ID 还是 `instance_key`、`plugin_kvs` 唯一键是否加实例列（涉及存量数据归属）。这三项定了才谈得上接通。
+
+顺带修掉的两个分身缺陷：切换启用态此前会把分身配置覆盖成空对象（契约已改为「没传 config = 不改配置」）；同名校验改为库侧唯一索引兜底，老库升级前先去重。
 
 ### D3（已整改）Agent 敏感设置二次确认 —— 中
 
@@ -45,4 +53,4 @@ MP v3 的「自动分类策略」是影视自动化特有概念（把媒体按�
 
 ## 三、结论
 
-对标 v3 后整改两项：①迁移前数据库快照（数据资产安全）；②Agent 敏感读取二次确认（D3）。复核两项：插件分身（D2）已完整具备、分类策略版本化（D4）属 MP 影视自动化特有概念与我不适配。逐项都有证据与结论，不盲目移植功能数量。
+对标 v3 后整改两项：①迁移前数据库快照（数据资产安全）；②Agent 敏感读取二次确认（D3）。复核两项：插件分身（D2）只有数据层、运行时尚未接通，此前「已完整具备」的结论不成立，已更正；分类策略版本化（D4）属 MP 影视自动化特有概念与我不适配。逐项都有证据与结论，不盲目移植功能数量。

@@ -1,0 +1,21 @@
+/* Telegram Bot 鉴权选择：标题 + 两个单选 + 一条随选择变化的说明。 */
+
+.tg-auth {
+  margin-top: var(--sp-2);
+}
+
+/* 父面板的 .ch-head / .row-title 是 scoped 的，到不了子组件，这里自带一份同款。 */
+.tg-auth-title {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.tg-auth-note {
+  margin-top: var(--sp-2);
+}
+
+.tg-auth-hint {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+}

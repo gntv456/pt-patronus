@@ -145,8 +145,10 @@ type errMarketOper struct{}
 
 func (errMarketOper) Error() string { return "市场运营层未装配" }
 
-// SingleInstance 判定插件是否单实例（Builtin 或 Manifest.Contributes 声明；
-// 简化约定：内置插件视为单实例——它们由宿主单点管理；市场插件默认可分身）。
+// SingleInstance 判定插件是否单实例。
+// 只看 Builtin：内置插件由宿主单点管理，视为单实例；市场插件默认可分身。
+// Manifest 上没有任何声明单实例的字段——要给市场插件加这个能力，
+// 需要新增字段并同步 SDK 的 build_market_entry 白名单。
 func (m *Manager) SingleInstance(pluginID string) bool {
 	m.mu.RLock()
 	p, ok := m.plugins[pluginID]
@@ -205,13 +207,21 @@ func (m *Manager) DeletePluginInstance(pluginID, instanceKey string) error {
 	return mop.DeleteInstance(pluginID, instanceKey)
 }
 
-// SavePluginInstanceConfig 更新实例配置/启停。
-func (m *Manager) SavePluginInstanceConfig(pluginID, instanceKey, configJSON string, enabled bool) error {
+// SavePluginInstanceConfig 更新实例配置/启停。configJSON 为空表示不改配置
+// （只切换启用态）——此时走 SetInstanceEnabled，不触碰已存的配置。
+//
+// 注意 "{}" 不算「空」：那是「把配置写成空对象」，会原样落库。是否把空配置
+// 归一为「不改」由调用方（HTTP 层）决定，本层只认字符串。
+func (m *Manager) SavePluginInstanceConfig(pluginID, instanceKey, configJSON string,
+	enabled bool) error {
 	m.mu.RLock()
 	mop := m.marketOp
 	m.mu.RUnlock()
 	if mop == nil {
 		return ErrMarketOperUnavailable
+	}
+	if configJSON == "" {
+		return mop.SetInstanceEnabled(pluginID, instanceKey, enabled)
 	}
 	return mop.SaveInstanceConfig(pluginID, instanceKey, configJSON, enabled)
 }

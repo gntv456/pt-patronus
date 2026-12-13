@@ -36,19 +36,74 @@ export const i18n = createI18n({
 // 已载入标记：避免重复动态 import（测试/热重载多次调用）。
 const loaded = new Set<AppLocale>()
 
+// 附加翻译模块：键是 `zh`/`en`（不是 `zh-CN`/`en-US`），须显式映射。
+//
+// 这些模块独立于主表，因为主表在行数棘轮上（只许缩不许涨），而随功能增长的
+// 文案放主表迟早要靠压缩既有代码腾行。新模块加进清单即可，不要再各写一遍映射——
+// cameraBridge 当初就是手写 `bridge.default[l]`（键名对不上）导致整个模块静默失效。
+//
+// 导出给一致性测试：实际 messages = 主表 + 本清单全部模块，测试与运行时共用同一份
+// 清单，不会因为一边加了模块另一边没跟进而漏检。
+export const extraModules = [
+  () => import('./locales/cameraBridge'),
+  () => import('./locales/opsStatus'),
+  () => import('./locales/pluginUi'),
+  () => import('./locales/securityCopy'),
+]
+
+/** 附加翻译模块的默认导出形状：{ zh: {...}, en: {...} }。 */
+type LocaleModule = Record<string, Record<string, unknown> | undefined>
+/** 一份翻译表的形状（顶层键 → 命名空间）。 */
+type Messages = Record<string, unknown>
+
 /** 动态载入某语言的翻译表。幂等；失败时保留空表（t() 回落兜底文案，不白屏）。 */
 export async function loadLocale(l: AppLocale) {
   if (loaded.has(l)) return
   const mod = l === 'en-US' ? await import('./locales/en-US') : await import('./locales/zh-CN')
-  // 设备监控的接入指引独立成模块后合并进来：主翻译表在行数棘轮上（只许缩不许涨），
-  // 而这类引导文案随厂商/方案增长，放主表迟早要靠压缩既有代码来腾行。
-  const bridge = await import('./locales/cameraBridge')
-  // cameraBridge 的键是 `zh`/`en`（不是 `zh-CN`/`en-US`），须显式映射。
-  // 之前直接用 bridge.default[l] 取值——运行时恒为 undefined，接入指引其实一直没生效，
-  // 只是 TS 的索引报错把它暴露了出来。
-  const extra = (l === 'en-US' ? bridge.default.en : bridge.default.zh) as unknown as Record<string, unknown>
-  i18n.global.setLocaleMessage(l, { ...mod.default, ...extra })
+  // 附加模块键是 zh/en（非 zh-CN/en-US）：先把语言名映射到模块里的段名，再逐个合并。
+  // 段缺失时宁可跳过该模块，也不要把 undefined 展开进 messages。
+  const seg = l === 'en-US' ? 'en' : 'zh'
+  const merged: Messages = { ...mod.default }
+  for (const load of extraModules) {
+    const extra = (await load()).default as unknown as LocaleModule
+    if (extra[seg]) deepMerge(merged, extra[seg])
+  }
+  i18n.global.setLocaleMessage(l, merged)
   loaded.add(l)
+}
+
+/**
+ * 把 src 深合并进 dst（只递归纯对象，其余直接覆盖）。导出供一致性测试复用，
+ * 保证「实际 messages 怎么合的」只有这一份实现。
+ *
+ * 为什么不能浅合并：附加模块可能复用主表已有的命名空间（如 opsStatus 往
+ * notices 下加 outbox）。浅合并会让模块里的 notices 整个替换主表的 notices，
+ * 同级其余键全部丢失——通知中心文案瞬间全坏。cameraBridge 用的是全新的顶级键
+ * 所以没暴露这个问题。
+ */
+export function deepMerge(dst: Messages, src: Messages): void {
+  for (const key of Object.keys(src)) {
+    const sv = src[key]
+    const dv = dst[key]
+    if (isPlainObject(sv) && isPlainObject(dv)) {
+      deepMerge(dv, sv)
+    } else if (isPlainObject(sv)) {
+      dst[key] = deepClone(sv)
+    } else {
+      dst[key] = sv
+    }
+  }
+}
+
+function isPlainObject(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v)
+}
+
+/** 复制一份嵌套对象：模块默认导出是共享单例，不能让 messages 与它指向同一份数据。 */
+function deepClone(src: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = {}
+  deepMerge(out, src)
+  return out
 }
 
 /** 切换语言：先确保目标表已载入再切，避免切换瞬间整页回落兜底中文闪烁。 */

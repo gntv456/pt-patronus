@@ -253,8 +253,7 @@ func (c *BrushFlowChain) filterAndSort(ctx context.Context, results []site.Torre
 			for _, mt := range ranked {
 				out = append(out, mt.Torrent)
 			}
-			sort.SliceStable(out, func(i, j int) bool { return out[i].Seeders < out[j].Seeders })
-			return out
+			return bfSortForTask(out, task)
 		}
 	}
 	return bfFilterAndSort(results, task)
@@ -285,8 +284,7 @@ func bfFilterAndSort(results []site.Torrent, task *models.BrushFlowTask) []site.
 		}
 		out = append(out, t)
 	}
-	sort.SliceStable(out, func(i, j int) bool { return out[i].Seeders < out[j].Seeders })
-	return out
+	return bfSortForTask(out, task)
 }
 
 func bfHasTag(tags []string, tag string) bool {

@@ -55,6 +55,12 @@ const (
 	// Unreachable 连不上目标或域名解析不了。Go/os 原文（dial tcp…/connectex…/no such host）
 	// 对界面没有任何信息量，原文一律留在日志里。
 	Unreachable = "连不上该地址：请确认服务已启动、端口填写正确；域名解析不了时先核对拼写与本机 DNS"
+	// CircuitOpen 站点连续失败已熔断，冷却期内不再发请求。原文是英文且带 host/时长，
+	// 用户需要知道的是「程序在保护账号」而不是「程序坏了」。
+	CircuitOpen = "该站点连续多次请求失败，已暂停访问以防触发风控：冷却结束后会自动恢复，期间无需反复重试"
+	// Throttled 本站对该站点的请求排队超限被拒发（不是站点拒绝）。手动触发撞上队列时
+	// 原文只有 ErrThrottled，用户会以为「点了没反应」。
+	Throttled = "该站点的请求排队过多，本次未发出：稍后重试即可（站点限流保护，非故障）"
 )
 
 // registry 允许上层包（chain 等）把自己的哨兵登记进来，配一句可操作的中文。
@@ -118,6 +124,10 @@ func Text(err error) string {
 		return NotFound
 	case errors.Is(err, httpclient.ErrBlocked):
 		return SSRFHint
+	case errors.Is(err, httpclient.ErrCircuitOpen):
+		return CircuitOpen
+	case errors.Is(err, httpclient.ErrThrottled):
+		return Throttled
 	case errors.Is(err, context.DeadlineExceeded):
 		return Timeout
 	case errors.Is(err, downloader.ErrCannotConnect):

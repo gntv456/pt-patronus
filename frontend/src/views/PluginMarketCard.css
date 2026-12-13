@@ -1,0 +1,132 @@
+/* 插件市场卡片。外框由 solid-card 提供，这里只管卡内排布。 */
+
+.mcard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  min-width: 0;
+}
+
+.mcard-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+/* 状态点：颜色是这张卡唯一的语义色，其余全部中性。 */
+.mcard-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}
+
+.mcard--ok .mcard-dot {
+  background: var(--color-success);
+}
+.mcard--warn .mcard-dot {
+  background: var(--color-warning);
+}
+.mcard--bad .mcard-dot {
+  background: var(--color-danger);
+}
+
+.mcard-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.mcard-name {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mcard-publisher {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mcard-fav {
+  flex: none;
+  margin: -4px -6px 0 0;
+  padding: 4px 6px;
+  color: var(--color-text-muted);
+}
+
+.mcard-fav[aria-pressed='true'] {
+  color: var(--color-warning);
+}
+
+.mcard-desc {
+  margin: 0;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  /* 两行封顶：卡片高度一致，描述再长也不把操作挤出视野 */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 3em;
+}
+
+.mcard-note {
+  margin: 0;
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  color: var(--pt-warn-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mcard--bad .mcard-note {
+  color: var(--pt-danger-fg);
+}
+
+.mcard-meta {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mcard-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-top: auto;
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.mcard-state {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-xs);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mcard--warn .mcard-state {
+  color: var(--pt-warn-fg);
+}
+.mcard--bad .mcard-state {
+  color: var(--pt-danger-fg);
+}

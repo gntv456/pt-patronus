@@ -80,6 +80,8 @@ function defaultForm(): Partial<BrushFlowTask> {
     delete_upload_mb: 0,
     delete_files: false,
     use_share_limit: false,
+    protect_hr: false,
+    prefer_promo: false,
     delete_min_up_rate_kb: 0,
     delete_inactive_hours: 0,
     delete_logic: 'or',

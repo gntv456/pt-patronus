@@ -237,27 +237,6 @@ jobs:
             ptpatronus-${{ env.VERSION }}-ohos-release-signed.hap
             SHA256SUMS-clients.txt
           fail_on_unmatched_files: false   # ios/ohos 可能缺失（best-effort）
-      - name: Upload clients to ptang
-        if: startsWith(github.ref, 'refs/tags/')
-        env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
-          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
-          DEPLOY_DIR: ${{ secrets.DEPLOY_DIR }}
-          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
-        run: |
-          shopt -s nullglob
-          files=(
-            ptpatronus-${VERSION}-android-*.apk
-            ptpatronus-${VERSION}-macos.zip
-            ptpatronus-${VERSION}-windows-x64.zip
-            ptpatronus-${VERSION}-linux-x64.zip
-            ptpatronus-${VERSION}-web-dist.zip
-            ptpatronus-${VERSION}-ios-unsigned.ipa
-            ptpatronus-${VERSION}-ohos-release-signed.hap
-            SHA256SUMS-clients.txt
-          )
-          bash .github/scripts/upload-release-assets.sh "$VERSION" "${files[@]}"
 
       # 发版公告自动发到 Discussions → Announcements（幂等：已有同名帖跳过；
       # 仓库 Variables DISCUSSION_REPO_ID / DISCUSSION_ANNOUNCE_CATEGORY_ID 未配

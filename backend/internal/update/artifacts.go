@@ -23,10 +23,12 @@ import (
 // 的更新提示静默死链，且 url 回填是纯人工步骤、没有任何门禁兜住。
 //
 // 新机制（文件名约定 + 扫描挂载）：
-//  1. CI（upload-release-to-server.yml）把 Release 资产按规范名 scp 到服务器
-//     <DataDir>/downloads/：<platform>-<version>.<ext>，如 android-1.03.31.apk；
+//  1. 管理员把要托管的产物放进 <DataDir>/downloads/：Web 界面上传
+//     （ArtifactsHandler）或直接放文件。文件名用规范名
+//     <platform>-<version>.<ext>，如 android-1.03.31.apk；
 //     可附带 release.json（releaseName/releaseNotes/minVersion）。
-//  2. 服务器启动 + 每小时扫描该目录（ArtifactsHandler 也可手动触发/直接上传），
+//     CI 不往任何服务器传产物——发布只到 GitHub Release 与 ghcr（2026-12-13 起）。
+//  2. 服务器启动 + 每小时扫描该目录（ArtifactsHandler 也可手动触发扫描），
 //     自动计算 sha256、按 platform 分组取最新版本，生成自托管 overlay 清单
 //     （SetOverlay 落 <DataDir>/update-manifest.json）。
 //  3. targets.url 写服务器相对路径 /api/v1/system/downloads/<file>——客户端

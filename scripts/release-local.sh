@@ -81,5 +81,5 @@ echo
 echo "✓ 完成。产物在 $OUT/ :"
 ls -la "$OUT"
 echo
-echo "后续：上传 $OUT/* 到网盘 / GitHub Release（手动或 upload-release-to-server workflow）。"
+echo "后续：上传 $OUT/* 到网盘 / GitHub Release（手动）。"
 echo "iOS/macOS 在 Mac 上：cd mobile && flutter build ios --release --no-codesign / flutter build macos --release"

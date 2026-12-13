@@ -60,18 +60,3 @@ jobs:
             SHA256SUMS-agent.txt
           generate_release_notes: true
           fail_on_unmatched_files: true
-
-      - name: Upload agent to ptang
-        if: startsWith(github.ref, 'refs/tags/')
-        working-directory: .
-        env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
-          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
-          DEPLOY_DIR: ${{ secrets.DEPLOY_DIR }}
-          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
-        run: |
-          bash .github/scripts/upload-release-assets.sh "$VERSION" \
-            ptpatronus-agent-linux-amd64 \
-            ptpatronus-agent-linux-arm64 \
-            SHA256SUMS-agent.txt

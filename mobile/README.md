@@ -25,13 +25,13 @@ Flutter 客户端共用 `mobile/lib`，覆盖 Android、iOS、Windows、macOS、
 ## 更新机制（2026-11-15 改造后）
 
 客户端启动/设置页经后端中转检查 `GET /system/update/check`（platform 见
-`lib/core/platform/platform_caps.dart`）。产物分发走**服务器托管**：
+`lib/core/platform/platform_caps.dart`）。发布产物在 GitHub Release；
+实例若想让客户端从自己这里取更新包，可启用**服务器托管**：
 
-1. CI（flutter-release → GitHub Release → `upload-release-to-server`）把产物按规范名
-   `<platform>-<版本>.<后缀>`（如 `android-1.03.31.apk`、`ohos-1.03.31.hap`）镜像到服务器
-   `<DataDir>/downloads/`；
-2. 服务器启动 + 每小时扫描该目录（也可管理员调 `POST /admin/update/artifacts/scan` 或
-   Web 上传 `POST /admin/update/artifacts`），自动算 sha256 挂进自托管清单；
+1. 管理员把产物按规范名 `<platform>-<版本>.<后缀>`（如 `android-1.03.31.apk`、
+   `ohos-1.03.31.hap`）放进实例的 `<DataDir>/downloads/`（Web 界面上传，或直接放文件）；
+2. 服务器启动 + 每小时扫描该目录（也可管理员调 `POST /admin/update/artifacts/scan`），
+   自动算 sha256 挂进自托管清单；
 3. 各端自动拿到直链：Android 应用内 OTA（sha256 校验+安装器）；其余端外链下载
    （iOS 未签名 ipa 走 AltStore/侧载）。
 

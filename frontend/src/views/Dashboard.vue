@@ -354,7 +354,8 @@ onUnmounted(() => abortSync())
 
       <!-- 区⑥ 最近活动时间线 -->
       <div class="zone">
-        <section class="ops-surface zone-card"><DashboardActivityTimeline ref="timelineCard" /></section>
+        <section class="ops-surface zone-card">
+          <DashboardActivityTimeline ref="timelineCard" /></section>
       </div>
 
       <div v-if="!loading && overview && !overview.sites?.length" class="setup-card ops-surface">

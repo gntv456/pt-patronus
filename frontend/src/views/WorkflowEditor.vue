@@ -186,16 +186,20 @@ onBeforeRouteLeave(async (_to, _from, next) => {
   <div class="editor">
     <!-- 顶栏 -->
     <div class="toolbar solid-card">
-      <el-button size="small" @click="router.push({ name: 'workflow' })"><SptIcon name="arrow-left" :size="14" /> {{ t('wfe.back') }}</el-button>
+      <el-button size="small" @click="router.push({ name: 'workflow' })">
+        <SptIcon name="arrow-left" :size="14" /> {{ t('wfe.back') }}</el-button>
       <span class="t-title">{{ wfId ? t('wfe.editWf') : t('wfe.newWf') }}</span>
       <div class="spacer"></div>
       <el-button size="small" @click="openTemplates"><SptIcon name="layers" :size="14" /> {{ t('wfe.templates') }}</el-button>
       <el-button size="small" @click="exportJSON"><SptIcon name="upload" :size="14" /> {{ t('wfe.export') }}</el-button>
-      <el-button size="small" @click="fileRef?.click()"><SptIcon name="download" :size="14" /> {{ t('wfe.import') }}</el-button>
+      <el-button size="small" @click="fileRef?.click()">
+        <SptIcon name="download" :size="14" /> {{ t('wfe.import') }}</el-button>
       <input ref="fileRef" type="file" accept="application/json" hidden @change="onImportFile" />
-      <el-button size="small" :loading="running" type="primary" @click="run"><SptIcon name="play" :size="14" /> {{ t('wfe.run') }}</el-button>
+      <el-button size="small" :loading="running" type="primary" @click="run">
+        <SptIcon name="play" :size="14" /> {{ t('wfe.run') }}</el-button>
       <el-button v-if="wfId" size="small" @click="openHistory">{{ t('wfe.history') }}</el-button>
-      <el-button size="small" type="success" :loading="saving" @click="save"><SptIcon name="save" :size="14" /> {{ t('common.save') }}</el-button>
+      <el-button size="small" type="success" :loading="saving" @click="save">
+        <SptIcon name="save" :size="14" /> {{ t('common.save') }}</el-button>
     </div>
 
     <div class="body">
@@ -350,7 +354,8 @@ onBeforeRouteLeave(async (_to, _from, next) => {
     <!-- 模板 -->
     <el-dialog v-model="showTemplates" :title="t('wfe.tplTitle')" width="560px">
       <div class="tpl-list">
-        <button type="button" v-for="t in templates" :key="t.key" class="tpl-item" :aria-label="t.name" @click="applyTemplate(t)">
+        <button type="button" v-for="t in templates" :key="t.key"
+          class="tpl-item" :aria-label="t.name" @click="applyTemplate(t)">
           <div class="tpl-name">
             {{ t.name }} <span class="tpl-cat">{{ t.category }}</span>
           </div>

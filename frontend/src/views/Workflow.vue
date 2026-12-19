@@ -8,11 +8,10 @@ import { ref, onMounted, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { workflowApi, type Workflow, type WorkflowStats, type WorkflowTemplate } from '@/api/workflow'
-import { webhookApi, type Webhook } from '@/api/webhook'
-import { copyText } from '@/utils/clipboard'
 import { useAuthStore } from '@/stores/auth'
 import EmptyState from '@/components/EmptyState.vue'
 import { useFeedback } from '@/composables/useFeedback'
+import { useWorkflowWebhooks } from './workflowWebhooks'
 
 // Webhook 创建/编辑/删除/重置是 admin 专属（后端 RequireAdmin）；非 admin 隐藏入口。
 const auth = useAuthStore()
@@ -20,6 +19,22 @@ const feedback = useFeedback()
 
 const { t } = useI18n()
 const router = useRouter()
+const {
+  showWebhooks,
+  webhooks,
+  webhookUrl,
+  openWebhooks,
+  copyUrl,
+  whDelete,
+  whRotate,
+  showWhForm,
+  backToWebhooks,
+  whError,
+  whForm,
+  openWhForm,
+  closeWhForm,
+  whSave,
+} = useWorkflowWebhooks(t, feedback)
 const list = ref<Workflow[]>([])
 const loading = ref(false)
 const running = ref<number | null>(null)
@@ -137,101 +152,6 @@ function fmtTime(t?: string) {
   return t ? new Date(t).toLocaleString('zh-CN', { hour12: false }).replace(/\//g, '-') : '—'
 }
 
-// —— 进站 Webhook 管理 ——
-const showWebhooks = ref(false)
-const webhooks = ref<Webhook[]>([])
-// token 不再随 List 回传（后端脱敏）：仅创建/rotate 时一次性下发，本地暂存供拼 URL/复制。
-const webhookTokens = ref<Record<number, string>>({})
-function webhookUrl(w: Webhook) {
-  const tk = w.token || webhookTokens.value[w.id]
-  return tk ? `${window.location.origin}/api/v1/webhooks/in/${tk}` : `${window.location.origin}/api/v1/webhooks/in/<${t('workflow.rotateToReveal')}>`
-}
-async function openWebhooks() {
-  try {
-    webhooks.value = await webhookApi.list()
-    showWebhooks.value = true
-  } catch (e: unknown) {
-    ElMessage.error((e as Error).message || t('common.loadFailed'))
-  }
-}
-async function copyUrl(w: Webhook) {
-  // token 未揭示时 URL 里是占位符，复制出去只会给一个坏链接（审查 Medium）。
-  if (!w.token && !webhookTokens.value[w.id]) {
-    feedback.toast(t('workflow.rotateToReveal'), 'warning')
-    return
-  }
-  const url = webhookUrl(w)
-  await copyText(url, t('workflow.urlCopied'), url)
-}
-async function whDelete(w: Webhook) {
-  const ok = await feedback.confirm({
-    title: t('common.delete'),
-    detail: t('workflow.confirmDeleteWh', { name: w.name }),
-    danger: true,
-  })
-  if (!ok) return
-  try {
-    await webhookApi.remove(w.id)
-    webhooks.value = await webhookApi.list()
-  } catch (e: unknown) {
-    ElMessage.error((e as Error).message || t('common.actionFailed'))
-  }
-}
-async function whRotate(w: Webhook) {
-  const ok = await feedback.confirm({
-    title: t('workflow.rotate'),
-    detail: t('workflow.confirmRotate'),
-    danger: true,
-  })
-  if (!ok) return
-  try {
-    const r = await webhookApi.rotate(w.id)
-    webhookTokens.value[w.id] = r.token // rotate 响应一次性下发新 token
-    webhooks.value = await webhookApi.list()
-    ElMessage.success(t('workflow.rotated'))
-  } catch (e: unknown) {
-    ElMessage.error((e as Error).message || t('common.actionFailed'))
-  }
-}
-
-// webhook 新建表单
-const showWhForm = ref(false)
-const backToWebhooks = ref(false)
-const whError = ref('')
-const whForm = ref({ name: '', target_workflow_id: 0, secret: '' })
-function openWhForm() {
-  whForm.value = { name: '', target_workflow_id: 0, secret: '' }
-  whError.value = ''
-  // 先关掉 Webhook 管理弹窗再开新建表单，避免弹窗叠加（审查 H1）。
-  showWebhooks.value = false
-  backToWebhooks.value = true
-  showWhForm.value = true
-}
-/** 关闭新建表单；从管理弹窗进来的，给出返回路径并带上最新列表。 */
-function closeWhForm(reloadList = true) {
-  showWhForm.value = false
-  if (backToWebhooks.value) {
-    backToWebhooks.value = false
-    if (reloadList) void openWebhooks()
-    else showWebhooks.value = true
-  }
-}
-async function whSave() {
-  if (!whForm.value.name.trim()) {
-    whError.value = t('workflow.nameRequired')
-    return
-  }
-  whError.value = ''
-  try {
-    const created = await webhookApi.create(whForm.value)
-    if (created.token) webhookTokens.value[created.id] = created.token
-    webhooks.value = await webhookApi.list()
-    closeWhForm(false)
-    ElMessage.success(t('common.created'))
-  } catch (e: unknown) {
-    ElMessage.error((e as Error).message || t('common.actionFailed'))
-  }
-}
 </script>
 
 <template>

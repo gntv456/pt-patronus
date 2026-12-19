@@ -67,7 +67,12 @@ function dismiss() {
       <span class="na-title">{{ t('wb.next.title') }}</span>
       <span class="na-desc">{{ t('wb.next.' + current.key) }}</span>
     </div>
-    <el-button size="small" type="primary" plain @click="router.push(current.route)">
+    <el-button
+      size="small"
+      type="primary"
+      plain
+      @click="router.push(current.route)"
+    >
       {{ t('wb.next.go') }}
     </el-button>
     <button

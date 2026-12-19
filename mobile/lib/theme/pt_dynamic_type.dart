@@ -3,7 +3,8 @@
 
 import 'package:flutter/material.dart';
 
-/// Apple HIG `accessibility.md › Vision` / `typography.md › Supporting Dynamic Type`。
+/// Apple HIG `accessibility.md › Vision` /
+/// `typography.md › Supporting Dynamic Type`。
 ///
 /// 全站唯一的 Dynamic Type 入口。系统「字体大小 / 显示与亮度」变化时，
 /// [apply] 注入的 MediaQuery.textScaler 会被所有 Text / RichText 自动继承，

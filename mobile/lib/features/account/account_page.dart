@@ -80,7 +80,8 @@ class _AccountPageState extends State<AccountPage> {
     } catch (_) {}
     await ApiClient().logout();
     if (!mounted) return;
-    // 清栈跳登录：pushReplacement 会留 HomeShell 在栈底、Back 键回到已登出骨架，改 pushAndRemoveUntil（审计 P1）
+    // 清栈跳登录：pushReplacement 会把 HomeShell 留在栈底，Back 键
+    // 回到已登出的骨架，故改 pushAndRemoveUntil（审计 P1）。
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute(builder: (_) => const LoginPage()),
       (_) => false,
@@ -176,6 +177,23 @@ class _AccountPageState extends State<AccountPage> {
     );
   }
 
+  /// 顶栏三个等权快捷入口：44×44 命中区 + 语义标签 + 主题主色。
+  Widget _quickAction(String label, VoidCallback onPressed) {
+    return Semantics(
+      button: true,
+      label: label,
+      child: TextButton(
+        onPressed: onPressed,
+        style: TextButton.styleFrom(
+          foregroundColor: PTColors.primary,
+          minimumSize: const Size(44, 44),
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+        ),
+        child: Text(label, style: const TextStyle(fontSize: PTFs.xs)),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return PTPageScaffold(
@@ -240,45 +258,11 @@ class _AccountPageState extends State<AccountPage> {
                       Wrap(
                         spacing: 4,
                         children: [
-                          Semantics(
-                            button: true,
-                            label: '检查更新',
-                            child: TextButton(
-                              onPressed: () => checkAndPromptUpdate(context),
-                              style: TextButton.styleFrom(
-                                foregroundColor: PTColors.primary,
-                                minimumSize: const Size(44, 44),
-                                padding: const EdgeInsets.symmetric(horizontal: 8),
-                              ),
-                              child: const Text('检查更新', style: TextStyle(fontSize: PTFs.xs)),
-                            ),
-                          ),
-                          Semantics(
-                            button: true,
-                            label: '使用帮助',
-                            child: TextButton(
-                              onPressed: () => _showHelp(context),
-                              style: TextButton.styleFrom(
-                                foregroundColor: PTColors.primary,
-                                minimumSize: const Size(44, 44),
-                                padding: const EdgeInsets.symmetric(horizontal: 8),
-                              ),
-                              child: const Text('使用帮助', style: TextStyle(fontSize: PTFs.xs)),
-                            ),
-                          ),
-                          Semantics(
-                            button: true,
-                            label: '问题反馈',
-                            child: TextButton(
-                              onPressed: () => _showFeedback(context),
-                              style: TextButton.styleFrom(
-                                foregroundColor: PTColors.primary,
-                                minimumSize: const Size(44, 44),
-                                padding: const EdgeInsets.symmetric(horizontal: 8),
-                              ),
-                              child: const Text('问题反馈', style: TextStyle(fontSize: PTFs.xs)),
-                            ),
-                          ),
+                          _quickAction('检查更新', () {
+                            checkAndPromptUpdate(context);
+                          }),
+                          _quickAction('使用帮助', () => _showHelp(context)),
+                          _quickAction('问题反馈', () => _showFeedback(context)),
                         ],
                       ),
                     ],

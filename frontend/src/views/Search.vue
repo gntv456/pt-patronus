@@ -254,7 +254,8 @@ onUnmounted(() => {
         :placeholder="t('search.year')"
         controls-position="right"
       />
-      <el-select v-if="mode === 'torrent'" v-model="category" :placeholder="t('search.category')" style="width: 110px">
+      <el-select v-if="mode === 'torrent'" v-model="category"
+        :placeholder="t('search.category')" style="width: 110px">
         <el-option :label="t('search.catAll')" value="" />
         <el-option :label="t('search.catMovie')" value="movie" />
         <el-option :label="t('search.catTv')" value="tv" />

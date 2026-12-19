@@ -10,6 +10,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { siteApi, type Site, type SiteConnectivityStatus } from '@/api/site'
 import { dashboardApi, type SiteStatItem } from '@/api/dashboard'
 import { useSiteDetailTabs } from '@/composables/useSiteDetailTabs'
+import { fmtBytes } from '@/utils/format'
 
 const { t } = useI18n()
 const props = defineProps<{ id: string }>()
@@ -139,18 +140,6 @@ function goGlobal(name: string) {
   router.push({ name, query: q })
 }
 
-function fmtBytes(n: number) {
-  if (!n) return '0 B'
-  const u = ['B', 'KB', 'MB', 'GB', 'TB']
-  let i = 0
-  let v = n
-  while (v >= 1024 && i < u.length - 1) {
-    v /= 1024
-    i++
-  }
-  return `${v.toFixed(i ? 2 : 0)} ${u[i]}`
-}
-
 onMounted(async () => {
   await loadSite()
   if (site.value) void loadTab(tab.value)
@@ -243,11 +232,11 @@ watch(
             </div>
             <div class="card solid-card metric">
               <span class="k">{{ t('sitedetail.uploaded') }}</span
-              ><span class="v">{{ statFailed ? '—' : fmtBytes(stat?.uploaded || 0) }}</span>
+              ><span class="v">{{ statFailed ? '—' : fmtBytes(stat?.uploaded || 0, 2, 0) }}</span>
             </div>
             <div class="card solid-card metric">
               <span class="k">{{ t('sitedetail.downloaded') }}</span
-              ><span class="v">{{ statFailed ? '—' : fmtBytes(stat?.downloaded || 0) }}</span>
+              ><span class="v">{{ statFailed ? '—' : fmtBytes(stat?.downloaded || 0, 2, 0) }}</span>
             </div>
             <div class="card solid-card metric">
               <span class="k">{{ t('sitedetail.ratio') }}</span

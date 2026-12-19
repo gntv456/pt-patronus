@@ -161,7 +161,8 @@ class _ServerConfigPageState extends State<ServerConfigPage> {
     try {
       await ApiClient().setBaseUrl(url);
       ptLog(
-        '[save] setBaseUrl OK -> baseUrl=${ApiClient().baseUrl} hasCustom=${ApiClient().hasCustomBaseUrl}',
+        '[save] setBaseUrl OK -> baseUrl=${ApiClient().baseUrl} '
+        'hasCustom=${ApiClient().hasCustomBaseUrl}',
       );
       if (!mounted) return;
       // 保存后重算 app home：已配 + 未登录 → LoginPage（reload 走 appRootKey，稳）。
@@ -215,7 +216,8 @@ class _ServerConfigPageState extends State<ServerConfigPage> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      '填入你部署的 docker 服务端地址（如 http://192.168.1.10:8088 或 https://你的域名），'
+                      '填入你部署的 docker 服务端地址（如 '
+                      'http://192.168.1.10:8088 或 https://你的域名），'
                       '客户端通过它连接后端。',
                       style: TextStyle(
                         color: context.dimText,
@@ -326,7 +328,10 @@ class _ServerConfigPageState extends State<ServerConfigPage> {
                     const SizedBox(height: 16),
                     Text(
                       '编译期默认：${Config.baseUrl}',
-                      style: TextStyle(color: context.dimText, fontSize: PTFs.xs),
+                      style: TextStyle(
+                        color: context.dimText,
+                        fontSize: PTFs.xs,
+                      ),
                     ),
                   ],
                 ),

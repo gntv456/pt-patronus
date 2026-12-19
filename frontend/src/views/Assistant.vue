@@ -13,7 +13,13 @@ import EmptyState from '@/components/EmptyState.vue'
 import SptIcon from '@/components/SptIcon.vue'
 import { useQueryState } from '@/composables/useUrlState'
 import { useFeedback } from '@/composables/useFeedback'
-import { allowAllToggleBlocked, cfgReadFailText, toolsReadFailText } from './assistantHelpers'
+import {
+  allowAllToggleBlocked,
+  cfgLabelsFor,
+  cfgReadFailText,
+  isImeComposing,
+  toolsReadFailText,
+} from './assistantHelpers'
 
 const { t, locale } = useI18n()
 // /agent/* 除 GET /config 外全是 RequireAdmin：非管理员进这个页只会拿到满屏 403，
@@ -40,27 +46,20 @@ const {
 
 const feedback = useFeedback()
 const cfgTab = ref('settings')
-// 配置表单的五个英文标签按当前语言统一文案（审查 Medium；不新增 i18n key）。
-const cfgLabels = computed(() =>
-  locale.value.startsWith('zh')
-    ? { provider: '服务商', apiKey: 'API 密钥', baseUrl: '接口地址', temperature: '随机度', maxTokens: '最大 Token 数' }
-    : { provider: 'Provider', apiKey: 'API Key', baseUrl: 'Base URL', temperature: 'Temperature', maxTokens: 'Max Tokens' },
-)
+// 配置表单标签按界面语言取（审查 Medium；不新增 i18n key）。
+const cfgLabels = cfgLabelsFor(locale.value)
 // 会话 ID 写回 URL query（c），支持刷新 / 分享恢复。
 const convQuery = useQueryState('c', '')
 let restoringConv = true
 watch(activeId, (id) => {
-  if (restoringConv) return
-  convQuery.value = id == null ? '' : String(id)
+  if (!restoringConv) convQuery.value = id == null ? '' : String(id)
 })
 
+// 中文输入法组合期按 Enter 是选字，不是发送（审查 Medium）。
 function onKey(e: KeyboardEvent) {
-  // 中文输入法组合期按 Enter 是选字，不是发送（审查 Medium）。
-  if (e.isComposing || (e as KeyboardEvent & { keyCode?: number }).keyCode === 229) return
-  if (e.key === 'Enter' && !e.shiftKey) {
-    e.preventDefault()
-    send()
-  }
+  if (isImeComposing(e) || e.key !== 'Enter' || e.shiftKey) return
+  e.preventDefault()
+  send()
 }
 
 // 删除会话：确认 + 8s 撤销。撤销窗口内只做乐观移除，真正删除延后到窗口结束，
@@ -105,8 +104,27 @@ const stats = ref<AgentStats | null>(null)
 // 读不出来的原因：stats=null 会让整块用量消失，和「这次运行还没有调用」同形（#297）。
 const statsError = ref('')
 const toolSuccessRate = computed(() => {
-  if (!stats.value || stats.value.tool_calls === 0) return '—'
-  return Math.round((1 - stats.value.tool_errors / stats.value.tool_calls) * 100)
+  const s = stats.value
+  if (!s || s.tool_calls === 0) return '—'
+  return Math.round((1 - s.tool_errors / s.tool_calls) * 100)
+})
+// 用量统计格子：八项同构，抽成数据后模板只剩一个 v-for。
+const statItems = computed(() => {
+  const s = stats.value
+  if (!s) return []
+  return [
+    { value: s.total_requests, label: t('assistant.stats.requests') },
+    {
+      value: s.total_input_tokens + s.total_output_tokens,
+      label: 'Token',
+    },
+    { value: '$' + s.total_cost_usd.toFixed(4), label: t('assistant.stats.cost') },
+    { value: s.avg_latency_ms + 'ms', label: t('assistant.stats.avgLatency') },
+    { value: s.error_count, label: t('assistant.stats.errors') },
+    { value: s.rate_limit_count, label: t('assistant.stats.rateLimited') },
+    { value: s.tool_calls, label: t('assistant.stats.toolCalls') },
+    { value: toolSuccessRate.value + '%', label: t('assistant.stats.toolSuccess') },
+  ]
 })
 // 工具白名单：toolAllowAll=true → enabled_tools=[]（全开，新增工具自动可用）；false → 仅勾选的可用。
 const allTools = ref<ToolCatalogEntry[]>([])
@@ -406,37 +424,9 @@ onMounted(async () => {
         </el-form-item>
         <el-form-item v-if="stats" :label="t('assistant.stats.usage')">
           <div class="stats-grid">
-            <div class="stat">
-              <span class="stat-num">{{ stats.total_requests }}</span
-              ><span class="stat-label">{{ t('assistant.stats.requests') }}</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num">{{ stats.total_input_tokens + stats.total_output_tokens }}</span
-              ><span class="stat-label">Token</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num">${{ stats.total_cost_usd.toFixed(4) }}</span
-              ><span class="stat-label">{{ t('assistant.stats.cost') }}</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num">{{ stats.avg_latency_ms }}ms</span
-              ><span class="stat-label">{{ t('assistant.stats.avgLatency') }}</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num">{{ stats.error_count }}</span
-              ><span class="stat-label">{{ t('assistant.stats.errors') }}</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num">{{ stats.rate_limit_count }}</span
-              ><span class="stat-label">{{ t('assistant.stats.rateLimited') }}</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num">{{ stats.tool_calls }}</span
-              ><span class="stat-label">{{ t('assistant.stats.toolCalls') }}</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num">{{ toolSuccessRate }}%</span
-              ><span class="stat-label">{{ t('assistant.stats.toolSuccess') }}</span>
+            <div v-for="s in statItems" :key="s.label" class="stat">
+              <span class="stat-num">{{ s.value }}</span>
+              <span class="stat-label">{{ s.label }}</span>
             </div>
           </div>
         </el-form-item>

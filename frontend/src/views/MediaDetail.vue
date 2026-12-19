@@ -107,7 +107,8 @@ function factText(m: MediaInfo) {
             <div class="overlay"></div>
           </div>
           <div class="hero-body">
-            <div class="poster"><MediaPoster :url="detail.poster_url" :kind="detail.type" /></div>
+            <div class="poster">
+              <MediaPoster :url="detail.poster_url" :kind="detail.type" /></div>
             <div class="hero-meta">
               <h1 class="t-title">
                 {{ detail.title }}
@@ -124,11 +125,13 @@ function factText(m: MediaInfo) {
                 <span v-if="detail.rating" class="badge rating"><SptIcon name="star" :size="14" aria-hidden="true" /> {{ detail.rating.toFixed(1) }}</span>
                 <span class="badge src">{{ sourceBadge(detail.source) }}</span>
               </div>
-              <div v-if="genreText(detail)" class="genre-row text-muted">{{ genreText(detail) }}</div>
+              <div v-if="genreText(detail)" class="genre-row text-muted">
+                {{ genreText(detail) }}</div>
               <div v-if="detail.directors?.length" class="genre-row text-muted">
                 {{ t('mediadetail.directors', { names: detail.directors.join(', ') }) }}
               </div>
-              <div v-if="factText(detail)" class="fact-row text-muted">{{ factText(detail) }}</div>
+              <div v-if="factText(detail)" class="fact-row text-muted">
+                {{ factText(detail) }}</div>
               <div class="actions">
                 <el-button type="primary" @click="searchResources"><SptIcon name="search" :size="16" aria-hidden="true" /> {{ t('mediadetail.searchRes') }}</el-button>
                 <el-button :loading="subscribing" @click="subscribe"><SptIcon name="heart" :size="16" aria-hidden="true" /> {{ t('mediadetail.subscribe') }}</el-button>
@@ -162,7 +165,8 @@ function factText(m: MediaInfo) {
           </div>
           <div id="media-detail-cast" class="cast">
             <template v-for="(p, i) in visibleCast" :key="`${p.id || p.name}-${i}`">
-              <div v-if="p.id" v-a11y-button class="cast-item clickable" @click="openCelebrity(p)">
+              <div v-if="p.id" v-a11y-button class="cast-item clickable"
+                @click="openCelebrity(p)">
                 <div class="avatar"><MediaPoster :url="p.avatar || ''" kind="person" /></div>
                 <div class="cname">{{ p.name }}</div>
                 <div v-if="p.role" class="crole text-muted">{{ p.role }}</div>
@@ -217,7 +221,8 @@ function factText(m: MediaInfo) {
         >
           <div v-if="moreKind === 'cast'" class="more-list cast">
             <template v-for="(p, i) in detail.cast" :key="`${p.id || p.name}-${i}`">
-              <div v-if="p.id" v-a11y-button class="cast-item clickable" @click="openCelebrity(p)">
+              <div v-if="p.id" v-a11y-button class="cast-item clickable"
+                @click="openCelebrity(p)">
                 <div class="avatar"><MediaPoster :url="p.avatar || ''" kind="person" /></div>
                 <div class="cname">{{ p.name }}</div>
                 <div v-if="p.role" class="crole text-muted">{{ p.role }}</div>
@@ -245,7 +250,8 @@ function factText(m: MediaInfo) {
         </el-dialog>
 
         <!-- 演员简介弹窗（点 cast 头像） -->
-        <CelebrityDialog v-model:visible="celVisible" v-model:loading="celLoading" v-model:profile="celProfile" />
+        <CelebrityDialog v-model:visible="celVisible"
+          v-model:loading="celLoading" v-model:profile="celProfile"/>
       </template>
     </div>
   </div>

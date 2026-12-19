@@ -3,7 +3,10 @@
 
 // 字节 / 速率格式化（下载器表格、速率面板共用）。
 
-export function fmtBytes(n: number): string {
+// digits：小数位数，默认 1（下载器表格/速率面板）；站点详情需要两位时显式传 2。
+// bDigits：B 级别的小数位数，默认跟随 digits。站点详情沿用旧口径「512 B」
+// 而不是「512.00 B」——后者会把「0 B」当子串带出来，误触「失败画成 0 B」的用例。
+export function fmtBytes(n: number, digits = 1, bDigits = digits): string {
   if (!n) return '0 B'
   const u = ['B', 'KB', 'MB', 'GB', 'TB', 'PB']
   let v = n
@@ -12,7 +15,7 @@ export function fmtBytes(n: number): string {
     v /= 1024
     i++
   }
-  return `${v.toFixed(1)} ${u[i]}`
+  return `${v.toFixed(i === 0 ? bDigits : digits)} ${u[i]}`
 }
 
 export function fmtSpeed(bytesPerSec: number): string {

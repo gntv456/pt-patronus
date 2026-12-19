@@ -38,13 +38,26 @@ const emit = defineEmits<{
   >
     <div class="alert-drawer">
       <div class="alert-drawer-head">
-        <span id="alert-drawer-title" class="alert-drawer-title">{{ t('nas.alertHistory') }}</span>
-        <el-button size="small" type="danger" plain :disabled="!alerts.length" @click="emit('clear')">{{
+        <span
+          id="alert-drawer-title"
+          class="alert-drawer-title">{{ t('nas.alertHistory') }}</span>
+        <el-button
+          size="small"
+          type="danger"
+          plain
+          :disabled="!alerts.length"
+          @click="emit('clear')">{{
           t('nas.clearHistory')
         }}</el-button>
       </div>
       <div class="alert-drawer-body">
-        <AlertList :alerts="alerts" @read="emit('read', $event)" @ack="emit('ack', $event)" @silence="emit('silence', $event)" @del="emit('del', $event)" />
+        <AlertList
+          :alerts="alerts"
+          @read="emit('read', $event)"
+          @ack="emit('ack', $event)"
+          @silence="emit('silence', $event)"
+          @del="emit('del', $event)"
+          />
       </div>
     </div>
   </el-drawer>

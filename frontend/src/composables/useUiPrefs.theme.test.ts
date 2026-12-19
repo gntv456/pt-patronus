@@ -13,15 +13,22 @@ describe('nextThemeMode (auto → light → dark → auto)', () => {
 
 describe('prefers-color-scheme 系统外观检测', () => {
   const originalMatchMedia = window.matchMedia
-  afterEach(() => { window.matchMedia = originalMatchMedia })
+  afterEach(() => {
+    window.matchMedia = originalMatchMedia
+  })
 
   it('系统深色时 matchMedia 返回 true', () => {
     const mock = vi.fn().mockImplementation((q: string) => ({
       matches: q === '(prefers-color-scheme: dark)',
-      addEventListener: vi.fn(), removeEventListener: vi.fn(), addListener: vi.fn(), removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
     }))
     window.matchMedia = mock as unknown as typeof window.matchMedia
     expect(window.matchMedia('(prefers-color-scheme: dark)').matches).toBe(true)
-    expect(window.matchMedia('(prefers-color-scheme: light)').matches).toBe(false)
+    expect(window.matchMedia('(prefers-color-scheme: light)').matches).toBe(
+      false,
+    )
   })
 })

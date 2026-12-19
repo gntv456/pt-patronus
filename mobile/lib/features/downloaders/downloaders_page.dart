@@ -30,22 +30,94 @@ part 'sheets/category_sheet.dart';
 part 'downloaders_utils.dart';
 
 // 下载器能力位（与 Web caps.ts 1:1）：UI 按能力门控，新增类型在此加一条 case。
-({bool category, bool categoryCRUD, bool forceStart, bool queueFull, bool sequential, bool firstLast, bool swarm, bool tags, bool trackers, bool files, bool peers, List<({String label, int value})> filePrio}) _dlCaps(String t) {
+({
+  bool category,
+  bool categoryCRUD,
+  bool forceStart,
+  bool queueFull,
+  bool sequential,
+  bool firstLast,
+  bool swarm,
+  bool tags,
+  bool trackers,
+  bool files,
+  bool peers,
+  List<({String label, int value})> filePrio,
+}) _dlCaps(String t) {
   switch (t) {
     case 'tr':
-      return (category: false, categoryCRUD: false, forceStart: false, queueFull: false, sequential: false, firstLast: false, swarm: false, tags: true, trackers: true, files: true, peers: true, filePrio: const [(label: '低', value: -1), (label: '正常', value: 0), (label: '高', value: 1)]);
+      return (
+        category: false, categoryCRUD: false, forceStart: false,
+        queueFull: false, sequential: false, firstLast: false,
+        swarm: false, tags: true, trackers: true,
+        files: true, peers: true,
+        filePrio: const [
+          (label: '低', value: -1), (label: '正常', value: 0),
+          (label: '高', value: 1),
+        ],
+      );
     case 'ut':
-      return (category: true, categoryCRUD: false, forceStart: true, queueFull: true, sequential: false, firstLast: false, swarm: true, tags: false, trackers: false, files: true, peers: true, filePrio: const [(label: '跳过', value: 0), (label: '低', value: 1), (label: '正常', value: 2), (label: '高', value: 3)]);
+      return (
+        category: true, categoryCRUD: false, forceStart: true,
+        queueFull: true, sequential: false, firstLast: false,
+        swarm: true, tags: false, trackers: false,
+        files: true, peers: true,
+        filePrio: const [
+          (label: '跳过', value: 0), (label: '低', value: 1),
+          (label: '正常', value: 2), (label: '高', value: 3),
+        ],
+      );
     case 'dl':
-      return (category: true, categoryCRUD: false, forceStart: false, queueFull: true, sequential: false, firstLast: false, swarm: true, tags: false, trackers: true, files: true, peers: true, filePrio: const [(label: '跳过', value: 0), (label: '低', value: 1), (label: '正常', value: 2), (label: '高', value: 3)]);
+      return (
+        category: true, categoryCRUD: false, forceStart: false,
+        queueFull: true, sequential: false, firstLast: false,
+        swarm: true, tags: false, trackers: true,
+        files: true, peers: true,
+        filePrio: const [
+          (label: '跳过', value: 0), (label: '低', value: 1),
+          (label: '正常', value: 2), (label: '高', value: 3),
+        ],
+      );
     case 'ar':
-      return (category: false, categoryCRUD: false, forceStart: false, queueFull: true, sequential: false, firstLast: false, swarm: false, tags: false, trackers: false, files: true, peers: true, filePrio: const [(label: '跳过', value: 0), (label: '下载', value: 1)]);
+      return (
+        category: false, categoryCRUD: false, forceStart: false,
+        queueFull: true, sequential: false, firstLast: false,
+        swarm: false, tags: false, trackers: false,
+        files: true, peers: true,
+        filePrio: const [
+          (label: '跳过', value: 0), (label: '下载', value: 1),
+        ],
+      );
     case 'rt':
-      return (category: true, categoryCRUD: false, forceStart: false, queueFull: false, sequential: false, firstLast: false, swarm: false, tags: false, trackers: false, files: false, peers: false, filePrio: const []);
+      return (
+        category: true, categoryCRUD: false, forceStart: false,
+        queueFull: false, sequential: false, firstLast: false,
+        swarm: false, tags: false, trackers: false,
+        files: false, peers: false,
+        filePrio: const [],
+      );
     case 'fl':
-      return (category: true, categoryCRUD: false, forceStart: false, queueFull: false, sequential: false, firstLast: false, swarm: true, tags: true, trackers: false, files: true, peers: true, filePrio: const [(label: '跳过', value: 0), (label: '低', value: 1), (label: '正常', value: 2), (label: '高', value: 3)]);
+      return (
+        category: true, categoryCRUD: false, forceStart: false,
+        queueFull: false, sequential: false, firstLast: false,
+        swarm: true, tags: true, trackers: false,
+        files: true, peers: true,
+        filePrio: const [
+          (label: '跳过', value: 0), (label: '低', value: 1),
+          (label: '正常', value: 2), (label: '高', value: 3),
+        ],
+      );
     default: // qb
-      return (category: true, categoryCRUD: true, forceStart: true, queueFull: true, sequential: true, firstLast: true, swarm: true, tags: true, trackers: true, files: true, peers: true, filePrio: const [(label: '不下载', value: 0), (label: '正常', value: 2), (label: '高', value: 1), (label: '最高', value: 7)]);
+      return (
+        category: true, categoryCRUD: true, forceStart: true,
+        queueFull: true, sequential: true, firstLast: true,
+        swarm: true, tags: true, trackers: true,
+        files: true, peers: true,
+        filePrio: const [
+          (label: '不下载', value: 0), (label: '正常', value: 2),
+          (label: '高', value: 1), (label: '最高', value: 7),
+        ],
+      );
   }
 }
 
@@ -153,7 +225,11 @@ class _DownloadersPageState extends State<DownloadersPage> {
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(Icons.error_outline, size: 40, color: Theme.of(context).colorScheme.error),
+        Icon(
+          Icons.error_outline,
+          size: 40,
+          color: Theme.of(context).colorScheme.error,
+        ),
         const SizedBox(height: 8),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 32),
@@ -161,7 +237,10 @@ class _DownloadersPageState extends State<DownloadersPage> {
             _error ?? '加载失败',
             textAlign: TextAlign.center,
             // Medium：redAccent 亮色在暗色主题下不可读，改用语义错误色。
-            style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: PTFs.xs),
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.error,
+              fontSize: PTFs.xs,
+            ),
           ),
         ),
         const SizedBox(height: 12),

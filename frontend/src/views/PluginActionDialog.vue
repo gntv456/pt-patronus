@@ -12,8 +12,8 @@ import type { PluginActionSpec, PluginConfigField } from '@/api/plugin'
 import { schemaFields } from './pluginsHelpers'
 
 const { t, locale } = useI18n()
-// 无 schema 时唯一的 JSON 输入框必须有可访问名称（审查 C2）；不新增 i18n key，按当前语言就地给文案。
-const inputLabel = computed(() => (locale.value.startsWith('zh') ? '输入参数（JSON）' : 'Input (JSON)'))
+// 无 schema 时唯一的 JSON 输入框必须有可访问名称（审查 C2）。
+const inputLabel = computed(() => t('plugins.inputJson'))
 
 const props = defineProps<{
   visible: boolean
@@ -48,7 +48,9 @@ const emit = defineEmits<{
         :key="f.key"
         :field="f"
         :model-value="inputForm[f.key]"
-        @update:model-value="emit('update:inputForm', { ...inputForm, [f.key]: $event })"
+        @update:model-value="
+          emit('update:inputForm', { ...inputForm, [f.key]: $event })
+        "
       />
     </div>
     <el-input
@@ -65,8 +67,17 @@ const emit = defineEmits<{
       <pre>{{ output }}</pre>
     </div>
     <template #footer>
-      <el-button :aria-label="t('common.close')" @click="emit('update:visible', false)">{{ t('common.close') }}</el-button>
-      <el-button type="primary" :icon="VideoPlay" :aria-label="t('pa2.run')" :loading="running" @click="emit('run')">{{ t('pa2.run') }}</el-button>
+      <el-button
+        :aria-label="t('common.close')"
+        @click="emit('update:visible', false)"
+        >{{ t('common.close') }}</el-button
+      >
+      <el-button
+        type="primary"
+        :icon="VideoPlay"
+        :aria-label="t('pa2.run')"
+        :loading="running"
+        @click="emit('run')">{{ t('pa2.run') }}</el-button>
     </template>
   </el-dialog>
 </template>

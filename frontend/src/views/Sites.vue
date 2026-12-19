@@ -194,14 +194,13 @@ const staleVisitLabel = computed(() =>
           <el-button type="primary" @click="openCreate">{{ t('sites.addSite') }}</el-button>
         </template>
         <template v-else>
-          <!-- 每页只保留一个实色主按钮（＋添加站点）；其余降为 plain/info 次级按钮，功能不变 -->
           <el-button plain type="info" @click="openRecords()">{{ t('sites.records') }}</el-button>
-          <el-tooltip :content="t('sites.checkinAllHint')" placement="bottom" :disabled="!checkinAllLoading">
-            <el-button plain type="info" :loading="checkinAllLoading" @click="checkinAll">{{ t('sites.checkinAll') }}</el-button>
-          </el-tooltip>
-          <el-button plain type="info" :loading="refreshing" :title="t('sites.refreshStatusTitle')" @click="refreshConnectivity(true)">{{
-            t('sites.refreshStatus')
+          <el-button plain type="info" :loading="checkinAllLoading" :title="t('sites.checkinAllHint')" @click="checkinAll">{{
+            t('sites.checkinAll')
           }}</el-button>
+          <el-button plain type="info" :loading="refreshing" :title="t('sites.refreshStatusTitle')" @click="refreshConnectivity(true)">
+            {{ t('sites.refreshStatus') }}
+          </el-button>
           <el-button
             plain
             type="info"
@@ -209,9 +208,8 @@ const staleVisitLabel = computed(() =>
             :disabled="!inactiveSiteCount || staleVisitLoading"
             :title="t('sites.staleVisitTitle')"
             @click="visitStaleSites"
+            >{{ staleVisitLabel }}</el-button
           >
-            {{ staleVisitLabel }}
-          </el-button>
           <el-button type="primary" @click="openCreate">{{ t('sites.addSite') }}</el-button>
         </template>
       </div>
@@ -294,13 +292,13 @@ const staleVisitLabel = computed(() =>
             :placeholder="isEdit ? t('sites.keepIfEdit') : '留空则自动从站点获取'"
           />
         </el-form-item>
-         <el-form-item v-if="!needsApiKey" label="Cookie">
-           <el-input
-             v-model="form.cookie"
-             type="password"
-             show-password
-             :placeholder="isEdit ? t('sites.keepIfEdit') : t('sites.cookiePlaceholder')"
-           />
+        <el-form-item v-if="!needsApiKey" label="Cookie">
+          <el-input
+            v-model="form.cookie"
+            type="password"
+            show-password
+            :placeholder="isEdit ? t('sites.keepIfEdit') : t('sites.cookiePlaceholder')"
+          />
           <div class="cookie-guide">
             <span>{{ t('sites.cookieGuide') }}</span>
             <el-button link type="primary" size="small" @click="cookieHelpVisible = !cookieHelpVisible">

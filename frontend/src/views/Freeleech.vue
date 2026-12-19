@@ -8,7 +8,7 @@ import { useRoute } from 'vue-router'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { safeUrl } from '@/utils/safeUrl'
-import { friendlySiteError } from '@/utils/siteError'
+import { friendlySiteError, SITE_ERROR_GENERIC } from '@/utils/siteError'
 import { ElMessage } from 'element-plus'
 import { freeleechApi, type FreeleechResult, type FreeleechStatus } from '@/api/freeleech'
 import EmptyState from '@/components/EmptyState.vue'
@@ -20,7 +20,9 @@ const { t } = useI18n()
 function displayError(raw?: string): string {
   if (!raw) return ''
   const mapped = friendlySiteError(raw)
-  return mapped === '该站点获取失败' && /[\u4e00-\u9fa5]/.test(raw) ? raw : mapped
+  return mapped === SITE_ERROR_GENERIC && /[\u4e00-\u9fa5]/.test(raw)
+    ? raw
+    : mapped
 }
 const results = ref<FreeleechResult[]>([])
 const loading = ref(false)
@@ -281,7 +283,8 @@ onUnmounted(() => abortCtrl?.abort())
               t('freeleech.goTo')
             }}</a>
           </div>
-          <button v-if="r.notices.length > 1" class="expand" @click="expanded[r.site_id] = !expanded[r.site_id]">
+          <button v-if="r.notices.length > 1" class="expand"
+            @click="expanded[r.site_id] = !expanded[r.site_id]">
             {{ expanded[r.site_id] ? t('announcements.collapse') : t('freeleech.expandAll', { n: r.notices.length }) }}
           </button>
         </div>

@@ -67,7 +67,9 @@ function pickPreset(value: string) {
         @change="(v) => set({ theme: v as 'auto' | 'light' | 'dark' })"
       >
         <el-radio-button value="auto">{{ t('gp.themeAuto') }}</el-radio-button>
-        <el-radio-button value="light">{{ t('gp.themeLight') }}</el-radio-button>
+        <el-radio-button value="light">
+          {{ t('gp.themeLight') }}
+        </el-radio-button>
         <el-radio-button value="dark">{{ t('gp.themeDark') }}</el-radio-button>
       </el-radio-group>
     </div>

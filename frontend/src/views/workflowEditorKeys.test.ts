@@ -3,9 +3,17 @@
 
 // 审查 C1 回归测试：删除快捷键不得劫持输入控件里的 Backspace/Delete。
 import { describe, expect, it } from 'vitest'
-import { isEditableTarget, resolveEditorShortcut, type EditorShortcut } from './workflowEditorKeys'
+import {
+  isEditableTarget,
+  resolveEditorShortcut,
+  type EditorShortcut,
+} from './workflowEditorKeys'
 
-function ev(key: string, target: Element | null, mods: { ctrlKey?: boolean; metaKey?: boolean } = {}) {
+function ev(
+  key: string,
+  target: Element | null,
+  mods: { ctrlKey?: boolean; metaKey?: boolean } = {},
+) {
   return { key, target, ...mods }
 }
 
@@ -31,22 +39,38 @@ describe('resolveEditorShortcut（C1 不劫持输入）', () => {
     ['Backspace', 'delete-node'],
     ['Delete', 'delete-node'],
   ] as const)('%s 在画布上删除选中节点，在输入框内不删除', (key, expected) => {
-    expect(resolveEditorShortcut(ev(key, div), true, false)).toBe<EditorShortcut>(expected)
-    expect(resolveEditorShortcut(ev(key, input), true, false)).toBe<EditorShortcut>(null)
+    expect(
+      resolveEditorShortcut(ev(key, div), true, false),
+    ).toBe<EditorShortcut>(expected)
+    expect(
+      resolveEditorShortcut(ev(key, input), true, false),
+    ).toBe<EditorShortcut>(null)
   })
 
   it('边选中时同理：输入框内退格不删除边', () => {
-    expect(resolveEditorShortcut(ev('Backspace', div), false, true)).toBe<EditorShortcut>('delete-edge')
-    expect(resolveEditorShortcut(ev('Backspace', input), false, true)).toBe<EditorShortcut>(null)
+    expect(
+      resolveEditorShortcut(ev('Backspace', div), false, true),
+    ).toBe<EditorShortcut>('delete-edge')
+    expect(
+      resolveEditorShortcut(ev('Backspace', input), false, true),
+    ).toBe<EditorShortcut>(null)
   })
 
   it('Escape 在画布上取消选中，在输入框内不接管', () => {
-    expect(resolveEditorShortcut(ev('Escape', div), true, false)).toBe<EditorShortcut>('deselect')
-    expect(resolveEditorShortcut(ev('Escape', input), true, false)).toBe<EditorShortcut>(null)
+    expect(
+      resolveEditorShortcut(ev('Escape', div), true, false),
+    ).toBe<EditorShortcut>('deselect')
+    expect(
+      resolveEditorShortcut(ev('Escape', input), true, false),
+    ).toBe<EditorShortcut>(null)
   })
 
   it('Ctrl/Cmd+S 在输入框内仍可保存', () => {
-    expect(resolveEditorShortcut(ev('s', input, { ctrlKey: true }), true, false)).toBe<EditorShortcut>('save')
-    expect(resolveEditorShortcut(ev('s', input, { metaKey: true }), true, false)).toBe<EditorShortcut>('save')
+    expect(
+      resolveEditorShortcut(ev('s', input, { ctrlKey: true }), true, false),
+    ).toBe<EditorShortcut>('save')
+    expect(
+      resolveEditorShortcut(ev('s', input, { metaKey: true }), true, false),
+    ).toBe<EditorShortcut>('save')
   })
 })

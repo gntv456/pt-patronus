@@ -37,7 +37,8 @@ class SearchPage extends StatefulWidget {
   const SearchPage({super.key, this.initialKeyword});
 
   /// 命令面板等在 IndexedStack 保活页上注入的待搜关键词。
-  static final ValueNotifier<String?> pendingKeyword = ValueNotifier<String?>(null);
+  static final ValueNotifier<String?> pendingKeyword =
+      ValueNotifier<String?>(null);
 
   @override
   State<SearchPage> createState() => _SearchPageState();
@@ -198,35 +199,7 @@ class _SearchPageState extends State<SearchPage> with SearchOpsMixin {
               PTColumn<_TR>(
                 label: '标题',
                 flex: 4,
-                cell: (_, tr) => InkWell(
-                  onTap: () => _openDetail(tr),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        tr.t.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 13,
-                        ),
-                      ),
-                      if (tr.t.subtitle.isNotEmpty)
-                        Text(
-                          tr.t.subtitle,
-                          // Dynamic Type 下副标题允许折行，避免固定 1 行被截断。
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: context.dimText,
-                            fontSize: PTFs.xs,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
+                cell: (_, tr) => _torrentTitleCell(tr),
               ),
               PTColumn<_TR>(
                 label: '大小',
@@ -312,28 +285,7 @@ class _SearchPageState extends State<SearchPage> with SearchOpsMixin {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          tr.t.title,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 15,
-                          ),
-                        ),
-                        if (tr.t.subtitle.isNotEmpty) ...[
-                          const SizedBox(height: 2),
-                          Text(
-                            tr.t.subtitle,
-                            // Dynamic Type 下副标题允许折行，避免固定 1 行被截断。
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: context.dimText,
-                              fontSize: PTFs.xs,
-                            ),
-                          ),
-                        ],
+                        _torrentTitleCell(tr, dense: false),
                         const SizedBox(height: 6),
                         Wrap(
                           spacing: 6,

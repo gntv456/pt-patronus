@@ -31,17 +31,37 @@ const copy = computed(() =>
         unknown: '检测失败：查看错误信息并重试',
       }
     : {
-        tip: 'Adapter health reflects the latest connectivity check. Repeated failures usually mean an expired cookie or a site redesign.',
-        diagIntro: (n: number) => n + ' site definitions are not taking effect (a healthy connection can still return nothing):',
+        // 文案拆成多段拼接：单行超 80 列会把 80 列门禁顶红。
+        tip:
+          'Adapter health reflects the latest connectivity check. ' +
+          'Repeated failures usually mean an expired cookie ' +
+          'or a site redesign.',
+        diagIntro: (n: number) =>
+          n +
+          ' site definitions are not taking effect ' +
+          '(a healthy connection can still return nothing):',
         moreNotListed: (n: number) => n + ' more not listed',
-        total: 'Sites configured', connected: 'Connected', disconnected: 'Failed', rate: 'Success rate',
+        total: 'Sites configured',
+        connected: 'Connected',
+        disconnected: 'Failed',
+        rate: 'Success rate',
         recheck: 'Recheck all sites', refresh: 'Refresh cache',
-        colSite: 'Site', colStatus: 'Status', colRate: 'Success rate', colAvg: 'Avg. time',
+        colSite: 'Site',
+        colStatus: 'Status',
+        colRate: 'Success rate',
+        colAvg: 'Avg. time',
         colLast: 'Last check', colAdvice: 'Advice', colRaw: 'Raw error',
-        ok: 'OK', disabled: 'Off', failed: 'Failed', done: 'Site check finished',
+        ok: 'OK',
+        disabled: 'Off',
+        failed: 'Failed',
+        done: 'Site check finished',
         recentOk: 'Last check was normal',
-        cookie: 'Cookie may have expired: re-import it or check browser extension sync',
-        selector: 'Site selectors may have changed: recalibrate in site details or report it',
+        cookie:
+          'Cookie may have expired: re-import it ' +
+          'or check browser extension sync',
+        selector:
+          'Site selectors may have changed: recalibrate in site ' +
+          'details or report it',
         network: 'Network problem: check reachability and proxy settings',
         unknown: 'Check failed: review the error and retry',
       },
@@ -71,6 +91,42 @@ const stats = computed(() => {
     rate: ok + fail ? Math.round((ok / (ok + fail)) * 100) : 0,
   }
 })
+
+// 统计卡片：值 + 文案 + 强调色一处定义，模板不再堆四行内联三元。
+const statCards = computed(() => {
+  const s = stats.value
+  const c = copy.value
+  return [
+    { value: s.total, label: c.total, cls: "" },
+    { value: s.connected, label: c.connected, cls: "ok" },
+    { value: s.disconnected, label: c.disconnected, cls: "bad" },
+    { value: s.rate + "%", label: c.rate, cls: "" },
+  ]
+})
+
+// 状态标签的配色与文案一一对应，避免模板里套两层三元。
+function statusTagType(
+  s: SiteConnectivityStatus,
+): "success" | "info" | "danger" {
+  if (s.status === "connected") return "success"
+  if (s.status === "disabled") return "info"
+  return "danger"
+}
+function statusText(s: SiteConnectivityStatus): string {
+  const c = copy.value
+  if (s.status === "connected") return c.ok
+  if (s.status === "disabled") return c.disabled
+  return c.failed
+}
+function rateText(s: SiteConnectivityStatus): string {
+  const ok = s.success || 0
+  const fail = s.fail || 0
+  if (!ok && !fail) return "—"
+  return Math.round((ok / (ok + fail)) * 100) + "%"
+}
+function avgText(s: SiteConnectivityStatus): string {
+  return s.avg_seconds ? s.avg_seconds.toFixed(2) + "s" : "—"
+}
 
 function diagnose(s: SiteConnectivityStatus): string {
   const e = (s.error || '').toLowerCase()
@@ -144,42 +200,56 @@ load()
           — {{ d.detail }}
         </li>
       </ul>
-      <span v-if="defDiags.length > 5">{{ copy.moreNotListed(defDiags.length - 5) }}</span>
+      <span v-if="defDiags.length > 5">
+        {{ copy.moreNotListed(defDiags.length - 5) }}
+      </span>
     </el-alert>
     <div class="cards">
-      <el-card shadow="never"><div class="num">{{ stats.total }}</div><div class="lab">{{ copy.total }}</div></el-card>
-      <el-card shadow="never"><div class="num ok">{{ stats.connected }}</div><div class="lab">{{ copy.connected }}</div></el-card>
-      <el-card shadow="never"><div class="num bad">{{ stats.disconnected }}</div><div class="lab">{{ copy.disconnected }}</div></el-card>
-      <el-card shadow="never"><div class="num">{{ stats.rate }}%</div><div class="lab">{{ copy.rate }}</div></el-card>
+      <el-card v-for="c in statCards" :key="c.label" shadow="never">
+        <div class="num" :class="c.cls">{{ c.value }}</div>
+        <div class="lab">{{ c.label }}</div>
+      </el-card>
     </div>
     <div class="bar">
-      <el-button type="primary" :loading="rechecking" @click="recheck">{{ copy.recheck }}</el-button>
+      <el-button
+        type="primary"
+        :loading="rechecking"
+        @click="recheck"
+      >{{ copy.recheck }}</el-button>
       <el-button @click="load">{{ copy.refresh }}</el-button>
     </div>
     <el-table :data="items" stripe v-loading="rechecking" row-key="site_id">
       <el-table-column prop="site_name" :label="copy.colSite" min-width="140" />
       <el-table-column :label="copy.colStatus" width="110">
         <template #default="{ row }">
-          <el-tag :type="row.status === 'connected' ? 'success' : row.status === 'disabled' ? 'info' : 'danger'">
-            {{ row.status === 'connected' ? copy.ok : row.status === 'disabled' ? copy.disabled : copy.failed }}
+          <el-tag :type="statusTagType(row as SiteConnectivityStatus)">
+            {{ statusText(row as SiteConnectivityStatus) }}
           </el-tag>
         </template>
       </el-table-column>
       <el-table-column :label="copy.colRate" width="110">
         <template #default="{ row }">
-          {{ row.success || row.fail ? Math.round(((row.success || 0) / ((row.success || 0) + (row.fail || 0))) * 100) + '%' : '—' }}
+          {{ rateText(row as SiteConnectivityStatus) }}
         </template>
       </el-table-column>
       <el-table-column :label="copy.colAvg" width="110">
-        <template #default="{ row }">{{ row.avg_seconds ? row.avg_seconds.toFixed(2) + 's' : '—' }}</template>
+        <template #default="{ row }">
+          {{ avgText(row as SiteConnectivityStatus) }}
+        </template>
       </el-table-column>
       <el-table-column :label="copy.colLast" width="170">
         <template #default="{ row }">{{ row.checked_at || '—' }}</template>
       </el-table-column>
       <el-table-column :label="copy.colAdvice" min-width="220">
-        <template #default="{ row }">{{ diagnose(row as SiteConnectivityStatus) }}</template>
+        <template #default="{ row }">
+          {{ diagnose(row as SiteConnectivityStatus) }}
+        </template>
       </el-table-column>
-      <el-table-column :label="copy.colRaw" min-width="220" show-overflow-tooltip>
+      <el-table-column
+        :label="copy.colRaw"
+        min-width="220"
+        show-overflow-tooltip
+      >
         <template #default="{ row }">{{ row.error || '—' }}</template>
       </el-table-column>
     </el-table>
@@ -190,7 +260,12 @@ load()
 .adapter-health { padding: 16px; }
 .tip { margin-bottom: 12px; }
 .diag-list { margin: 4px 0 0; padding-left: 18px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
 .num { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .num.ok { color: var(--color-success); }
 .num.bad { color: var(--pt-danger-fg); }

@@ -42,13 +42,11 @@ function permissionRiskType(perm: string) {
 }
 
 // 权限风险不能只靠颜色（审查 C3）：标签同时给出「高/中/低风险」文字，读屏也读得到。
-// 沿用 pluginsHelpers.confirmPermissions 已有的中文风险文案，不新增 i18n key。
 function riskLabel(perm: string): string {
   const risk = permissionRisk(perm)
-  if (locale.value.startsWith('zh')) {
-    return risk === 'high' ? '高风险' : risk === 'medium' ? '中风险' : '低风险'
-  }
-  return risk === 'high' ? 'High risk' : risk === 'medium' ? 'Medium risk' : 'Low risk'
+  if (risk === 'high') return t('pad.riskHigh')
+  if (risk === 'medium') return t('pad.riskMedium')
+  return t('pad.riskLow')
 }
 </script>
 
@@ -199,7 +197,9 @@ function riskLabel(perm: string): string {
       <div class="audit-panel">
         <div class="logs-head">
           <div class="audit-title">{{ t('pad.logs') }}</div>
-          <el-button :icon="Refresh" size="small" :aria-label="t('common.refresh')" :loading="loading" @click="emit('refresh')">{{
+          <el-button :icon="Refresh" size="small"
+            :aria-label="t('common.refresh')" :loading="loading"
+            @click="emit('refresh')">{{
             t('common.refresh')
           }}</el-button>
         </div>

@@ -4,6 +4,7 @@
 -->
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { MonitorAlert } from '@/api/monitor'
 
@@ -11,24 +12,32 @@ import type { MonitorAlert } from '@/api/monitor'
 const { t } = useI18n()
 
 defineProps<{ alerts: MonitorAlert[] }>()
-const emit = defineEmits<{ read: [MonitorAlert]; ack: [MonitorAlert]; silence: [MonitorAlert]; del: [MonitorAlert] }>()
+const emit = defineEmits<{
+  read: [MonitorAlert]
+  ack: [MonitorAlert]
+  silence: [MonitorAlert]
+  del: [MonitorAlert]
+}>()
 
 const levelColor: Record<string, string> = {
   danger: 'var(--pt-danger-fg)',
   warning: 'var(--pt-warn-fg)',
   info: 'var(--pt-primary-2)',
 }
-// 级别不能只靠 aria-hidden 的圆点颜色：补可见文字标签（就地中文，不新增 i18n key）。
-const levelLabel: Record<string, string> = {
-  danger: '严重',
-  warning: '警告',
-  info: '提示',
-}
+// 级别不能只靠 aria-hidden 的圆点颜色：补可见文字标签（走 i18n，不硬编码）。
+const levelLabel = computed<Record<string, string>>(() => ({
+  danger: t('al.lvDanger'),
+  warning: t('al.lvWarning'),
+  info: t('al.lvInfo'),
+}))
 </script>
 
 <template>
   <div class="alert-list" role="list">
-    <div v-if="!alerts.length" class="empty" role="status">{{ t('al.empty') }}</div>
+    <div
+      v-if="!alerts.length"
+      class="empty"
+      role="status">{{ t('al.empty') }}</div>
     <div
       v-for="a in alerts"
       :key="a.id"
@@ -36,28 +45,70 @@ const levelLabel: Record<string, string> = {
       :class="{ unread: !a.read, resolved: !!a.resolved_at }"
       role="listitem"
     >
-      <span class="dot" aria-hidden="true" :style="{ background: levelColor[a.level] || 'var(--color-text-muted)' }"></span>
-      <span class="al-level" :class="'lv-' + a.level">{{ levelLabel[a.level] || a.level }}</span>
+      <span
+        class="dot"
+        aria-hidden="true"
+        :style="{
+          background: levelColor[a.level] || 'var(--color-text-muted)',
+        }"
+      ></span>
+      <span
+        class="al-level"
+        :class="'lv-' + a.level">{{ levelLabel[a.level] || a.level }}</span>
       <div class="al-body">
         <div class="al-msg">{{ a.message }}</div>
         <div class="al-meta">
-          {{ a.metric }} · {{ a.value }} · {{ new Date(a.created_at).toLocaleString() }}
-          <span v-if="a.resolved_at" class="resolved-tag">{{ t('al.resolved') }}</span>
-          <span v-if="a.acknowledged_at" class="ack-tag">{{ t('al.ackedBy', { name: a.acknowledged_by || '' }) }}</span>
-          <span v-if="a.silenced_until && new Date(a.silenced_until).getTime() > Date.now()" class="silence-tag">
-            {{ t('al.silencedUntil') }} {{ new Date(a.silenced_until).toLocaleTimeString('zh-CN', { hour12: false }) }}
+          {{ a.metric }} · {{ a.value }} ·
+          {{ new Date(a.created_at).toLocaleString() }}
+          <span
+            v-if="a.resolved_at"
+            class="resolved-tag">{{ t('al.resolved') }}</span>
+          <span v-if="a.acknowledged_at" class="ack-tag">
+            {{ t('al.ackedBy', { name: a.acknowledged_by || '' }) }}
+          </span>
+          <span
+            v-if="
+              a.silenced_until &&
+              new Date(a.silenced_until).getTime() > Date.now()
+            "
+            class="silence-tag"
+          >
+            {{ t('al.silencedUntil') }}
+            {{
+              new Date(a.silenced_until).toLocaleTimeString('zh-CN', {
+                hour12: false,
+              })
+            }}
           </span>
         </div>
       </div>
       <div class="alert-actions">
-        <el-button v-if="!a.read" size="small" text @click="emit('read', a)">{{ t('al.markRead') }}</el-button>
-        <el-button v-if="!a.acknowledged_at" size="small" text type="primary" @click="emit('ack', a)">{{
+        <el-button
+          v-if="!a.read"
+          size="small"
+          text
+          @click="emit('read', a)">{{ t('al.markRead') }}</el-button>
+        <el-button
+          v-if="!a.acknowledged_at"
+          size="small"
+          text
+          type="primary"
+          @click="emit('ack', a)">{{
           t('common.confirm')
         }}</el-button>
-        <el-button v-if="!a.resolved_at" size="small" text type="warning" @click="emit('silence', a)">{{
+        <el-button
+          v-if="!a.resolved_at"
+          size="small"
+          text
+          type="warning"
+          @click="emit('silence', a)">{{
           t('al.silence')
         }}</el-button>
-        <el-button size="small" text type="danger" @click="emit('del', a)">{{ t('common.delete') }}</el-button>
+        <el-button
+          size="small"
+          text
+          type="danger"
+          @click="emit('del', a)">{{ t('common.delete') }}</el-button>
       </div>
     </div>
   </div>

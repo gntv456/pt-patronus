@@ -9,8 +9,13 @@ import type { SaveptSiteCard } from '@/api/savept'
 import SaveptSiteDetail from './SaveptSiteDetail.vue'
 
 const card: SaveptSiteCard = {
-  name: 'DemoPT', url: 'https://demo.example', domain: 'demo.example', year: '2020',
-  status: 'healthy', site_type: 'internal', match_type: 'domain_exact',
+  name: 'DemoPT',
+  url: 'https://demo.example',
+  domain: 'demo.example',
+  year: '2020',
+  status: 'healthy',
+  site_type: 'internal',
+  match_type: 'domain_exact',
   detail: { description: 'demo', users: 100, torrents: 50 },
 }
 
@@ -29,11 +34,18 @@ async function mount() {
       return () =>
         h(SaveptSiteDetail, {
           card: current.value,
-          onClose: () => { closed.value++; current.value = null },
+          onClose: () => {
+            closed.value++
+            current.value = null
+          },
         })
     },
   })
-  const i18n = createI18n({ legacy: false, locale: 'zh-CN', messages: { 'zh-CN': zhCN } })
+  const i18n = createI18n({
+    legacy: false,
+    locale: 'zh-CN',
+    messages: { 'zh-CN': zhCN },
+  })
   const app = createApp(Wrapper)
   app.use(i18n)
   app.mount(host)
@@ -56,7 +68,9 @@ describe('SaveptSiteDetail 焦点生命周期（组件层 C3）', () => {
     const { trigger, closed } = await mount()
     expect(closed.value).toBe(0)
     expect(document.body.querySelector('[role="dialog"]')).not.toBeNull()
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+    )
     await nextTick()
     expect(closed.value).toBe(1)
     // Transition 离场在下一帧移除节点，等一拍再断言 DOM。

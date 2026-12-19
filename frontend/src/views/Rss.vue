@@ -270,7 +270,8 @@ const formRules = computed(() => ({
               }}</el-button>
               <el-button size="small" @click="openItems(r)">{{ t('rss.items') }}</el-button>
               <el-button size="small" @click="openEdit(r)">{{ t('common.edit') }}</el-button>
-              <el-button size="small" type="danger" plain @click="remove(r)">{{ t('common.delete') }}</el-button>
+              <el-button size="small" type="danger" plain @click="remove(r)">
+                {{ t('common.delete') }}</el-button>
             </div>
           </div>
         </div>
@@ -356,7 +357,9 @@ const formRules = computed(() => ({
     </el-dialog>
 
     <!-- 条目 -->
-    <el-drawer v-model="showItems" :title="t('rss.itemsTitle', { name: itemsTitle })" size="min(720px, calc(100% - 32px))" append-to-body>
+    <el-drawer v-model="showItems"
+      :title="t('rss.itemsTitle', { name: itemsTitle })"
+      size="min(720px, calc(100% - 32px))" append-to-body>
       <div v-if="itemsMeta.truncated" class="items-note">
         {{
           itemsMeta.total == null
@@ -371,7 +374,8 @@ const formRules = computed(() => ({
       <el-table :data="items" size="small">
         <el-table-column :label="t('rss.col.title')" min-width="240">
           <template #default="{ row }">
-            <a v-if="row.link" :href="safeUrl(row.link)" target="_blank" rel="noopener" class="lnk">{{ row.title }}</a>
+            <a v-if="row.link" :href="safeUrl(row.link)" target="_blank"
+              rel="noopener" class="lnk">{{ row.title }}</a>
             <span v-else>{{ row.title }}</span>
           </template>
         </el-table-column>

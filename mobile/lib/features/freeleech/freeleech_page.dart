@@ -276,7 +276,10 @@ class _FreeleechPageState extends State<FreeleechPage> {
                   onPressed: () => _syncOne(r),
                   // 命中区下限 44dp：visualDensity.compact 会把它压到 40x40
                   // （模拟器实测），低于 HIG 的 44pt 触摸目标。
-                  constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                  constraints: const BoxConstraints(
+                    minWidth: 44,
+                    minHeight: 44,
+                  ),
                 ),
             ],
           ),

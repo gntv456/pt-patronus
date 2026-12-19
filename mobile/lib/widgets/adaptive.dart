@@ -268,14 +268,21 @@ class PTChipBar<T> extends StatelessWidget {
                       horizontal: 12,
                       vertical: 6,
                     ),
-                    constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                    constraints: const BoxConstraints(
+                      minWidth: 44,
+                      minHeight: 44,
+                    ),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: on ? c.withValues(alpha: 0.18) : Colors.transparent,
+                      color: on
+                          ? c.withValues(alpha: 0.18)
+                          : Colors.transparent,
                       border: Border.all(
                         color: on
                             ? c.withValues(alpha: 0.4)
-                            : Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.35),
+                            : Theme.of(context)
+                                .colorScheme.onSurfaceVariant
+                                .withValues(alpha: 0.35),
                       ),
                       borderRadius: BorderRadius.circular(999),
                     ),
@@ -284,7 +291,9 @@ class PTChipBar<T> extends StatelessWidget {
                       style: TextStyle(
                         fontSize: PTFs.body,
                         fontWeight: on ? FontWeight.w600 : FontWeight.w500,
-                        color: on ? c : Theme.of(context).colorScheme.onSurfaceVariant,
+                        color: on
+                            ? c
+                            : Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ),

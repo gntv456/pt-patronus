@@ -27,10 +27,8 @@ const pluginId = computed(() => String(route.params.pluginId || ''))
 const viewId = computed(() => String(route.params.viewId || ''))
 const view = computed(() => (plugin.value?.contributes?.views || []).find((item) => item.id === viewId.value))
 const title = computed(() => view.value?.title || plugin.value?.name || 'Plugin View')
-// iframe 必须有可访问名称（审查 H2）；不新增 i18n key，按当前语言就地给文案。
-const frameTitle = computed(() =>
-  locale.value.startsWith('zh') ? '插件页面：' + title.value : 'Plugin view: ' + title.value,
-)
+// iframe 必须有可访问名称（审查 H2）。
+const frameTitle = computed(() => t('plugins.viewTitle', { name: title.value }))
 
 function assetPath(path?: string) {
   const clean = (path || 'index.html').replace(/^\/+/, '')
@@ -188,7 +186,8 @@ onBeforeUnmount(() => window.removeEventListener('message', handleBridgeMessage)
           <div class="meta">{{ pluginId }} / {{ viewId }}</div>
         </div>
       </div>
-      <el-button :icon="Refresh" :loading="loading" @click="load">{{ t('common.refresh') }}</el-button>
+      <el-button :icon="Refresh" :loading="loading" @click="load">
+        {{ t('common.refresh') }}</el-button>
     </div>
 
     <div v-loading="loading" class="frame-shell">

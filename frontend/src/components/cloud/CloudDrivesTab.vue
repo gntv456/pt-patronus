@@ -39,29 +39,54 @@ const { t } = useI18n()
       <!-- 网盘 -->
       <el-tab-pane :label="t('cloud.tabDrives')" name="drives">
         <div v-loading="loading" class="grid">
-          <div v-for="d in drives" :key="d.id" class="solid-card solid-card-hover card">
+          <div
+            v-for="d in drives"
+            :key="d.id"
+            class="solid-card solid-card-hover card">
             <div class="card-head">
               <GlassIcon name="cloud" :size="34" from="#4cc9f0" to="#4361ee" />
               <div class="card-title">
                 <div class="name">
                   {{ d.name }}
-                  <el-tag size="small" effect="plain">{{ TYPE_LABEL[d.type] }}</el-tag>
-                  <el-tag v-if="d.is_default" size="small" type="success">{{ t('cloud.defaultTag') }}</el-tag>
+                  <el-tag
+                    size="small"
+                    effect="plain">{{ TYPE_LABEL[d.type] }}</el-tag>
+                  <el-tag
+                    v-if="d.is_default"
+                    size="small"
+                    type="success">{{ t('cloud.defaultTag') }}</el-tag>
                 </div>
-                <div class="meta">{{ t('cloud.rootPath') }}：{{ d.root_path || '/' }}</div>
+                <div class="meta">
+                  {{ t('cloud.rootPath') }}：{{ d.root_path || '/' }}
+                </div>
                 <div v-if="quotas[d.id]" class="meta">
-                  {{ t('cloud.quota') }}：{{ fmtSize(quotas[d.id].used) }} / {{ fmtSize(quotas[d.id].total) }}
+                  {{ t('cloud.quota') }}：
+                  {{ fmtSize(quotas[d.id].used) }} /
+                  {{ fmtSize(quotas[d.id].total) }}
                 </div>
               </div>
             </div>
             <div class="actions">
-              <el-button size="small" :loading="testing === d.id" @click="emit('test', d)">{{
+              <el-button
+                size="small"
+                :loading="testing === d.id"
+                @click="emit('test', d)">{{
                 t('cloud.testConn')
               }}</el-button>
-              <el-button size="small" @click="emit('quota', d)">{{ t('cloud.viewQuota') }}</el-button>
-              <el-button size="small" @click="emit('browse', d)">{{ t('cloud.browse') }}</el-button>
-              <el-button size="small" @click="emit('edit', d)">{{ t('common.edit') }}</el-button>
-              <el-button size="small" type="danger" plain @click="emit('remove', d)">{{ t('common.delete') }}</el-button>
+              <el-button
+                size="small"
+                @click="emit('quota', d)">{{ t('cloud.viewQuota') }}</el-button>
+              <el-button
+                size="small"
+                @click="emit('browse', d)">{{ t('cloud.browse') }}</el-button>
+              <el-button
+                size="small"
+                @click="emit('edit', d)">{{ t('common.edit') }}</el-button>
+              <el-button
+                size="small"
+                type="danger"
+                plain
+                @click="emit('remove', d)">{{ t('common.delete') }}</el-button>
             </div>
           </div>
           <EmptyState
@@ -70,10 +95,18 @@ const { t } = useI18n()
             :title="t('cloud.emptyTitle')"
             :description="t('cloud.emptyDesc')"
           >
-            <el-button type="primary" @click="emit('create')">{{ t('cloud.addDrive2') }}</el-button>
-            <el-button @click="emit('auth')">{{ t('cloud.qrAuth115') }}</el-button>
-            <el-button @click="emit('organize')" :loading="organizing">{{ t('cloud.organize') }}</el-button>
-            <el-button @click="emit('repair')" :loading="repairing">{{ t('cloud.strmRepair') }}</el-button>
+            <el-button
+              type="primary"
+              @click="emit('create')">{{ t('cloud.addDrive2') }}</el-button>
+            <el-button @click="emit('auth')">
+              {{ t('cloud.qrAuth115') }}
+            </el-button>
+            <el-button
+              @click="emit('organize')"
+              :loading="organizing">{{ t('cloud.organize') }}</el-button>
+            <el-button
+              @click="emit('repair')"
+              :loading="repairing">{{ t('cloud.strmRepair') }}</el-button>
           </EmptyState>
         </div>
       </el-tab-pane>

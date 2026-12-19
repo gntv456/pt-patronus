@@ -63,27 +63,49 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="sub solid-card-hover" :class="{ selected: batchMode && selected }">
+  <div
+    class="sub solid-card-hover"
+    :class="{ selected: batchMode && selected }">
     <div class="poster">
-      <el-checkbox v-if="batchMode" :model-value="selected" class="batch-check" @change="emit('toggleSelect', s.id)" />
+      <el-checkbox
+        v-if="batchMode"
+        :model-value="selected"
+        class="batch-check"
+        @change="emit('toggleSelect', s.id)"
+        />
       <MediaPoster :url="s.poster_url" :kind="s.type" />
     </div>
     <div class="info">
       <div class="row1">
         <span class="s-title">{{ s.title }}</span>
         <span v-if="s.year" class="text-muted">({{ s.year }})</span>
-        <span class="pt-chip" :class="statusChipClass(s.status)">{{ statusText(s.status) }}</span>
-        <span v-if="s.resolution" class="pt-chip pt-chip--info">{{ s.resolution }}</span>
+        <span
+          class="pt-chip"
+          :class="statusChipClass(s.status)">{{ statusText(s.status) }}</span>
+        <span
+          v-if="s.resolution"
+          class="pt-chip pt-chip--info">{{ s.resolution }}</span>
       </div>
       <div class="text-muted small">
-        {{ t('subscriptions.lastChecked', { time: fmtTime(s.last_checked_at) }) }} ·
+        {{
+          t('subscriptions.lastChecked', {
+            time: fmtTime(s.last_checked_at),
+          })
+        }} ·
         {{ t('subscriptions.typeLabel') }}
-        {{ s.type === 'tv' ? t('subscriptions.type.tv') : t('subscriptions.type.movie') }} ·
+        {{
+          s.type === 'tv'
+            ? t('subscriptions.type.tv')
+            : t('subscriptions.type.movie')
+        }} ·
         {{ t('subscriptions.sourceLabel') }} {{ s.source }}
       </div>
       <!-- 「检查过」不等于「查得动」：本轮有站读不出来时把原因留在卡片上，
            否则 3/10 个站失效与「确实没有新命中」是同一句文案。 -->
-      <div v-if="s.last_check_error" class="small" style="color: var(--el-color-warning)">
+      <div
+        v-if="s.last_check_error"
+        class="small"
+        style="color: var(--el-color-warning)">
         {{ t('subscriptions.checkIssue', { reason: s.last_check_error }) }}
       </div>
       <div v-if="progress" class="small text-muted" data-test="sub-progress">
@@ -98,10 +120,14 @@ const emit = defineEmits<{
           :placeholder="t('subscriptions.unlimited')"
           @change="emit('setResolution', s)"
         />
-        <span v-if="!s.resolution && globalDefaults.resolution" class="small text-muted">{{
+        <span
+          v-if="!s.resolution && globalDefaults.resolution"
+          class="small text-muted">{{
           t('subscriptions.followGlobal', { v: globalDefaults.resolution })
         }}</span>
-        <span v-else class="small text-muted">{{ t('subscriptions.resHint') }}</span>
+        <span
+          v-else
+          class="small text-muted">{{ t('subscriptions.resHint') }}</span>
       </div>
       <div class="res-row">
         <span class="small">{{ t('subscriptions.ratingGuardColon') }}</span>
@@ -113,14 +139,22 @@ const emit = defineEmits<{
         />
         <span v-if="s.enable_rating_guard === null" class="small text-muted">{{
           t('subscriptions.followGlobal', {
-            v: globalDefaults.enable_rating_guard ? t('common.on') : t('common.off'),
+            v: globalDefaults.enable_rating_guard
+              ? t('common.on')
+              : t('common.off'),
           })
         }}</span>
         <template v-else>
-          <el-button link type="primary" class="small" @click="emit('resetRatingGuard', s)">{{
+          <el-button
+            link
+            type="primary"
+            class="small"
+            @click="emit('resetRatingGuard', s)">{{
             t('subscriptions.resetGlobal')
           }}</el-button>
-          <span class="small text-muted">{{ t('subscriptions.ratingThresholdHint') }}</span>
+          <span class="small text-muted">
+            {{ t('subscriptions.ratingThresholdHint') }}
+          </span>
         </template>
       </div>
       <div class="res-row">
@@ -137,12 +171,20 @@ const emit = defineEmits<{
           })
         }}</span>
         <template v-else>
-          <el-button link type="primary" class="small" @click="emit('resetBestVersion', s)">{{
+          <el-button
+            link
+            type="primary"
+            class="small"
+            @click="emit('resetBestVersion', s)">{{
             t('subscriptions.resetGlobal')
           }}</el-button>
-          <span class="small text-muted">{{ t('subscriptions.bestHint') }}</span>
+          <span class="small text-muted">
+            {{ t('subscriptions.bestHint') }}
+          </span>
         </template>
-        <span v-if="effBestVersion(s) && s.type === 'movie' && s.current_priority" class="pt-chip pt-chip--info">
+        <span
+          v-if="effBestVersion(s) && s.type === 'movie' && s.current_priority"
+          class="pt-chip pt-chip--info">
           Pri {{ s.current_priority }}
         </span>
       </div>
@@ -160,10 +202,16 @@ const emit = defineEmits<{
           })
         }}</span>
         <template v-else>
-          <el-button link type="primary" class="small" @click="emit('resetOfficialOnly', s)">{{
+          <el-button
+            link
+            type="primary"
+            class="small"
+            @click="emit('resetOfficialOnly', s)">{{
             t('subscriptions.resetGlobal')
           }}</el-button>
-          <span class="small text-muted">{{ t('subscriptions.officialHint') }}</span>
+          <span class="small text-muted">
+            {{ t('subscriptions.officialHint') }}
+          </span>
         </template>
       </div>
       <div class="res-row">
@@ -178,12 +226,23 @@ const emit = defineEmits<{
           :placeholder="t('subscriptions.unlimited')"
           @change="(v: any) => emit('setPromoTypes', s, v as string[])"
         >
-          <el-option v-for="o in promoOptions" :key="o.value" :label="o.label" :value="o.value" />
+          <el-option
+            v-for="o in promoOptions"
+            :key="o.value"
+            :label="o.label"
+            :value="o.value"
+            />
         </el-select>
-        <span v-if="!s.promo_types.length && globalDefaults.promo_types.length" class="small text-muted">{{
-          t('subscriptions.followGlobal', { v: globalDefaults.promo_types.map(promoLabel).join('、') })
+        <span
+          v-if="!s.promo_types.length && globalDefaults.promo_types.length"
+          class="small text-muted">{{
+          t('subscriptions.followGlobal', {
+            v: globalDefaults.promo_types.map(promoLabel).join('、'),
+          })
         }}</span>
-        <span v-else class="small text-muted">{{ t('subscriptions.promoEmptyHint') }}</span>
+        <span v-else class="small text-muted">
+          {{ t('subscriptions.promoEmptyHint') }}
+        </span>
       </div>
       <div class="res-row">
         <span class="small">{{ t('subscriptions.sitesColon') }}</span>
@@ -197,23 +256,39 @@ const emit = defineEmits<{
             s.site_ids.length
               ? t('subscriptions.nSites', { n: s.site_ids.length })
               : globalDefaults.site_ids.length
-                ? t('subscriptions.followGlobalNSites', { n: globalDefaults.site_ids.length })
+                ? t('subscriptions.followGlobalNSites', {
+                    n: globalDefaults.site_ids.length,
+                  })
                 : t('subscriptions.allSites')
           }}</span>
         </SiteFilterDialog>
-        <span v-if="!s.site_ids.length && globalDefaults.site_ids.length" class="small text-muted">{{
+        <span
+          v-if="!s.site_ids.length && globalDefaults.site_ids.length"
+          class="small text-muted">{{
           t('subscriptions.sitesFollowGlobalHint')
         }}</span>
-        <span v-else class="small text-muted">{{ t('subscriptions.sitesEmptyHint') }}</span>
+        <span v-else class="small text-muted">
+          {{ t('subscriptions.sitesEmptyHint') }}
+        </span>
       </div>
       <div class="actions">
-        <el-button size="small" type="primary" :loading="checking === s.id" @click="emit('checkNow', s)">{{
+        <el-button
+          size="small"
+          type="primary"
+          :loading="checking === s.id"
+          @click="emit('checkNow', s)">{{
           t('subscriptions.checkNow')
         }}</el-button>
         <el-button size="small" @click="emit('toggleStatus', s)">{{
-          s.status === 'paused' ? t('subscriptions.resume') : t('subscriptions.pause')
+          s.status === 'paused'
+            ? t('subscriptions.resume')
+            : t('subscriptions.pause')
         }}</el-button>
-        <el-button size="small" type="danger" plain @click="emit('remove', s)">{{ t('common.delete') }}</el-button>
+        <el-button
+          size="small"
+          type="danger"
+          plain
+          @click="emit('remove', s)">{{ t('common.delete') }}</el-button>
       </div>
     </div>
   </div>

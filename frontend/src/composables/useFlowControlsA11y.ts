@@ -14,18 +14,24 @@ import { onBeforeUnmount, onMounted, type Ref } from 'vue'
 
 const SELECTOR = '.vue-flow__controls-button'
 
-export function useFlowControlsA11y(container: Ref<HTMLElement | null>, labels: () => string[]) {
+export function useFlowControlsA11y(
+  container: Ref<HTMLElement | null>,
+  labels: () => string[],
+) {
   let observer: MutationObserver | null = null
 
   function apply() {
     const root = container.value
     if (!root) return
-    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>(SELECTOR))
+    const buttons = Array.from(
+      root.querySelectorAll<HTMLButtonElement>(SELECTOR),
+    )
     const names = labels()
     buttons.forEach((btn, i) => {
       const name = names[i]
       if (!name) return
-      if (btn.getAttribute('aria-label') !== name) btn.setAttribute('aria-label', name)
+      if (btn.getAttribute('aria-label') !== name)
+        btn.setAttribute('aria-label', name)
       // title 同时服务鼠标用户（HIG offering-help.md：悬停提示说明控件用途）
       if (btn.getAttribute('title') !== name) btn.setAttribute('title', name)
     })

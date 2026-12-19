@@ -10,7 +10,7 @@ import SptIcon from '@/components/SptIcon.vue'
 import { useFeedback } from '@/composables/useFeedback'
 import { systemApi, type DoctorReport } from '@/api/system'
 
-const { t, locale } = useI18n()
+const { t } = useI18n()
 const props = withDefaults(defineProps<{ embedded?: boolean }>(), { embedded: false })
 
 const report = ref<DoctorReport | null>(null)
@@ -35,20 +35,21 @@ const statusType: Record<string, 'success' | 'info' | 'warning' | 'danger'> = {
   fixed: 'success',
 }
 // 后端返回的严重级别 / 状态是英文枚举，直接渲染会中英混排（审查 Medium）。
-// 按当前语言就地映射，不新增 i18n key。
-const severityText = computed(() => {
-  const zh = locale.value.startsWith('zh')
-  return {
-    info: zh ? '提示' : 'Info',
-    warn: zh ? '警告' : 'Warning',
-    error: zh ? '错误' : 'Error',
-  }
-})
+// 文案走 i18n key（doctor.sev* / doctor.st*），不在此处硬编码。
+const severityText = computed<Record<string, string>>(() => ({
+  info: t('doctor.sevInfo'),
+  warn: t('doctor.sevWarn'),
+  error: t('doctor.sevError'),
+}))
 function statusText(s: string): string {
-  const zh = locale.value.startsWith('zh')
-  const map: Record<string, string> = zh
-    ? { healthy: '健康', degraded: '降级', failed: '失败', ok: '正常', skipped: '跳过', fixed: '已修复' }
-    : { healthy: 'Healthy', degraded: 'Degraded', failed: 'Failed', ok: 'OK', skipped: 'Skipped', fixed: 'Fixed' }
+  const map: Record<string, string> = {
+    healthy: t('doctor.stHealthy'),
+    degraded: t('doctor.stDegraded'),
+    failed: t('doctor.stFailed'),
+    ok: t('doctor.stOk'),
+    skipped: t('doctor.stSkipped'),
+    fixed: t('doctor.stFixed'),
+  }
   return map[s] || s
 }
 
@@ -152,11 +153,13 @@ onMounted(() => run(false))
             :aria-label="severityText[f.severity] || f.severity"
           />
           <span class="f-title">{{ f.title }}</span>
-          <el-tag size="small" :type="statusType[f.status] ?? 'info'">{{ statusText(f.status) }}</el-tag>
+          <el-tag size="small" :type="statusType[f.status] ?? 'info'">
+            {{ statusText(f.status) }}</el-tag>
           <span class="f-id text-muted">{{ f.id }}</span>
         </div>
         <div v-if="f.detail" class="f-detail">{{ f.detail }}</div>
-        <div v-if="f.recommendation" class="f-rec">{{ t('doctor.recommendation') }}{{ f.recommendation }}</div>
+        <div v-if="f.recommendation" class="f-rec">
+          {{ t('doctor.recommendation') }}{{ f.recommendation }}</div>
       </div>
     </div>
   </div>

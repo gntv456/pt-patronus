@@ -38,10 +38,16 @@ function reset() {
 
 async function submit() {
   errors.value = {}
-  if (!props.setupMode && !oldPwd.value) errors.value.old = t('pwdDialog.err.fill')
+  if (!props.setupMode && !oldPwd.value)
+    errors.value.old = t('pwdDialog.err.fill')
   if (!newPwd.value) errors.value.new = t('pwdDialog.err.fillNew')
-  else if (newPwd.value !== confirmPwd.value) errors.value.confirm = t('pwdDialog.err.mismatch')
-  else if (!/[a-zA-Z]/.test(newPwd.value) || !/\d/.test(newPwd.value) || newPwd.value.length < 8)
+  else if (newPwd.value !== confirmPwd.value)
+    errors.value.confirm = t('pwdDialog.err.mismatch')
+  else if (
+    !/[a-zA-Z]/.test(newPwd.value) ||
+    !/\d/.test(newPwd.value) ||
+    newPwd.value.length < 8
+  )
     errors.value.new = t('login.localForm.passwordRule')
   if (Object.keys(errors.value).length) return
   saving.value = true
@@ -53,7 +59,9 @@ async function submit() {
     reset()
     if (props.setupMode) emit('setupDone')
   } catch (e: unknown) {
-    const r = (e as { response?: { data?: { message?: string; error?: string } } })?.response?.data
+    const r = (
+      e as { response?: { data?: { message?: string; error?: string } } }
+    )?.response?.data
     ElMessage.error(r?.message || r?.error || t('pwdDialog.err.failed'))
   } finally {
     saving.value = false
@@ -85,7 +93,11 @@ function onClose() {
           @input="errors.old = undefined"
         />
       </el-form-item>
-      <p v-if="!setupMode" id="pwd-old-err" class="pwd-error" role="alert">{{ errors.old || '' }}</p>
+      <p
+        v-if="!setupMode"
+        id="pwd-old-err"
+        class="pwd-error"
+        role="alert">{{ errors.old || '' }}</p>
       <p v-else class="rule-hint">{{ t('pwdDialog.setupHint') }}</p>
       <el-form-item :label="t('pwdDialog.new')">
         <el-input
@@ -98,7 +110,10 @@ function onClose() {
           @input="errors.new = undefined"
         />
       </el-form-item>
-      <p id="pwd-new-err" class="pwd-error" role="alert">{{ errors.new || '' }}</p>
+      <p
+        id="pwd-new-err"
+        class="pwd-error"
+        role="alert">{{ errors.new || '' }}</p>
       <el-form-item :label="t('pwdDialog.confirm')">
         <el-input
           v-model="confirmPwd"
@@ -110,12 +125,20 @@ function onClose() {
           @input="errors.confirm = undefined"
         />
       </el-form-item>
-      <p id="pwd-confirm-err" class="pwd-error" role="alert">{{ errors.confirm || '' }}</p>
+      <p
+        id="pwd-confirm-err"
+        class="pwd-error"
+        role="alert">{{ errors.confirm || '' }}</p>
       <p class="rule-hint">{{ t('login.localForm.passwordRule') }}</p>
     </el-form>
     <template #footer>
-      <el-button @click="visible = false">{{ t('pwdDialog.cancel') }}</el-button>
-      <el-button type="primary" :loading="saving" @click="submit">{{ t('pwdDialog.submit') }}</el-button>
+      <el-button @click="visible = false">
+        {{ t('pwdDialog.cancel') }}
+      </el-button>
+      <el-button
+        type="primary"
+        :loading="saving"
+        @click="submit">{{ t('pwdDialog.submit') }}</el-button>
     </template>
   </el-dialog>
 </template>

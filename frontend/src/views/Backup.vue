@@ -242,7 +242,7 @@ async function onPTDFile(file: File | undefined) {
   // 复用现有确认/快照文案，保证三条导入路径行为一致（确认→快照→导入）。
   try {
     await ElMessageBox.confirm(
-      t('backup.importPTDDesc') + '\n' + '该导入会覆盖同域站点配置，且操作不可撤销；将继续自动导出当前配置快照。',
+      t('backup.importPTDDesc') + '\n' + t('backup.importPTDOverwrite'),
       t('backup.importConfirmTitle'),
       {
         type: 'warning',
@@ -311,7 +311,8 @@ function onPTDUpload(f: UploadFile) {
           <div class="btitle">{{ t('backup.importOwnTitle') }}</div>
           <div class="bdesc text-muted">{{ t('backup.importOwnDesc') }}</div>
         </div>
-        <el-upload drag :show-file-list="true" :auto-upload="false" accept=".json" :on-change="onOwnUpload">
+        <el-upload drag :show-file-list="true" :auto-upload="false"
+          accept=".json" :on-change="onOwnUpload">
           <el-button :loading="importing">{{ t('backup.chooseFile') }}</el-button>
         </el-upload>
       </div>
@@ -323,7 +324,8 @@ function onPTDUpload(f: UploadFile) {
           <div class="btitle">{{ t('backup.importMPTitle') }}</div>
           <div class="bdesc text-muted">{{ t('backup.importMPDesc') }}</div>
         </div>
-        <el-upload drag :show-file-list="true" :auto-upload="false" accept=".json" :on-change="onMoviePilotUpload">
+        <el-upload drag :show-file-list="true" :auto-upload="false"
+          accept=".json" :on-change="onMoviePilotUpload">
           <el-button :loading="importing">{{ t('backup.chooseFile') }}</el-button>
         </el-upload>
       </div>

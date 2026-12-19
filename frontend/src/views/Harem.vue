@@ -143,7 +143,8 @@ onUnmounted(() => abortCtrl?.abort())
       <div v-if="selectedRows.length" class="batch-bar">
         <span>{{ t('subscriptions.batch.selected', { n: selectedRows.length }) }}</span>
         <el-button size="small" @click="copySelected">{{ t('harem.copy') }}</el-button>
-        <el-button size="small" text :aria-label="t('common.clear')" @click="selectedRows = []">{{ t('common.clear') }}</el-button>
+        <el-button size="small" text :aria-label="t('common.clear')"
+          @click="selectedRows = []">{{ t('common.clear') }}</el-button>
       </div>
       <el-table
         v-if="filteredPrescriptions.length"
@@ -164,7 +165,8 @@ onUnmounted(() => abortCtrl?.abort())
             <span :style="{ color: row.temporary_count ? 'var(--pt-warn-fg)' : 'inherit' }">{{ row.temporary_count }}</span>
           </template>
         </el-table-column>
-        <el-table-column prop="can_buy" :label="t('medalwall.status.available')" width="90" sortable align="right" />
+        <el-table-column prop="can_buy" :label="t('medalwall.status.available')"
+          width="90" sortable align="right"/>
         <el-table-column :label="t('harem.permission')" width="70" align="center">
           <template #default="{ row }">
             <span role="img" :aria-label="row.can_invite ? '允许邀请' : '禁止邀请'" :style="{ color: row.can_invite ? 'var(--pt-success-fg)' : 'var(--pt-danger-fg)' }"><SptIcon :name="row.can_invite ? 'check' : 'x'" :size="14" aria-hidden="true" /></span>
@@ -185,7 +187,8 @@ onUnmounted(() => abortCtrl?.abort())
         </el-table-column>
         <el-table-column :label="t('reseed.col.actions')" width="80" fixed="right">
           <template #default="{ row }">
-            <el-button size="small" :disabled="!row.invitees?.length" @click="detail = row as PrescriptionItem">{{
+            <el-button size="small" :disabled="!row.invitees?.length"
+              @click="detail = row as PrescriptionItem">{{
               t('harem.detail')
             }}</el-button>
           </template>

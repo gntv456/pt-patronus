@@ -132,7 +132,9 @@ onMounted(load)
         </div>
         <div class="field">
           <label for="tmdb-domain">{{ t('mediasettings.f.tmdbDomain') }}</label>
-          <el-input id="tmdb-domain" v-model="tmdbDomain" clearable placeholder="api.themoviedb.org" :aria-invalid="!!domainError" aria-describedby="tmdb-domain-error" @input="domainError = ''" />
+          <el-input id="tmdb-domain" v-model="tmdbDomain" clearable
+            placeholder="api.themoviedb.org" :aria-invalid="!!domainError"
+            aria-describedby="tmdb-domain-error" @input="domainError = ''"/>
           <span class="muted">{{ t('mediasettings.f.tmdbDomainHint') }}</span>
           <div v-if="domainError" id="tmdb-domain-error" role="alert" class="field-error">{{ domainError }}</div>
         </div>
@@ -144,7 +146,9 @@ onMounted(load)
           <span>{{ t('mediasettings.douban') }} <span class="muted">{{ t('mediasettings.doubanDesc') }}</span></span>
           <span class="group-actions">
             <span v-if="dirtyDouban" class="pt-chip pt-chip--warn">{{ t('mediasettings.unsaved') }}</span>
-            <el-button size="small" type="primary" :loading="savingGroup === 'douban'" :disabled="!dirtyDouban" @click="save('douban')">{{ t('common.save') }}</el-button>
+            <el-button size="small" type="primary"
+              :loading="savingGroup === 'douban'" :disabled="!dirtyDouban"
+              @click="save('douban')">{{ t('common.save') }}</el-button>
           </span>
         </div>
         <div class="field">
@@ -185,7 +189,9 @@ onMounted(load)
           <span>Bangumi <span class="muted">{{ t('mediasettings.bangumiDesc') }}</span></span>
           <span class="group-actions">
             <span v-if="dirtyBangumi" class="pt-chip pt-chip--warn">{{ t('mediasettings.unsaved') }}</span>
-            <el-button size="small" type="primary" :loading="savingGroup === 'bangumi'" :disabled="!dirtyBangumi" @click="save('bangumi')">{{ t('common.save') }}</el-button>
+            <el-button size="small" type="primary"
+              :loading="savingGroup === 'bangumi'" :disabled="!dirtyBangumi"
+              @click="save('bangumi')">{{ t('common.save') }}</el-button>
           </span>
         </div>
         <div class="field">

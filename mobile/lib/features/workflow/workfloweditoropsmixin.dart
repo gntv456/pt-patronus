@@ -173,4 +173,116 @@ mixin WorkflowEditorOpsMixin on State<WorkflowEditorPage> {
     });
     _toast('已载入模板，编辑后保存');
   }
+
+  // 工作流元信息字段（名称/触发/定时/事件/启用）——窄屏包 GlassCard，宽屏嵌右面板。
+  Widget _metaFields() => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      TextField(
+        controller: _nameCtl,
+        decoration: const InputDecoration(
+          isDense: true,
+          labelText: '名称',
+          border: OutlineInputBorder(),
+        ),
+      ),
+      const SizedBox(height: 8),
+      Row(
+        children: [
+          const Text('触发：'),
+          DropdownButton<String>(
+            value: _triggerType,
+            items: const [
+              DropdownMenuItem(value: 'manual', child: Text('手动')),
+              DropdownMenuItem(value: 'timer', child: Text('定时')),
+              DropdownMenuItem(value: 'event', child: Text('事件')),
+            ],
+            onChanged: (v) => setState(() => _triggerType = v ?? 'manual'),
+          ),
+          const SizedBox(width: 8),
+          if (_triggerType == 'timer')
+            Expanded(
+              child: TextField(
+                controller: _timerCtl,
+                decoration: const InputDecoration(
+                  isDense: true,
+                  hintText: '*/30 * * * *',
+                ),
+              ),
+            ),
+          if (_triggerType == 'event')
+            Expanded(
+              child: TextField(
+                controller: _eventTypeCtl,
+                decoration: const InputDecoration(
+                  isDense: true,
+                  hintText: '事件类型',
+                ),
+              ),
+            ),
+          Switch(
+            value: _enabled,
+            onChanged: (v) => setState(() => _enabled = v),
+          ),
+          const Text('启用', style: TextStyle(fontSize: 12)),
+        ],
+      ),
+    ],
+  );
+
+  // 右栏：工作流元信息 + 选中节点的参数表单（内联 NodeParamForm，实时写回驱动画布重绘）。
+  Widget _configPanel() {
+    final sel = _selectedId == null
+        ? null
+        : _nodes.where((n) => n.id == _selectedId).firstOrNull;
+    final info = sel == null ? null : _infos[sel.type];
+    return SizedBox(
+      width: 320,
+      child: ListView(
+        padding: const EdgeInsets.all(12),
+        children: [
+          _metaFields(),
+          const SizedBox(height: 12),
+          const Divider(height: 1),
+          const SizedBox(height: 10),
+          if (sel != null && info != null) ...[
+            Row(
+              children: [
+                const Text(
+                  '节点配置',
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                ),
+                const Spacer(),
+                GestureDetector(
+                  onTap: () => _deleteNode(sel),
+                  child: const Icon(
+                    Icons.delete_outline,
+                    size: 18,
+                    color: PTColors.danger,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            // key 按节点 id：切换选中时强制重建表单，控制器读取新节点初值。
+            NodeParamForm(
+              key: ValueKey(sel.id),
+              node: sel,
+              info: info,
+              onChanged: () => setState(() {}),
+            ),
+          ] else
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: 24),
+              child: Center(
+                child: Text(
+                  '点选画布节点查看/编辑参数',
+                  style: TextStyle(color: context.dimText, fontSize: 12),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }

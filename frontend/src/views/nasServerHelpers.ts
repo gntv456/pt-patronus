@@ -161,3 +161,10 @@ export function execLogsFromRun(run: CommandRun): ExecLog[] {
 // 页面顶层类型（从 NasServer.vue 移入）。
 export type MonitorTab = 'host' | 'nas' | 'camera' | 'http' | 'tcp' | 'process' | 'script'
 export type Workspace = 'asset' | 'execute' | 'monitor' | 'deploy'
+
+// 头部「更多」入口的文案按界面语言取（审查 Medium：原先硬编码中文）。
+export function nasMoreCopy(locale: string) {
+  return locale.startsWith('zh')
+    ? { label: '更多', aria: '更多操作', agent: '智能体' }
+    : { label: 'More', aria: 'More actions', agent: 'Agent' }
+}

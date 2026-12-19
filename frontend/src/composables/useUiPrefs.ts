@@ -123,8 +123,9 @@ function ensureSystemThemeListener(apply: () => void) {
   if (!systemThemeMq) {
     systemThemeMq = window.matchMedia(DARK_MQ)
     const onChange = () => systemThemeApply?.()
-    if (systemThemeMq.addEventListener) systemThemeMq.addEventListener('change', onChange)
-    else systemThemeMq.addListener(onChange) // Safari < 14
+    if (systemThemeMq.addEventListener) {
+      systemThemeMq.addEventListener('change', onChange)
+    } else systemThemeMq.addListener(onChange) // Safari < 14
   }
 }
 
@@ -151,12 +152,21 @@ export function useUiPrefs() {
     if (merged.uiStyle === 'glass') merged.uiStyle = 'modern'
     merged.sidebarCollapsed = !!merged.sidebarCollapsed
     // 主题三态：auto（跟随系统）| light | dark。非法值落回 auto。
-    if (merged.theme !== 'auto' && merged.theme !== 'light' && merged.theme !== 'dark') {
+    if (
+      merged.theme !== 'auto' &&
+      merged.theme !== 'light' &&
+      merged.theme !== 'dark'
+    ) {
       // 旧版本把主题只存在 localStorage['theme']（light/dark）：沿用显式值，
       // 没有旧值的新用户走 auto —— 系统外观是平台默认。
       const legacy =
-        typeof localStorage !== 'undefined' ? localStorage.getItem('theme') : null
-      merged.theme = legacy === 'dark' ? 'dark' : legacy === 'light' ? 'light' : 'auto'
+        typeof localStorage !== 'undefined'
+          ? localStorage.getItem('theme')
+          : null
+      merged.theme =
+        legacy === 'dark'
+          ? 'dark'
+          : legacy === 'light' ? 'light' : 'auto'
     }
     return merged
   }

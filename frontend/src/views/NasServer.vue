@@ -36,7 +36,7 @@ import {
   type CommandRun,
 } from '@/api/monitor'
 import { useAuthStore } from '@/stores/auth'
-import { tabs, isSSHHost, type MonitorTab, type Workspace } from './nasServerHelpers'
+import { tabs, isSSHHost, nasMoreCopy, type MonitorTab, type Workspace } from './nasServerHelpers'
 import { useNasDerived } from './useNasDerived'
 import { useNasCredentials } from './useNasCredentials'
 import { useNasOpsConfigs } from './useNasOpsConfigs'
@@ -52,12 +52,7 @@ const { t, locale } = useI18n()
 const auth = useAuthStore()
 const router = useRouter()
 // 头部低频操作入口的文案按当前语言统一（审查 Medium；不新增 i18n key）。
-const moreCopy = computed(() =>
-  locale.value.startsWith('zh')
-    ? { label: '更多', aria: '更多操作', agent: '智能体' }
-    : { label: 'More', aria: 'More actions', agent: 'Agent' },
-)
-
+const moreCopy = nasMoreCopy(locale.value)
 const targets = ref<MonitorTarget[]>([])
 const latestMap = ref<Record<number, Metrics | null>>({})
 const alerts = ref<MonitorAlert[]>([])
@@ -222,20 +217,20 @@ const {
 
 // 全量加载(设备/告警/凭据/配置/执行历史/最新指标)拆出 useNasLoader
 const { error, firstLoad, alertsFailed, alertsTruncated, alertsTotal, runsTruncated, runsTotal, loadAll, retry } =
-  useNasLoader({
-    isAdmin: auth.isAdmin,
-    targets,
-    alerts,
-    credentials,
-    opsConfigs,
-    commandRuns,
-    latestMap,
-    t: (k: string) => t(k),
-  })
+  useNasLoader({ isAdmin: auth.isAdmin, targets, alerts, credentials, opsConfigs, commandRuns, latestMap, t })
 
-const assetTabs = computed(() => tabs.filter((t) => ['host', 'nas', 'camera'].includes(t.name)))
-const monitorTabs = computed(() => tabs.filter((t) => ['http', 'tcp', 'process', 'script'].includes(t.name)))
-const visibleTabs = computed(() => (activeWorkspace.value === 'monitor' ? monitorTabs.value : assetTabs.value))
+// 告警被上限截断时的提示（标题与内容同源，避免两处各算一遍）。
+const cappedText = computed(() =>
+  t('nas.alertsCapped', { shown: alerts.value.length, total: alertsTotal.value }),
+)
+// 资产/监控两组 Tab 只按工作区切换，不各自维护一份可见列表。
+const TAB_GROUPS: Record<string, string[]> = {
+  asset: ['host', 'nas', 'camera'],
+  monitor: ['http', 'tcp', 'process', 'script'],
+}
+const visibleTabs = computed(() =>
+  tabs.filter((t) => TAB_GROUPS[activeWorkspace.value].includes(t.name)),
+)
 const {
   formVisible,
   editing,
@@ -277,12 +272,9 @@ useNasPolling(loadAll, 15000, loadCommandHistory)
           {{ t('nas.alerts') }}<span v-if="unreadCount" class="badge">{{ unreadCount }}</span>
           <!-- 读不到 / 被上限截断都要说出来：不能因为拉取失败或只取了最近 200 条就显示成「没有未读」 -->
           <span v-else-if="alertsFailed" class="badge">?</span>
-          <span
-            v-if="alertsTruncated"
-            class="badge"
-            :title="t('nas.alertsCapped', { shown: alerts.length, total: alertsTotal })"
-            >{{ t('nas.alertsCapped', { shown: alerts.length, total: alertsTotal }) }}</span
-          >
+          <span v-if="alertsTruncated" class="badge" :title="cappedText">
+            {{ cappedText }}
+          </span>
         </el-button>
         <!-- 7 个等权头部按钮收敛：仅保留「新增资产」为主 CTA，低频操作进「更多」下拉 -->
         <el-dropdown trigger="click">

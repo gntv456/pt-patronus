@@ -26,5 +26,9 @@ export function friendlySiteError(raw?: string): string {
     e.includes('server error')
   )
     return '站点暂时不可用'
-  return '该站点获取失败'
+  return SITE_ERROR_GENERIC
 }
+
+// 兜底文案：调用方需要判断「映射后仍是泛化结果」时用它比较，
+// 不要在各页面重复写中文字面量（否则改文案就会静默失配）。
+export const SITE_ERROR_GENERIC = '该站点获取失败'

@@ -5,6 +5,37 @@
 part of 'package:ptpatronus/features/search/search_page.dart';
 
 extension on _SearchPageState {
+  /// 种子标题 + 副标题：宽屏表格与窄屏卡片共用，避免两份几乎相同的
+  /// 折行/截断配置各改各的（Dynamic Type 下副标题允许折 2 行）。
+  Widget _torrentTitleCell(_TR tr, {bool dense = true}) {
+    final titleStyle = TextStyle(
+      fontWeight: FontWeight.w600,
+      fontSize: dense ? 13 : 15,
+    );
+    final subStyle = TextStyle(color: context.dimText, fontSize: PTFs.xs);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          tr.t.title,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: titleStyle,
+        ),
+        if (tr.t.subtitle.isNotEmpty) ...[
+          if (!dense) const SizedBox(height: 2),
+          Text(
+            tr.t.subtitle,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: subStyle,
+          ),
+        ],
+      ],
+    );
+  }
+
   Widget _chip(String label, Color color) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),

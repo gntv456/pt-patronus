@@ -152,7 +152,8 @@ onMounted(async () => {
     <div class="ssh-toolbar solid-card">
       <div class="toolbar-left">
         <label class="target-label">{{ t('ssh.targetHost') }}</label>
-        <el-select v-model="selectedTarget" :placeholder="t('ssh.pickHost')" style="width: 200px" @change="refresh">
+        <el-select v-model="selectedTarget" :placeholder="t('ssh.pickHost')"
+          style="width: 200px" @change="refresh">
           <el-option v-for="t in sshTargets" :key="t.id" :label="t.name" :value="t.id" />
         </el-select>
         <div class="view-switch">

@@ -226,7 +226,9 @@ onUnmounted(() => abortCtrl?.abort())
         <div class="img-wrap">
           <img v-if="m.image_small" :src="m.image_small" :alt="m.name" referrerpolicy="no-referrer" />
           <span v-else class="placeholder">{{ m.name?.slice(0, 1) || '?' }}</span>
-          <span v-if="m.is_owned" class="badge owned" role="img" :aria-label="t('medalwall.status.owned')"><SptIcon name="check" :size="14" aria-hidden="true" /></span>
+          <span v-if="m.is_owned" class="badge owned" role="img"
+            :aria-label="t('medalwall.status.owned')">
+            <SptIcon name="check" :size="14" aria-hidden="true" /></span>
           <span v-else-if="m.purchase_status === 'OUT_OF_STOCK'" class="badge stock">{{
             t('medalwall.shortStockMark')
           }}</span>

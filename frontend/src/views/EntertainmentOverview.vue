@@ -135,7 +135,8 @@ onMounted(load)
               :title="t(CAT_META[g.category]?.key ?? 'eo.catOther')"
               @click.stop="goPlay(site, g.id)"
             >
-              <SptIcon :name="CAT_META[g.category]?.icon ?? 'target'" :size="16" aria-hidden="true" />
+              <SptIcon :name="CAT_META[g.category]?.icon ?? 'target'" :size="16"
+                aria-hidden="true"/>
               {{ g.name }}
             </button>
           </div>

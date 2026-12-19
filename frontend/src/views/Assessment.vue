@@ -193,7 +193,9 @@ onUnmounted(() => abortCtrl?.abort())
         </div>
         <div v-if="c.error" class="err">{{ friendlySiteError(c.error) }}</div>
         <template v-else>
-          <div class="progress-bar" role="progressbar" :aria-label="c.site_name" :aria-valuenow="c.progress_percent" aria-valuemin="0" aria-valuemax="100" :aria-valuetext="c.progress_percent + '%'">
+          <div class="progress-bar" role="progressbar" :aria-label="c.site_name"
+            :aria-valuenow="c.progress_percent" aria-valuemin="0"
+            aria-valuemax="100" :aria-valuetext="c.progress_percent + '%'">
             <div
               class="progress-fill"
               :style="{ width: c.progress_percent + '%', background: statusColor[c.status] }"

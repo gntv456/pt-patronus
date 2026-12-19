@@ -243,7 +243,9 @@ onUnmounted(() => abortCtrl?.abort())
     </el-drawer>
 
     <el-dialog v-model="replyVisible" :title="t('messages.replyTitle')" width="500">
-      <el-input v-model="replyText" type="textarea" :rows="6" :placeholder="t('messages.replyPlaceholder')" :aria-label="t('messages.replyPlaceholder')" />
+      <el-input v-model="replyText" type="textarea" :rows="6"
+        :placeholder="t('messages.replyPlaceholder')"
+        :aria-label="t('messages.replyPlaceholder')"/>
       <template #footer>
         <el-button @click="replyVisible = false">{{ t('common.cancel') }}</el-button>
         <el-button type="primary" @click="sendReply">{{ t('messages.send') }}</el-button>

@@ -150,7 +150,8 @@ function fmtTime(v?: string | number) {
         <el-button size="small" type="danger" plain :disabled="!selectedRows.length" @click="batchDeleteRows">
           {{ t('transfer.batchDelete') }}{{ selectedRows.length ? `(${selectedRows.length})` : '' }}
         </el-button>
-        <el-button size="small" type="danger" plain @click="clearFailed">{{ t('transfer.clearFailed') }}</el-button>
+        <el-button size="small" type="danger" plain @click="clearFailed">
+          {{ t('transfer.clearFailed') }}</el-button>
       </div>
     </header>
 
@@ -172,7 +173,8 @@ function fmtTime(v?: string | number) {
           <el-table-column prop="name" :label="t('transfer.col.torrent')" min-width="220" show-overflow-tooltip />
           <el-table-column prop="downloader_name" :label="t('downloaders.title')" width="120" />
           <el-table-column prop="category" :label="t('rss.f.category')" width="100" />
-          <el-table-column prop="save_path" :label="t('mediaserver.col.path')" min-width="160" show-overflow-tooltip />
+          <el-table-column prop="save_path" :label="t('mediaserver.col.path')"
+            min-width="160" show-overflow-tooltip/>
           <el-table-column :label="t('reseed.col.actions')" width="100" fixed="right">
             <template #default="{ row }">
               <el-button

@@ -36,7 +36,9 @@ defineProps<{
 
 // 可写状态用 v-model 双向绑定到父组件的 ref。
 const selectedDl = defineModel<number | null>('selectedDl', { default: null })
-const selectedCategory = defineModel<string>('selectedCategory', { default: '' })
+const selectedCategory = defineModel<string>('selectedCategory', {
+  default: '',
+})
 const savePath = defineModel<string>('savePath', { default: '' })
 const showAdvanced = defineModel<boolean>('showAdvanced', { default: false })
 const paused = defineModel<boolean>('paused', { default: false })
@@ -61,8 +63,12 @@ const emit = defineEmits<{
     <template #header>
       <div class="sf-push-header">
         <div class="sf-push-header-text">
-          <div id="sf-push-title" class="sf-push-title-main">{{ t('spd.title') }}</div>
-          <div v-if="subtitle" class="sf-push-title-sub text-muted">{{ subtitle }}</div>
+          <div
+            id="sf-push-title"
+            class="sf-push-title-main">{{ t('spd.title') }}</div>
+          <div
+            v-if="subtitle"
+            class="sf-push-title-sub text-muted">{{ subtitle }}</div>
         </div>
       </div>
     </template>
@@ -72,7 +78,9 @@ const emit = defineEmits<{
         {{ t('spd.pushedTo') }} <b>{{ pushedDlName }}</b>
       </p>
       <div class="sf-push-actions">
-        <el-button type="primary" @click="emit('gotoDownloaderTasks')">{{ t('spd.viewTasks') }}</el-button>
+        <el-button type="primary" @click="emit('gotoDownloaderTasks')">
+          {{ t('spd.viewTasks') }}
+        </el-button>
         <el-button @click="emit('close')">{{ t('common.close') }}</el-button>
       </div>
     </div>
@@ -89,10 +97,17 @@ const emit = defineEmits<{
             <span class="up">↑{{ row.seeders ?? 0 }}</span>
             <span class="down">↓{{ row.leechers ?? 0 }}</span>
           </div>
-          <div v-if="row?.subtitle" class="sf-push-t-sub text-muted" :title="row.subtitle">{{ row.subtitle }}</div>
+          <div
+            v-if="row?.subtitle"
+            class="sf-push-t-sub text-muted"
+            :title="row.subtitle">{{ row.subtitle }}</div>
           <div v-if="row?.size" class="sf-push-size-row">
-            <span v-if="formatTorrentSize(row.size)" class="sf-size">{{ formatTorrentSize(row.size) }}</span>
-            <span v-if="row.category" class="sf-push-cat text-muted">{{ row.category }}</span>
+            <span
+              v-if="formatTorrentSize(row.size)"
+              class="sf-size">{{ formatTorrentSize(row.size) }}</span>
+            <span
+              v-if="row.category"
+              class="sf-push-cat text-muted">{{ row.category }}</span>
           </div>
         </div>
       </div>
@@ -100,11 +115,19 @@ const emit = defineEmits<{
       <div class="sf-push-fields">
         <div class="sf-push-field">
           <label>{{ t('spd.downloader') }}</label>
-          <el-select v-model="selectedDl" :placeholder="t('spd.dlPh')" style="width: 100%">
+          <el-select
+            v-model="selectedDl"
+            :placeholder="t('spd.dlPh')"
+            style="width: 100%">
             <el-option
               v-for="d in downloaders"
               :key="d.id"
-              :label="d.name + (d.is_default ? t('spd.defaultSuffix') : '') + ' · ' + (dlTypeLabel[d.type] || d.type)"
+              :label="
+                d.name +
+                (d.is_default ? t('spd.defaultSuffix') : '') +
+                ' · ' +
+                (dlTypeLabel[d.type] || d.type)
+              "
               :value="d.id"
             />
           </el-select>
@@ -126,13 +149,21 @@ const emit = defineEmits<{
         </div>
       </div>
 
-      <button type="button" class="sf-adv-toggle" :aria-expanded="showAdvanced" @click="showAdvanced = !showAdvanced">
+      <button
+        type="button"
+        class="sf-adv-toggle"
+        :aria-expanded="showAdvanced"
+        @click="showAdvanced = !showAdvanced">
         {{ showAdvanced ? t('spd.hideAdv') : t('spd.showAdv') }}
       </button>
       <div v-if="showAdvanced" class="sf-push-advanced">
         <div class="sf-push-field">
           <label>{{ t('spd.customPath') }}</label>
-          <el-input v-model="savePath" :placeholder="t('spd.pathPh')" clearable />
+          <el-input
+            v-model="savePath"
+            :placeholder="t('spd.pathPh')"
+            clearable
+            />
         </div>
         <div class="sf-push-field row">
           <label>{{ t('spd.paused') }}</label>
@@ -149,7 +180,11 @@ const emit = defineEmits<{
           :loading="loading"
           @click="emit('confirm')"
         >
-          <SptIcon name="download" :size="16" aria-hidden="true" /> {{ t('spd.startDownload') }}
+          <SptIcon
+            name="download"
+            :size="16"
+            aria-hidden="true"
+            /> {{ t('spd.startDownload') }}
         </el-button>
       </div>
     </div>

@@ -12,14 +12,19 @@ import type { useFeedback } from '@/composables/useFeedback'
 
 type T = (key: string, params?: Record<string, unknown>) => string
 
-export function useWorkflowWebhooks(t: T, feedback: ReturnType<typeof useFeedback>) {
+export function useWorkflowWebhooks(
+  t: T,
+  feedback: ReturnType<typeof useFeedback>,
+) {
   const showWebhooks = ref(false)
   const webhooks = ref<Webhook[]>([])
   // token 不再随 List 回传（后端脱敏）：仅创建/rotate 时一次性下发，本地暂存供拼 URL/复制。
   const webhookTokens = ref<Record<number, string>>({})
   function webhookUrl(w: Webhook) {
     const tk = w.token || webhookTokens.value[w.id]
-    return tk ? `${window.location.origin}/api/v1/webhooks/in/${tk}` : `${window.location.origin}/api/v1/webhooks/in/<${t('workflow.rotateToReveal')}>`
+    const base = `${window.location.origin}/api/v1/webhooks/in`
+    if (!tk) return `${base}/<${t('workflow.rotateToReveal')}>`
+    return `${base}/${tk}`
   }
   async function openWebhooks() {
     try {

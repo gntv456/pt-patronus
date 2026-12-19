@@ -267,9 +267,11 @@ extension on _TransferPageState {
                             try {
                               final r = await _api.organize(selDl, selHash);
                               final ok = r?['Success'] == true;
+                              final files =
+                                  (r?['Files'] as List?)?.length ?? 0;
                               _toast(
                                 ok
-                                    ? '整理完成：${(r?['Files'] as List?)?.length ?? 0} 文件'
+                                    ? '整理完成：$files 文件'
                                     : '未成功：${r?['ErrMsg'] ?? '未知'}',
                               );
                               if (ctx.mounted) Navigator.pop(ctx);

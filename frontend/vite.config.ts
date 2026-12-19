@@ -30,6 +30,12 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    // 自动生成的两个类型声明文件不要进 watcher：unplugin 在开发期每发现新的
+    // 自动导入/组件就会重写它们，Vite 把它们当源码变更 -> 发 full-reload ->
+    // 正在操作的页面被整页刷新（实测首屏连刷 2~3 次；E2E 里表现为登录态丢失、
+    // 主题设置被冲掉、取证途中 evaluate 报 Execution context destroyed）。
+    // 它们只服务 vue-tsc 类型检查，运行时不需要，忽略后仍照常生成。
+    watch: { ignored: ['**/auto-imports.d.ts', '**/components.d.ts', '**/test-results/**', '**/e2e/.data/**'] },
     proxy: {
       // ws:true：开发期转发 /api/v1/ws 的 WebSocket 升级（生产同源 go:embed 不受影响）。
       // timeout 拉长：跨站搜索 SSE 最长可达多站×15s，默认代理超时会掐流。

@@ -39,7 +39,7 @@ const { t } = useI18n()
       <!-- 网盘 -->
       <el-tab-pane :label="t('cloud.tabDrives')" name="drives">
         <div v-loading="loading" class="grid">
-          <div v-for="d in drives" :key="d.id" class="glass glass-hover card">
+          <div v-for="d in drives" :key="d.id" class="solid-card solid-card-hover card">
             <div class="card-head">
               <GlassIcon name="cloud" :size="34" from="#4cc9f0" to="#4361ee" />
               <div class="card-title">

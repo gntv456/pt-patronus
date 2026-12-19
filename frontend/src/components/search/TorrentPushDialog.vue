@@ -51,6 +51,7 @@ const emit = defineEmits<{
 <template>
   <el-dialog
     v-model="visible"
+    :title="t('spd.title')"
     width="min(520px, 94vw)"
     append-to-body
     align-center
@@ -60,7 +61,7 @@ const emit = defineEmits<{
     <template #header>
       <div class="sf-push-header">
         <div class="sf-push-header-text">
-          <div class="sf-push-title-main">{{ t('spd.title') }}</div>
+          <div id="sf-push-title" class="sf-push-title-main">{{ t('spd.title') }}</div>
           <div v-if="subtitle" class="sf-push-title-sub text-muted">{{ subtitle }}</div>
         </div>
       </div>

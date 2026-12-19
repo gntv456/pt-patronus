@@ -68,11 +68,11 @@ const taskCntLabel = computed(() => {
       <h2 class="page-title">{{ t('reseed.title') }}</h2>
       <span class="subtitle text-muted">{{ t('reseed.subtitle') }}</span>
       <span class="cfg-chip" :class="config.configured ? 'ok' : 'warn'"
-        ><span class="dot"></span>{{ config.configured ? t('reseed.configured') : t('reseed.notConfigured') }}</span
+        ><span class="dot"></span>IYUU · {{ config.configured ? t('reseed.configured') : t('reseed.notConfigured') }}</span
       >
       <span class="cfg-chip" :class="config.torznab_configured ? 'ok' : 'warn'"
         ><span class="dot"></span
-        >{{ config.torznab_configured ? t('reseed.configured') : t('reseed.notConfigured') }}</span
+        >Torznab · {{ config.torznab_configured ? t('reseed.configured') : t('reseed.notConfigured') }}</span
       >
     </div>
 
@@ -98,7 +98,12 @@ const taskCntLabel = computed(() => {
         <span>{{ t('reseed.missingCheck') }}</span>
       </el-button>
       <div class="spacer"></div>
-      <el-popover trigger="click" placement="bottom-end" :width="380" popper-class="reseed-cfg-pop">
+      <el-popover
+        trigger="click"
+        placement="bottom-end"
+        width="min(380px, calc(100vw - 32px))"
+        popper-class="reseed-cfg-pop"
+      >
         <template #reference>
           <el-button text class="cfg-btn">
             <SptIcon name="gear" :size="16" class="btn-ico" aria-hidden="true" />

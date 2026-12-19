@@ -101,7 +101,7 @@ onMounted(loadInfo)
       <div v-else-if="loadError" class="hero-sub">{{ loadError }}</div>
     </div>
 
-    <section class="glass section play-zone" v-loading="loadingInfo">
+    <section class="solid-card section play-zone" v-loading="loadingInfo">
       <el-button type="primary" size="large" :loading="playing" @click="play">
         {{ t('entertainment.playOnce') }}
       </el-button>
@@ -117,14 +117,14 @@ onMounted(loadInfo)
       </div>
     </section>
 
-    <section v-if="hasPrizes" class="glass section">
+    <section v-if="hasPrizes" class="solid-card section">
       <div class="sec-title"><SptIcon name="gift" :size="16" aria-hidden="true" /> {{ t('sp.prizes') }}</div>
       <div class="prize-tags">
         <el-tag v-for="p in prizes.slice(0, 16)" :key="p.id" size="small">{{ p.name }}</el-tag>
       </div>
     </section>
 
-    <section v-if="hasRecords" class="glass section">
+    <section v-if="hasRecords" class="solid-card section">
       <div class="sec-title"><SptIcon name="clock" :size="16" aria-hidden="true" /> {{ t('sp.history') }}</div>
       <div class="rec" v-for="(r, i) in records" :key="i">
         <span class="r-name">{{ r.prize_name || '—' }}</span>

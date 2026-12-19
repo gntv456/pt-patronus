@@ -65,7 +65,7 @@
   background: currentColor;
 }
 .state-badge--success {
-  color: var(--pt-success);
+  color: var(--pt-success-fg);
   background: var(--pt-success-bg);
 }
 .state-badge--muted {
@@ -145,7 +145,7 @@
   padding: 2px 8px;
   border-radius: var(--radius-xs);
   background: var(--pt-primary-bg);
-  color: var(--pt-primary);
+  color: var(--pt-info-fg);
 }
 
 /* 日志 */

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 仅 debug 构建存在：无障碍审查探针的说明文案。 -->
+    <string name="a11y_probe_description">仅用于开发期无障碍审查：把本应用的无障碍节点树写入日志，不做任何界面操作。</string>
+</resources>

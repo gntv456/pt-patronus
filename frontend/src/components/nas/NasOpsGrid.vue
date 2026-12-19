@@ -134,12 +134,14 @@ const emit = defineEmits<{
 }
 .sc-tab.active {
   background: var(--pt-primary);
-  color: #fff;
+  /* 实色主色填充上的文字：暗色主色 #4c8dff 上的白字只有 3.2:1，
+     必须用与填充配对的 --color-on-accent（暗色 #0b1020 → 5.92:1）。 */
+  color: var(--color-on-accent);
   font-weight: 600;
 }
 .sc-tab.sc-alert em {
   background: var(--pt-danger);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 .sc-tab em {
   font-style: normal;
@@ -151,8 +153,10 @@ const emit = defineEmits<{
   line-height: 1.4;
 }
 .sc-tab.active em {
-  background: rgba(255, 255, 255, 0.25);
-  color: #fff;
+  /* 原来是「半透明白底 + 白字」：底色跟着主色走，实测暗色只有 2.35:1。
+     改成不透明实底 + 与之配对的文字色，两种主题都稳定达标。 */
+  background: var(--color-on-accent);
+  color: var(--pt-primary);
 }
 
 .sc-ico {
@@ -162,7 +166,7 @@ const emit = defineEmits<{
   flex-shrink: 0;
 }
 .sc-tab.active .sc-ico {
-  fill: #fff;
+  fill: var(--color-on-accent);
 }
 
 .sc-divider {

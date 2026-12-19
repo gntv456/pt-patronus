@@ -26,12 +26,26 @@ class _PTLoadingViewState extends State<PTLoadingView>
     _spin = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1100),
-    )..repeat();
+    );
     _fade = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 300),
       value: 0,
     )..forward();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // 系统「减少动态效果」时不启动无限旋转：HIG motion.md 要求尊重该偏好，
+    // 且加载态不能只靠动效表达（下方 Semantics 已给出「加载中」文字）。
+    // 放在这里而不是 initState：MediaQuery 依赖此时才可用，偏好变化时也会重跑。
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (reduce) {
+      _spin.stop();
+    } else if (!_spin.isAnimating) {
+      _spin.repeat();
+    }
   }
 
   @override
@@ -136,7 +150,20 @@ class _PTShimmerBlockState extends State<PTShimmerBlock>
     _ctrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1200),
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // HIG motion.md：骨架屏的扫光只是装饰，系统「减少动态效果」时停掉循环，
+    // 保留静态底色（下方 Container 的 base 渐变在静止时仍可读）。
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (reduce) {
+      _ctrl.stop();
+    } else if (!_ctrl.isAnimating) {
+      _ctrl.repeat();
+    }
   }
 
   @override

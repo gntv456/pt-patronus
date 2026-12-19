@@ -153,14 +153,15 @@ class _DownloadersPageState extends State<DownloadersPage> {
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.error_outline, size: 40, color: Colors.redAccent),
+        Icon(Icons.error_outline, size: 40, color: Theme.of(context).colorScheme.error),
         const SizedBox(height: 8),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 32),
           child: Text(
             _error ?? '加载失败',
             textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.redAccent, fontSize: 14),
+            // Medium：redAccent 亮色在暗色主题下不可读，改用语义错误色。
+            style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: PTFs.xs),
           ),
         ),
         const SizedBox(height: 12),

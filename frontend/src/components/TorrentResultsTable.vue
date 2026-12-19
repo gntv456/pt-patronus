@@ -62,7 +62,7 @@ defineExpose({
 <template>
   <div>
     <!-- 单站失败折叠提示（聚合容错：失败不影响已返回的结果） -->
-    <div v-if="failedSites.length" class="fail-bar glass">
+    <div v-if="failedSites.length" class="fail-bar solid-card">
       <button class="fail-toggle" @click="showFailed = !showFailed">
         <span class="warn"><SptIcon name="alert-triangle" :size="14" aria-hidden="true" /> {{ t('trt.failedSites', { n: failedSites.length }) }}</span>
         <span class="caret">{{ showFailed ? t('trt.collapse') : t('trt.expand') }}</span>
@@ -93,7 +93,7 @@ defineExpose({
       :remove-filter="filter.removeFilter"
       :clear-all="filter.clearAll"
     />
-    <div v-loading="loading && !enrichedRows.length" class="card glass">
+    <div v-loading="loading && !enrichedRows.length" class="card solid-card">
       <el-table
         v-if="visibleRows.length"
         :data="visibleRows"
@@ -187,7 +187,7 @@ defineExpose({
   padding: 2px 10px;
   border-radius: var(--radius-pill);
   background: var(--pt-primary-bg);
-  color: var(--pt-primary);
+  color: var(--pt-info-fg);
   font-size: var(--fs-xs);
   white-space: nowrap;
 }
@@ -237,7 +237,7 @@ defineExpose({
   background: #607d8b;
 }
 .ttag.promo {
-  background: var(--pt-success, #2ecc71);
+  background: var(--pt-success-fg);
 }
 .ttag.promo.tone-half {
   background: #ff5722;
@@ -249,7 +249,7 @@ defineExpose({
   font-variant-numeric: tabular-nums;
 }
 .num.up {
-  color: var(--pt-success, #2ecc71);
+  color: var(--pt-success-fg);
   font-weight: 600;
 }
 .chip {
@@ -262,7 +262,7 @@ defineExpose({
 }
 .chip.free {
   background: var(--pt-success-bg);
-  color: var(--pt-success, #2ecc71);
+  color: var(--pt-success-fg);
   font-weight: 600;
 }
 .fail-bar {
@@ -280,7 +280,7 @@ defineExpose({
   color: var(--text-strong);
 }
 .warn {
-  color: var(--pt-warn, #f39c12);
+  color: var(--pt-warn-fg);
   font-weight: 600;
 }
 .caret {
@@ -318,6 +318,6 @@ defineExpose({
   background-color: transparent !important;
 }
 :deep(.el-table) {
-  --el-table-border-color: rgba(0, 0, 0, 0.06);
+  --el-table-border-color: var(--color-border);
 }
 </style>

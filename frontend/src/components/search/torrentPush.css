@@ -135,7 +135,7 @@
   padding: 0 6px;
   border-radius: var(--radius-2xs);
   background: var(--pt-primary-bg);
-  color: var(--pt-primary);
+  color: var(--pt-info-fg);
   font-size: var(--fs-2xs);
   font-weight: 700;
   font-variant-numeric: tabular-nums;

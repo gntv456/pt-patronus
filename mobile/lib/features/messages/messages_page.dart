@@ -191,27 +191,40 @@ class _MessagesPageState extends State<MessagesPage> {
 
   Future<String?> _inputDialog(String title) async {
     final ctrl = TextEditingController();
-    return showDialog<String>(
-      context: context,
-      builder: (_) => AlertDialog(
-        title: Text(title),
-        content: TextField(
-          controller: ctrl,
-          maxLines: 6,
-          decoration: const InputDecoration(border: OutlineInputBorder()),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('取消'),
+    // H4（HIG `alerts.md`）：带输入框的表单不放进 AlertDialog，
+    // 窄屏走底部 sheet / 宽屏走对话框，两种形态共用同一套表单内容。
+    final result = await showAdaptiveSheet<String>(
+      context,
+      title: title,
+      builder: (ctx) => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            controller: ctrl,
+            maxLines: 6,
+            decoration: const InputDecoration(border: OutlineInputBorder()),
           ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, ctrl.text),
-            child: const Text('发送'),
+          const SizedBox(height: 12),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('取消'),
+              ),
+              const SizedBox(width: 8),
+              FilledButton(
+                onPressed: () => Navigator.pop(ctx, ctrl.text),
+                child: const Text('发送'),
+              ),
+            ],
           ),
         ],
       ),
     );
+    ctrl.dispose();
+    return result;
   }
 
   @override

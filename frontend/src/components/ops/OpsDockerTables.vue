@@ -35,7 +35,7 @@ const { t } = useI18n()
 
 <template>
       <!-- 镜像列表 -->
-      <div v-if="activeTab === 'images'" class="docker-table glass">
+      <div v-if="activeTab === 'images'" class="docker-table solid-card">
         <div v-if="mode === 'local'" class="tab-toolbar">
           <el-button size="small" type="primary" @click="emit('openPull')">{{ t('opsdocker.pullImage') }}</el-button>
           <el-button size="small" type="warning" @click="emit('prune', 'image')">{{ t('opsdocker.pruneImages') }}</el-button>
@@ -74,7 +74,7 @@ const { t } = useI18n()
       </div>
 
       <!-- 卷列表 -->
-      <div v-if="activeTab === 'volumes'" class="docker-table glass">
+      <div v-if="activeTab === 'volumes'" class="docker-table solid-card">
         <div v-if="mode === 'local'" class="tab-toolbar">
           <el-button size="small" type="primary" @click="emit('createVolume')">{{ t('opsdocker.createVolume') }}</el-button>
           <el-button size="small" type="warning" @click="emit('prune', 'volume')">{{
@@ -109,7 +109,7 @@ const { t } = useI18n()
       </div>
 
       <!-- 网络列表 -->
-      <div v-if="activeTab === 'networks'" class="docker-table glass">
+      <div v-if="activeTab === 'networks'" class="docker-table solid-card">
         <div v-if="mode === 'local'" class="tab-toolbar">
           <el-button size="small" type="primary" @click="emit('createNetwork')">{{ t('opsdocker.createNetwork') }}</el-button>
           <el-button size="small" type="warning" @click="emit('prune', 'network')">{{

@@ -190,7 +190,7 @@ onMounted(() => {})
         :description="t('subtitle.notFoundDesc')"
       />
       <EmptyState
-        v-if="!searched && !loading"
+        v-if="!searched && !loading && !error"
         :title="t('subtitle.searchTitle')"
         :description="t('subtitle.searchDesc')"
       >
@@ -224,25 +224,25 @@ onMounted(() => {})
             :placeholder="cfg?.opensubtitles_key_configured ? t('subtitle.f.configuredKeep') : t('subtitle.f.osKey')"
           />
         </el-form-item>
-        <el-form-item label="SubHD Cookie">
-          <el-input
-            v-model="cfgForm.subhd_cookie"
-            type="textarea"
-            :rows="2"
-            :placeholder="
-              cfg?.subhd_cookie_configured ? t('subtitle.f.configuredKeep') : t('subtitle.f.optionalAntiCrawl')
-            "
-          />
-        </el-form-item>
-        <el-form-item :label="t('subtitle.f.zimukuCookie')">
-          <el-input
-            v-model="cfgForm.zimuku_cookie"
-            type="textarea"
-            :rows="2"
-            :placeholder="
-              cfg?.zimuku_cookie_configured ? t('subtitle.f.configuredKeep') : t('subtitle.f.optionalAntiCrawl')
-            "
-          />
+         <el-form-item label="SubHD Cookie">
+           <el-input
+             v-model="cfgForm.subhd_cookie"
+             type="password"
+             show-password
+             :placeholder="
+               cfg?.subhd_cookie_configured ? t('subtitle.f.configuredKeep') : t('subtitle.f.optionalAntiCrawl')
+             "
+           />
+         </el-form-item>
+         <el-form-item :label="t('subtitle.f.zimukuCookie')">
+           <el-input
+             v-model="cfgForm.zimuku_cookie"
+             type="password"
+             show-password
+             :placeholder="
+               cfg?.zimuku_cookie_configured ? t('subtitle.f.configuredKeep') : t('subtitle.f.optionalAntiCrawl')
+             "
+           />
         </el-form-item>
         <el-form-item :label="t('subtitle.f.langConvert')">
           <el-select v-model="cfgForm.target_lang" :placeholder="t('subtitle.f.noConvert')" clearable>

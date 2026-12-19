@@ -12,6 +12,7 @@ import { copyText } from '@/utils/clipboard'
 import EmptyState from '@/components/EmptyState.vue'
 import SiteFilterDialog from '@/components/SiteFilterDialog.vue'
 import SptIcon from '@/components/SptIcon.vue'
+import { friendlySiteError } from '@/utils/siteError'
 
 const { t } = useI18n()
 const data = ref<HaremResult | null>(null)
@@ -140,9 +141,9 @@ onUnmounted(() => abortCtrl?.abort())
 
     <div class="card solid-card">
       <div v-if="selectedRows.length" class="batch-bar">
-        <span>已选 {{ selectedRows.length }} 条</span>
+        <span>{{ t('subscriptions.batch.selected', { n: selectedRows.length }) }}</span>
         <el-button size="small" @click="copySelected">{{ t('harem.copy') }}</el-button>
-        <el-button size="small" text @click="selectedRows = []">{{ t('common.cancel') }}</el-button>
+        <el-button size="small" text :aria-label="t('common.clear')" @click="selectedRows = []">{{ t('common.clear') }}</el-button>
       </div>
       <el-table
         v-if="filteredPrescriptions.length"
@@ -166,7 +167,7 @@ onUnmounted(() => abortCtrl?.abort())
         <el-table-column prop="can_buy" :label="t('medalwall.status.available')" width="90" sortable align="right" />
         <el-table-column :label="t('harem.permission')" width="70" align="center">
           <template #default="{ row }">
-            <span :style="{ color: row.can_invite ? 'var(--pt-success-fg)' : 'var(--pt-danger-fg)' }"><SptIcon :name="row.can_invite ? 'check' : 'x'" :size="14" aria-hidden="true" /></span>
+            <span role="img" :aria-label="row.can_invite ? '允许邀请' : '禁止邀请'" :style="{ color: row.can_invite ? 'var(--pt-success-fg)' : 'var(--pt-danger-fg)' }"><SptIcon :name="row.can_invite ? 'check' : 'x'" :size="14" aria-hidden="true" /></span>
           </template>
         </el-table-column>
         <el-table-column :label="t('harem.count')" width="90" align="right">
@@ -177,7 +178,7 @@ onUnmounted(() => abortCtrl?.abort())
         </el-table-column>
         <el-table-column :label="t('reseed.col.status')" min-width="140">
           <template #default="{ row }">
-            <span v-if="row.error" class="err">{{ row.error }}</span>
+            <span v-if="row.error" class="err">{{ friendlySiteError(row.error) }}</span>
             <span v-else-if="!row.invitees?.length" class="text-muted">{{ t('harem.noInvitees') }}</span>
             <span v-else class="text-muted">{{ t('harem.viewRoster') }}</span>
           </template>
@@ -198,7 +199,7 @@ onUnmounted(() => abortCtrl?.abort())
       <el-skeleton v-else :rows="5" animated />
     </div>
 
-    <el-dialog v-model="exportVisible" :title="t('harem.rxTitle')" width="560">
+    <el-dialog v-model="exportVisible" :title="t('harem.rxTitle')" width="min(560px, 92vw)">
       <el-input v-model="exportText" type="textarea" :rows="12" readonly />
       <template #footer>
         <el-button @click="exportVisible = false">{{ t('common.close') }}</el-button>
@@ -214,7 +215,7 @@ onUnmounted(() => abortCtrl?.abort())
         }
       "
       :title="detail ? detail.site_name + ' ' + t('harem.members') : ''"
-      width="640"
+      width="min(640px, 92vw)"
     >
       <el-table
         v-if="detail"
@@ -229,7 +230,7 @@ onUnmounted(() => abortCtrl?.abort())
         </el-table-column>
         <el-table-column prop="status" :label="t('reseed.col.status')" width="90">
           <template #default="{ row }">
-            <span class="pt-chip" :class="row.status === 'disabled' ? 'pt-chip--danger' : row.status === 'pending' ? 'pt-chip--warn' : 'pt-chip--success'">{{ row.status }}</span>
+            <span class="pt-chip" :class="row.status === 'disabled' ? 'pt-chip--danger' : row.status === 'pending' ? 'pt-chip--warn' : 'pt-chip--success'">{{ row.status === 'disabled' ? t('common.disabled') : row.status === 'pending' ? t('reseed.st.pending') : t('common.enabled') }}</span>
           </template>
         </el-table-column>
         <el-table-column :label="t('contract.uploadShort')" width="80" align="right"
@@ -315,7 +316,7 @@ onUnmounted(() => abortCtrl?.abort())
   padding: 2px 10px;
   border-radius: var(--radius-pill);
   background: var(--pt-primary-bg);
-  color: var(--pt-primary);
+  color: var(--pt-info-fg);
   font-size: var(--fs-xs);
 }
 .err {

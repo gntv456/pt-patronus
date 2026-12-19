@@ -84,12 +84,14 @@ extension on _SitesPageState {
       context,
       title: '批量删除站点',
       wideWidth: 460,
-      builder: (_) => StatefulBuilder(builder: (ctx, setS) {
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ..._sites.map((s) => CheckboxListTile(
+      builder: (_) => StatefulBuilder(
+        builder: (ctx, setS) {
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ..._sites.map(
+                (s) => CheckboxListTile(
                   dense: true,
                   contentPadding: const EdgeInsets.symmetric(horizontal: 4),
                   value: picked.contains(s),
@@ -101,16 +103,22 @@ extension on _SitesPageState {
                       picked.remove(s);
                     }
                   }),
-                )),
-            const SizedBox(height: 8),
-            FilledButton(
-              onPressed: picked.isEmpty ? null : () => Navigator.pop(ctx, true),
-              style: FilledButton.styleFrom(backgroundColor: Colors.redAccent),
-              child: Text('删除选中（${picked.length}）'),
-            ),
-          ],
-        );
-      }),
+                ),
+              ),
+              const SizedBox(height: 8),
+              FilledButton(
+                onPressed: picked.isEmpty
+                    ? null
+                    : () => Navigator.pop(ctx, true),
+                style: FilledButton.styleFrom(
+                  backgroundColor: Colors.redAccent,
+                ),
+                child: Text('删除选中（${picked.length}）'),
+              ),
+            ],
+          );
+        },
+      ),
     );
     if (ok != true || picked.isEmpty) return;
     if (!mounted) return;
@@ -120,7 +128,10 @@ extension on _SitesPageState {
         title: const Text('批量删除'),
         content: Text('确认删除选中的 ${picked.length} 个站点？相关配置将被移除。'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('取消')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('取消'),
+          ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: TextButton.styleFrom(foregroundColor: Colors.redAccent),
@@ -225,7 +236,10 @@ extension on _SitesPageState {
       label: Text(label, style: TextStyle(fontSize: 12, color: color)),
       style: TextButton.styleFrom(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        visualDensity: VisualDensity.compact,
+        // 命中区下限 44dp（HIG 触摸目标）：visualDensity.compact 会把
+        // 按钮高度再压 8dp，实测「签到/登录/编辑/删除」只有 64x40dp，
+        // 低于 44 下限，读屏用户的触摸探索和普通点按都更易误触。
+        minimumSize: const Size(64, 44),
       ),
     );
   }
@@ -235,5 +249,4 @@ extension on _SitesPageState {
       context,
     ).push(MaterialPageRoute(builder: (_) => WebViewLoginPage(site: s)));
   }
-
 }

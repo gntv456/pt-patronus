@@ -11,6 +11,7 @@ import { medalWallApi, type Medal } from '@/api/medal-wall'
 import EmptyState from '@/components/EmptyState.vue'
 import SiteFilterDialog from '@/components/SiteFilterDialog.vue'
 import SptIcon from '@/components/SptIcon.vue'
+import { friendlySiteError } from '@/utils/siteError'
 
 const { t } = useI18n()
 const medals = ref<Medal[]>([])
@@ -100,7 +101,7 @@ const statusColor: Record<string, string> = {
 
 function fmtDate(ms?: number) {
   if (!ms) return ''
-  return new Date(ms).toLocaleDateString('zh-CN')
+  return new Date(ms).toLocaleDateString()
 }
 
 function openDetail(m: Medal) {
@@ -158,12 +159,13 @@ onUnmounted(() => abortCtrl?.abort())
 
     <div class="filter-bar solid-card">
       <SiteFilterDialog v-model="selectedSiteIds" :sites="sites" :title="t('medalwall.siteFilterTitle')" />
-      <button class="filter-chip" :class="{ on: filter === 'all' }" @click="filter = 'all'">
+      <button class="filter-chip" :class="{ on: filter === 'all' }" :aria-pressed="filter === 'all'" @click="filter = 'all'">
         {{ t('assessment.filter.all') }} ({{ counts.total }})
       </button>
       <button
         class="filter-chip"
         :class="{ on: filter === 'owned' }"
+        :aria-pressed="filter === 'owned'"
         @click="filter = 'owned'"
         style="color: var(--pt-success)"
       >
@@ -172,6 +174,7 @@ onUnmounted(() => abortCtrl?.abort())
       <button
         class="filter-chip"
         :class="{ on: filter === 'available' }"
+        :aria-pressed="filter === 'available'"
         @click="filter = 'available'"
         style="color: var(--pt-primary-2)"
       >
@@ -180,6 +183,7 @@ onUnmounted(() => abortCtrl?.abort())
       <button
         class="filter-chip"
         :class="{ on: filter === 'out_of_stock' }"
+        :aria-pressed="filter === 'out_of_stock'"
         @click="filter = 'out_of_stock'"
         style="color: var(--pt-danger)"
       >
@@ -188,6 +192,7 @@ onUnmounted(() => abortCtrl?.abort())
       <button
         class="filter-chip"
         :class="{ on: filter === 'wearing' }"
+        :aria-pressed="filter === 'wearing'"
         @click="filter = 'wearing'"
         style="color: var(--pt-warn)"
       >
@@ -203,7 +208,7 @@ onUnmounted(() => abortCtrl?.abort())
       <div class="issue-list">
         <div v-for="issue in siteIssues" :key="`issue-${issue.site_id}`" class="issue-row">
           <span class="issue-site">{{ issue.site_name }}</span>
-          <span class="issue-message">{{ issue.error }}</span>
+          <span class="issue-message">{{ friendlySiteError(issue.error) }}</span>
         </div>
       </div>
     </details>
@@ -221,7 +226,7 @@ onUnmounted(() => abortCtrl?.abort())
         <div class="img-wrap">
           <img v-if="m.image_small" :src="m.image_small" :alt="m.name" referrerpolicy="no-referrer" />
           <span v-else class="placeholder">{{ m.name?.slice(0, 1) || '?' }}</span>
-          <span v-if="m.is_owned" class="badge owned"><SptIcon name="check" :size="14" aria-hidden="true" /></span>
+          <span v-if="m.is_owned" class="badge owned" role="img" :aria-label="t('medalwall.status.owned')"><SptIcon name="check" :size="14" aria-hidden="true" /></span>
           <span v-else-if="m.purchase_status === 'OUT_OF_STOCK'" class="badge stock">{{
             t('medalwall.shortStockMark')
           }}</span>
@@ -238,7 +243,7 @@ onUnmounted(() => abortCtrl?.abort())
           <span v-if="m.bonus_rate" class="bonus">{{ m.bonus_rate }}</span>
         </div>
         <div class="m-site text-muted">{{ m.site_name }}</div>
-        <div v-if="m.error" class="m-err">{{ m.error }}</div>
+        <div v-if="m.error" class="m-err">{{ friendlySiteError(m.error) }}</div>
       </div>
     </div>
     <EmptyState
@@ -247,7 +252,7 @@ onUnmounted(() => abortCtrl?.abort())
       :description="t('medalwall.emptyDesc')"
     />
 
-    <el-drawer v-model="drawer" :title="detail?.name || t('medalwall.detailTitle')" size="380px" direction="rtl">
+    <el-drawer v-model="drawer" :title="detail?.name || t('medalwall.detailTitle')" size="min(380px, 92vw)" direction="rtl">
       <template v-if="detail">
         <div class="detail-img">
           <img

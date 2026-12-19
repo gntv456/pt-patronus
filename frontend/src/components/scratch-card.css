@@ -82,7 +82,7 @@
   justify-content: center;
   border-radius: 50%;
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--pt-info-fg);
   font-weight: 800;
   font-size: var(--fs-lg);
 }
@@ -205,7 +205,7 @@
 }
 .btn-auto {
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--pt-info-fg);
   border: 1px solid var(--color-primary);
 }
 .btn-auto.active {

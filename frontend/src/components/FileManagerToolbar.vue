@@ -46,12 +46,19 @@ const emit = defineEmits<{
 <template>
         <div class="fm-toolbar">
           <el-button size="small" :icon="Top" :disabled="path === '/'" @click="emit('up')">{{ t('filemanager.up') }}</el-button>
-          <div class="crumbs">
+          <nav class="crumbs" aria-label="文件管理器路径">
             <template v-for="(c, i) in crumbs" :key="i">
-              <span class="crumb" @click="emit('jump', c.path)">{{ c.name }}</span>
-              <span v-if="i < crumbs.length - 1" class="crumb-sep">/</span>
+              <button
+                type="button"
+                class="crumb"
+                :aria-current="i === crumbs.length - 1 ? 'page' : undefined"
+                @click="emit('jump', c.path)"
+              >
+                {{ c.name }}
+              </button>
+              <span v-if="i < crumbs.length - 1" class="crumb-sep" aria-hidden="true">/</span>
             </template>
-          </div>
+          </nav>
           <div class="tb-actions">
             <el-button v-if="!curReadOnly" size="small" :icon="FolderAdd" @click="emit('update:mkdirVisible', true)">{{
               t('filemanager.newFolder')
@@ -67,7 +74,16 @@ const emit = defineEmits<{
               :title="viewMode === 'list' ? t('filemanager.grid') : t('filemanager.list')"
               ><SptIcon :name="viewMode === 'list' ? 'list' : 'grid'" :size="16" aria-hidden="true" /></el-button
             >
-            <el-button size="small" :icon="Refresh" circle @click="emit('refresh')" />
+            <!-- HIG icons.md › Best practices：纯图标按钮必须有无障碍名。
+                 实测该按钮 aria-label/title 均为空，读屏只念「按钮」。 -->
+            <el-button
+              size="small"
+              :icon="Refresh"
+              circle
+              :aria-label="t('common.refresh')"
+              :title="t('common.refresh')"
+              @click="emit('refresh')"
+            />
           </div>
         </div>
         <el-progress
@@ -78,7 +94,7 @@ const emit = defineEmits<{
         />
 
         <transition name="fade">
-          <div v-if="selected.length && !curReadOnly" class="batch-bar glass">
+          <div v-if="selected.length && !curReadOnly" class="batch-bar solid-card">
             <span>{{ t('subscriptions.batch.selected', { n: selected.length }) }}</span>
             <el-button size="small" :icon="MoveIcon" @click="emit('moveCopy', 'move', selected)">{{
               t('filemanager.move')
@@ -95,7 +111,7 @@ const emit = defineEmits<{
 
         <!-- 批量删除进度 -->
         <transition name="fade">
-          <div v-if="batchDelProgress" class="batch-del-progress glass">
+          <div v-if="batchDelProgress" class="batch-del-progress solid-card">
             <span>{{ t('filemanager.deleting') }} {{ batchDelProgress.done }}/{{ batchDelProgress.total }}</span>
             <el-progress
               :percentage="Math.round((batchDelProgress.done / batchDelProgress.total) * 100)"
@@ -107,3 +123,25 @@ const emit = defineEmits<{
         </transition>
 
 </template>
+
+<style scoped>
+/* 面包屑从裸 span 改为真按钮：保留视觉样式，补键盘可达与 current 语义。 */
+.crumbs button.crumb {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 2px 4px;
+  min-height: 32px;
+  font: inherit;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+.crumbs button.crumb[aria-current='page'] {
+  color: var(--color-text);
+  font-weight: 600;
+}
+.crumbs button.crumb:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+</style>

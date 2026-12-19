@@ -221,7 +221,7 @@ const RULES = computed(() => [t('pf.r1'), t('pf.r2'), t('pf.r3'), t('pf.r4'), t(
 
       <!-- 侧栏：奖项详情 + 规则 -->
       <aside class="side">
-        <section class="glass panel">
+        <section class="solid-card panel">
           <div class="sec-title">{{ t('pf.tiers') }}</div>
           <div v-if="!tiers.length" class="text-muted empty">{{ t('common.loading') }}</div>
           <div v-for="(tier, i) in tiers" :key="tier.id" class="tier-row">
@@ -233,7 +233,7 @@ const RULES = computed(() => [t('pf.r1'), t('pf.r2'), t('pf.r3'), t('pf.r4'), t(
           </div>
         </section>
 
-        <section class="glass panel">
+        <section class="solid-card panel">
           <div class="sec-title">{{ t('pf.rules') }}</div>
           <ol class="rules">
             <li v-for="(r, i) in RULES" :key="i">{{ r }}</li>
@@ -243,7 +243,7 @@ const RULES = computed(() => [t('pf.r1'), t('pf.r2'), t('pf.r3'), t('pf.r4'), t(
     </div>
 
     <!-- 本局翻牌记录 -->
-    <section v-if="state?.history?.length" class="glass section">
+    <section v-if="state?.history?.length" class="solid-card section">
       <div class="sec-title">{{ t('pf.history') }}</div>
       <div v-for="(r, i) in state.history.slice(0, 12)" :key="i" class="rec-row">
         <span class="rec-prize">{{ r.prize_name }}</span>

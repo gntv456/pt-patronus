@@ -87,11 +87,9 @@ void paintPTLogo(Canvas canvas, Size size,
   canvas.scale(size.width / dim, size.height / dim);
 
   // —— 彩色背景（仅启动器图标源用）——
+  // 必须满幅方形、四角不透明：iOS/macOS 的 App 图标由系统施加掩膜，自己画的圆角
+  // 会被二次裁切（app-icons.md：pre-defined masking makes edges look jagged）。
   if (background) {
-    canvas.clipRRect(RRect.fromRectAndRadius(
-      const Rect.fromLTWH(0, 0, dim, dim),
-      const Radius.circular(205),
-    ));
     final full = Rect.fromLTWH(0, 0, dim, dim);
     canvas.drawRect(
       full,

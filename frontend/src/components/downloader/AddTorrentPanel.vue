@@ -127,7 +127,13 @@ function removeFile(i: number) {
     </div>
 
     <div v-if="mode === 'url'" class="urlrow">
-      <el-input v-model="url" :placeholder="t('atp.urlPh')" @keyup.enter="submit" />
+      <el-input
+        id="atp-url-input"
+        v-model="url"
+        :placeholder="t('atp.urlPh')"
+        :aria-label="t('atp.urlPh')"
+        @keyup.enter="submit"
+      />
       <el-button type="primary" :loading="loading" @click="submit">{{ t('common.add') }}</el-button>
     </div>
     <div v-else class="filerow">

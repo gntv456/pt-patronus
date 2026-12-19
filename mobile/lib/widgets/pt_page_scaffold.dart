@@ -96,7 +96,7 @@ class PTPageScaffold extends StatelessWidget {
     this.floatingActionButtonLocation,
     this.filterOnClearAll,
     this.siteFilter,
-    this.toolbarHeight = 48,
+    this.toolbarHeight = 44,
   });
 
   @override
@@ -106,16 +106,28 @@ class PTPageScaffold extends StatelessWidget {
         backgroundColor: Colors.transparent,
         body: Column(
           children: [
-            PTPageAppBar(
-              title: title,
-              leading: leading,
-              actions: actions,
-              filterDimensions: filterDimensions,
-              filterOnClearAll: filterOnClearAll,
-              siteFilter: siteFilter,
-              search: search,
-              trailing: trailing,
-              toolbarHeight: toolbarHeight,
+            // Apple HIG `layout.md › Guides and safe areas`：AppBar 留在 body 顶部
+            // 以支持搜索行下弹，但必须显式包 SafeArea(top)——否则 iOS 状态栏 /
+            // 灵动岛会压住标题与 leading 菜单按钮（原实现零保护）。
+            // 只吃 top inset：bottom/left/right 由各页内容与 Scaffold 自行处理，
+            // 避免 body 内已有 SafeArea 造成重复留白。
+            SafeArea(
+              top: true,
+              bottom: false,
+              left: false,
+              right: false,
+              maintainBottomViewPadding: true,
+              child: PTPageAppBar(
+                title: title,
+                leading: leading,
+                actions: actions,
+                filterDimensions: filterDimensions,
+                filterOnClearAll: filterOnClearAll,
+                siteFilter: siteFilter,
+                search: search,
+                trailing: trailing,
+                toolbarHeight: toolbarHeight,
+              ),
             ),
             Expanded(child: body),
           ],

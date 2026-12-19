@@ -73,7 +73,7 @@
 }
 .cat-item.active .cat-count {
   background: var(--pt-primary);
-  color: var(--color-text-inverse);
+  color: var(--color-on-accent);
 }
 
 /* 右侧主区域 */
@@ -205,7 +205,7 @@
   border: 0;
   border-radius: var(--radius-sm);
   background: var(--pt-primary);
-  color: var(--color-text-inverse);
+  color: var(--color-on-accent);
   font-size: var(--fs-sm);
   font-weight: 600;
   cursor: pointer;
@@ -283,7 +283,7 @@
 }
 .mode-tab.active {
   background: var(--pt-primary);
-  color: var(--color-text-inverse);
+  color: var(--color-on-accent);
   font-weight: 600;
 }
 
@@ -306,7 +306,7 @@
   padding: 2px 8px;
   border-radius: var(--radius-xs);
   background: var(--pt-primary);
-  color: var(--color-text-inverse);
+  color: var(--color-on-accent);
 }
 .app-install-btn--compose {
   background: var(--color-success);

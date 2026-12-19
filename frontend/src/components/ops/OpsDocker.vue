@@ -209,12 +209,12 @@ onBeforeUnmount(() => {
     />
 
     <!-- 统计读失败：容器列表可能照常显示，但 CPU/内存已经是「—」，得说清为什么停更（#245）。 -->
-    <div v-if="statsError" class="docker-stats-warn glass">
+    <div v-if="statsError" class="docker-stats-warn solid-card">
       {{ t('opsdocker.statsStale', { reason: statsError, time: statsWatermark() }) }}
     </div>
 
     <template v-if="!selectedTarget && sshTargets.length === 0 && !localAvailable">
-      <div class="docker-empty glass">
+      <div class="docker-empty solid-card">
         <GlassIcon name="server" :size="48" />
         <p>{{ t('opsdocker.addTargetFirst') }}</p>
       </div>

@@ -122,7 +122,8 @@ class _SitesPageState extends State<SitesPage> with SitesCheckinMixin, SitesForm
                 padding: const EdgeInsets.only(left: 22, top: 2),
                 child: Text(
                   '${_defDiagKindLabel(d.kind)} · ${d.target.isEmpty ? '—' : d.target}：${d.detail}',
-                  style: const TextStyle(fontSize: 12, color: Colors.black87),
+                  // Medium：遗留亮色硬编码在暗色主题下不可读，改用主题前景 token。
+                  style: TextStyle(fontSize: PTFs.xs, color: context.mainText),
                 ),
               ),
             if (_defDiags.length > shown.length)

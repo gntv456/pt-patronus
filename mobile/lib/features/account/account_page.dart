@@ -10,6 +10,7 @@ import 'package:ptpatronus/core/update_checker.dart';
 import 'package:ptpatronus/core/ws_client.dart';
 import 'package:ptpatronus/theme/glass.dart';
 import 'package:ptpatronus/theme/accent.dart';
+import 'package:ptpatronus/widgets/adaptive.dart';
 import 'package:ptpatronus/features/account/accent_dot.dart';
 import 'package:ptpatronus/widgets/pt_page_scaffold.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -87,12 +88,15 @@ class _AccountPageState extends State<AccountPage> {
   }
 
   void _showHelp(BuildContext context) {
-    showDialog<void>(
-      context: context,
-      builder: (_) => AlertDialog(
-        title: const Text('使用帮助'),
-        content: const SingleChildScrollView(
-          child: Text(
+    // H4（HIG `alerts.md`）：纯信息提示不打断当前任务，移动端走底部 action sheet。
+    showAdaptiveSheet<void>(
+      context,
+      title: '使用帮助',
+      builder: (_) => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text(
             'PTPatronus（PT 守护神）核心价值：账号保号防封。\n\n'
             '快速上手三步：\n'
             '1. 站点 → 添加 PT 站点（粘贴 cookie 或 WebView 登录）\n'
@@ -104,11 +108,10 @@ class _AccountPageState extends State<AccountPage> {
             '· 后宫：邀请管理\n'
             '· 站免：全站免费促销\n'
             '· H&R：未达标种子告警',
-            style: TextStyle(height: 1.5),
+            style: TextStyle(height: 1.5, fontSize: PTFs.sm),
           ),
-        ),
-        actions: [
-          TextButton(
+          const SizedBox(height: 12),
+          FilledButton(
             onPressed: () => Navigator.pop(context),
             child: const Text('知道了'),
           ),
@@ -144,13 +147,25 @@ class _AccountPageState extends State<AccountPage> {
   }
 
   void _showFeedback(BuildContext context) {
-    showDialog<void>(
-      context: context,
-      builder: (_) => AlertDialog(
-        title: const Text('问题反馈'),
-        content: const Text('如遇问题或建议，可以打开 GitHub Issues 提交，也可以先复制诊断信息附在反馈里。'),
-        actions: [
-          TextButton(onPressed: _copyDiagnostics, child: const Text('复制诊断信息')),
+    // H4：多选项（复制诊断 / 打开 Issues / 取消）用 action sheet 而非告警框。
+    showAdaptiveSheet<void>(
+      context,
+      title: '问题反馈',
+      builder: (_) => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text(
+            '如遇问题或建议，可以打开 GitHub Issues 提交，也可以先复制诊断信息附在反馈里。',
+            style: TextStyle(fontSize: PTFs.sm),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: _copyDiagnostics,
+            icon: const Icon(Icons.copy_all_outlined, size: 18),
+            label: const Text('复制诊断信息'),
+          ),
+          const SizedBox(height: 8),
           FilledButton.icon(
             onPressed: _openIssues,
             icon: const Icon(Icons.open_in_new, size: 18),
@@ -215,37 +230,53 @@ class _AccountPageState extends State<AccountPage> {
                         '客户端 v$_clientVersion · 后端 v$_backendVersion',
                         style: TextStyle(
                           color: context.dimText,
-                          fontSize: 12,
+                          fontSize: PTFs.xs,
                         ),
                       ),
                       const SizedBox(height: 4),
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
+                      // HIG Mobility：原 12px 文字 + 裸 GestureDetector 命中仅 ~17px，
+                      // 且 Colors.blue 是暗色不可读的遗留硬编码。改为 44×44 TextButton
+                      // + 语义标签 + 主题主色；窄屏用 Wrap 换行避免顶栏操作簇拥挤。
+                      Wrap(
+                        spacing: 4,
                         children: [
-                          GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: () => checkAndPromptUpdate(context),
-                            child: const Text(
-                              '检查更新',
-                              style: TextStyle(color: Colors.blue, fontSize: 12),
+                          Semantics(
+                            button: true,
+                            label: '检查更新',
+                            child: TextButton(
+                              onPressed: () => checkAndPromptUpdate(context),
+                              style: TextButton.styleFrom(
+                                foregroundColor: PTColors.primary,
+                                minimumSize: const Size(44, 44),
+                                padding: const EdgeInsets.symmetric(horizontal: 8),
+                              ),
+                              child: const Text('检查更新', style: TextStyle(fontSize: PTFs.xs)),
                             ),
                           ),
-                          const SizedBox(width: 16),
-                          GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: () => _showHelp(context),
-                            child: const Text(
-                              '使用帮助',
-                              style: TextStyle(color: Colors.blue, fontSize: 12),
+                          Semantics(
+                            button: true,
+                            label: '使用帮助',
+                            child: TextButton(
+                              onPressed: () => _showHelp(context),
+                              style: TextButton.styleFrom(
+                                foregroundColor: PTColors.primary,
+                                minimumSize: const Size(44, 44),
+                                padding: const EdgeInsets.symmetric(horizontal: 8),
+                              ),
+                              child: const Text('使用帮助', style: TextStyle(fontSize: PTFs.xs)),
                             ),
                           ),
-                          const SizedBox(width: 16),
-                          GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: () => _showFeedback(context),
-                            child: const Text(
-                              '问题反馈',
-                              style: TextStyle(color: Colors.blue, fontSize: 12),
+                          Semantics(
+                            button: true,
+                            label: '问题反馈',
+                            child: TextButton(
+                              onPressed: () => _showFeedback(context),
+                              style: TextButton.styleFrom(
+                                foregroundColor: PTColors.primary,
+                                minimumSize: const Size(44, 44),
+                                padding: const EdgeInsets.symmetric(horizontal: 8),
+                              ),
+                              child: const Text('问题反馈', style: TextStyle(fontSize: PTFs.xs)),
                             ),
                           ),
                         ],
@@ -359,4 +390,3 @@ class _AccountPageState extends State<AccountPage> {
     );
   }
 }
-

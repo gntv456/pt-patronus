@@ -212,7 +212,7 @@ onMounted(async () => {
       </button>
     </div>
 
-    <section class="glass section ops">
+    <section class="solid-card section ops">
       <button class="op primary" :disabled="playing" @click="draw(1)">
         {{ playing ? t('sp.drawing') : t('sp.drawNow') }}
       </button>
@@ -239,14 +239,14 @@ onMounted(async () => {
       </div>
     </div>
 
-    <section v-if="prizes.length" class="glass section">
+    <section v-if="prizes.length" class="solid-card section">
       <div class="sec-title">{{ t('sp.prizes') }}</div>
       <div class="prize-strip">
         <div v-for="p in prizes" :key="p.id" class="prize-card">{{ p.name }}</div>
       </div>
     </section>
 
-    <section v-if="records.length" class="glass section">
+    <section v-if="records.length" class="solid-card section">
       <div class="sec-title">{{ t('sp.records') }}</div>
       <div v-for="(r, i) in records.slice(0, 10)" :key="i" class="rec-row">
         <span :class="{ muted: r.prize_name === t('sp.noWin') }">{{ r.prize_name }}</span>

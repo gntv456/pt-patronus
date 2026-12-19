@@ -100,7 +100,7 @@ function extraText(j: JobState): string {
 </script>
 
 <template>
-  <div class="jobs card glass">
+  <div class="jobs card solid-card">
     <div class="jobs-head">
       <div>
         <div class="row-title">{{ t('schp.jobs.title') }}</div>

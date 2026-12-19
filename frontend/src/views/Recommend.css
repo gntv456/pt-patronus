@@ -92,8 +92,11 @@
     border-color var(--dur-base) var(--ease-out-smooth),
     color var(--dur-base) var(--ease-out-smooth);
 }
-.chip:hover {
+.filter-chip:hover {
   background: var(--surface-hover);
+}
+.filter-chip:active {
+  background: var(--color-primary-soft);
 }
 .filter-chip:focus-visible {
   outline: 2px solid var(--color-focus);

@@ -93,7 +93,7 @@ const outputs = computed<string[]>(() => {
   width: 160px;
   padding: 10px 12px;
   border-radius: var(--radius-sm);
-  background: var(--el-bg-color, #fff);
+  background: var(--color-surface);
   border: 2px solid var(--c);
   box-shadow: var(--shadow-md);
   font-size: var(--fs-body);
@@ -143,7 +143,7 @@ const outputs = computed<string[]>(() => {
   border-radius: var(--radius-pill);
   font-weight: 700;
   background: var(--pt-primary-bg);
-  color: var(--pt-primary);
+  color: var(--pt-info-fg);
 }
 .handle {
   width: 11px;

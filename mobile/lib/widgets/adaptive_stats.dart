@@ -35,9 +35,10 @@ class PTStatStrip extends StatelessWidget {
   const PTStatStrip({
     super.key,
     required this.items,
-    // 48：值行 PTFs.lg(18) + 2 间距 + 标签 xs(12) ≈ 45px；40 会溢出 5px
-    // （改版提字号后实测），对齐工具栏 48 的口径。
-    this.height = 48,
+    // Dynamic Type 合规后 PTFs.xs 由 12 抬到 14.7（iOS 11pt 下限），
+    // 值行 PTFs.lg(18) + 2 间距 + 标签 14.7 的行高实测约 49px；
+    // 48 会溢出 1px（harem 单测捕获），故下限抬到 52。
+    this.height = 52,
     this.dividers = false,
     this.padding = const EdgeInsets.symmetric(horizontal: 4),
   });
@@ -47,25 +48,31 @@ class PTStatStrip extends StatelessWidget {
     final labelColor = s.selected ? PTColors.primary : Theme.of(context).colorScheme.onSurfaceVariant;
     Widget cell = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            s.value,
-            style: TextStyle(
-              fontSize: PTFs.lg,
-              fontWeight: FontWeight.w700,
-              color: valueColor,
+      // 用户把系统字号调大后（Dynamic Type），值 + 标签两行会超过固定高度，
+      // 实测溢出 5px（RenderFlex overflowed by 5.0 pixels，黄色警示条）。
+      // 用 FittedBox 等比收缩而不是裁掉：内容仍完整可见，只是略小。
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              s.value,
+              style: TextStyle(
+                fontSize: PTFs.lg,
+                fontWeight: FontWeight.w700,
+                color: valueColor,
+              ),
             ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            s.label,
-            style: TextStyle(fontSize: PTFs.xs, color: labelColor),
-            textAlign: TextAlign.center,
-          ),
-        ],
+            const SizedBox(height: 2),
+            Text(
+              s.label,
+              style: TextStyle(fontSize: PTFs.xs, color: labelColor),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
       ),
     );
     if (s.selected) {
@@ -81,7 +88,13 @@ class PTStatStrip extends StatelessWidget {
       return InkWell(
         onTap: s.onTap,
         borderRadius: BorderRadius.circular(8),
-        child: cell,
+        // 命中区下限 44dp：窄屏横向滚动时 cell 会收缩到内容宽度，
+        // 模拟器实测「外站」只有 30x44dp、「病危」43x44dp，
+        // 低于 HIG 的 44pt 触摸目标。
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 44),
+          child: Center(widthFactor: 1, child: cell),
+        ),
       );
     }
     return cell;

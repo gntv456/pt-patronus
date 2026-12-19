@@ -7,6 +7,7 @@ import 'package:ptpatronus/api/notification.dart';
 import 'package:ptpatronus/theme/glass.dart';
 import 'package:ptpatronus/widgets/pt_motion.dart';
 import 'package:ptpatronus/widgets/pt_page_scaffold.dart';
+import 'package:ptpatronus/widgets/pt_switch.dart';
 
 part 'notificationopsmixin.dart';
 part 'notification_settings_widgets.dart';
@@ -140,7 +141,12 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> wit
           onPressed: _loading ? null : _load,
         ),
       ],
+      // 顶栏 SafeArea 已由 PTPageScaffold 统一注入，这里只保护底部，
+      // 避免 47pt 刘海高度在 body 内被重复计算一次。
       body: SafeArea(
+        top: false,
+        left: false,
+        right: false,
         child: _loading
             ? const PTLoadingView()
             : _error != null

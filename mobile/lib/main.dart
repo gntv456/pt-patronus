@@ -7,6 +7,7 @@ import 'package:media_kit/media_kit.dart';
 import 'package:ptpatronus/core/api_client.dart';
 import 'package:ptpatronus/core/ws_client.dart';
 import 'package:ptpatronus/theme/glass.dart';
+import 'package:ptpatronus/theme/pt_dynamic_type.dart';
 import 'package:ptpatronus/theme/accent.dart';
 import 'features/home/home_shell.dart';
 import 'features/login/login_page.dart';
@@ -101,6 +102,9 @@ class _PTPatronusAppState extends State<PTPatronusApp> {
         theme: buildAppTheme(Brightness.light),
         darkTheme: buildAppTheme(Brightness.dark),
         themeMode: mode,
+        // Apple HIG Dynamic Type：统一在此注入系统 textScaler（收敛到 1.0~3.0），
+        // 全站 Text 自动跟随系统字号设置；各页不得再裸写固定字号/固定 maxLines。
+        builder: (context, child) => PTDynamicType.apply(context, child),
         home: home,
       ),
       ),

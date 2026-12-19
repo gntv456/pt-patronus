@@ -63,7 +63,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="sub glass-hover" :class="{ selected: batchMode && selected }">
+  <div class="sub solid-card-hover" :class="{ selected: batchMode && selected }">
     <div class="poster">
       <el-checkbox v-if="batchMode" :model-value="selected" class="batch-check" @change="emit('toggleSelect', s.id)" />
       <MediaPoster :url="s.poster_url" :kind="s.type" />

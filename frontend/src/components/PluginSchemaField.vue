@@ -28,11 +28,13 @@ const props = defineProps<{
 const emit = defineEmits<{ (e: 'update:modelValue', value: any): void }>()
 
 const update = (v: any) => emit('update:modelValue', v)
+const helpId = computed(() => 'pf-' + props.field.key + '-help')
 
 /** 绑到控件上的值与输入事件。所有控件同名，写成对象一次备好。 */
 const value = computed(() => ({
   id: inputId.value,
   modelValue: props.modelValue,
+  'aria-describedby': props.field.help ? helpId.value : undefined,
   'onUpdate:modelValue': update,
 }))
 const isSwitch = computed(() => props.field.type === 'switch')
@@ -76,7 +78,9 @@ const secretPh = computed(() => {
   <div class="pt-field" :class="[cls, { 'pt-field--wide': isWide }]">
     <label class="pt-field-label" :for="`pf-${field.key}`">
       {{ field.label }}<span v-if="field.required" class="pt-field-req">*</span>
-      <span v-if="changed" class="pt-field-dot" :title="modified" />
+      <span v-if="changed" class="pt-field-dot" :title="modified" role="status">
+        <span class="sr-only">{{ modified }}</span>
+      </span>
     </label>
     <div class="pt-field-control">
       <el-switch v-if="isSwitch" v-bind="value" />
@@ -128,8 +132,23 @@ const secretPh = computed(() => {
       />
       <el-input v-else v-bind="value" />
     </div>
-    <div v-if="field.help" class="pt-field-help">{{ field.help }}</div>
+    <div v-if="field.help" :id="helpId" class="pt-field-help">{{ field.help }}</div>
   </div>
 </template>
 
 <style scoped src="./PluginSchemaField.css"></style>
+
+<style scoped>
+/* 「已修改」小点不能只靠一个圆点 + title；补读屏可读文本（复用已有文案 key）。 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+</style>

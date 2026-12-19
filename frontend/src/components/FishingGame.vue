@@ -97,7 +97,7 @@ onMounted(refresh)
     </div>
 
     <template v-if="state">
-      <section class="glass section">
+      <section class="solid-card section">
         <div class="sec-title">今日钓次</div>
         <el-progress
           :percentage="state.attempts_limit ? Math.min(100, Math.round((state.attempts_used / state.attempts_limit) * 100)) : 0"
@@ -114,7 +114,7 @@ onMounted(refresh)
         </div>
       </section>
 
-      <section v-if="state.rods?.length || state.lures?.length" class="glass section">
+      <section v-if="state.rods?.length || state.lures?.length" class="solid-card section">
         <div class="sec-title"><SptIcon name="wrench" :size="16" aria-hidden="true" /> 装备</div>
         <div v-if="state.rods?.length" class="equip-group">
           <div class="equip-label">鱼竿</div>
@@ -154,7 +154,7 @@ onMounted(refresh)
         </div>
       </section>
 
-      <section class="glass section">
+      <section class="solid-card section">
         <div class="sec-title"><SptIcon name="grid" :size="16" aria-hidden="true" /> 图鉴 {{ state.discovered_count }}/{{ state.total_species }}</div>
         <div class="codex">
           <div

@@ -52,7 +52,7 @@
   background: var(--pt-success-fg);
 }
 .status-pill.offline {
-  color: var(--pt-danger);
+  color: var(--pt-danger-fg);
   background: var(--pt-danger-bg);
 }
 .status-pill.offline i {
@@ -276,7 +276,7 @@
   position: absolute;
   inset: 9px;
   border-radius: 50%;
-  background: var(--app-bg, #fff);
+  background: var(--color-bg);
 }
 .donut span {
   position: relative;
@@ -412,7 +412,7 @@
   align-items: center;
   gap: var(--sp-2);
   flex-wrap: wrap;
-  color: var(--pt-danger);
+  color: var(--pt-danger-fg);
   background: var(--pt-danger-bg);
   font-size: var(--fs-xs);
 }

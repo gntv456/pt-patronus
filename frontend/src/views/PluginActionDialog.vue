@@ -4,13 +4,16 @@
 -->
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { VideoPlay } from '@element-plus/icons-vue'
 import PluginSchemaField from '@/components/PluginSchemaField.vue'
 import type { PluginActionSpec, PluginConfigField } from '@/api/plugin'
 import { schemaFields } from './pluginsHelpers'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+// 无 schema 时唯一的 JSON 输入框必须有可访问名称（审查 C2）；不新增 i18n key，按当前语言就地给文案。
+const inputLabel = computed(() => (locale.value.startsWith('zh') ? '输入参数（JSON）' : 'Input (JSON)'))
 
 const props = defineProps<{
   visible: boolean
@@ -34,7 +37,7 @@ const emit = defineEmits<{
   <el-dialog
     :model-value="visible"
     :title="t('pa2.title', { name: spec?.label || '' })"
-    width="640px"
+    width="min(640px, 94vw)"
     class="plugin-cfg-dialog"
     @update:model-value="emit('update:visible', $event)"
   >
@@ -54,6 +57,7 @@ const emit = defineEmits<{
       type="textarea"
       :rows="8"
       class="mono-input"
+      :aria-label="inputLabel"
       @update:model-value="emit('update:inputText', $event)"
     />
     <div v-if="output" class="action-output">

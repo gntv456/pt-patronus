@@ -94,7 +94,7 @@ onMounted(refresh)
       </div>
     </div>
 
-    <section class="glass section wheel-zone">
+    <section class="solid-card section wheel-zone">
       <div class="wheel-wrap">
         <div class="wheel" :style="wheelStyle">
           <div
@@ -118,7 +118,7 @@ onMounted(refresh)
       </div>
     </section>
 
-    <section v-if="sorted.length" class="glass section">
+    <section v-if="sorted.length" class="solid-card section">
       <div class="sec-title"><SptIcon name="bar-chart" :size="16" aria-hidden="true" /> 奖品与概率</div>
       <div class="prob-table">
         <div v-for="it in sorted" :key="it.id" class="prob-row">

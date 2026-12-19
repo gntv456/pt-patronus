@@ -107,7 +107,7 @@ const saveBtn = computed(() => ({
   <el-dialog
     :model-value="visible"
     :title="dialogTitle"
-    width="680px"
+    width="min(680px, 94vw)"
     class="plugin-cfg-dialog"
     :before-close="guardClose"
   >

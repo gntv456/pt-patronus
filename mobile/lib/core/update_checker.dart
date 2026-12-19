@@ -8,6 +8,7 @@ import 'package:ptpatronus/theme/glass.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:ptpatronus/api/system.dart';
 import 'package:ptpatronus/core/version.dart';
+import 'package:ptpatronus/widgets/adaptive.dart';
 import 'package:ptpatronus/core/platform/platform_caps.dart' as caps;
 import 'apk_downloader.dart';
 
@@ -52,6 +53,16 @@ Future<void> checkAndPromptUpdate(BuildContext context, {bool silent = false}) a
   final latest = clientR.latestVersion;
   final backendHasUpdate = backendR?.hasUpdate ?? false;
 
+  // Medium：启动即弹 AlertDialog 会打断用户首屏操作（HIG `alerts.md`：alert 只留给
+  // 必须立刻处理的决策）。silent 场景只发非模态 SnackBar；主动「检查更新」仍弹模态。
+  if (silent && context.mounted) {
+    final text = clientR.hasUpdate
+        ? '发现新版本 v$latest，可在「用户中心 → 检查更新」查看'
+        : (backendHasUpdate ? '后端有新版本，请在服务端更新' : '已是最新版本');
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+    return;
+  }
+
   // 两端都最新。
   if (!clientR.hasUpdate && !backendHasUpdate) {
     if (!silent) {
@@ -83,14 +94,21 @@ Future<void> checkAndPromptUpdate(BuildContext context, {bool silent = false}) a
 
 /// 仅后端有新版：客户端已是最新，提示后端在服务端更新（客户端无法代为更新后端）。
 void _showBackendOnlyDialog(BuildContext context, String latest) {
-  showDialog<void>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      title: const Text('后端有新版本'),
-      content: Text(latest.isNotEmpty
-          ? '客户端已是最新；后端服务有新版本 v$latest，请在服务端执行更新（如 docker compose pull && up -d）。'
-          : '客户端已是最新；后端服务有新版本，请在服务端执行更新。'),
-      actions: [
+  // H4：纯信息提示（只有一个「知道了」）改为自适应 action sheet。
+  showAdaptiveSheet<void>(
+    context,
+    title: '后端有新版本',
+    builder: (ctx) => Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          latest.isNotEmpty
+              ? '客户端已是最新；后端服务有新版本 v$latest，请在服务端执行更新（如 docker compose pull && up -d）。'
+              : '客户端已是最新；后端服务有新版本，请在服务端执行更新。',
+          style: const TextStyle(fontSize: PTFs.sm),
+        ),
+        const SizedBox(height: 12),
         FilledButton(
           onPressed: () => Navigator.pop(ctx),
           child: const Text('知道了'),

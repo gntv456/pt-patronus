@@ -107,6 +107,15 @@ const {
   insertVar,
   previewRename,
 } = useTransfer()
+
+// 全站时间统一为 YYYY-MM-DD HH:mm:ss，避免 toLocaleString() 随系统 locale 漂移
+function fmtTime(v?: string | number) {
+  if (v == null || v === '') return '—'
+  const d = new Date(v)
+  if (Number.isNaN(d.getTime())) return '—'
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`
+}
 </script>
 
 <template>
@@ -185,7 +194,6 @@ const {
           v-loading="loading"
           :aria-busy="loading"
           size="small"
-          :empty-text="t('transfer.noRecords')"
           row-key="id"
           @selection-change="handleSelectionChange"
         >
@@ -238,7 +246,7 @@ const {
             </template>
           </el-table-column>
           <el-table-column :label="t('transfer.col.time')" width="150">
-            <template #default="{ row }">{{ new Date(row.created_at).toLocaleString() }}</template>
+            <template #default="{ row }">{{ fmtTime(row.created_at) }}</template>
           </el-table-column>
           <el-table-column :label="t('reseed.col.actions')" width="130" fixed="right">
             <template #default="{ row }">
@@ -250,13 +258,10 @@ const {
               }}</el-button>
             </template>
           </el-table-column>
+          <template #empty>
+            <EmptyState :title="t('transfer.noRecords')" :description="t('transfer.noRecordsSub')" />
+          </template>
         </el-table>
-        <EmptyState
-          v-if="!loading && !filtered.length"
-          
-          :title="t('transfer.noRecords')"
-          :description="t('transfer.noRecordsSub')"
-        />
       </div>
     </div>
 

@@ -23,7 +23,7 @@ const { gwCfg, gwForm, gwLoading, gwSaving, gwBaseURL, saveLLMGateway,
       {{ t('lgp.intro2Pre') }}<code>{{ gwBaseURL }}</code
       >{{ t('lgp.intro2Mid') }}<code>ptpatronus-agent</code>{{ t('lgp.intro2Post') }}
     </p>
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">{{ t('lgp.enableTitle') }}</div>
         <el-switch v-model="gwForm.enabled" />

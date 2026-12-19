@@ -65,7 +65,7 @@
 }
 
 .mcard-fav[aria-pressed='true'] {
-  color: var(--color-warning);
+  color: var(--pt-warn-fg);
 }
 
 .mcard-desc {

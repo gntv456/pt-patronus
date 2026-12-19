@@ -90,6 +90,7 @@ function badgeTitle(b?: NavBadge): string {
           :to="{ name: item.name }"
           class="nav-item glass-hover"
           :title="t('nav.desc.' + item.name, navDesc[item.name] || item.label)"
+          :aria-current="$route.name === item.name ? 'page' : undefined"
           @click="emit('closeMobileNav')"
         >
           <GlassIcon :name="item.icon" :size="30" class="nav-icon" aria-hidden="true" />
@@ -129,6 +130,7 @@ function badgeTitle(b?: NavBadge): string {
             :to="{ name: item.name }"
             class="nav-item glass-hover"
             :title="t('nav.desc.' + item.name, navDesc[item.name] || item.label)"
+            :aria-current="$route.name === item.name ? 'page' : undefined"
             @click="emit('closeMobileNav')"
           >
             <GlassIcon :name="item.icon" :size="30" class="nav-icon" aria-hidden="true" />

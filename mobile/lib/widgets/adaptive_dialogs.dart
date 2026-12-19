@@ -68,9 +68,11 @@ class _PTBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    // Medium：底栏原写死 #1E2024 / Colors.white，暗色跟随系统主题时边框与
+    // 文本对比度不可控；收敛到 PTColors 表面 token（与 GlassCard 一致）。
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E2024) : Colors.white,
+        color: isDark ? PTColors.surfaceDark : PTColors.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
       ),
       child: Padding(

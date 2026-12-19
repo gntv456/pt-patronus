@@ -244,7 +244,7 @@
 }
 .hist.active {
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--pt-info-fg);
   border-color: var(--color-primary);
 }
 /* 上次结果 */

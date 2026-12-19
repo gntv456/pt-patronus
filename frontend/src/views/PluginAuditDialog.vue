@@ -18,7 +18,7 @@ import {
 } from './pluginsHelpers'
 import { hostCapabilityLabel } from './pluginsLabels'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 defineProps<{
   visible: boolean
@@ -40,13 +40,23 @@ function permissionRiskType(perm: string) {
   const risk = permissionRisk(perm)
   return risk === 'high' ? 'danger' : risk === 'medium' ? 'warning' : 'success'
 }
+
+// 权限风险不能只靠颜色（审查 C3）：标签同时给出「高/中/低风险」文字，读屏也读得到。
+// 沿用 pluginsHelpers.confirmPermissions 已有的中文风险文案，不新增 i18n key。
+function riskLabel(perm: string): string {
+  const risk = permissionRisk(perm)
+  if (locale.value.startsWith('zh')) {
+    return risk === 'high' ? '高风险' : risk === 'medium' ? '中风险' : '低风险'
+  }
+  return risk === 'high' ? 'High risk' : risk === 'medium' ? 'Medium risk' : 'Low risk'
+}
 </script>
 
 <template>
   <el-dialog
     :model-value="visible"
     :title="t('pad.title', { name: target?.name || '' })"
-    width="980px"
+    width="min(980px, 94vw)"
     @update:model-value="emit('update:visible', $event)"
   >
     <div v-if="target" class="audit-body">
@@ -105,8 +115,9 @@ function permissionRiskType(perm: string) {
               size="small"
               effect="plain"
               :type="permissionRiskType(perm)"
+              :aria-label="perm + ' · ' + riskLabel(perm)"
             >
-              {{ perm }}
+              {{ perm }} · {{ riskLabel(perm) }}
             </el-tag>
           </div>
         </div>

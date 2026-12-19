@@ -223,7 +223,7 @@ class _DashboardPageState extends State<DashboardPage> with DashboardDataMixin {
         const SizedBox(width: 7),
         Expanded(
             child: Text(notice,
-                style: const TextStyle(fontSize: 12, height: 1.35))),
+                style: const TextStyle(fontSize: PTFs.xs, height: 1.35))),
       ]),
     );
   }
@@ -258,16 +258,16 @@ class _DashboardPageState extends State<DashboardPage> with DashboardDataMixin {
         ]),
         const SizedBox(height: 8),
         Text('下载中 $downloading · 做种 $seeding · ${_snapshots.length} 个下载器',
-            style: TextStyle(fontSize: 12, color: context.dimText)),
+            style: TextStyle(fontSize: PTFs.xs, color: context.dimText)),
         const Divider(height: 24),
         if (_extrasAdminOnly)
           Text('系统资源$extrasAdminOnly',
-              style: TextStyle(fontSize: 12, color: context.dimText))
+              style: TextStyle(fontSize: PTFs.xs, color: context.dimText))
         else if (!extrasAvailable(_extrasFailed, extrasSectionMetrics))
           Text('系统资源读取失败，下拉刷新重试',
-              style: TextStyle(fontSize: 12, color: context.dimText))
+              style: TextStyle(fontSize: PTFs.xs, color: context.dimText))
         else if (_metrics == null)
-          Text('系统资源采集中…', style: TextStyle(fontSize: 12, color: context.dimText))
+          Text('系统资源采集中…', style: TextStyle(fontSize: PTFs.xs, color: context.dimText))
         else ...[
           _resBar('CPU', _metrics!.cpuUsage, '${_metrics!.cpuCores} 核'),
           const SizedBox(height: 8),

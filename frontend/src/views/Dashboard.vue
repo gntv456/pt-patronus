@@ -170,7 +170,7 @@ onUnmounted(() => abortSync())
       <h2 class="page-title">{{ t('dashboard.title') }}</h2>
       <div class="head-actions">
         <el-dropdown trigger="click">
-          <el-button text aria-label="更多仪表盘操作">⋯</el-button>
+          <el-button text :aria-label="t('tt.moreActions')">⋯</el-button>
           <template #dropdown>
             <el-dropdown-menu>
               <el-dropdown-item
@@ -199,6 +199,7 @@ onUnmounted(() => abortSync())
           <el-button
             type="primary"
             :loading="syncing"
+            :aria-label="t('dashboard.refresh')"
             class="mob-refresh-btn"
             @click="() => syncStats()"
           >
@@ -220,12 +221,13 @@ onUnmounted(() => abortSync())
       </div>
       <div class="head-actions">
         <span class="updated-at">{{ latestUpdatedText }}</span>
-        <div class="period-control" :aria-label="t('dashboard.trendPeriod')">
+        <div class="period-control" role="group" :aria-label="t('dashboard.trendPeriod')">
           <button
             v-for="days in [7, 30, 90] as const"
             :key="days"
             type="button"
             :class="{ active: trendDays === days }"
+            :aria-pressed="trendDays === days"
             :disabled="trendLoading"
             @click="changeTrendDays(days)"
           >

@@ -90,11 +90,11 @@ defineEmits<{ (e: 'update:modelValue', v: boolean): void }>()
 }
 .pill.on {
   background: var(--pt-success-bg);
-  color: var(--pt-success);
+  color: var(--pt-success-fg);
 }
 .pill.off {
   background: var(--pt-danger-bg);
-  color: var(--pt-danger);
+  color: var(--pt-danger-fg);
 }
 .empty {
   padding: 40px;

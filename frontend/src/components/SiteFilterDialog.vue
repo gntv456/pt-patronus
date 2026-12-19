@@ -102,7 +102,13 @@ function goManage() {
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 0;
+  /* HIG accessibility.md › Mobility：iOS 命中区 44×44pt。
+     实测该按钮只有 71×20，键盘/触屏都难命中；用负外边距保持视觉密度不变，
+     只把命中区撑到 44px。 */
+  padding: 12px 4px;
+  margin: -12px -4px;
+  min-height: 44px;
+  box-sizing: border-box;
   color: var(--pt-primary);
   font-size: var(--fs-xs);
 }

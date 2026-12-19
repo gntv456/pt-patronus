@@ -80,7 +80,7 @@ const { t } = useI18n()
 
 <template>
         <!-- 列表视图 -->
-        <div v-if="filteredContainers.length && viewMode === 'list'" class="docker-table glass">
+        <div v-if="filteredContainers.length && viewMode === 'list'" class="docker-table solid-card">
           <table>
             <thead>
               <tr>
@@ -181,7 +181,7 @@ const { t } = useI18n()
           </table>
         </div>
 
-        <div v-if="!filteredContainers.length" class="docker-empty glass">
+        <div v-if="!filteredContainers.length" class="docker-empty solid-card">
           <GlassIcon name="server" :size="48" />
           <p>{{ searchText || stateFilter !== 'all' ? t('opsdocker.noMatch') : t('opsdocker.noContainers') }}</p>
         </div>

@@ -9,8 +9,43 @@ import { diagKindKey, diagTarget } from '@/utils/siteDefinitionDiag'
 import { useI18n } from 'vue-i18n'
 import { useFeedback } from '@/composables/useFeedback'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const feedback = useFeedback()
+// 本页文案原为全中文硬编码，英文界面下会中英混排（审查 Medium）。
+// 按当前语言就地给文案，不新增 i18n key。
+const copy = computed(() =>
+  locale.value.startsWith('zh')
+    ? {
+        tip: '适配器健康来自最近一次站点连通性检测；连续失败通常意味着 Cookie 失效或站点改版。',
+        diagIntro: (n: number) => '站点定义有 ' + n + ' 条配置没有生效（连通性正常也可能抓空）：',
+        moreNotListed: (n: number) => '另有 ' + n + ' 条未列出',
+        total: '已配置站点', connected: '连接正常', disconnected: '连接失败', rate: '累计成功率',
+        recheck: '重新检测全部站点', refresh: '刷新缓存',
+        colSite: '站点', colStatus: '状态', colRate: '成功率', colAvg: '平均耗时',
+        colLast: '上次检测', colAdvice: '诊断建议', colRaw: '原始错误',
+        ok: '正常', disabled: '停用', failed: '失败', done: '站点检测完成',
+        recentOk: '最近一次检测正常',
+        cookie: '疑似 Cookie 失效：重新导入 Cookie，或检查浏览器扩展同步',
+        selector: '疑似站点改版选择器失配：到站点详情校准或反馈定义维护者',
+        network: '网络/连接问题：检查站点可达性与代理设置',
+        unknown: '检测失败：查看错误信息并重试',
+      }
+    : {
+        tip: 'Adapter health reflects the latest connectivity check. Repeated failures usually mean an expired cookie or a site redesign.',
+        diagIntro: (n: number) => n + ' site definitions are not taking effect (a healthy connection can still return nothing):',
+        moreNotListed: (n: number) => n + ' more not listed',
+        total: 'Sites configured', connected: 'Connected', disconnected: 'Failed', rate: 'Success rate',
+        recheck: 'Recheck all sites', refresh: 'Refresh cache',
+        colSite: 'Site', colStatus: 'Status', colRate: 'Success rate', colAvg: 'Avg. time',
+        colLast: 'Last check', colAdvice: 'Advice', colRaw: 'Raw error',
+        ok: 'OK', disabled: 'Off', failed: 'Failed', done: 'Site check finished',
+        recentOk: 'Last check was normal',
+        cookie: 'Cookie may have expired: re-import it or check browser extension sync',
+        selector: 'Site selectors may have changed: recalibrate in site details or report it',
+        network: 'Network problem: check reachability and proxy settings',
+        unknown: 'Check failed: review the error and retry',
+      },
+)
 const items = ref<SiteConnectivityStatus[]>([])
 const loading = ref(false)
 const rechecking = ref(false)
@@ -39,11 +74,12 @@ const stats = computed(() => {
 
 function diagnose(s: SiteConnectivityStatus): string {
   const e = (s.error || '').toLowerCase()
-  if (!e) return '最近一次检测正常'
-  if (/cookie|login|登录|未登录|失效/.test(e)) return '疑似 Cookie 失效：重新导入 Cookie，或检查浏览器扩展同步'
-  if (/selector|parse|解析|字段/.test(e)) return '疑似站点改版选择器失配：到站点详情校准或反馈定义维护者'
-  if (/timeout|dial|connection|网络/.test(e)) return '网络/连接问题：检查站点可达性与代理设置'
-  return '检测失败：查看错误信息并重试'
+  const c = copy.value
+  if (!e) return c.recentOk
+  if (/cookie|login|登录|未登录|失效/.test(e)) return c.cookie
+  if (/selector|parse|解析|字段/.test(e)) return c.selector
+  if (/timeout|dial|connection|网络/.test(e)) return c.network
+  return c.unknown
 }
 
 async function load() {
@@ -72,7 +108,7 @@ async function recheck() {
         if (idx >= 0) items.value.splice(idx, 1, s)
         else items.value.push(s)
       },
-      () => feedback.toast('站点检测完成', 'success'),
+      () => feedback.toast(copy.value.done, 'success'),
       ac.signal,
     )
   } catch (e) {
@@ -92,7 +128,7 @@ load()
 <template>
   <div class="adapter-health" v-loading="loading">
     <el-alert type="info" :closable="false" show-icon class="tip">
-      适配器健康来自最近一次站点连通性检测；连续失败通常意味着 Cookie 失效或站点改版。
+      {{ copy.tip }}
     </el-alert>
     <el-alert
       v-if="defDiags.length"
@@ -101,49 +137,49 @@ load()
       show-icon
       class="tip"
     >
-      站点定义有 {{ defDiags.length }} 条配置没有生效（连通性正常也可能抓空）：
+      {{ copy.diagIntro(defDiags.length) }}
       <ul class="diag-list">
         <li v-for="(d, i) in defDiags.slice(0, 5)" :key="i">
           {{ diagTarget(d) || '—' }}：{{ t(diagKindKey(d.kind)) }}
           — {{ d.detail }}
         </li>
       </ul>
-      <span v-if="defDiags.length > 5">另有 {{ defDiags.length - 5 }} 条未列出</span>
+      <span v-if="defDiags.length > 5">{{ copy.moreNotListed(defDiags.length - 5) }}</span>
     </el-alert>
     <div class="cards">
-      <el-card shadow="never"><div class="num">{{ stats.total }}</div><div class="lab">已配置站点</div></el-card>
-      <el-card shadow="never"><div class="num ok">{{ stats.connected }}</div><div class="lab">连接正常</div></el-card>
-      <el-card shadow="never"><div class="num bad">{{ stats.disconnected }}</div><div class="lab">连接失败</div></el-card>
-      <el-card shadow="never"><div class="num">{{ stats.rate }}%</div><div class="lab">累计成功率</div></el-card>
+      <el-card shadow="never"><div class="num">{{ stats.total }}</div><div class="lab">{{ copy.total }}</div></el-card>
+      <el-card shadow="never"><div class="num ok">{{ stats.connected }}</div><div class="lab">{{ copy.connected }}</div></el-card>
+      <el-card shadow="never"><div class="num bad">{{ stats.disconnected }}</div><div class="lab">{{ copy.disconnected }}</div></el-card>
+      <el-card shadow="never"><div class="num">{{ stats.rate }}%</div><div class="lab">{{ copy.rate }}</div></el-card>
     </div>
     <div class="bar">
-      <el-button type="primary" :loading="rechecking" @click="recheck">重新检测全部站点</el-button>
-      <el-button @click="load">刷新缓存</el-button>
+      <el-button type="primary" :loading="rechecking" @click="recheck">{{ copy.recheck }}</el-button>
+      <el-button @click="load">{{ copy.refresh }}</el-button>
     </div>
     <el-table :data="items" stripe v-loading="rechecking" row-key="site_id">
-      <el-table-column prop="site_name" label="站点" min-width="140" />
-      <el-table-column label="状态" width="110">
+      <el-table-column prop="site_name" :label="copy.colSite" min-width="140" />
+      <el-table-column :label="copy.colStatus" width="110">
         <template #default="{ row }">
           <el-tag :type="row.status === 'connected' ? 'success' : row.status === 'disabled' ? 'info' : 'danger'">
-            {{ row.status === 'connected' ? '正常' : row.status === 'disabled' ? '停用' : '失败' }}
+            {{ row.status === 'connected' ? copy.ok : row.status === 'disabled' ? copy.disabled : copy.failed }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="成功率" width="110">
+      <el-table-column :label="copy.colRate" width="110">
         <template #default="{ row }">
           {{ row.success || row.fail ? Math.round(((row.success || 0) / ((row.success || 0) + (row.fail || 0))) * 100) + '%' : '—' }}
         </template>
       </el-table-column>
-      <el-table-column label="平均耗时" width="110">
+      <el-table-column :label="copy.colAvg" width="110">
         <template #default="{ row }">{{ row.avg_seconds ? row.avg_seconds.toFixed(2) + 's' : '—' }}</template>
       </el-table-column>
-      <el-table-column label="上次检测" width="170">
+      <el-table-column :label="copy.colLast" width="170">
         <template #default="{ row }">{{ row.checked_at || '—' }}</template>
       </el-table-column>
-      <el-table-column label="诊断建议" min-width="220">
+      <el-table-column :label="copy.colAdvice" min-width="220">
         <template #default="{ row }">{{ diagnose(row as SiteConnectivityStatus) }}</template>
       </el-table-column>
-      <el-table-column label="原始错误" min-width="220" show-overflow-tooltip>
+      <el-table-column :label="copy.colRaw" min-width="220" show-overflow-tooltip>
         <template #default="{ row }">{{ row.error || '—' }}</template>
       </el-table-column>
     </el-table>
@@ -157,7 +193,7 @@ load()
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 12px; }
 .num { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .num.ok { color: var(--color-success); }
-.num.bad { color: var(--color-danger); }
+.num.bad { color: var(--pt-danger-fg); }
 .lab { font-size: 12px; color: var(--el-text-color-secondary); }
 .bar { display: flex; gap: 8px; margin-bottom: 12px; }
 </style>

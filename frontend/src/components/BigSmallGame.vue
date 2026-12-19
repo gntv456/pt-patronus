@@ -209,7 +209,7 @@ onBeforeUnmount(stopTimers)
     <div class="main">
       <!-- 左：走势 + 下注 -->
       <div class="left">
-        <section class="glass panel">
+        <section class="solid-card panel">
           <div class="sec-title"><SptIcon name="bar-chart" :size="16" aria-hidden="true" /> {{ t('bs.trend') }}</div>
           <div class="trend-row">
             <div class="trend-block">
@@ -255,7 +255,7 @@ onBeforeUnmount(stopTimers)
           <div v-if="state?.trend_text" class="trend-text">{{ state.trend_text }}</div>
         </section>
 
-        <section class="glass panel">
+        <section class="solid-card panel">
           <div class="sec-title"><SptIcon name="gift" :size="16" aria-hidden="true" /> {{ t('bs.placeBet') }}</div>
           <div class="my-bet" v-if="state?.my_bet">
             {{ t('bs.myBet', { side: dotLabel(state.my_bet.bet_type), amount: fmt(state.my_bet.amount) }) }}
@@ -317,7 +317,7 @@ onBeforeUnmount(stopTimers)
     </div>
 
     <!-- 游戏记录 -->
-    <section class="glass panel">
+    <section class="solid-card panel">
       <div class="sec-title-row">
         <div class="sec-title"><SptIcon name="list" :size="16" aria-hidden="true" /> {{ t('bs.records') }}</div>
         <div class="tabs sm">
@@ -365,7 +365,7 @@ onBeforeUnmount(stopTimers)
     </section>
 
     <!-- 聊天 -->
-    <section class="glass panel chat-panel">
+    <section class="solid-card panel chat-panel">
       <div class="sec-title"><SptIcon name="message" :size="16" aria-hidden="true" /> {{ t('bs.chat') }}</div>
       <div class="chat-list">
         <div v-for="m in chat" :key="m.id" class="chat-msg">

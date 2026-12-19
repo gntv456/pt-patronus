@@ -155,7 +155,13 @@ async function openWebhooks() {
   }
 }
 async function copyUrl(w: Webhook) {
-  await copyText(webhookUrl(w), t('workflow.urlCopied'), webhookUrl(w))
+  // token 未揭示时 URL 里是占位符，复制出去只会给一个坏链接（审查 Medium）。
+  if (!w.token && !webhookTokens.value[w.id]) {
+    feedback.toast(t('workflow.rotateToReveal'), 'warning')
+    return
+  }
+  const url = webhookUrl(w)
+  await copyText(url, t('workflow.urlCopied'), url)
 }
 async function whDelete(w: Webhook) {
   const ok = await feedback.confirm({
@@ -190,12 +196,25 @@ async function whRotate(w: Webhook) {
 
 // webhook 新建表单
 const showWhForm = ref(false)
+const backToWebhooks = ref(false)
 const whError = ref('')
 const whForm = ref({ name: '', target_workflow_id: 0, secret: '' })
 function openWhForm() {
   whForm.value = { name: '', target_workflow_id: 0, secret: '' }
   whError.value = ''
+  // 先关掉 Webhook 管理弹窗再开新建表单，避免弹窗叠加（审查 H1）。
+  showWebhooks.value = false
+  backToWebhooks.value = true
   showWhForm.value = true
+}
+/** 关闭新建表单；从管理弹窗进来的，给出返回路径并带上最新列表。 */
+function closeWhForm(reloadList = true) {
+  showWhForm.value = false
+  if (backToWebhooks.value) {
+    backToWebhooks.value = false
+    if (reloadList) void openWebhooks()
+    else showWebhooks.value = true
+  }
 }
 async function whSave() {
   if (!whForm.value.name.trim()) {
@@ -206,8 +225,8 @@ async function whSave() {
   try {
     const created = await webhookApi.create(whForm.value)
     if (created.token) webhookTokens.value[created.id] = created.token
-    showWhForm.value = false
     webhooks.value = await webhookApi.list()
+    closeWhForm(false)
     ElMessage.success(t('common.created'))
   } catch (e: unknown) {
     ElMessage.error((e as Error).message || t('common.actionFailed'))
@@ -364,6 +383,12 @@ async function whSave() {
 
     <!-- Webhook 新建 -->
     <el-dialog v-model="showWhForm" :title="t('workflow.newWebhook')" width="480px">
+      <template #header>
+        <div style="display: flex; align-items: center; gap: 8px">
+          <el-button size="small" text @click="closeWhForm()">{{ t('common.back') }}</el-button>
+          <span class="el-dialog__title">{{ t('workflow.newWebhook') }}</span>
+        </div>
+      </template>
       <el-form label-width="110px" size="small">
         <el-form-item :label="t('rss.f.name')" required :error="whError">
           <el-input v-model="whForm.name" :placeholder="t('workflow.f.nameHint')" aria-describedby="wh-name-error" @input="whError = ''" />
@@ -381,7 +406,7 @@ async function whSave() {
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="showWhForm = false">{{ t('common.cancel') }}</el-button>
+        <el-button @click="closeWhForm()">{{ t('common.cancel') }}</el-button>
         <el-button type="primary" @click="whSave">{{ t('workflow.createAction') }}</el-button>
       </template>
     </el-dialog>

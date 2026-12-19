@@ -131,7 +131,7 @@
   transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 .dyn-remove:hover {
-  color: var(--pt-danger);
+  color: var(--pt-danger-fg);
   border-color: var(--pt-danger);
   background: var(--pt-danger-bg);
 }

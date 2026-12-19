@@ -154,6 +154,10 @@ extension on _AssistantPageState {
         child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           Expanded(
             child: Container(
+              // 命中区下限 44dp：isDense 会把输入框压到 34dp（模拟器实测
+              // 「输入指令…」315x34dp），低于 HIG 的 44pt 触摸目标。
+              constraints: const BoxConstraints(minHeight: 44),
+              alignment: Alignment.centerLeft,
               padding: const EdgeInsets.symmetric(horizontal: 10),
               decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(10)),
               child: TextField(

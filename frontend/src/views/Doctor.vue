@@ -4,13 +4,13 @@
 -->
 
 <script setup lang="ts">
-import { ref, onMounted, nextTick } from 'vue'
+import { computed, ref, onMounted, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import SptIcon from '@/components/SptIcon.vue'
 import { useFeedback } from '@/composables/useFeedback'
 import { systemApi, type DoctorReport } from '@/api/system'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const props = withDefaults(defineProps<{ embedded?: boolean }>(), { embedded: false })
 
 const report = ref<DoctorReport | null>(null)
@@ -33,6 +33,23 @@ const statusType: Record<string, 'success' | 'info' | 'warning' | 'danger'> = {
   degraded: 'warning',
   failed: 'danger',
   fixed: 'success',
+}
+// 后端返回的严重级别 / 状态是英文枚举，直接渲染会中英混排（审查 Medium）。
+// 按当前语言就地映射，不新增 i18n key。
+const severityText = computed(() => {
+  const zh = locale.value.startsWith('zh')
+  return {
+    info: zh ? '提示' : 'Info',
+    warn: zh ? '警告' : 'Warning',
+    error: zh ? '错误' : 'Error',
+  }
+})
+function statusText(s: string): string {
+  const zh = locale.value.startsWith('zh')
+  const map: Record<string, string> = zh
+    ? { healthy: '健康', degraded: '降级', failed: '失败', ok: '正常', skipped: '跳过', fixed: '已修复' }
+    : { healthy: 'Healthy', degraded: 'Degraded', failed: 'Failed', ok: 'OK', skipped: 'Skipped', fixed: 'Fixed' }
+  return map[s] || s
 }
 
 async function run(fix: boolean) {
@@ -81,7 +98,7 @@ onMounted(() => run(false))
         <p v-if="report" class="text-muted">
           {{ t('doctor.statusLabel') }}
           <el-tag :type="report.status === 'healthy' ? 'success' : report.status === 'degraded' ? 'warning' : 'danger'">
-            {{ report.status }}
+            {{ statusText(report.status) }}
           </el-tag>
           · {{ t('doctor.score') }} <b>{{ report.score ?? '-' }}</b
           >/100 ·
@@ -132,10 +149,10 @@ onMounted(() => run(false))
             :size="16"
             class="f-sev"
             :style="{ color: sevColor[f.severity] }"
-            :aria-label="f.severity"
+            :aria-label="severityText[f.severity] || f.severity"
           />
           <span class="f-title">{{ f.title }}</span>
-          <el-tag size="small" :type="statusType[f.status] ?? 'info'">{{ f.status }}</el-tag>
+          <el-tag size="small" :type="statusType[f.status] ?? 'info'">{{ statusText(f.status) }}</el-tag>
           <span class="f-id text-muted">{{ f.id }}</span>
         </div>
         <div v-if="f.detail" class="f-detail">{{ f.detail }}</div>

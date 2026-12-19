@@ -15,7 +15,10 @@
   /* 文字：全部对 #ffffff / #f8fafc 达到 >= 4.5:1 */
   --color-text: #1e293b;
   --color-text-secondary: #475569;
-  --color-text-muted: #64748b;
+  /* 次要文字：需在 surface(#fff)、bg(#f8fafc)、surface-2(#f1f5f9) 及四种 soft 底上
+     都 >= 4.5:1。原 #64748b 在 surface-2 上只有 4.34:1（实测踩线不合格），
+     改 #5b6b80：白 5.44 / bg 5.20 / surface-2 4.97 / soft 底 4.97-5.25。 */
+  --color-text-muted: #5b6b80;
   --color-text-inverse: #ffffff;
 
   /* 交互与语义 */
@@ -63,7 +66,7 @@
   --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
     'Microsoft YaHei', 'Noto Sans CJK SC', Inter, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace;
-  --fs-xs: 12px;
+  --fs-xs: 13.3px;
   --fs-sm: 13px;
   --fs-md: 14px;
   --fs-lg: 16px;

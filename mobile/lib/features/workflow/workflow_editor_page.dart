@@ -341,43 +341,61 @@ class _WorkflowEditorPageState extends State<WorkflowEditorPage> with WorkflowEd
               const SizedBox(height: 2),
               Text(
                 info?.category ?? '',
-                style: TextStyle(fontSize: 11, color: context.dimText),
+                style: TextStyle(fontSize: PTFs.xs, color: context.dimText),
               ),
               const SizedBox(height: 4),
               Row(
                 children: [
-                  Icon(Icons.south, size: 12, color: context.dimText),
-                  const SizedBox(width: 4),
-                  GestureDetector(
-                    onTap: () => _startConnect(n),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 2,
+                  Icon(Icons.south, size: 14, color: context.dimText),
+                  const SizedBox(width: 2),
+                  // HIG 44pt：原 11px 文字 + 15px 图标裸 GestureDetector 命中仅 ~17px。
+                  Semantics(
+                    button: true,
+                    label: '连线 ${n.name}',
+                    child: SizedBox(
+                      width: 44,
+                      height: 44,
+                      child: InkWell(
+                        onTap: () => _startConnect(n),
+                        borderRadius: BorderRadius.circular(8),
+                        child: Center(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: color.withValues(alpha: 0.15),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: const Text('连线', style: TextStyle(fontSize: PTFs.xs)),
+                          ),
+                        ),
                       ),
-                      decoration: BoxDecoration(
-                        color: color.withValues(alpha: 0.15),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: const Text('连线', style: TextStyle(fontSize: 11)),
                     ),
                   ),
                   const Spacer(),
-                  GestureDetector(
-                    onTap: () => _configNode(n),
-                    child: Icon(
-                      Icons.settings,
-                      size: 15,
-                      color: context.dimText,
+                  Semantics(
+                    button: true,
+                    label: '配置 ${n.name}',
+                    child: SizedBox(
+                      width: 44,
+                      height: 44,
+                      child: IconButton(
+                        tooltip: '配置 ${n.name}',
+                        icon: Icon(Icons.settings, size: 18, color: context.dimText),
+                        onPressed: () => _configNode(n),
+                      ),
                     ),
                   ),
-                  const SizedBox(width: 6),
-                  GestureDetector(
-                    onTap: () => _deleteNode(n),
-                    child: const Icon(
-                      Icons.delete_outline,
-                      size: 15,
-                      color: PTColors.danger,
+                  Semantics(
+                    button: true,
+                    label: '删除 ${n.name}',
+                    child: SizedBox(
+                      width: 44,
+                      height: 44,
+                      child: IconButton(
+                        tooltip: '删除 ${n.name}',
+                        icon: const Icon(Icons.delete_outline, size: 18, color: PTColors.danger),
+                        onPressed: () => _deleteNode(n),
+                      ),
                     ),
                   ),
                 ],

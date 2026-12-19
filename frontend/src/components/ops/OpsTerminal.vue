@@ -235,7 +235,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="ops-term">
     <!-- 工具栏 -->
-    <div class="term-toolbar glass">
+    <div class="term-toolbar solid-card">
       <div class="toolbar-left">
         <label class="target-label">{{ t('ot.host') }}</label>
         <el-select v-model="selectedTarget" :placeholder="t('ot.hostPh')" style="width: 200px" @change="onTargetChange">
@@ -259,19 +259,25 @@ onBeforeUnmount(() => {
     </div>
 
     <div v-if="error" class="term-error">{{ error }}</div>
-    <div v-if="!sshTargets.length" class="term-empty glass">
+    <div v-if="!sshTargets.length" class="term-empty solid-card">
       {{ t('ot.noHosts') }}
     </div>
 
     <!-- 快速命令条 -->
-    <div v-if="sshTargets.length" class="quick-bar glass">
-      <span v-for="(c, i) in quickCmds" :key="i" class="quick-chip" :title="c.cmd" @click="sendCmd(c.cmd)">{{
-        c.name
-      }}</span>
+    <div v-if="sshTargets.length" class="quick-bar solid-card">
+      <span
+        v-a11y-button
+        v-for="(c, i) in quickCmds"
+        :key="i"
+        class="quick-chip"
+        :title="c.cmd"
+        @click="sendCmd(c.cmd)"
+        >{{ c.name }}</span
+      >
     </div>
 
     <!-- 终端 -->
-    <div v-if="sshTargets.length" class="term-container glass" ref="termContainer"></div>
+    <div v-if="sshTargets.length" class="term-container solid-card" ref="termContainer"></div>
 
     <!-- 快速命令管理 -->
     <el-dialog v-model="cmdDialogVisible" :title="t('ot.quickCmds')" width="500px">

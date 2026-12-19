@@ -103,7 +103,7 @@
 }
 .load-err {
   font-size: var(--fs-xs);
-  color: var(--pt-danger);
+  color: var(--pt-danger-fg);
   padding: 8px;
   background: var(--pt-danger-bg);
   border-radius: var(--radius-xs);
@@ -130,7 +130,7 @@
 .tpl-item {
   padding: 12px;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--color-border);
   cursor: pointer;
   transition:
     background var(--dur-fast) var(--ease-out-smooth),
@@ -150,6 +150,6 @@
   padding: 1px 8px;
   border-radius: var(--radius-pill);
   background: var(--pt-primary-2-bg);
-  color: var(--pt-primary-2);
+  color: var(--pt-info-fg);
   margin-left: 6px;
 }

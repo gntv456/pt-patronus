@@ -69,7 +69,7 @@ onMounted(refresh)
       </div>
     </div>
 
-    <section class="glass section slot-zone">
+    <section class="solid-card section slot-zone">
       <div class="machine">
         <div class="reel-row">
           <div v-for="(r, i) in reels" :key="i" class="reel" :class="{ rolling }">{{ r }}</div>
@@ -83,7 +83,7 @@ onMounted(refresh)
       </el-button>
     </section>
 
-    <section v-if="state?.recent?.length" class="glass section">
+    <section v-if="state?.recent?.length" class="solid-card section">
       <div class="sec-title"><SptIcon name="clock" :size="16" aria-hidden="true" /> 最近记录</div>
       <div class="recent">
         <el-tag v-for="(r, i) in state.recent" :key="i" size="small" :type="r.amount > 0 ? 'success' : 'info'">

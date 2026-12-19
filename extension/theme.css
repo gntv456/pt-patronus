@@ -88,7 +88,7 @@
 body {
   margin: 0;
   color: var(--ink);
-  font: 12.5px/1.5 "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  font: 0.78125rem/1.5 "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   background: var(--bg);
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
@@ -117,14 +117,14 @@ body {
   align-items: center;
   gap: 8px;
   margin-bottom: 10px;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--ink);
 }
 
 /* 小节标签 */
 .eyebrow {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--ink-2);
 }
@@ -138,7 +138,7 @@ body {
   background: url('icons/logo-mark.svg') center / contain no-repeat;
   flex: none;
 }
-.brand h1 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0; }
+.brand h1 { margin: 0; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0; }
 
 /* —— 指标卡 —— */
 .chip {
@@ -152,17 +152,17 @@ body {
   min-width: 0;
 }
 .chip .v {
-  font: 600 14px/1.2 var(--mono);
+  font: 600 0.875rem/1.2 var(--mono);
   color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.chip .k { font-size: 12px; color: var(--ink-2); }
+.chip .k { font-size: 0.75rem; color: var(--ink-2); }
 
 /* —— 按钮 —— */
 button, .btn {
-  font: 500 12px/1 inherit;
+  font: 500 0.75rem/1 inherit;
   min-height: 32px;
   padding: 6px 12px;
   border-radius: var(--r-sm);
@@ -205,7 +205,7 @@ button.subtle {
   color: var(--ink-2);
   padding: 6px 10px;
   min-height: 24px;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 button.subtle:hover { background: var(--bg-hover); color: var(--ink); border-color: var(--border); }
 button.subtle.ok:hover { color: var(--ok); }
@@ -225,7 +225,7 @@ button.subtle.danger:hover { color: var(--danger); }
 .segmented button {
   flex: 1;
   padding: 5px 10px;
-  font-size: 12px;
+  font-size: 0.75rem;
   background: none;
   border: none;
   box-shadow: none;
@@ -250,13 +250,13 @@ button.subtle.danger:hover { color: var(--danger); }
   background: var(--bg-overlay);
   border: 1px solid var(--border-strong);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.45;
   color: var(--ink);
   animation: toast-in 0.18s var(--ease);
 }
 .toast.out { animation: toast-out 0.15s var(--ease) forwards; }
-.toast .t-ico { flex: none; font-size: 13px; line-height: 1.4; }
+.toast .t-ico { flex: none; font-size: 0.8125rem; line-height: 1.4; }
 .toast.ok   { border-color: var(--ok); }
 .toast.ok .t-ico { color: var(--ok); }
 .toast.err  { border-color: var(--danger); }
@@ -280,6 +280,9 @@ button.subtle.danger:hover { color: var(--danger); }
   animation: skeleton-pulse 1.4s var(--ease) infinite;
 }
 @keyframes skeleton-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after { animation: none !important; }
+}
 
 /* —— 输入框 —— */
 input, select, textarea {
@@ -334,7 +337,7 @@ select option { background: var(--bg-raised); color: var(--ink); }
 table { width: 100%; border-collapse: collapse; }
 th {
   text-align: left;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--ink-2);
   padding: 6px 10px;
@@ -348,17 +351,17 @@ th {
 td {
   padding: 5px 10px;
   border-bottom: 1px solid var(--border);
-  font-size: 12px;
+  font-size: 0.75rem;
   vertical-align: middle;
 }
 tbody tr { transition: background var(--t-fast) var(--ease); }
 tbody tr:hover { background: var(--bg-hover); }
-td.num, .num { font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+td.num, .num { font-family: var(--mono); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
 
 /* —— 状态徽标 —— */
 .tag-pill {
   display: inline-block;
-  font: 500 12px/1.5 var(--mono);
+  font: 500 0.75rem/1.5 var(--mono);
   padding: 1px 7px;
   border-radius: 4px;
   white-space: nowrap;
@@ -390,18 +393,18 @@ td.num, .num { font-family: var(--mono); font-size: 12px; font-variant-numeric: 
   background: var(--bg-raised);
   border-bottom: 1px solid var(--border);
 }
-.topbar h1 { margin: 0; font-size: 13px; font-weight: 600; }
-.topbar button { padding: 6px 12px; min-height: 32px; font-size: 12px; }
+.topbar h1 { margin: 0; font-size: 0.8125rem; font-weight: 600; }
+.topbar button { padding: 6px 12px; min-height: 32px; font-size: 0.75rem; }
 
 /* —— 提示/错误 —— */
-.hint { color: var(--ink-2); font-size: 12px; }
+.hint { color: var(--ink-2); font-size: 0.75rem; }
 .err  { color: var(--danger); }
 .ok   { color: var(--ok); }
 .warn { color: var(--warn); }
 .mono { font-family: var(--mono); }
 .empty { text-align: center; color: var(--ink-2); padding: 28px 0; }
 kbd {
-  font: 500 12px var(--mono);
+  font: 500 0.75rem var(--mono);
   color: var(--ink-3);
   border: 1px solid var(--border);
   border-radius: 4px;
@@ -419,6 +422,9 @@ kbd {
   vertical-align: -1px;
 }
 @keyframes r { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) {
+  .spin { animation: none !important; }
+}
 
 /* —— 滚动条 —— */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -426,7 +432,7 @@ kbd {
 ::-webkit-scrollbar-thumb:hover { background: var(--ink-3); }
 ::-webkit-scrollbar-track { background: transparent; }
 
-::selection { background: rgba(76, 141, 255, 0.35); }
+::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
 
 /* 主题调色盘：分组色卡（与 Web/Flutter 同源预设，见 accent.js） */
 .accent-groups {
@@ -438,7 +444,7 @@ kbd {
   min-width: 110px;
 }
 .accent-group-label {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--text-muted);
   margin-bottom: 6px;
 }
@@ -461,6 +467,35 @@ kbd {
 .accent-dot:hover {
   border-color: var(--border-strong);
 }
+
+/* —— toast 常驻提示的关闭按钮（慢速读屏用户不会漏读）—— */
+.toast-close { margin-left: auto; padding: 2px 8px; min-height: 28px; }
+
+/* —— 系统「增加对比度」：加深边框与次级文字，强化焦点圈（不新增裸 hex） —— */
+@media (prefers-contrast: more) {
+  :root {
+    --border: var(--border-strong);
+    --ink-2: var(--ink);
+    --ink-3: var(--ink);
+  }
+  .hint, .s-d, .chip .k { color: var(--ink); }
+  input::placeholder { color: var(--ink); }
+  :focus-visible { outline-width: 3px; }
+}
+
+/* —— 强制颜色模式（Windows 高对比度）：改用系统色，保证控件边界/状态可辨 —— */
+@media (forced-colors: active) {
+  .glass, .chip, .panel, .tblwrap, .toast, button, input, select, textarea, th, td, .accent-dot {
+    border: 1px solid CanvasText;
+  }
+  .switch .knob { border: 1px solid CanvasText; }
+  .switch input:checked + .knob { background: Highlight; border-color: Highlight; }
+  .switch input:checked + .knob::after { background: HighlightText; }
+  .btn-primary, .btn-lime { border-color: Highlight; }
+  .toast { border-width: 2px; }
+  :focus-visible { outline: 3px solid Highlight; }
+}
+
 .accent-dot.on {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px var(--accent-dim);

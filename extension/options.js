@@ -29,6 +29,22 @@ import { initDownloadsPage } from './options_downloads.js'
 import { initTotpPage } from './options_totp.js'
 import { initAboutPage } from './options_about.js'
 
+
+// 密码/令牌可见性切换：统一绑定所有 data-reveal 按钮（不新增 i18n key，就地中文文案）。
+// 可访问名称保持稳定，状态由 aria-pressed 表达，符合切换按钮语义。
+function bindRevealToggles() {
+  document.querySelectorAll('button[data-reveal]').forEach((btn) => {
+    const input = document.getElementById(btn.dataset.reveal)
+    if (!input) return
+    btn.addEventListener('click', () => {
+      const show = input.type === 'password'
+      input.type = show ? 'text' : 'password'
+      btn.textContent = show ? '隐藏' : '显示'
+      btn.setAttribute('aria-pressed', String(show))
+    })
+  })
+}
+
 // —— 通用轻反馈 ——
 let toastTimer = null
 // 主题调色盘：渲染分组色卡并应用上次选择（popup 与 options 共享同一存储 key）。
@@ -89,11 +105,16 @@ function toast(text, kind = 'ok') {
   const ico = kind === 'err' ? '错误' : kind === 'info' ? '提示' : '成功'
   el.innerHTML = `<span class="t-ico">${ico}</span><span></span>`
   el.lastElementChild.textContent = text
+  // 慢速读屏/低视力用户可能读不完定时消失的提示：改为常驻 + 显式关闭按钮。
+  const close = document.createElement('button')
+  close.type = 'button'
+  close.className = 'toast-close'
+  close.textContent = '关闭'
+  close.setAttribute('aria-label', '关闭提示')
+  close.onclick = () => el.remove()
+  el.appendChild(close)
   document.body.appendChild(el)
-  toastTimer = setTimeout(() => {
-    el.classList.add('out')
-    setTimeout(() => el.remove(), 200)
-  }, kind === 'err' ? 5200 : 3200)
+  toastTimer = null
 }
 function feedback(text, kind) {
   if (!text) return
@@ -102,6 +123,7 @@ function feedback(text, kind) {
 
 document.addEventListener('DOMContentLoaded', async () => {
   await initAccentPalette()
+  bindRevealToggles()
   const cfg = await getConfig()
   $('server').value = cfg.server || ''
 

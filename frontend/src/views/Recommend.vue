@@ -238,6 +238,7 @@ onUnmounted(() => {
           :key="s.key"
           class="filter-chip"
           :class="{ on: source === s.key }"
+          :aria-pressed="source === s.key"
           @click="selectSource(s.key)"
         >
           {{ s.label }}
@@ -249,6 +250,7 @@ onUnmounted(() => {
           :key="c.key"
           class="filter-chip"
           :class="{ on: category === c.key && !calMode }"
+          :aria-pressed="category === c.key && !calMode"
           @click="selectCategory(c.key)"
         >
           {{ c.label }}
@@ -256,12 +258,13 @@ onUnmounted(() => {
       </div>
       <!-- 开播日历视图：剧集/电影日历 + 我的订阅日历（单集粒度） -->
       <div class="filter-group">
-        <button class="filter-chip" :class="{ on: calMode === 'tv' }" @click="selectCalendar(calMode === 'tv' ? '' : 'tv')">
+        <button class="filter-chip" :class="{ on: calMode === 'tv' }" :aria-pressed="calMode === 'tv'" @click="selectCalendar(calMode === 'tv' ? '' : 'tv')">
           <SptIcon name="calendar" :size="16" aria-hidden="true" /> {{ t('recommend.tvCalendar') }}
         </button>
         <button
           class="filter-chip"
           :class="{ on: calMode === 'movie' }"
+          :aria-pressed="calMode === 'movie'"
           @click="selectCalendar(calMode === 'movie' ? '' : 'movie')"
         >
           <SptIcon name="calendar" :size="16" aria-hidden="true" /> {{ t('recommend.movieCalendar') }}
@@ -269,6 +272,7 @@ onUnmounted(() => {
         <button
           class="filter-chip"
           :class="{ on: calMode === 'mine' }"
+          :aria-pressed="calMode === 'mine'"
           @click="selectCalendar(calMode === 'mine' ? '' : 'mine')"
         >
           <SptIcon name="bookmark" :size="16" aria-hidden="true" /> {{ t('recommend.myCalendar') }}

@@ -125,7 +125,7 @@
   padding: 2px 7px;
   border-radius: var(--radius-2xs);
   background: var(--pt-warn-bg);
-  color: var(--pt-warn);
+  color: var(--pt-warn-fg);
   font-size: var(--fs-2xs);
   font-weight: 700;
 }
@@ -181,7 +181,7 @@
   flex: none;
   border-radius: var(--radius-control);
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--pt-info-fg);
 }
 .empty {
   grid-column: 1 / -1;

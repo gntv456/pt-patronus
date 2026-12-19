@@ -326,7 +326,7 @@ onUnmounted(() => {
 }
 .cp-item.active {
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--pt-info-fg);
 }
 .cp-item.active::before {
   content: '';

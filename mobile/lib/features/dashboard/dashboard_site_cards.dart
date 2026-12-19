@@ -319,32 +319,25 @@ extension on _DashboardPageState {
   Widget _rowActions(BuildContext context, SiteStatItem s) {
     final refreshing = _refreshing.contains(s.siteId);
     final wide = isWideScreen(context);
-    // 显式 40×40 命中区 + 零 padding：裸 IconButton 默认 48×48（visualDensity:compact 并不可靠地压到 40），
-    // 两枚并排放进表格操作列(flex:1)会溢出→黄黑斜纹。40 在桌面表格（鼠标场景）够用且两枚=80px<列宽。
+    // 命中区 44×44dp（HIG 触摸下限）+ 零 padding：裸 IconButton 默认 48×48，
+    // 两枚并排放进表格操作列(flex:1)会溢出→黄黑斜纹，所以显式收窄到 44。
+    // 模拟器实测：原 40×40dp 低于 44 下限（uiautomator 无障碍树量得 40x40dp）。
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         IconButton(
           tooltip: '用户历史数据',
-          visualDensity: VisualDensity.compact,
           iconSize: wide ? 18 : 17,
           padding: EdgeInsets.zero,
-          constraints: BoxConstraints(
-            minWidth: wide ? 40 : 34,
-            minHeight: wide ? 40 : 34,
-          ),
+          constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
           onPressed: () => _viewHistory(s),
           icon: Icon(Icons.history, color: PTColors.primary2),
         ),
         IconButton(
           tooltip: refreshing ? '刷新中…' : '刷新数据',
-          visualDensity: VisualDensity.compact,
           iconSize: wide ? 18 : 17,
           padding: EdgeInsets.zero,
-          constraints: BoxConstraints(
-            minWidth: wide ? 40 : 34,
-            minHeight: wide ? 40 : 34,
-          ),
+          constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
           onPressed: refreshing ? null : () => _syncOne(s),
           icon: refreshing
               ? const SizedBox(

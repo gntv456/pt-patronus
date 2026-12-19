@@ -39,7 +39,16 @@ const emit = defineEmits<{
   <aside class="fm-sidebar">
     <div class="sb-head">
       <span>{{ t('filemanager.storages') }}</span>
-      <el-button size="small" :icon="Refresh" circle :loading="loading" @click="emit('refresh')" />
+      <!-- HIG icons.md › Best practices：纯图标按钮必须有无障碍名，否则读屏只念「按钮」。 -->
+      <el-button
+        size="small"
+        :icon="Refresh"
+        circle
+        :loading="loading"
+        :aria-label="t('common.refresh')"
+        :title="t('common.refresh')"
+        @click="emit('refresh')"
+      />
     </div>
     <div v-loading="loading" class="sb-list">
       <div

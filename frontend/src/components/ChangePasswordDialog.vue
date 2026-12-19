@@ -25,30 +25,25 @@ const oldPwd = ref('')
 const newPwd = ref('')
 const confirmPwd = ref('')
 const saving = ref(false)
+// 校验错误落在字段旁（role=alert + aria-invalid/aria-describedby），
+// 不再只走瞬时吐司——读屏与慢速用户能拿到错误与关联字段。
+const errors = ref<{ old?: string; new?: string; confirm?: string }>({})
 
 function reset() {
   oldPwd.value = ''
   newPwd.value = ''
   confirmPwd.value = ''
+  errors.value = {}
 }
 
 async function submit() {
-  if (!props.setupMode && !oldPwd.value) {
-    ElMessage.warning(t('pwdDialog.err.fill'))
-    return
-  }
-  if (!newPwd.value) {
-    ElMessage.warning(t('pwdDialog.err.fillNew'))
-    return
-  }
-  if (newPwd.value !== confirmPwd.value) {
-    ElMessage.warning(t('pwdDialog.err.mismatch'))
-    return
-  }
-  if (!/[a-zA-Z]/.test(newPwd.value) || !/\d/.test(newPwd.value) || newPwd.value.length < 8) {
-    ElMessage.warning(t('login.localForm.passwordRule'))
-    return
-  }
+  errors.value = {}
+  if (!props.setupMode && !oldPwd.value) errors.value.old = t('pwdDialog.err.fill')
+  if (!newPwd.value) errors.value.new = t('pwdDialog.err.fillNew')
+  else if (newPwd.value !== confirmPwd.value) errors.value.confirm = t('pwdDialog.err.mismatch')
+  else if (!/[a-zA-Z]/.test(newPwd.value) || !/\d/.test(newPwd.value) || newPwd.value.length < 8)
+    errors.value.new = t('login.localForm.passwordRule')
+  if (Object.keys(errors.value).length) return
   saving.value = true
   try {
     const old = props.setupMode ? '' : oldPwd.value
@@ -80,15 +75,42 @@ function onClose() {
   >
     <el-form label-position="top" @submit.prevent="submit">
       <el-form-item v-if="!setupMode" :label="t('pwdDialog.old')">
-        <el-input v-model="oldPwd" type="password" show-password autocomplete="current-password" />
+        <el-input
+          v-model="oldPwd"
+          type="password"
+          show-password
+          autocomplete="current-password"
+          :aria-invalid="!!errors.old"
+          aria-describedby="pwd-old-err"
+          @input="errors.old = undefined"
+        />
       </el-form-item>
+      <p v-if="!setupMode" id="pwd-old-err" class="pwd-error" role="alert">{{ errors.old || '' }}</p>
       <p v-else class="rule-hint">{{ t('pwdDialog.setupHint') }}</p>
       <el-form-item :label="t('pwdDialog.new')">
-        <el-input v-model="newPwd" type="password" show-password autocomplete="new-password" />
+        <el-input
+          v-model="newPwd"
+          type="password"
+          show-password
+          autocomplete="new-password"
+          :aria-invalid="!!errors.new"
+          aria-describedby="pwd-new-err"
+          @input="errors.new = undefined"
+        />
       </el-form-item>
+      <p id="pwd-new-err" class="pwd-error" role="alert">{{ errors.new || '' }}</p>
       <el-form-item :label="t('pwdDialog.confirm')">
-        <el-input v-model="confirmPwd" type="password" show-password autocomplete="new-password" />
+        <el-input
+          v-model="confirmPwd"
+          type="password"
+          show-password
+          autocomplete="new-password"
+          :aria-invalid="!!errors.confirm"
+          aria-describedby="pwd-confirm-err"
+          @input="errors.confirm = undefined"
+        />
       </el-form-item>
+      <p id="pwd-confirm-err" class="pwd-error" role="alert">{{ errors.confirm || '' }}</p>
       <p class="rule-hint">{{ t('login.localForm.passwordRule') }}</p>
     </el-form>
     <template #footer>
@@ -103,5 +125,11 @@ function onClose() {
   margin: 0 0 8px;
   font-size: 12px;
   color: var(--el-text-color-secondary);
+}
+.pwd-error {
+  min-height: 16px;
+  margin: 0 0 8px;
+  font-size: var(--fs-xs);
+  color: var(--pt-danger-fg);
 }
 </style>

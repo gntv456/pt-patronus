@@ -126,3 +126,7 @@
 .sk-line.w40 {
   width: 40%;
 }
+/* 任务卡：破坏性「删除」与常规操作拉开层级，避免五个等权按钮混排 */
+.actions .danger-action {
+  margin-left: auto;
+}

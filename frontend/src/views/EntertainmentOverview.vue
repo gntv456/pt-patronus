@@ -17,6 +17,7 @@ const router = useRouter()
 
 const data = ref<OverviewResp | null>(null)
 const loading = ref(false)
+const loadError = ref('')
 // 分类筛选写回 URL query（?cat=），支持刷新 / 分享 / 后退恢复；空串表示「全部」。
 const filterCat = useQueryState('cat', '')
 
@@ -42,6 +43,9 @@ async function load() {
   loading.value = true
   try {
     data.value = await entertainmentApi.overview()
+    loadError.value = ''
+  } catch (e: unknown) {
+    loadError.value = (e as Error).message || t('common.loadFailed')
   } finally {
     loading.value = false
   }
@@ -70,6 +74,8 @@ onMounted(load)
         <SptIcon name="gamepad" :size="16" aria-hidden="true" /> {{ t('eo.goPlay') }}
       </el-button>
     </div>
+
+    <div v-if="loadError" role="alert" class="eo-load-error">{{ loadError }}</div>
 
     <section v-if="data" class="stat-row">
       <div class="stat-card solid-card">
@@ -249,5 +255,12 @@ onMounted(load)
 .idle-config:hover { border-color: var(--color-primary); background: var(--color-primary-soft); }
 @media (max-width: 640px) {
   .s-label, .game-chip, .idle-config { font-size: 16px; }
+}
+.eo-load-error {
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  background: var(--pt-danger-bg);
+  color: var(--pt-danger-fg);
+  font-size: var(--fs-body);
 }
 </style>

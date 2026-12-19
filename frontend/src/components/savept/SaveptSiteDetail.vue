@@ -8,6 +8,7 @@
 // 七个区块：站点LOGO/站点网址/开站时间/站点特色/站点人数/站点种子数/站点介绍。
 // 数据 = savept.icu 卡片 + ptseek 元数据（后端按域名合并进 detail）。
 import { useI18n } from 'vue-i18n'
+import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import type { SaveptSiteCard as SiteCard } from '@/api/savept'
 import { getStatusMeta } from '@/utils/savept'
 import { safeUrl } from '@/utils/safeUrl'
@@ -16,8 +17,73 @@ import SptIcon from '@/components/SptIcon.vue'
 const { t } = useI18n()
 // 服务端 open/close_time 缺失时下发的占位值，判断时须比对原始值而非本地化文案
 const unknownSentinel = '未知'
-defineProps<{ card: SiteCard | null }>()
+const props = defineProps<{ card: SiteCard | null }>()
 const emit = defineEmits<{ (e: 'close'): void }>()
+
+// 自定义模态的焦点生命周期（对照 CommandPalette.vue 的最佳范式）：
+// 打开时记住触发者并把焦点移进 dialog；Escape 关闭；Tab 在 dialog 内循环；
+// 关闭后把焦点归还触发者。手搓 Teleport+dialog 若不补这些，焦点会停在背景。
+const dialogRef = ref<HTMLElement | null>(null)
+const closeBtnRef = ref<HTMLButtonElement | null>(null)
+let lastFocused: HTMLElement | null = null
+
+function focusables(): HTMLElement[] {
+  const root = dialogRef.value
+  if (!root) return []
+  return Array.from(
+    root.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ),
+  )
+}
+
+function onKeydown(e: KeyboardEvent) {
+  if (!props.card) return
+  if (e.key === 'Escape') {
+    e.preventDefault()
+    emit('close')
+    return
+  }
+  if (e.key !== 'Tab') return
+  const items = focusables()
+  if (!items.length) {
+    e.preventDefault()
+    dialogRef.value?.focus()
+    return
+  }
+  const first = items[0]
+  const last = items[items.length - 1]
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault()
+    last.focus()
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault()
+    first.focus()
+  }
+}
+
+watch(
+  () => props.card,
+  async (card) => {
+    if (card) {
+      lastFocused = document.activeElement as HTMLElement | null
+      await nextTick()
+      closeBtnRef.value?.focus()
+      window.addEventListener('keydown', onKeydown, true)
+    } else {
+      window.removeEventListener('keydown', onKeydown, true)
+      lastFocused?.focus?.()
+      lastFocused = null
+    }
+  },
+  { immediate: true },
+)
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeydown, true)
+  lastFocused?.focus?.()
+  lastFocused = null
+})
 
 function isKnown(v?: string) {
   return !!v && v !== unknownSentinel
@@ -45,8 +111,20 @@ function openDateText(card: SiteCard) {
   <Teleport to="body">
     <Transition name="spt-dialog-fade">
       <div v-if="card" class="spt-sd-overlay" @click.self="emit('close')">
-        <div class="spt-sd" role="dialog" aria-modal="true" :aria-label="t('ssc.dTitle')">
-          <button class="spt-sd__close" :aria-label="t('common.close')" @click="emit('close')">
+        <div
+          ref="dialogRef"
+          class="spt-sd"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="t('ssc.dTitle')"
+          tabindex="-1"
+        >
+          <button
+            ref="closeBtnRef"
+            class="spt-sd__close"
+            :aria-label="t('common.close')"
+            @click="emit('close')"
+          >
             <SptIcon name="x" :size="16" />
           </button>
 

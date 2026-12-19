@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:ptpatronus/api/plugin.dart';
 import 'package:ptpatronus/theme/glass.dart';
 import 'package:ptpatronus/widgets/pt_page_scaffold.dart';
+import 'package:ptpatronus/widgets/pt_switch.dart';
 
 /// 移动端插件页：查看与启停已安装插件；复杂配置/动作/市场明确引导到 Web。
 class PluginPage extends StatefulWidget {
@@ -75,7 +76,8 @@ class _PluginPageState extends State<PluginPage> {
                       child: ListTile(
                         title: Text(p.name),
                         subtitle: Text('v${p.version} · ${p.description}', maxLines: 2),
-                        trailing: Switch(
+                        trailing: PTSwitch(
+                          label: p.name,
                           value: p.enabled,
                           onChanged: (_) => _toggle(p),
                         ),

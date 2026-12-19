@@ -49,12 +49,13 @@ onBeforeUnmount(() => {
   <el-dialog
     :model-value="visible"
     :title="t('pld.title')"
-    width="900px"
+    width="min(900px, 94vw)"
     @update:model-value="emit('update:visible', $event)"
   >
     <div class="logs-head">
       <el-select
         :model-value="logPlugin"
+        :aria-label="t('pld.plugin')"
         clearable
         :placeholder="t('pld.allPlugins')"
         size="small"

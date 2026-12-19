@@ -46,6 +46,18 @@
 }
 .sub a {
   color: var(--text-muted);
+  /* 行内链接只有 20px 高：用伪元素把命中区撑到 44px，不改变视觉。 */
+  position: relative;
+  display: inline-block;
+}
+.sub a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
 }
 .dot {
   opacity: 0.5;
@@ -57,11 +69,11 @@
 }
 .pill.on {
   background: var(--pt-success-bg);
-  color: var(--pt-success);
+  color: var(--pt-success-fg);
 }
 .pill.off {
   background: var(--pt-danger-bg);
-  color: var(--pt-danger);
+  color: var(--pt-danger-fg);
 }
 .head-actions {
   display: flex;
@@ -114,6 +126,30 @@
 }
 .err {
   color: var(--pt-danger);
+}
+
+/* 站点评估状态标签：语义前景 + soft 底。
+ * 旧实现 effect="dark" 用白字压亮语义色底，暗色主题实测仅 2.52~3.35:1（12px 需 4.5:1）。
+ * 改后实测：浅色 4.84~5.91:1；暗色 6.07~7.37:1；中性态 5.28:1（暗）/6.92:1（浅）。 */
+.assess-tag.el-tag {
+  border: 0;
+  font-weight: 600;
+}
+.assess-tag--safe.el-tag {
+  background: var(--color-success-soft) !important;
+  color: var(--pt-success-fg) !important;
+}
+.assess-tag--progress.el-tag {
+  background: var(--color-warning-soft) !important;
+  color: var(--pt-warn-fg) !important;
+}
+.assess-tag--danger.el-tag {
+  background: var(--color-danger-soft) !important;
+  color: var(--pt-danger-fg) !important;
+}
+.assess-tag--neutral.el-tag {
+  background: var(--color-surface-2) !important;
+  color: var(--color-text-secondary) !important;
 }
 .hint {
   margin-top: 8px;

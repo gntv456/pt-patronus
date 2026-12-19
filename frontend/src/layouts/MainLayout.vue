@@ -77,6 +77,7 @@ function onSetupDone() {
 
 <template>
   <div class="layout">
+    <a href="#main-content" class="skip-link">跳转到主内容</a>
     <div v-a11y-button v-if="mobileNavOpen" class="mobile-nav-backdrop" @click="closeMobileNav"></div>
     <AppSidebar
       v-model:mobile-nav-open="mobileNavOpen"
@@ -123,6 +124,7 @@ function onSetupDone() {
           class="ai-btn"
           :title="t('ml.aiAssistant')"
           :aria-label="t('ml.aiAssistant')"
+          :aria-current="$route.name === 'assistant' ? 'page' : undefined"
         >
           <SptIcon name="bot" :size="18" aria-hidden="true" />
         </router-link>
@@ -159,7 +161,7 @@ function onSetupDone() {
 
       <GlobalNoticeBar />
 
-      <main class="content">
+      <main id="main-content" tabindex="-1" class="content">
         <!-- 不套 <transition>：Vue 转场靠 rAF 驱动（nextFrame 换 class → 等 transitionend），
              后台标签/失焦/省电模式等场景浏览器会暂停 rAF，转场停在 leave-active 永不完成——
              URL 已变但旧页面卡死，之后所有导航点击都无反应，直到强刷。直接渲染无此依赖。 -->
@@ -176,10 +178,28 @@ function onSetupDone() {
 <style scoped>
 .layout {
   display: flex;
+  position: relative;
   height: 100vh;
   gap: var(--sp-4);
   padding: 16px;
   box-sizing: border-box;
+}
+/* 跳转到主内容：默认移出视口，首次 Tab 聚焦时出现在左上角（键盘/读屏用户跳过侧栏） */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  z-index: 9999;
+  padding: 8px 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: var(--radius-control);
+  outline: 2px solid var(--color-focus);
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
 }
 .main {
   flex: 1;
@@ -198,10 +218,13 @@ function onSetupDone() {
 }
 .spacer {
   flex: 1;
+  /* 允许收缩到 0：默认 flex-basis:auto + min-width:auto 会让它吃掉
+     顶栏在窄屏下的剩余宽度，把内容区顶出视口（实测 390px 视口横向溢出 112px）。 */
+  min-width: 0;
 }
 .icon-btn {
-  min-width: 24px;
-  min-height: 24px;
+  min-width: 32px;
+  min-height: 32px;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -221,7 +244,7 @@ function onSetupDone() {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
-  min-height: 24px;
+  min-height: 32px;
   background: var(--color-surface-2);
   border: 1px solid var(--color-border);
   cursor: pointer;
@@ -256,7 +279,7 @@ function onSetupDone() {
   display: flex;
   align-items: center;
   gap: var(--sp-1);
-  min-height: 24px;
+  min-height: 32px;
   cursor: pointer;
   padding: 6px 10px;
   border-radius: var(--radius-control);
@@ -283,8 +306,8 @@ function onSetupDone() {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 24px;
-  min-height: 24px;
+  min-width: 32px;
+  min-height: 32px;
   gap: var(--sp-1);
   text-decoration: none;
   color: var(--color-text);
@@ -302,7 +325,7 @@ function onSetupDone() {
 }
 .ai-btn.router-link-active {
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--pt-info-fg);
   box-shadow: inset 0 -2px 0 var(--color-primary);
 }
 .content {
@@ -317,6 +340,13 @@ function onSetupDone() {
     display: block;
     padding: 8px;
     height: 100dvh;
+  }
+  .topbar {
+    /* 窄屏顶栏内容（菜单 32 + 搜索 32 + 状态 29 + 通知 36 + AI 34 + 用户 85 = 248，
+       加 6 处 12px 间距 72 共 320）在 374px 内容宽内本应放得下；
+       真正的溢出源是 .spacer 不收缩，这里再兜一层：允许换行前先收缩、并禁止横向撑开。 */
+    flex-wrap: nowrap;
+    min-width: 0;
   }
   .mobile-nav-backdrop {
     display: block;

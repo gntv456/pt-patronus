@@ -253,7 +253,7 @@ onMounted(async () => {
     </div>
 
     <!-- 抽奖记录 -->
-    <div v-if="records.length" class="glass records">
+    <div v-if="records.length" class="solid-card records">
       <div class="rec-title">{{ t('sp.records') }}</div>
       <div v-for="(r, i) in records.slice(0, 8)" :key="i" class="rec-row">
         <span class="rec-prize" :class="{ muted: r.prize_name === t('sp.noWin') }">{{ r.prize_name }}</span>

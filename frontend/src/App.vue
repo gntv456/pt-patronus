@@ -14,8 +14,29 @@ const { locale } = useI18n()
 // element-plus 内置组件文案跟随应用 locale（ElConfigProvider 只需挂根上一次）
 const elLocale = computed(() => (locale.value === 'en-US' ? en : zhCn))
 
-const dark = localStorage.getItem('theme') === 'dark'
-if (dark) document.documentElement.classList.add('dark')
+// 首帧兜底：优先读新偏好域 pref.ui.theme 的 auto/light/dark，
+// 旧值 localStorage['theme']（light/dark）仍然兼容；auto 跟随系统，避免首帧闪白。
+function prefersDarkEarly(): boolean {
+  let mode: string | null = null
+  try {
+    const raw = localStorage.getItem('pref.ui')
+    if (raw) {
+      const parsed = (JSON.parse(raw) as Record<string, unknown>)?.theme
+      mode = typeof parsed === 'string' ? parsed : null
+    }
+  } catch {
+    /* 坏数据：沿用旧值 */
+  }
+  if (mode === 'dark') return true
+  if (mode === 'light') return false
+  if (mode === 'auto') {
+    return typeof window !== 'undefined' && !!window.matchMedia
+      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+      : false
+  }
+  return localStorage.getItem('theme') === 'dark'
+}
+if (prefersDarkEarly()) document.documentElement.classList.add('dark')
 </script>
 
 <template>

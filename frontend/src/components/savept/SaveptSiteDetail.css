@@ -154,7 +154,7 @@
   padding: 2px 8px;
   border-radius: var(--radius-2xs, 4px);
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--pt-info-fg);
   font-size: var(--fs-xs);
   font-weight: 600;
 }

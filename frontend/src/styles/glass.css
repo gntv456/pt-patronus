@@ -132,7 +132,7 @@
      后台的可读下限（1Panel/GitHub 正文均为 12px）；全局提升 1px 比逐文件改安全。
      12px 与 fs-xs 同值属有意保留——两个语义位（角标级/辅助级）在暗色大屏可能再度分化。 */
   --radius-2xs: 4px;
-  --fs-2xs: 12px;
+  --fs-2xs: 13.3px;
 
   /* 语义软背景 tint（chip / badge 背景） */
   --pt-success-bg: rgba(46, 204, 113, 0.15);
@@ -425,14 +425,15 @@ body.glass-reduced .glass::before {
 }
 .pt-btn--danger {
   background: var(--pt-danger);
-  color: #fff;
+  /* 实色填充上的文字用配对前景色：暗色 danger #f85149 上的白字仅 3.35:1。 */
+  color: var(--color-on-accent);
 }
 .pt-btn--danger:hover:not(:disabled) {
   opacity: 0.9;
 }
 .pt-btn--success {
   background: var(--pt-success);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 /* 胶囊标签：统一 chip / tag 尺寸与圆角 */
@@ -451,19 +452,19 @@ body.glass-reduced .glass::before {
 /* 状态色变体：覆盖各页散落的 .chip.on/.off/.auto 等状态标签 */
 .pt-chip--success {
   background: var(--pt-success-bg);
-  color: var(--pt-success);
+  color: var(--pt-success-fg);
 }
 .pt-chip--danger {
   background: var(--pt-danger-bg);
-  color: var(--pt-danger);
+  color: var(--pt-danger-fg);
 }
 .pt-chip--warn {
   background: var(--pt-warn-bg);
-  color: var(--pt-warn);
+  color: var(--pt-warn-fg);
 }
 .pt-chip--info {
   background: var(--pt-primary-2-bg);
-  color: var(--pt-primary-2);
+  color: var(--pt-info-fg);
 }
 .pt-chip--muted {
   background: var(--surface-muted);

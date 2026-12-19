@@ -4,7 +4,7 @@
 -->
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useQueryState } from '@/composables/useUrlState'
@@ -166,6 +166,20 @@ watch(pluginSearch, (v) => {
   if (v !== searchQuery.value) searchQuery.value = v
 })
 
+// 自定义 tablist 补方向键导航（对照 OpsCenter.stepTab，审查 Medium）。
+const pluginTabs = computed<Array<'installed' | 'market'>>(() =>
+  canSeeTab('market') ? ['installed', 'market'] : ['installed'],
+)
+function stepTab(dir: -1 | 1) {
+  const tabs = pluginTabs.value
+  const i = Math.max(0, tabs.indexOf(activeTab.value as 'installed' | 'market'))
+  const next = tabs[(i + dir + tabs.length) % tabs.length]
+  activeTab.value = next
+  void nextTick(() => {
+    document.querySelector<HTMLButtonElement>('.nav-tab[data-key=' + next + ']')?.focus()
+  })
+}
+
 // 批量启停：进入批量模式后统一勾选与操作，避免逐个确认 / 逐个刷新。
 // 选择框只在批量模式（或行 hover）下出现，平时不占每一行的位置。
 const batchMode = ref(false)
@@ -231,9 +245,13 @@ async function batchToggle(enabled: boolean) {
           type="button"
           role="tab"
           :aria-selected="activeTab === 'installed'"
+          :tabindex="activeTab === 'installed' ? 0 : -1"
+          data-key="installed"
           class="nav-tab"
           :class="{ active: activeTab === 'installed' }"
           @click="activeTab = 'installed'"
+          @keydown.left.prevent="stepTab(-1)"
+          @keydown.right.prevent="stepTab(1)"
         >
           {{ t('plugins.tabInstalled') }} <span class="nav-count">{{ plugins.length }}</span>
         </button>
@@ -242,9 +260,13 @@ async function batchToggle(enabled: boolean) {
           type="button"
           role="tab"
           :aria-selected="activeTab === 'market'"
+          :tabindex="activeTab === 'market' ? 0 : -1"
+          data-key="market"
           class="nav-tab"
           :class="{ active: activeTab === 'market' }"
           @click="activeTab = 'market'"
+          @keydown.left.prevent="stepTab(-1)"
+          @keydown.right.prevent="stepTab(1)"
         >
           {{ t('plugins.tabMarket') }}
         </button>

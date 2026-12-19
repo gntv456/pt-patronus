@@ -79,7 +79,7 @@
   justify-content: center;
   font-size: var(--fs-xs);
   font-weight: 700;
-  color: var(--color-text-inverse);
+  color: var(--color-on-accent);
   box-shadow: var(--shadow-sm);
 }
 .badge.owned {
@@ -110,7 +110,7 @@
 }
 .price-orig {
   text-decoration: line-through;
-  opacity: 0.5;
+  color: var(--pt-warn-fg);
   font-weight: 400;
 }
 .price-premium {

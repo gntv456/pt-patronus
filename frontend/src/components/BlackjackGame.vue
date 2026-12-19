@@ -63,7 +63,7 @@ onMounted(() => act('new'))
       </div>
     </div>
 
-    <section v-if="state" class="glass section">
+    <section v-if="state" class="solid-card section">
       <div class="dealer">
         <div class="who">{{ t('bj.dealer') }}</div>
         <div class="cards">
@@ -82,7 +82,7 @@ onMounted(() => act('new'))
       <div v-if="state.message" class="msg text-muted">{{ state.message }}</div>
     </section>
 
-    <section class="glass section ops">
+    <section class="solid-card section ops">
       <button class="op" :disabled="acting || !finished" @click="act('new')">{{ t('bj.newRound') }}</button>
       <button class="op hit" :disabled="acting || finished" @click="act('hit')">{{ t('bj.hit') }}</button>
       <button class="op stand" :disabled="acting || finished" @click="act('stand')">{{ t('bj.stand') }}</button>

@@ -225,7 +225,7 @@
   justify-content: center;
   font-size: var(--fs-xl);
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--pt-info-fg);
   background: var(--color-primary-soft);
   border: 1px solid var(--color-border-strong);
   font-variant-numeric: tabular-nums;
@@ -305,6 +305,8 @@
   gap: var(--sp-1);
 }
 .page-head.is-mobile-bar .mob-refresh-btn {
-  width: 34px;
-  padding: 8px 0;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
 }

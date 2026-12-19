@@ -174,7 +174,7 @@ onUnmounted(() => abortCtrl?.abort())
   padding: 1px 8px;
   border-radius: var(--radius-pill);
   background: var(--pt-primary-bg);
-  color: var(--pt-primary);
+  color: var(--pt-info-fg);
 }
 .err-tag {
   font-size: var(--fs-xs);

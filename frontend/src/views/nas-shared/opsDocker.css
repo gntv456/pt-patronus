@@ -229,7 +229,7 @@
 }
 .mini-btn.danger:hover {
   background: var(--pt-danger-bg);
-  color: var(--pt-danger);
+  color: var(--pt-danger-fg);
 }
 .mini-btn:disabled {
   opacity: 0.5;
@@ -308,7 +308,7 @@
 .port-chip {
   font-family: monospace;
   font-size: var(--fs-xs);
-  color: var(--pt-primary-2);
+  color: var(--pt-info-fg);
   background: var(--pt-primary-2-bg);
   padding: 2px 8px;
   border-radius: var(--radius-xs);
@@ -338,11 +338,11 @@
   width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: currentColor;
   box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent);
 }
-.state-badge--success { color: var(--pt-success); background: var(--pt-success-bg); }
+.state-badge--success { color: var(--pt-success-fg); background: var(--pt-success-bg); }
 .state-badge--muted { color: var(--text-muted); background: var(--surface-muted); }
-.state-badge--warn { color: var(--pt-warn); background: var(--pt-warn-bg); }
-.state-badge--info { color: var(--pt-primary-2); background: var(--pt-primary-2-bg); }
-.state-badge--danger { color: var(--pt-danger); background: var(--pt-danger-bg); }
+.state-badge--warn { color: var(--pt-warn-fg); background: var(--pt-warn-bg); }
+.state-badge--info { color: var(--pt-info-fg); background: var(--pt-primary-2-bg); }
+.state-badge--danger { color: var(--pt-danger-fg); background: var(--pt-danger-bg); }
 
 /* SVG 图标按钮 */
 .mini-btn {
@@ -382,23 +382,23 @@
 }
 .scope-chip {
   background: var(--pt-primary-bg);
-  color: var(--pt-primary);
+  color: var(--pt-info-fg);
 }
 .driver-chip--bridge {
   background: var(--pt-success-bg);
-  color: var(--pt-success);
+  color: var(--pt-success-fg);
 }
 .driver-chip--vlan {
   background: var(--pt-primary-2-bg);
-  color: var(--pt-primary-2);
+  color: var(--pt-info-fg);
 }
 .driver-chip--host {
   background: var(--pt-warn-bg);
-  color: var(--pt-warn);
+  color: var(--pt-warn-fg);
 }
 .driver-chip--overlay {
   background: var(--pt-danger-bg);
-  color: var(--pt-danger);
+  color: var(--pt-danger-fg);
 }
 
 /* ===== ��ţ NAS ��Ƭ��������б� ===== */
@@ -566,7 +566,7 @@
   flex-shrink: 0;
 }
 .chip--success {
-  color: var(--pt-success);
+  color: var(--pt-success-fg);
   background: var(--pt-success-bg);
 }
 .chip--muted {
@@ -574,7 +574,7 @@
   background: var(--surface-muted);
 }
 .chip--warn {
-  color: var(--pt-warn);
+  color: var(--pt-warn-fg);
   background: var(--pt-warn-bg);
 }
 .chip--info {
@@ -582,7 +582,7 @@
   background: var(--pt-primary-2-bg);
 }
 .chip--danger {
-  color: var(--pt-danger);
+  color: var(--pt-danger-fg);
   background: var(--pt-danger-bg);
 }
 
@@ -686,7 +686,7 @@
   background: var(--pt-primary-2-bg);
 }
 .card-btn.danger:hover {
-  color: var(--pt-danger);
+  color: var(--pt-danger-fg);
   border-color: var(--pt-danger);
   background: var(--pt-danger-bg);
 }
@@ -760,7 +760,7 @@
 .docker-table .port-chip {
   font-family: monospace;
   font-size: var(--fs-xs);
-  color: var(--pt-primary-2);
+  color: var(--pt-info-fg);
   background: var(--pt-primary-2-bg);
   padding: 2px 8px;
   border-radius: var(--radius-xs);
@@ -856,7 +856,8 @@
   margin-left: 4px;
   font-size: var(--fs-2xs);
   font-weight: 700;
-  color: #fff;
+  /* 实色主色填充上的文字：白字在暗色主色上仅 3.20:1，改用配对前景色。 */
+  color: var(--color-on-accent);
   background: var(--pt-primary);
   border-radius: var(--radius-pill);
 }

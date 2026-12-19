@@ -9,7 +9,7 @@
       {{ t('ocrp.intro1') }}
       {{ t('ocrp.intro2') }}
     </p>
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">{{ t('ocrp.service') }}</div>
         <el-tag v-if="cfg.enabled" type="success" size="small">{{ t('common.enabled') }}</el-tag>

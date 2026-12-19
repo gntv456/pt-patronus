@@ -166,7 +166,7 @@ async function runNet() {
             <el-radio-button :value="128">AES-128</el-radio-button>
             <el-radio-button :value="256">AES-256</el-radio-button>
           </el-radio-group>
-          <el-button size="small" type="primary" @click="genAes">{{ t('dqt.generate') }}</el-button>
+          <el-button size="small" type="primary" plain @click="genAes">{{ t('dqt.generate') }}</el-button>
           <div v-if="aesKey" class="aes-out">
             <div class="aes-row">
               <span>Key</span><button type="button" class="qt-copy" :aria-label="t('dqt.copy')" @click="copyText(aesKey)">{{ aesKey }}</button>
@@ -185,7 +185,7 @@ async function runNet() {
         <div class="qt-body">
           <div style="display: flex; gap: 8px; width: 100%">
             <el-input v-model="netTarget" :placeholder="t('dqt.netPh')" size="small" style="flex: 1" />
-            <el-button size="small" type="primary" :loading="netTesting" @click="runNet">{{ t('dqt.test') }}</el-button>
+            <el-button size="small" type="primary" plain :loading="netTesting" @click="runNet">{{ t('dqt.test') }}</el-button>
           </div>
           <div v-if="netResults.length" class="net-list">
             <div v-for="(r, i) in netResults" :key="i" class="net-row">

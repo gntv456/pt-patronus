@@ -40,7 +40,7 @@ function top(i: number): string {
 
 <template>
   <aside class="side">
-    <section class="glass panel">
+    <section class="solid-card panel">
       <div class="sec-title"><SptIcon name="trophy" :size="16" aria-hidden="true" /> {{ tr('bss.rank') }}</div>
       <div v-if="!state?.rankings?.length" class="empty">{{ tr('bss.noRank') }}</div>
       <template v-else>
@@ -68,7 +68,7 @@ function top(i: number): string {
     </section>
 
     <!-- 任务 / 道具 -->
-    <section v-if="state?.tasks?.length || state?.props?.length" class="glass panel">
+    <section v-if="state?.tasks?.length || state?.props?.length" class="solid-card panel">
       <div class="sec-title"><SptIcon name="target" :size="16" aria-hidden="true" /> {{ tr('bss.tasksProps') }}</div>
       <div v-for="t in state?.tasks ?? []" :key="t.id" class="task-row">
         <div class="task-info">
@@ -99,7 +99,7 @@ function top(i: number): string {
     </section>
 
     <!-- 红包 -->
-    <section class="glass panel">
+    <section class="solid-card panel">
       <div class="sec-title"><SptIcon name="gift" :size="16" aria-hidden="true" /> {{ tr('bg.redpack') }}</div>
       <div class="rp-form">
         <input

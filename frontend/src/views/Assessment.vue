@@ -12,6 +12,7 @@ import { assessmentApi, type AssessmentCard } from '@/api/assessment'
 import EmptyState from '@/components/EmptyState.vue'
 import SiteFilterDialog from '@/components/SiteFilterDialog.vue'
 import SptIcon from '@/components/SptIcon.vue'
+import { friendlySiteError } from '@/utils/siteError'
 
 const { t } = useI18n()
 const cards = ref<AssessmentCard[]>([])
@@ -131,15 +132,16 @@ onUnmounted(() => abortCtrl?.abort())
     </div>
 
     <div class="filter-bar solid-card">
-      <button class="filter-chip" :class="{ on: filter === 'all' }" @click="filter = 'all'">
+      <button class="filter-chip" :class="{ on: filter === 'all' }" :aria-pressed="filter === 'all'" @click="filter = 'all'">
         {{ t('assessment.filter.all') }} ({{ cards.length }})
       </button>
-      <button class="filter-chip" :class="{ on: filter === 'safe' }" @click="filter = 'safe'" style="color: var(--pt-success)">
+      <button class="filter-chip" :class="{ on: filter === 'safe' }" :aria-pressed="filter === 'safe'" @click="filter = 'safe'" style="color: var(--pt-success)">
         {{ t('assessment.status.safe') }} ({{ counts.safe }})
       </button>
       <button
         class="filter-chip"
         :class="{ on: filter === 'progress' }"
+        :aria-pressed="filter === 'progress'"
         @click="filter = 'progress'"
         style="color: var(--pt-primary-2)"
       >
@@ -148,6 +150,7 @@ onUnmounted(() => abortCtrl?.abort())
       <button
         class="filter-chip"
         :class="{ on: filter === 'danger' }"
+        :aria-pressed="filter === 'danger'"
         @click="filter = 'danger'"
         style="color: var(--pt-danger)"
       >
@@ -188,9 +191,9 @@ onUnmounted(() => abortCtrl?.abort())
             >{{ t('assessment.deadline') }} {{ fmtDate(c.end_time) }}</span
           >
         </div>
-        <div v-if="c.error" class="err">{{ c.error }}</div>
+        <div v-if="c.error" class="err">{{ friendlySiteError(c.error) }}</div>
         <template v-else>
-          <div class="progress-bar">
+          <div class="progress-bar" role="progressbar" :aria-label="c.site_name" :aria-valuenow="c.progress_percent" aria-valuemin="0" aria-valuemax="100" :aria-valuetext="c.progress_percent + '%'">
             <div
               class="progress-fill"
               :style="{ width: c.progress_percent + '%', background: statusColor[c.status] }"
@@ -203,7 +206,7 @@ onUnmounted(() => abortCtrl?.abort())
             <div v-for="(m, i) in c.metrics || []" :key="i" class="metric">
               <span class="m-label">{{ m.label }}</span>
               <span class="m-val">{{ m.current }}/{{ m.required }} {{ m.unit }}</span>
-              <span class="m-met" :style="{ color: m.is_completed ? 'var(--pt-success-fg)' : 'var(--pt-danger-fg)' }"><SptIcon :name="m.is_completed ? 'check' : 'x'" :size="14" aria-hidden="true" /></span>
+              <span class="m-met" role="img" :aria-label="m.is_completed ? '已完成' : '未完成'" :style="{ color: m.is_completed ? 'var(--pt-success-fg)' : 'var(--pt-danger-fg)' }"><SptIcon :name="m.is_completed ? 'check' : 'x'" :size="14" aria-hidden="true" /></span>
             </div>
           </div>
         </template>

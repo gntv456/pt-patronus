@@ -43,7 +43,7 @@ extension on _NotificationSettingsPageState {
                     ],
                   ),
                 ),
-                Switch(value: enabled, onChanged: onToggle),
+                PTSwitch(label: title, value: enabled, onChanged: onToggle),
               ],
             ),
             const SizedBox(height: 12),
@@ -83,7 +83,10 @@ extension on _NotificationSettingsPageState {
           TextField(
             controller: ctrl,
             obscureText: true,
+            // 可见的 label 只是旁边的一行 Text，读屏聚焦输入框时读不到它，
+            // 实测 3 个密钥框都是「无名 TextField」。用 labelText 让名称跟着字段走。
             decoration: InputDecoration(
+              labelText: label,
               hintText: configured ? '留空不修改' : '请输入',
               isDense: true,
               border: OutlineInputBorder(
@@ -116,6 +119,7 @@ extension on _NotificationSettingsPageState {
             controller: ctrl,
             keyboardType: TextInputType.url,
             decoration: InputDecoration(
+              labelText: label,
               hintText: hint,
               isDense: true,
               border: OutlineInputBorder(

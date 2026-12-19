@@ -16,7 +16,7 @@ import SptIcon from '@/components/SptIcon.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import { ElMessageBox, ElMessage } from 'element-plus'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const route = useRoute()
 const tasks = ref<BrushFlowTask[]>([])
 /** 站点详情深链：?site_id= 仅显示该站任务 */
@@ -323,7 +323,7 @@ onMounted(() => {
           }}</el-button>
           <el-button size="small" @click="openSeeds(task)">{{ t('brushflow.history') }}</el-button>
           <el-button size="small" @click="openEdit(task)">{{ t('common.edit') }}</el-button>
-          <el-button size="small" type="danger" plain @click="remove(task)">{{ t('common.delete') }}</el-button>
+          <el-button size="small" type="danger" plain class="danger-action" :aria-label="t('common.delete') + ' ' + task.name" @click="remove(task)">{{ t('common.delete') }}</el-button>
         </div>
       </div>
       <EmptyState
@@ -347,7 +347,7 @@ onMounted(() => {
       @update:filter-group-array="(v: any) => (filterGroupArray = v)"
     />
 
-    <el-dialog v-model="showSeeds" :title="t('brushflow.seedsTitle', { name: seedsTask })" width="640px" top="8vh">
+    <el-dialog v-model="showSeeds" :title="t('brushflow.seedsTitle', { name: seedsTask })" width="min(640px, 92vw)" top="8vh">
       <div v-loading="seedsLoading">
         <div v-if="seedWindow.truncated" class="seed-note">
           {{
@@ -362,7 +362,7 @@ onMounted(() => {
             <template #default="{ row }">{{ fmtBytes(row.size) }}</template>
           </el-table-column>
           <el-table-column :label="t('brushflow.col.addedAt')" width="160">
-            <template #default="{ row }">{{ new Date(row.added_at).toLocaleString() }}</template>
+            <template #default="{ row }">{{ new Date(row.added_at).toLocaleString(locale) }}</template>
           </el-table-column>
         </el-table>
       </div>

@@ -32,6 +32,12 @@ const Map<String, String> kGlyphs = {
   // 文件：文件夹
   'files':
       '<path d="M3 7a2 2 0 0 1 2-2h3.6l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  // 整理：两个反向箭头（下载完成 → 归档入库，与「文件」文件夹区分）
+  'transfer':
+      '<path d="M4 8h11l-3-3"/><path d="M20 16H9l3 3"/>',
+  // 插件：拼图块（与 Web GlassIcon 的 plugin 1:1）
+  'plugin':
+      '<path d="M8 3h4a2 2 0 0 1 2 2v2h2a2 2 0 1 1 0 4h-2v3h2a2 2 0 0 1 2 2v3H5v-3a2 2 0 0 1 2-2h2v-3H7a2 2 0 1 1 0-4h2V5a2 2 0 0 1-1-2z"/>',
   // 备份：数据库
   'backup':
       '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>',
@@ -96,6 +102,9 @@ const Map<String, String> kGlyphs = {
   // 设置：滑块（调节/配置）
   'settings':
       '<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>',
+  // 通知设置：铃铛（与 Web GlassIcon 的 bell 1:1；避免和「系统设置」的滑杆图标撞车）
+  'bell':
+      '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   // 工作流：节点图（三节点 + 连线）
   'workflow':
       '<circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M7 6h10"/><path d="M6.5 7.8L11 16"/><path d="M17.5 7.8L13 16"/>',

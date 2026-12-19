@@ -58,7 +58,6 @@ const ariaLabel = computed(() =>
         :height="size"
         :viewBox="`0 0 ${size} ${size}`"
         role="img"
-        tabindex="0"
         :aria-label="ariaLabel"
       >
         <title>{{ ariaLabel }}</title>

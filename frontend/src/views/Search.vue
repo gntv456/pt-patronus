@@ -235,7 +235,8 @@ onUnmounted(() => {
       <div class="search-main">
         <el-input
           v-model="keyword"
-          :placeholder="mode === 'torrent' ? t('search.torrentPlaceholder') : t('search.mediaPlaceholder')"
+:placeholder="mode === 'torrent' ? t('search.torrentPlaceholder') : t('search.mediaPlaceholder')"
+          :aria-label="mode === 'torrent' ? t('search.torrentPlaceholder') : t('search.mediaPlaceholder')"
           clearable
           size="large"
           @keyup.enter="search"

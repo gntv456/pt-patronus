@@ -340,7 +340,7 @@ loadSites()
   font-size: var(--fs-xs);
   font-weight: 600;
   text-align: center;
-  color: var(--color-primary);
+  color: var(--pt-info-fg);
   background: var(--color-primary-soft);
   font-variant-numeric: tabular-nums;
 }
@@ -372,7 +372,7 @@ loadSites()
 .quick-chip.active {
   border-color: var(--color-primary);
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--pt-info-fg);
 }
 .game-skeleton {
   min-height: 320px;

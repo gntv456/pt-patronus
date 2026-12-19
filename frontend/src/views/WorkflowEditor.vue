@@ -18,11 +18,21 @@ import NodeParamForm from '@/components/workflow/NodeParamForm.vue'
 import { useWorkflowEditor } from '@/composables/useWorkflowEditor'
 import { useFeedback } from '@/composables/useFeedback'
 import type { NodeInfo } from '@/api/workflow'
+import { resolveEditorShortcut } from './workflowEditorKeys'
+import { useFlowControlsA11y } from '@/composables/useFlowControlsA11y'
 
 const FLOW_ID = 'wf-editor'
 const { t } = useI18n()
 const feedback = useFeedback()
 const fileRef = ref<HTMLInputElement | null>(null)
+// 画布容器：给 Vue Flow 的缩放/适配/锁定按钮补可访问名（上游无 aria 入口）
+const canvasRef = ref<HTMLElement | null>(null)
+useFlowControlsA11y(canvasRef, () => [
+  t('wfe.zoomIn'),
+  t('wfe.zoomOut'),
+  t('wfe.fitView'),
+  t('wfe.lockView'),
+])
 const { addNodes } = useVueFlow(FLOW_ID)
 import { onMounted, onUnmounted, ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -110,25 +120,18 @@ onMounted(load)
 
 // P1: 键盘快捷键
 function onKeydown(e: KeyboardEvent) {
-  // Ctrl+S 保存
-  if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+  // 统一判定：焦点在 input/textarea/contenteditable 时不接管删除键（审查 C1）。
+  const action = resolveEditorShortcut(e, !!selected.value, !!selectedEdge.value)
+  if (action === 'save') {
     e.preventDefault()
     save()
-    return
-  }
-  // Delete/Backspace 删除选中的节点或边
-  if ((e.key === 'Delete' || e.key === 'Backspace') && selected.value) {
+  } else if (action === 'delete-node') {
     e.preventDefault()
     confirmDeleteSelected()
-    return
-  }
-  if ((e.key === 'Delete' || e.key === 'Backspace') && selectedEdge.value) {
+  } else if (action === 'delete-edge') {
     e.preventDefault()
     deleteSelectedEdge()
-    return
-  }
-  // Escape 取消选中
-  if (e.key === 'Escape') {
+  } else if (action === 'deselect') {
     selected.value = null
     selectedEdge.value = null
   }
@@ -233,7 +236,7 @@ onBeforeRouteLeave(async (_to, _from, next) => {
       </aside>
 
       <!-- 中：画布 -->
-      <div class="canvas-wrap solid-card" @drop="onDrop" @dragover="onDragOver">
+      <div ref="canvasRef" class="canvas-wrap solid-card" @drop="onDrop" @dragover="onDragOver">
         <VueFlow :id="FLOW_ID" :default-edge-options="{ animated: false }" fit-view-on-init>
           <Background pattern-color="var(--color-border)" :gap="16" />
           <Controls />
@@ -249,31 +252,31 @@ onBeforeRouteLeave(async (_to, _from, next) => {
         <div class="p-title">{{ t('wfe.wfSettings') }}</div>
         <div class="wf-form">
           <div class="field">
-            <label>{{ t('common.name') }}</label>
-            <el-input v-model="name" size="small" :placeholder="t('wfe.namePh')" />
+            <label for="wfe-name">{{ t('common.name') }}</label>
+            <el-input id="wfe-name" v-model="name" size="small" :placeholder="t('wfe.namePh')" />
           </div>
           <div class="field">
-            <label>{{ t('wfe.desc') }}</label>
-            <el-input v-model="description" size="small" />
+            <label for="wfe-desc">{{ t('wfe.desc') }}</label>
+            <el-input id="wfe-desc" v-model="description" size="small" />
           </div>
           <div class="field">
-            <label>{{ t('wfe.trigger') }}</label>
-            <el-select v-model="triggerType" size="small" style="width: 100%">
+            <label for="wfe-trigger">{{ t('wfe.trigger') }}</label>
+            <el-select id="wfe-trigger" v-model="triggerType" size="small" style="width: 100%">
               <el-option :label="t('wfe.trigManual')" value="manual" />
               <el-option :label="t('wfe.trigTimer')" value="timer" />
               <el-option :label="t('wfe.trigEvent')" value="event" />
             </el-select>
           </div>
           <div v-if="triggerType === 'timer'" class="field">
-            <label>{{ t('wfe.cronExpr') }}</label>
-            <el-input v-model="timer" size="small" placeholder="*/30 * * * *" />
+            <label for="wfe-cron">{{ t('wfe.cronExpr') }}</label>
+            <el-input id="wfe-cron" v-model="timer" size="small" placeholder="*/30 * * * *" />
             <div class="text-muted small">
               {{ t('wfe.cron5') }} · <b>{{ cronDesc }}</b>
             </div>
           </div>
           <div v-if="triggerType === 'event'" class="field">
-            <label>{{ t('wfe.eventType') }}</label>
-            <el-input v-model="eventType" size="small" :placeholder="t('wfe.eventPh')" />
+            <label for="wfe-event">{{ t('wfe.eventType') }}</label>
+            <el-input id="wfe-event" v-model="eventType" size="small" :placeholder="t('wfe.eventPh')" />
           </div>
           <div class="field row">
             <el-switch v-model="enabled" />
@@ -286,8 +289,8 @@ onBeforeRouteLeave(async (_to, _from, next) => {
         <div v-if="selected" class="node-cfg">
           <div class="p-title">{{ t('wfe.nodeCfg') }}</div>
           <div class="field">
-            <label>{{ t('wfe.nodeName') }}</label>
-            <el-input v-model="(selected.data as any).name" size="small" />
+            <label for="wfe-node-name">{{ t('wfe.nodeName') }}</label>
+            <el-input id="wfe-node-name" v-model="(selected.data as any).name" size="small" />
           </div>
           <NodeParamForm
             v-if="(selected.data as any).info"

@@ -79,7 +79,7 @@ onMounted(loadTables)
   <div class="ops-database">
     <div class="db-layout">
       <!-- 左侧：表列表 -->
-      <div class="db-sidebar glass">
+      <div class="db-sidebar solid-card">
         <div class="db-sidebar-header">
           <input v-model="searchTable" class="db-search" :placeholder="t('opsdb.searchTables')" />
         </div>
@@ -106,7 +106,7 @@ onMounted(loadTables)
       <!-- 右侧：查询区 -->
       <div class="db-main">
         <!-- SQL 编辑器 -->
-        <div class="db-editor glass">
+        <div class="db-editor solid-card">
           <div class="db-editor-toolbar">
             <span class="db-editor-label">{{ t('opsdb.sqlQuery') }}</span>
             <select v-model="queryLimit" class="db-limit-select">
@@ -129,7 +129,7 @@ onMounted(loadTables)
         </div>
 
         <!-- 列定义 -->
-        <div v-if="columns.length" class="db-schema glass">
+        <div v-if="columns.length" class="db-schema solid-card">
           <h4 class="db-section-title">{{ t('opsdb.schema') }}: {{ selectedTable }}</h4>
           <div class="db-col-list">
             <span v-for="col in columns" :key="col.name" class="db-col-chip" :title="col.type">
@@ -152,7 +152,7 @@ onMounted(loadTables)
         </div>
 
         <!-- 查询结果 -->
-        <div v-if="queryResult" class="db-result glass">
+        <div v-if="queryResult" class="db-result solid-card">
           <div class="db-result-header">
             <span class="pt-chip pt-chip--info">{{ t('opsdb.rowsCount', { n: queryResult.rows.length }) }}</span>
           </div>
@@ -247,7 +247,7 @@ onMounted(loadTables)
 }
 /* #397 行数未知：配色与「0 行」明确区分开，别让它看起来像一个小数字。 */
 .db-table-count.unknown {
-  color: var(--warning, var(--el-color-warning, #e6a23c));
+  color: var(--pt-warn-fg);
   font-weight: 600;
 }
 .db-empty {

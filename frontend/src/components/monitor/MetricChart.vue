@@ -89,7 +89,7 @@ const area = computed(() => (path.value ? `${path.value} L${W},${H.value} L0,${H
   fill: var(--pt-primary);
 }
 .mc-empty {
-  fill: var(--text-muted, #9ca3af);
+  fill: var(--color-text-muted);
   font-size: var(--fs-xs);
 }
 </style>

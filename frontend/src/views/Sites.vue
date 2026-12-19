@@ -194,15 +194,17 @@ const staleVisitLabel = computed(() =>
           <el-button type="primary" @click="openCreate">{{ t('sites.addSite') }}</el-button>
         </template>
         <template v-else>
-          <el-button text @click="openRecords()">{{ t('sites.records') }}</el-button>
+          <!-- 每页只保留一个实色主按钮（＋添加站点）；其余降为 plain/info 次级按钮，功能不变 -->
+          <el-button plain type="info" @click="openRecords()">{{ t('sites.records') }}</el-button>
           <el-tooltip :content="t('sites.checkinAllHint')" placement="bottom" :disabled="!checkinAllLoading">
-            <el-button text :loading="checkinAllLoading" @click="checkinAll">{{ t('sites.checkinAll') }}</el-button>
+            <el-button plain type="info" :loading="checkinAllLoading" @click="checkinAll">{{ t('sites.checkinAll') }}</el-button>
           </el-tooltip>
-          <el-button text :loading="refreshing" :title="t('sites.refreshStatusTitle')" @click="refreshConnectivity(true)">{{
+          <el-button plain type="info" :loading="refreshing" :title="t('sites.refreshStatusTitle')" @click="refreshConnectivity(true)">{{
             t('sites.refreshStatus')
           }}</el-button>
           <el-button
-            text
+            plain
+            type="info"
             :loading="staleVisitLoading"
             :disabled="!inactiveSiteCount || staleVisitLoading"
             :title="t('sites.staleVisitTitle')"
@@ -234,7 +236,7 @@ const staleVisitLabel = computed(() =>
       @checkin="checkinSite"
     />
 
-    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="480">
+    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="min(480px, calc(100% - 32px))">
       <el-form ref="siteFormRef" :model="form" :rules="siteFormRules" label-width="80">
         <el-form-item :label="t('sites.name')" prop="name">
           <el-input v-model="form.name" :placeholder="t('sites.namePlaceholder')" />
@@ -292,13 +294,13 @@ const staleVisitLabel = computed(() =>
             :placeholder="isEdit ? t('sites.keepIfEdit') : '留空则自动从站点获取'"
           />
         </el-form-item>
-        <el-form-item v-if="!needsApiKey" label="Cookie">
-          <el-input
-            v-model="form.cookie"
-            type="textarea"
-            :rows="3"
-            :placeholder="isEdit ? t('sites.keepIfEdit') : t('sites.cookiePlaceholder')"
-          />
+         <el-form-item v-if="!needsApiKey" label="Cookie">
+           <el-input
+             v-model="form.cookie"
+             type="password"
+             show-password
+             :placeholder="isEdit ? t('sites.keepIfEdit') : t('sites.cookiePlaceholder')"
+           />
           <div class="cookie-guide">
             <span>{{ t('sites.cookieGuide') }}</span>
             <el-button link type="primary" size="small" @click="cookieHelpVisible = !cookieHelpVisible">
@@ -395,11 +397,11 @@ const staleVisitLabel = computed(() =>
 }
 .pill.on {
   background: var(--pt-success-bg);
-  color: var(--pt-success);
+  color: var(--pt-success-fg);
 }
 .pill.off {
   background: var(--pt-danger-bg);
-  color: var(--pt-danger);
+  color: var(--pt-danger-fg);
 }
 .empty {
   padding: 40px;

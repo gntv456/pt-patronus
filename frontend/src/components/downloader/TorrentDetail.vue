@@ -364,7 +364,7 @@ const stateText = computed(() => {
 }
 .flag.on {
   background: var(--pt-primary-bg);
-  color: var(--pt-primary);
+  color: var(--pt-info-fg);
 }
 .flag-ops {
   display: flex;

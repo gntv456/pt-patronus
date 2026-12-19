@@ -86,7 +86,7 @@
 }
 .badge.type {
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--pt-info-fg);
 }
 .badge.rating {
   background: var(--pt-warn-bg);
@@ -238,6 +238,21 @@
   cursor: pointer;
   transition: border-color var(--dur-fast) var(--ease-out-smooth);
 }
-.cast-item.clickable:hover {
-  border-color: var(--color-border-strong);
+/* 原 hover 只改 border-color，而 .cast-item 没有边框，视觉上完全无效；
+ * 改用头像描边 + 姓名变色，并补键盘 focus-visible 同款反馈。 */
+.cast-item.clickable .avatar {
+  transition: box-shadow var(--dur-fast) var(--ease-out-smooth);
+}
+.cast-item.clickable:hover .avatar,
+.cast-item.clickable:focus-visible .avatar {
+  box-shadow: 0 0 0 3px var(--color-primary);
+}
+.cast-item.clickable:hover .cname,
+.cast-item.clickable:focus-visible .cname {
+  color: var(--color-primary);
+}
+.cast-item.clickable:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
 }

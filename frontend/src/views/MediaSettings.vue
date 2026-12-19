@@ -116,8 +116,9 @@ onMounted(load)
           </span>
         </div>
         <div class="field">
-          <label>API Key</label>
+          <label for="tmdb-api-key">API Key</label>
           <el-input
+            id="tmdb-api-key"
             v-model="tmdbKey"
             type="password"
             show-password
@@ -130,8 +131,8 @@ onMounted(load)
           <span class="pt-chip pt-chip--warn" v-else>{{ t('reseed.notConfigured') }}</span>
         </div>
         <div class="field">
-          <label>{{ t('mediasettings.f.tmdbDomain') }}</label>
-          <el-input v-model="tmdbDomain" clearable placeholder="api.themoviedb.org" :aria-invalid="!!domainError" aria-describedby="tmdb-domain-error" @input="domainError = ''" />
+          <label for="tmdb-domain">{{ t('mediasettings.f.tmdbDomain') }}</label>
+          <el-input id="tmdb-domain" v-model="tmdbDomain" clearable placeholder="api.themoviedb.org" :aria-invalid="!!domainError" aria-describedby="tmdb-domain-error" @input="domainError = ''" />
           <span class="muted">{{ t('mediasettings.f.tmdbDomainHint') }}</span>
           <div v-if="domainError" id="tmdb-domain-error" role="alert" class="field-error">{{ domainError }}</div>
         </div>
@@ -147,8 +148,9 @@ onMounted(load)
           </span>
         </div>
         <div class="field">
-          <label>{{ t('mediasettings.f.doubanSecret') }}</label>
+          <label for="douban-secret">{{ t('mediasettings.f.doubanSecret') }}</label>
           <el-input
+            id="douban-secret"
             v-model="doubanSecret"
             type="password"
             show-password
@@ -161,8 +163,9 @@ onMounted(load)
           <span class="pt-chip pt-chip--warn" v-else>{{ t('mediasettings.notConfiguredDefault') }}</span>
         </div>
         <div class="field">
-          <label>{{ t('mediasettings.f.doubanAppKey') }}</label>
+          <label for="douban-app-key">{{ t('mediasettings.f.doubanAppKey') }}</label>
           <el-input
+            id="douban-app-key"
             v-model="doubanAppKey"
             type="password"
             show-password
@@ -186,8 +189,9 @@ onMounted(load)
           </span>
         </div>
         <div class="field">
-          <label>{{ t('mediasettings.f.bangumiToken') }}</label>
+          <label for="bangumi-token">{{ t('mediasettings.f.bangumiToken') }}</label>
           <el-input
+            id="bangumi-token"
             v-model="bangumiToken"
             type="password"
             show-password
@@ -211,8 +215,9 @@ onMounted(load)
           </span>
         </div>
         <div class="field">
-          <label>{{ t('mediasettings.f.omdbKey') }}</label>
+          <label for="omdb-key">{{ t('mediasettings.f.omdbKey') }}</label>
           <el-input
+            id="omdb-key"
             v-model="omdbKey"
             type="password"
             show-password

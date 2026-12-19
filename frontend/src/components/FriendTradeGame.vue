@@ -76,7 +76,7 @@ onMounted(refresh)
     </div>
 
     <template v-if="state">
-      <section class="glass section">
+      <section class="solid-card section">
         <div class="grid">
           <div class="cell">
             <div class="k">可领收益</div>
@@ -111,7 +111,7 @@ onMounted(refresh)
         </div>
       </section>
 
-      <section v-if="state.assets.length" class="glass section">
+      <section v-if="state.assets.length" class="solid-card section">
         <div class="sec-title sec-flex">
           <span><SptIcon name="user" :size="16" aria-hidden="true" /> 我的奴隶</span>
           <span class="batch-btns">
@@ -169,7 +169,7 @@ onMounted(refresh)
         </div>
       </section>
 
-      <section v-if="state.tasks?.length" class="glass section">
+      <section v-if="state.tasks?.length" class="solid-card section">
         <div class="sec-title"><SptIcon name="check-square" :size="16" aria-hidden="true" /> 任务</div>
         <div class="task" v-for="task in state.tasks" :key="task.key">
           <span class="t-name">{{ task.label || task.key }}</span>
@@ -179,7 +179,7 @@ onMounted(refresh)
         </div>
       </section>
 
-      <section v-if="state.feed?.length" class="glass section">
+      <section v-if="state.feed?.length" class="solid-card section">
         <div class="sec-title"><SptIcon name="clock" :size="16" aria-hidden="true" /> 动态</div>
         <div class="feed" v-for="(f, i) in state.feed" :key="i">
           <span>{{ f.text }}</span>

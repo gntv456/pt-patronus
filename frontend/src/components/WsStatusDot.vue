@@ -41,6 +41,10 @@ const label = computed(() => (connected.value ? t('wsDot.online') : t('wsDot.off
   gap: 6px;
   padding: 0 4px;
   align-self: center;
+  /* 断线时多出的「已断开」文字会把顶栏顶出视口（实测 390px 下撑到 208px，
+     整页横向溢出 112px）。允许收缩，并按下面断点隐藏文字。 */
+  min-width: 0;
+  flex: 0 1 auto;
 }
 .ws-dot {
   width: 8px;
@@ -63,5 +67,13 @@ const label = computed(() => (connected.value ? t('wsDot.online') : t('wsDot.off
   font-size: var(--fs-xs);
   color: var(--pt-warn-fg);
   white-space: nowrap;
+}
+
+/* 窄屏顶栏没有空间放「已断开」三个字：只留状态点。
+   状态语义不丢——role="status" + aria-label 仍在，读屏照常播报；视觉上点变琥珀色。 */
+@media (max-width: 720px) {
+  .ws-text {
+    display: none;
+  }
 }
 </style>

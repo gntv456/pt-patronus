@@ -47,16 +47,11 @@ const stopPolling = registerPolling(() => void load(true), 60_000, { runOnShow: 
 onMounted(() => void load())
 onUnmounted(stopPolling)
 
-const greeting = computed(() => {
-  const h = new Date().getHours()
-  if (h < 5) return t('wb.g.night')
-  if (h < 9) return t('wb.g.morning')
-  if (h < 12) return t('wb.g.am')
-  if (h < 14) return t('wb.g.noon')
-  if (h < 18) return t('wb.g.pm')
-  if (h < 23) return t('wb.g.evening')
-  return t('wb.g.night')
-})
+// 时段问候语不传递信息（HIG writing.md）：换成可核对的当天日期 + 星期，
+// 用户名保留；不新增 i18n key，直接用 toLocaleDateString 本地格式化。
+const greeting = computed(() =>
+  new Date().toLocaleDateString('zh-CN', { month: 'long', day: 'numeric', weekday: 'long' }),
+)
 
 const todayInsight = computed(() => {
   if (!wb.value) return ''
@@ -111,25 +106,75 @@ const summaryRows = computed(() => {
   if (!wb.value) return []
   const s = wb.value.summary
   const all = [
-    { node: 'site', label: t('wb.s.sitesActive'), value: `${s.sites_active}` },
-    { node: 'site', label: t('wb.s.sitesNoData'), value: `${s.sites_no_data}`, danger: s.sites_no_data > 0 },
-    { node: 'subscribe', label: t('wb.s.subsNew'), value: `${s.subscriptions_new}` },
-    { node: 'subscribe', label: t('wb.s.subHits'), value: `${s.subscription_hits}` },
-    { node: 'download', label: t('wb.s.organized'), value: `${s.downloads_done}` },
-    { node: 'organize', label: t('wb.s.orgFailed'), value: `${s.organize_failed}`, danger: s.organize_failed > 0 },
-    { node: 'organize', label: t('wb.s.cloudDone'), value: `${s.cloud_tasks_done}` },
+    { node: 'site', label: t('wb.s.sitesActive'), value: `${s.sites_active}`, danger: false, zero: s.sites_active === 0 },
+    {
+      node: 'site',
+      label: t('wb.s.sitesNoData'),
+      value: `${s.sites_no_data}`,
+      danger: s.sites_no_data > 0,
+      zero: s.sites_no_data === 0,
+    },
+    { node: 'subscribe', label: t('wb.s.subsNew'), value: `${s.subscriptions_new}`, danger: false, zero: s.subscriptions_new === 0 },
+    { node: 'subscribe', label: t('wb.s.subHits'), value: `${s.subscription_hits}`, danger: false, zero: s.subscription_hits === 0 },
+    { node: 'download', label: t('wb.s.organized'), value: `${s.downloads_done}`, danger: false, zero: s.downloads_done === 0 },
+    {
+      node: 'organize',
+      label: t('wb.s.orgFailed'),
+      value: `${s.organize_failed}`,
+      danger: s.organize_failed > 0,
+      zero: s.organize_failed === 0,
+    },
+    { node: 'organize', label: t('wb.s.cloudDone'), value: `${s.cloud_tasks_done}`, danger: false, zero: s.cloud_tasks_done === 0 },
     {
       node: 'organize',
       label: t('wb.s.cloudPending'),
       value: `${s.cloud_tasks_pending}`,
       danger: s.cloud_tasks_pending > 10,
+      zero: s.cloud_tasks_pending === 0,
     },
-    { node: 'organize', label: t('wb.s.strm'), value: `${s.strm_generated}` },
-    { node: 'watch', label: t('wb.s.played'), value: `${s.played_today}` },
-    { node: 'site', label: t('wb.s.upToday'), value: fmtBytes(Math.max(0, s.uploaded_delta)) },
-    { node: 'site', label: t('wb.s.dlToday'), value: fmtBytes(Math.max(0, s.downloaded_delta)) },
+    { node: 'organize', label: t('wb.s.strm'), value: `${s.strm_generated}`, danger: false, zero: s.strm_generated === 0 },
+    { node: 'watch', label: t('wb.s.played'), value: `${s.played_today}`, danger: false, zero: s.played_today === 0 },
+    {
+      node: 'site',
+      label: t('wb.s.upToday'),
+      value: fmtBytes(Math.max(0, s.uploaded_delta)),
+      danger: false,
+      zero: s.uploaded_delta <= 0,
+    },
+    {
+      node: 'site',
+      label: t('wb.s.dlToday'),
+      value: fmtBytes(Math.max(0, s.downloaded_delta)),
+      danger: false,
+      zero: s.downloaded_delta <= 0,
+    },
   ]
   return activeNode.value ? all.filter((r) => r.node === activeNode.value) : all
+})
+
+// 今日摘要按流转节点分 3 组：站点 / 订阅 / 下载整理（download+organize+watch）。
+// 选中某个流转节点时只留对应那一组，和 wb-flow 的点选过滤保持一致；
+// 组内 danger 行（无数据站点/整理失败等）排在最前，0 值由模板加 .zero 弱化。
+const summaryGroups = computed(() => {
+  const rows = summaryRows.value
+  const groups = [
+    { key: 'site', title: t('sites.title'), nodes: ['site'] },
+    { key: 'subscribe', title: t('subscriptions.title'), nodes: ['subscribe'] },
+    {
+      key: 'download',
+      title: `${t('downloaders.title')} / ${t('transfer.title')}`,
+      nodes: ['download', 'organize', 'watch'],
+    },
+  ]
+  return groups
+    .map((g) => ({
+      key: g.key,
+      title: g.title,
+      rows: rows
+        .filter((r) => g.nodes.includes(r.node))
+        .sort((a, b) => Number(!!b.danger) - Number(!!a.danger)),
+    }))
+    .filter((g) => g.rows.length)
 })
 
 function timeAgo(iso: string): string {
@@ -218,33 +263,38 @@ function timeAgo(iso: string): string {
       </button>
     </div>
 
-    <!-- 下一最佳行动：按数据派生的中段引导（可关闭，三步走完自动消失） -->
-    <DashboardNextAction :wb="wb" />
-
-    <!-- 今日流转节点 -->
+    <!-- 今日流转：真实流水线的签名元素——单击筛选摘要、双击直达；紧跟问候语建立层级 -->
     <div class="wb-flow" v-if="wb?.nodes?.length">
-      <div class="wb-flow-label">{{ t('wb.flow') }}</div>
+      <div class="wb-flow-head">
+        <span class="wb-flow-label">{{ t('wb.flow') }}</span>
+        <span class="wb-flow-hint">单击筛选摘要 · 双击前往</span>
+      </div>
       <div class="wb-flow-nodes">
         <template v-for="(n, i) in wb.nodes" :key="n.key">
           <button
+            type="button"
             class="wb-node"
             :class="{ active: activeNode === n.key }"
             :title="t('wb.nodeTip', { hint: n.hint, count: n.count, label: n.label })"
             @click="pickNode(n)"
             @dblclick="goNode(n)"
           >
-            <SptIcon :name="nodeIcon[n.key] ?? 'activity'" :size="16" class="wb-node-ico" aria-hidden="true" />
+            <SptIcon :name="nodeIcon[n.key] ?? 'activity'" :size="18" class="wb-node-ico" aria-hidden="true" />
             <span class="wb-node-name">{{ n.label }}</span>
             <span class="wb-node-count">{{ n.count }}</span>
           </button>
-          <SptIcon v-if="i < wb.nodes.length - 1" name="chevron-right" :size="14" class="wb-flow-arrow" aria-hidden="true" />
+          <SptIcon v-if="i < wb.nodes.length - 1" name="chevron-right" :size="16" class="wb-flow-arrow" aria-hidden="true" />
         </template>
         <button v-if="activeNode" type="button" class="wb-node overview" @click="activeNode = ''">{{ t('wb.overview') }}</button>
         <button v-if="activeNode" type="button" class="wb-node go" @click="goActiveNode">
-          <SptIcon name="arrow-right" :size="14" aria-hidden="true" /> 前往
+          <SptIcon name="arrow-right" :size="16" aria-hidden="true" /> 前往
         </button>
       </div>
     </div>
+
+    <!-- 下一最佳行动：按数据派生的中段引导（可关闭，三步走完自动消失） -->
+    <DashboardNextAction :wb="wb" />
+
 
     <!-- 待办 / 动态 -->
     <div class="wb-mid">
@@ -262,10 +312,16 @@ function timeAgo(iso: string): string {
           <span v-if="t.detail" class="todo-detail">{{ t.detail }}</span>
         </button>
       </div>
-      <div class="wb-events">
+      <div class="wb-events" role="list">
         <div class="wb-sec-title">{{ t('wb.events') }}</div>
-        <div v-if="!wb?.events?.length" class="wb-empty">{{ t('wb.noEvents') }}</div>
-        <div v-for="(e, i) in wb?.events ?? []" :key="i" tabindex="0" class="wb-event" :class="`lv-${e.level}`">
+        <div v-if="!wb?.events?.length" class="wb-empty" role="status">{{ t('wb.noEvents') }}</div>
+        <div
+          v-for="(e, i) in wb?.events ?? []"
+          :key="i"
+          class="wb-event"
+          role="listitem"
+          :class="`lv-${e.level}`"
+        >
           <div class="event-line">
             <span class="event-title">{{ e.title }}</span>
             <span class="event-time">{{ timeAgo(e.created_at) }}</span>
@@ -288,10 +344,17 @@ function timeAgo(iso: string): string {
           {{ t('wb.summary')
           }}<template v-if="activeNode"> · {{ wb?.nodes.find((n) => n.key === activeNode)?.label }}</template>
         </div>
-        <div class="wb-summary-grid">
-          <div v-for="(r, i) in summaryRows" :key="i" class="wb-stat">
-            <span class="stat-value" :class="{ danger: r.danger }">{{ r.value }}</span>
-            <span class="stat-label">{{ r.label }}</span>
+        <!-- 今日摘要按站点 / 订阅 / 下载整理分 3 组：异常值置顶并保留 danger 语义色，
+             零值弱化（.stat-value.zero），12 个数字砖不再同权抢焦点。 -->
+        <div class="wb-summary-groups">
+          <div v-for="g in summaryGroups" :key="g.key" class="wb-summary-group">
+            <div class="wb-summary-group-title">{{ g.title }}</div>
+            <div class="wb-summary-grid">
+              <div v-for="(r, i) in g.rows" :key="i" class="wb-stat">
+                <span class="stat-value" :class="{ danger: r.danger, zero: r.zero && !r.danger }">{{ r.value }}</span>
+                <span class="stat-label">{{ r.label }}</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>

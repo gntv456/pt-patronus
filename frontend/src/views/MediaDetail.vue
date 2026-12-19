@@ -161,18 +161,18 @@ function factText(m: MediaInfo) {
             </el-button>
           </div>
           <div id="media-detail-cast" class="cast">
-            <div
-              v-a11y-button
-              v-for="(p, i) in visibleCast"
-              :key="`${p.id || p.name}-${i}`"
-              class="cast-item"
-              :class="{ clickable: p.id }"
-              @click="openCelebrity(p)"
-            >
-              <div class="avatar"><MediaPoster :url="p.avatar || ''" kind="person" /></div>
-              <div class="cname">{{ p.name }}</div>
-              <div v-if="p.role" class="crole text-muted">{{ p.role }}</div>
-            </div>
+            <template v-for="(p, i) in visibleCast" :key="`${p.id || p.name}-${i}`">
+              <div v-if="p.id" v-a11y-button class="cast-item clickable" @click="openCelebrity(p)">
+                <div class="avatar"><MediaPoster :url="p.avatar || ''" kind="person" /></div>
+                <div class="cname">{{ p.name }}</div>
+                <div v-if="p.role" class="crole text-muted">{{ p.role }}</div>
+              </div>
+              <div v-else class="cast-item">
+                <div class="avatar"><MediaPoster :url="p.avatar || ''" kind="person" /></div>
+                <div class="cname">{{ p.name }}</div>
+                <div v-if="p.role" class="crole text-muted">{{ p.role }}</div>
+              </div>
+            </template>
           </div>
         </div>
 
@@ -216,18 +216,18 @@ function factText(m: MediaInfo) {
           append-to-body
         >
           <div v-if="moreKind === 'cast'" class="more-list cast">
-            <div
-              v-a11y-button
-              v-for="(p, i) in detail.cast"
-              :key="`${p.id || p.name}-${i}`"
-              class="cast-item"
-              :class="{ clickable: p.id }"
-              @click="openCelebrity(p)"
-            >
-              <div class="avatar"><MediaPoster :url="p.avatar || ''" kind="person" /></div>
-              <div class="cname">{{ p.name }}</div>
-              <div v-if="p.role" class="crole text-muted">{{ p.role }}</div>
-            </div>
+            <template v-for="(p, i) in detail.cast" :key="`${p.id || p.name}-${i}`">
+              <div v-if="p.id" v-a11y-button class="cast-item clickable" @click="openCelebrity(p)">
+                <div class="avatar"><MediaPoster :url="p.avatar || ''" kind="person" /></div>
+                <div class="cname">{{ p.name }}</div>
+                <div v-if="p.role" class="crole text-muted">{{ p.role }}</div>
+              </div>
+              <div v-else class="cast-item">
+                <div class="avatar"><MediaPoster :url="p.avatar || ''" kind="person" /></div>
+                <div class="cname">{{ p.name }}</div>
+                <div v-if="p.role" class="crole text-muted">{{ p.role }}</div>
+              </div>
+            </template>
           </div>
           <div v-else class="more-list recs">
             <div

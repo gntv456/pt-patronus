@@ -107,11 +107,13 @@ class PTSp {
   static const double s10 = 40;
 }
 
-/// 字号阶梯 —— 移动端正文 >= 16px（中文可读、输入不触发 iOS 缩放），
-/// 密集表格元信息最低 12px；与 Web --fs-* 阶梯对齐。
+/// 字号阶梯 —— 移动端正文 >= 16px（中文可读、输入不触发 iOS 缩放）。
+/// Apple HIG `typography.md` iOS 最小 11pt ≈ 14.7px：元信息下限抬到 14.7，
+/// 不再让 PTFs.xs=12 / 裸写 11/12 在默认字号下低于可读性底线。
+/// 实际渲染字号仍由 PTDynamicType 注入的 MediaQuery.textScaler 跟随系统放大。
 class PTFs {
-  static const double xs = 12;
-  static const double sm = 13;
+  static const double xs = 14.7;
+  static const double sm = 15;
   static const double body = 16;
   static const double md = 16;
   static const double lg = 18;
@@ -153,9 +155,12 @@ ThemeData buildAppTheme(Brightness brightness) {
         TargetPlatform.fuchsia: _PTPlatformPageTransitionsBuilder(),
       },
     ),
-    // 48dp 工具栏：满足 44pt/48dp 触摸下限，actions 的默认 IconButton 不再溢出。
+    // H3 平台决策：全端统一 Material 3（不做 CupertinoApp 分叉）——导航语义、主题与
+    // 组件行为只有一套真源，避免 iOS/Android 两套外观在 45 页上长期漂移。
+    // 作为对 HIG `toolbars.md` 的补偿，工具栏统一取 iOS 44pt 下限（原 48dp），
+    // 每页顶栏动作一律 44×44；Cupertino 侧滑转场已由 pageTransitionsTheme 提供。
     appBarTheme: AppBarTheme(
-      toolbarHeight: 48,
+      toolbarHeight: 44,
       elevation: 0,
       scrolledUnderElevation: 0,
       backgroundColor: Colors.transparent,

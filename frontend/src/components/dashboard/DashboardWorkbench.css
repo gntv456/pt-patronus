@@ -42,27 +42,44 @@
   color: var(--text-muted);
 }
 
+/* 今日流转：产品真实流水线的签名元素——淡蓝底 + 大节点 + 明确左→右箭头节奏 */
 .wb-flow {
   display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+}
+.wb-flow-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
 }
 .wb-flow-label {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-primary);
+}
+.wb-flow-hint {
   font-size: var(--fs-xs);
   color: var(--text-muted);
 }
 .wb-flow-nodes {
   display: flex;
   align-items: center;
-  gap: var(--sp-1);
-  flex-wrap: wrap;
+  gap: var(--sp-2);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 2px;
 }
 .wb-node {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 10px 16px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--divider);
   background: var(--surface-muted);
@@ -73,23 +90,33 @@
 }
 .wb-node:hover {
   border-color: var(--pt-primary);
+  background: var(--color-surface-2);
 }
 .wb-node.active {
   background: var(--pt-primary-bg);
   border-color: var(--pt-primary);
 }
-.wb-node.overview {
+.wb-node-name {
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+.wb-node.overview,
+.wb-node.go {
+  padding: 8px 12px;
   font-size: var(--fs-xs);
 }
 .wb-node-count {
+  font-size: var(--fs-sm);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 .wb-node-ico {
-  color: var(--color-text-muted);
+  color: var(--pt-primary);
 }
 .wb-flow-arrow {
-  color: var(--text-disabled);
+  color: var(--pt-primary);
+  opacity: 0.7;
+  flex: 0 0 auto;
 }
 
 .wb-mid {
@@ -107,6 +134,21 @@
   font-size: var(--fs-sm);
   color: var(--text-disabled);
   padding: var(--sp-3) 0;
+}
+/* 行内引导链接的命中区：文字本身只有 17px 高，按 HIG「最小可点 44pt」
+   用伪元素把可点区域撑到 44px，视觉排版不变。 */
+.wb-empty a {
+  position: relative;
+  display: inline-block;
+}
+.wb-empty a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
 }
 .wb-todo {
   display: flex;
@@ -168,6 +210,19 @@
   grid-template-columns: 1.6fr 1fr;
   gap: var(--sp-4);
 }
+/* 今日摘要分组：站点 / 订阅 / 下载整理，每组一张小卡 + 一个小标题 */
+.wb-summary-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.wb-summary-group-title {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-disabled);
+  margin-bottom: var(--sp-1);
+}
 .wb-summary-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
@@ -184,8 +239,14 @@
   font-weight: 700;
   font-size: var(--fs-lg);
 }
+/* 零值弱化：降到 muted 色并减字重，避免和异常值/有效值同权竞争 */
+.stat-value.zero {
+  color: var(--text-muted);
+  font-weight: 500;
+}
 .stat-value.danger {
-  color: var(--pt-danger);
+  /* 中性底上的语义文字用配对前景色：--pt-danger 实色在中性灰底上只有 4.41:1。 */
+  color: var(--pt-danger-fg);
 }
 .stat-label {
   font-size: var(--fs-xs);

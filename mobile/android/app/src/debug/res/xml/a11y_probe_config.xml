@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 仅 debug：无障碍探针服务配置。只订阅窗口内容变化，不请求任何
+     能操作用户界面的能力（不 perform gesture、不 retrieve window content
+     以外的权限），仅用于读取节点树做审查取证。 -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/a11y_probe_description"
+    android:notificationTimeout="100" />

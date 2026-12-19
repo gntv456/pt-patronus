@@ -292,7 +292,7 @@ async function doExport(): Promise<void> {
   color: var(--text-muted);
 }
 .slider-row b {
-  color: #c7ccdb;
+  color: var(--color-text-secondary);
   font-weight: 600;
 }
 .fields-grid {

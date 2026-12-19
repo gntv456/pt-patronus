@@ -138,7 +138,7 @@ onMounted(refresh)
 
     <!-- 盘口详情视图 -->
     <template v-if="detail">
-      <div class="glass section">
+      <div class="solid-card section">
         <div class="ev-head">
           <span class="ev-title">{{ detail.event.title }}</span>
           <button class="link-btn" @click="backToList"><SptIcon name="arrow-left" :size="16" aria-hidden="true" /> {{ t('eb.backList') }}</button>
@@ -150,7 +150,7 @@ onMounted(refresh)
         <p v-if="detail.my_option" class="my-bet">{{ t('eb.myBet', { v: detail.my_option }) }}</p>
       </div>
 
-      <div class="glass section" v-loading="detailLoading">
+      <div class="solid-card section" v-loading="detailLoading">
         <div class="sec-title">{{ t('eb.options') }}</div>
         <div class="opts">
           <label
@@ -181,8 +181,8 @@ onMounted(refresh)
 
     <!-- 列表视图 -->
     <template v-else>
-      <div v-if="!events.length && !loading" class="glass empty">{{ t('eb.noEvents') }}</div>
-      <div v-a11y-button v-for="ev in events" :key="ev.id" class="glass ev-card" @click="openEvent(ev)">
+      <div v-if="!events.length && !loading" class="solid-card empty">{{ t('eb.noEvents') }}</div>
+      <div v-a11y-button v-for="ev in events" :key="ev.id" class="solid-card ev-card" @click="openEvent(ev)">
         <div class="ev-card-title">
           <span>{{ ev.title }}</span>
           <span class="status" :class="ev.status">{{ ev.status === 'open' ? t('eb.open') : ev.status }}</span>

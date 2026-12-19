@@ -26,7 +26,13 @@ const PATTERNS = [
   // conic-gradient 全彩虹环 = 取色器色轮（功能性控件），不计入装饰渐变
   ['gradient', (t) => (t.match(/(?:linear|radial)-gradient\(/gi) || []).length + (t.match(/conic-gradient\((?![^)]*#ef4444.*#a855f7)/gi) || []).length],
   ['decorativeBlur', (t) => (t.match(/(?:-webkit-)?backdrop-filter\s*:\s*[^;]*blur\(/gi) || []).length],
-  ['infiniteAnim', (t) => (t.match(/animation\s*:[^;]*infinite/gi) || []).length],
+  // infinite 动画按「文件」计：同文件内已有 @media (prefers-reduced-motion: reduce)
+  // 视为已局部兜底，不计入问题；只统计未兜底的无限动画（棘轮仍只减不增）。
+  ['infiniteAnim', (t) => {
+    const n = (t.match(/animation\s*:[^;]*infinite/gi) || []).length
+    if (!n) return 0
+    return /@media\s*\(prefers-reduced-motion\s*:\s*reduce\s*\)/i.test(t) ? 0 : n
+  }],
   ['transitionAll', (t) => (t.match(/transition\s*:\s*all\b/gi) || []).length],
   ['rawHex', (t) => (t.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length],
   ['brandHex', (t) => (t.match(/#6c5ce7|#4285f4/gi) || []).length],

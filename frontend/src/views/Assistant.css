@@ -93,7 +93,7 @@
 }
 .user-bubble {
   background: var(--color-primary);
-  color: var(--color-text-inverse);
+  color: var(--color-on-accent);
 }
 .assistant-bubble {
   background: var(--surface-1);

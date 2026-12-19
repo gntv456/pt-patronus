@@ -27,7 +27,7 @@ class PTPageAppBar extends StatefulWidget {
     this.trailing,
     this.filterOnClearAll,
     this.siteFilter,
-    this.toolbarHeight = 48,
+    this.toolbarHeight = 44,
   });
 
   @override
@@ -255,45 +255,51 @@ class _PTPageAppBarState extends State<PTPageAppBar> {
     final dim = on ? c : subtle;
     return Tooltip(
       message: '${s.label}：${s.selectedLabel}',
-      child: GestureDetector(
-        onTap: () => showSitePickerSheet(
-          context,
-          title: s.label,
-          selected: s.selected,
-          options: s.options,
-          onChanged: s.onChanged,
-        ),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          constraints: const BoxConstraints(minHeight: 36),
-          decoration: BoxDecoration(
-            color: on ? c.withValues(alpha: 0.14) : Colors.transparent,
-            border: Border.all(
-              color: on
-                  ? c.withValues(alpha: 0.5)
-                  : context.dimText.withValues(alpha: 0.35),
-            ),
-            borderRadius: BorderRadius.circular(999),
+      child: Semantics(
+        button: true,
+        label: '${s.label}：${s.selectedLabel}',
+        child: InkWell(
+          onTap: () => showSitePickerSheet(
+            context,
+            title: s.label,
+            selected: s.selected,
+            options: s.options,
+            onChanged: s.onChanged,
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(s.icon, size: 15, color: dim),
-              const SizedBox(width: 4),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 92),
-                child: Text(
-                  s.selectedLabel,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: on ? FontWeight.w700 : FontWeight.w500,
-                    color: on ? c : context.mainText,
+          borderRadius: BorderRadius.circular(999),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            // HIG 44pt：原 minHeight 36 的站点药丸命中区不足。
+            constraints: const BoxConstraints(minHeight: 44),
+            decoration: BoxDecoration(
+              color: on ? c.withValues(alpha: 0.14) : Colors.transparent,
+              border: Border.all(
+                color: on
+                    ? c.withValues(alpha: 0.5)
+                    : context.dimText.withValues(alpha: 0.35),
+              ),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(s.icon, size: 15, color: dim),
+                const SizedBox(width: 4),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 92),
+                  child: Text(
+                    s.selectedLabel,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: PTFs.sm,
+                      fontWeight: on ? FontWeight.w700 : FontWeight.w500,
+                      color: on ? c : context.mainText,
+                    ),
                   ),
                 ),
-              ),
-              Icon(Icons.arrow_drop_down, size: 18, color: dim),
-            ],
+                Icon(Icons.arrow_drop_down, size: 18, color: dim),
+              ],
+            ),
           ),
         ),
       ),

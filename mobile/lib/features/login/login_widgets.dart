@@ -39,7 +39,6 @@ extension on _LoginPageState {
     );
   }
 
-
   // 本地密码登录表单（好学站点关闭后的主路径，#<issue>）：用户名 + 密码，
   // 首次登录自动建号。
   List<Widget> _localFields() {
@@ -49,7 +48,10 @@ extension on _LoginPageState {
         autofillHints: const [AutofillHints.username],
         textInputAction: TextInputAction.next,
         style: const TextStyle(fontSize: 16),
-        decoration: const InputDecoration(labelText: '用户名'),
+        // Android 上 labelText 只画在边框上，不写进无障碍树的 content-desc：
+        // 实测两个输入框的 content-desc 都是空的，读屏只会念「编辑框」。
+        // 用 label（Widget）让标签进入语义树。
+        decoration: const InputDecoration(label: Text('用户名')),
       ),
       const SizedBox(height: 12),
       TextField(
@@ -60,11 +62,18 @@ extension on _LoginPageState {
         style: const TextStyle(fontSize: 16),
         onSubmitted: (_) => _loading ? null : _localLogin(),
         decoration: InputDecoration(
-          labelText: '密码',
-          suffixIcon: IconButton(
-            icon: Icon(_showPass ? Icons.visibility_off : Icons.visibility),
-            onPressed: togglePassVisible,
-            tooltip: _showPass ? '隐藏密码' : '显示密码',
+          label: const Text('密码'),
+          // IconButton 没有 semanticLabel 参数，tooltip 也不会进无障碍树：
+          // 实测语义树里这个按钮完全没有节点，读屏用户无法聚焦、
+          // 也不知道它能切换密码可见性。用 Semantics 显式补可访问名。
+          suffixIcon: Semantics(
+            button: true,
+            label: _showPass ? '隐藏密码' : '显示密码',
+            child: IconButton(
+              icon: Icon(_showPass ? Icons.visibility_off : Icons.visibility),
+              onPressed: togglePassVisible,
+              tooltip: _showPass ? '隐藏密码' : '显示密码',
+            ),
           ),
         ),
       ),
@@ -86,5 +95,4 @@ extension on _LoginPageState {
       ),
     ];
   }
-
 }

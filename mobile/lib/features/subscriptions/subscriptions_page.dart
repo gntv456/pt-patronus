@@ -151,7 +151,11 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> with Subscription
           onPressed: _loading ? null : _load,
         ),
       ],
+      // 顶栏 SafeArea 已由 PTPageScaffold 统一注入，这里只保留底部安全区。
       body: SafeArea(
+        top: false,
+        left: false,
+        right: false,
         child: RefreshIndicator(onRefresh: _load, child: _buildBody()),
       ),
     );

@@ -124,7 +124,7 @@
 }
 .nav-item.router-link-active {
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--pt-info-fg);
   font-weight: 600;
 }
 /* 激活态：2px 左主色条，不依赖颜色单独表达状态 */
@@ -191,7 +191,10 @@
   font-size: var(--fs-xs);
   font-weight: 600;
 }
-/* 通知中心未读徽标：静态数字 + 语义色，不靠无限动画表达状态 */
+/* 通知中心未读徽标：静态数字 + 语义色，不靠无限动画表达状态。
+   HIG tab-bars.md › Best practices 把 badge 描述为「红底白字的椭圆」，
+   因此这里用实色填充 + --color-on-accent，而不是半透明 soft 底：
+   半透明底会与选中行的蓝色背景叠加，实测把 warning 徽标压到 1.67:1。 */
 .nav-badge {
   position: absolute;
   top: 4px;
@@ -200,9 +203,9 @@
   height: 16px;
   padding: 0 4px;
   border-radius: var(--radius-pill);
-  background: var(--color-danger-soft);
+  background: var(--color-danger);
   border: 1px solid var(--color-danger);
-  color: var(--pt-danger-fg);
+  color: var(--color-on-accent);
   font-size: var(--fs-xs);
   font-weight: 700;
   display: inline-flex;
@@ -218,14 +221,14 @@
 /* 微角标语义色变体（tone）：danger 为基座默认；info=机会型蓝、warning=待处理橙。
    全部用语义 soft 底 + 实色边，对比度走 tokens 既有校验。 */
 .nav-badge--info {
-  background: var(--color-primary-soft);
+  background: var(--color-primary);
   border-color: var(--color-primary);
-  color: var(--pt-info-fg);
+  color: var(--color-on-accent);
 }
 .nav-badge--warning {
-  background: var(--color-warning-soft);
+  background: var(--color-warning);
   border-color: var(--color-warning);
-  color: var(--pt-warn-fg);
+  color: var(--color-on-accent);
 }
 .sidebar.collapsed .nav-badge {
   top: 2px;

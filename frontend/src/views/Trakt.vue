@@ -18,6 +18,15 @@ const props = withDefaults(defineProps<{ embedded?: boolean }>(), { embedded: fa
 const cfg = ref<TraktConfig | null>(null)
 const loading = ref(false)
 
+// 时间统一 YYYY-MM-DD HH:mm:ss（与 Transfer/Rss 一致），避免 toLocaleString() 随系统 locale 漂移
+function fmtTime(v?: string | number) {
+  if (v == null || v === '') return '—'
+  const d = new Date(v)
+  if (Number.isNaN(d.getTime())) return '—'
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`
+}
+
 // 配置表单
 const showConfig = ref(false)
 const form = ref({
@@ -183,7 +192,7 @@ onUnmounted(stopPolling)
         <span v-if="cfg?.enabled" class="badge">{{ t('trakt.syncEnabled') }}</span>
       </div>
       <div v-if="cfg?.last_sync_at" class="meta">
-        {{ t('trakt.lastSync') }}{{ new Date(cfg.last_sync_at * 1000).toLocaleString() }} ·
+        {{ t('trakt.lastSync') }}{{ fmtTime(cfg.last_sync_at * 1000) }} ·
         {{ t('trakt.lastSyncCount', { n: cfg.last_sync_count }) }}
       </div>
       <div v-if="cfg?.last_error" class="err" role="alert" tabindex="-1">{{ cfg.last_error }}</div>
@@ -192,7 +201,7 @@ onUnmounted(stopPolling)
       <div v-if="device" class="device">
         <p>
           1. {{ t('trakt.step1Open')
-          }}<a :href="device.verification_url" target="_blank">{{ device.verification_url }}</a>
+          }}<a :href="device.verification_url" target="_blank" rel="noopener">{{ device.verification_url }}</a>
         </p>
         <p>2. {{ t('trakt.step2Enter') }}</p>
         <code class="uc">{{ device.user_code }}</code>
@@ -206,7 +215,7 @@ onUnmounted(stopPolling)
       align-center
       v-model="showConfig"
       :title="t('trakt.configTitle')"
-      width="520px"
+      width="min(520px, calc(100% - 32px))"
     >
       <el-form :model="form" label-width="150px" label-position="right">
         <el-form-item :label="t('trakt.f.enableSync')">
@@ -301,7 +310,7 @@ onUnmounted(stopPolling)
   border-radius: var(--radius-sm);
   background: var(--pt-primary-bg);
   font-size: var(--fs-xs);
-  color: var(--pt-primary);
+  color: var(--pt-info-fg);
 }
 .meta {
   font-size: var(--fs-body);

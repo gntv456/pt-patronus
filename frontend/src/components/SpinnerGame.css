@@ -183,7 +183,7 @@
   font-size: var(--fs-xs);
   font-weight: 600;
   background: var(--pt-success-bg);
-  color: var(--pt-success);
+  color: var(--pt-success-fg);
 }
 .r-pill.nowin {
   background: var(--color-surface-2);

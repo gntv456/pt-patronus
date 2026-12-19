@@ -47,6 +47,10 @@
   display: flex;
   align-items: center;
   gap: var(--sp-2);
+  /* 版本标签 + 扩展下载 + 检查更新在 390px 下总宽 383px，超过内容区可用宽；
+     允许换行，避免把设置页顶出视口（实测越界到 507px）。 */
+  flex-wrap: wrap;
+  min-width: 0;
 }
 
 .help-card {

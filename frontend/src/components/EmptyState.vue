@@ -21,7 +21,7 @@ withDefaults(
 </script>
 
 <template>
-  <div class="empty-state">
+  <div class="empty-state" role="status">
     <div class="es-icon"><SptIcon name="info" :size="24" aria-hidden="true" /></div>
     <div v-if="title ?? true" class="es-title">{{ title ?? t('common.noData') }}</div>
     <div v-if="description" class="es-desc">{{ description }}</div>

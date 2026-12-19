@@ -38,6 +38,20 @@
 .hint {
   font-size: var(--fs-body);
 }
+/* 副标题里的行内链接只有 19px 高：用伪元素把命中区撑到 44px，视觉不变。 */
+.hint a {
+  position: relative;
+  display: inline-block;
+}
+.hint a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
 .card {
   padding: 18px;
   min-height: 160px;

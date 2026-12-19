@@ -19,7 +19,7 @@ import { navGroups, paletteOnly, navDesc, navAliases, type NavItem } from '@/lay
 import { useI18n } from 'vue-i18n'
 import { useNotices } from '@/composables/useNotices'
 import { useNavBadges } from '@/composables/useNavBadges'
-import { useUiPrefs } from '@/composables/useUiPrefs'
+import { useUiPrefs, nextThemeMode } from '@/composables/useUiPrefs'
 import { useFeedback } from '@/composables/useFeedback'
 
 // paletteOnly 分组的中文标题 → locale key 映射（navConfig 数据保持纯数据，不 import i18n）
@@ -179,10 +179,8 @@ export function useMainLayout() {
   })
 
   function toggleTheme() {
-    // 走 UiPrefs.set：既即时应用（apply 里切 dark 类 + 写 localStorage），
-    // 也随偏好域 debounce 推送服务端，三端/多浏览器一致。
-    const dark = !document.documentElement.classList.contains('dark')
-    setUiPrefs({ theme: dark ? 'dark' : 'light' })
+    // 三态循环 auto → light → dark → auto；apply() 依系统外观算实际明暗并同步服务端。
+    setUiPrefs({ theme: nextThemeMode(uiPrefs.value?.theme ?? 'auto') })
   }
   async function logout() {
     const ok = await feedback.confirm({

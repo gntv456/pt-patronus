@@ -69,9 +69,11 @@ func (s *Service) Unsilence(source string) error {
 // OutboxStatus 返回队列状态。未接队列返回零值。
 func (s *Service) OutboxStatus() (OutboxStatus, error) {
 	if s.queue == nil {
-		return OutboxStatus{}, nil
+		return OutboxStatus{Silenced: []Silence{}}, nil
 	}
-	var out OutboxStatus
+	// Silenced 预置为空切片：nil 会被 encoding/json 序列化成 null，
+	// 前端按数组读 .length 会直接抛错（通知中心整页白屏）。
+	out := OutboxStatus{Silenced: []Silence{}}
 	var err error
 	if out.Pending, err = s.queue.CountPending(); err != nil {
 		return out, err

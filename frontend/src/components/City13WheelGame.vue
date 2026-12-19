@@ -84,7 +84,7 @@ onMounted(refresh)
       </div>
     </div>
 
-    <section class="glass section wheel-zone">
+    <section class="solid-card section wheel-zone">
       <div class="wheel-wrap">
         <div class="wheel" :style="wheelStyle">
           <div v-for="(p, i) in state?.prizes ?? []" :key="p.id" class="slice-label" :style="{ transform: `rotate(${(i + 0.5) * slice}deg)` }">
@@ -105,7 +105,7 @@ onMounted(refresh)
       </div>
     </section>
 
-    <section v-if="state?.recent_prizes?.length" class="glass section">
+    <section v-if="state?.recent_prizes?.length" class="solid-card section">
       <div class="sec-title"><SptIcon name="clock" :size="16" aria-hidden="true" /> 最近开奖</div>
       <div class="recent">
         <el-tag v-for="(p, i) in state.recent_prizes" :key="i" size="small" type="info">{{ p || '—' }}</el-tag>

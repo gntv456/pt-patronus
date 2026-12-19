@@ -65,7 +65,7 @@ onMounted(async () => {
       </div>
     </div>
 
-    <section class="glass section buy">
+    <section class="solid-card section buy">
       <div class="sec-title">{{ t('nsg.center') }}</div>
       <div class="buy-info">{{ t('nsg.buyInfo') }} {{ remaining }}/{{ stats?.max_daily ?? 5 }}</div>
       <button class="buy-btn" :disabled="scratching" @click="scratch">
@@ -79,7 +79,7 @@ onMounted(async () => {
       <span class="r-msg">{{ last.success ? t('nsg.got', { prize: last.prize, n: last.amount }) : last.message }}</span>
     </div>
 
-    <section class="glass section">
+    <section class="solid-card section">
       <div class="sec-title">{{ t('nsg.rules') }}</div>
       <div class="rule-grid">
         <div v-for="p in prizes" :key="p.id" class="rule-card" :class="{ miss: p.type === '99' }">
@@ -88,7 +88,7 @@ onMounted(async () => {
       </div>
     </section>
 
-    <section v-if="records.length" class="glass section">
+    <section v-if="records.length" class="solid-card section">
       <div class="sec-title">{{ t('nsg.myHistory') }}</div>
       <div v-for="(r, i) in records.slice(0, 10)" :key="i" class="rec-row">
         <span :class="{ muted: r.prize_name === NOWIN_SENTINEL }">{{ r.prize_name }}</span>

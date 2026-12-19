@@ -27,41 +27,52 @@ class PTFilterPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = PTColors.primary;
     final dim = active ? c : Theme.of(context).colorScheme.onSurfaceVariant;
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        constraints: const BoxConstraints(minHeight: 36),
-        decoration: BoxDecoration(
-          color: active ? c.withValues(alpha: 0.14) : Colors.transparent,
-          border: Border.all(
-            color: active
-                ? c.withValues(alpha: 0.5)
-                : Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
-          ),
+    // HIG 44pt 命中区 + 语义标签：裸 GestureDetector + 36px 药丸读屏不可识别。
+    return Semantics(
+      container: true,
+      button: true,
+      selected: active,
+      label: label == null ? value : '$label：$value',
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
           borderRadius: BorderRadius.circular(999),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (icon != null) ...[
-              Icon(icon, size: 15, color: dim),
-              const SizedBox(width: 4),
-            ],
-            if (label != null) ...[
-              Text(label!, style: TextStyle(fontSize: 12, color: dim)),
-              const SizedBox(width: 4),
-            ],
-            Text(
-              value,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: active ? FontWeight.w700 : FontWeight.w500,
-                color: active ? c : Theme.of(context).colorScheme.onSurface,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            constraints: const BoxConstraints(minHeight: 44),
+            decoration: BoxDecoration(
+              color: active ? c.withValues(alpha: 0.14) : Colors.transparent,
+              border: Border.all(
+                color: active
+                    ? c.withValues(alpha: 0.5)
+                    : Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
               ),
+              borderRadius: BorderRadius.circular(999),
             ),
-            Icon(Icons.arrow_drop_down, size: 18, color: dim),
-          ],
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (icon != null) ...[
+                  Icon(icon, size: 15, color: dim),
+                  const SizedBox(width: 4),
+                ],
+                if (label != null) ...[
+                  Text(label!, style: TextStyle(fontSize: PTFs.xs, color: dim)),
+                  const SizedBox(width: 4),
+                ],
+                Text(
+                  value,
+                  style: TextStyle(
+                    fontSize: PTFs.sm,
+                    fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                    color: active ? c : Theme.of(context).colorScheme.onSurface,
+                  ),
+                ),
+                Icon(Icons.arrow_drop_down, size: 18, color: dim),
+              ],
+            ),
+          ),
         ),
       ),
     );

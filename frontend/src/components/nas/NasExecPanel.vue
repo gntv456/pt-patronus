@@ -60,7 +60,7 @@ function onPickScriptFile() {
 </script>
 
 <template>
-  <section class="exec-panel glass">
+  <section class="exec-panel solid-card">
     <div class="exec-head">
       <div>
         <h3>{{ ti('nep.title') }}</h3>

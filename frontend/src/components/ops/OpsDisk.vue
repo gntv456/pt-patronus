@@ -191,7 +191,7 @@ onMounted(async () => {
 <template>
   <div class="ops-disk">
     <!-- 工具栏 -->
-    <div class="disk-toolbar glass">
+    <div class="disk-toolbar solid-card">
       <div class="toolbar-left">
         <label class="target-label">{{ t('opsproc.targetHost') }}</label>
         <el-select
@@ -209,12 +209,12 @@ onMounted(async () => {
     </div>
 
     <div v-if="error" class="disk-error">{{ error }}</div>
-    <div v-if="!sshTargets.length" class="disk-empty glass">
+    <div v-if="!sshTargets.length" class="disk-empty solid-card">
       {{ t('opsdisk.noHostHint') }}
     </div>
 
     <div v-loading="loading" class="disk-grid">
-      <div v-for="d in disks" :key="d.name" class="disk-card glass">
+      <div v-for="d in disks" :key="d.name" class="disk-card solid-card">
         <!-- 头部：大图标 + 设备名 + 总容量 -->
         <div class="disk-card-head">
           <div class="disk-icon">

@@ -9,7 +9,7 @@ import { ElMessage } from 'element-plus'
 import { systemApi, APP_VERSION, type UpdateCheckResult } from '@/api/system'
 import { dashboardApi } from '@/api/dashboard'
 import { copyText } from '@/utils/clipboard'
-import { useUiPrefs } from '@/composables/useUiPrefs'
+import { useUiPrefs, nextThemeMode } from '@/composables/useUiPrefs'
 
 const dark = ref(false)
 // 版本号：优先读后端 /system/info（部署态真源），失败兜底构建期常量。
@@ -86,14 +86,11 @@ async function copyDiagnostics() {
 }
 
 function toggleTheme() {
-  dark.value = document.documentElement.classList.toggle('dark')
-  localStorage.setItem('theme', dark.value ? 'dark' : 'light')
-  // 同步写偏好域（pref.ui.theme）：单一真源对齐。否则点调色盘等任何 pref.ui
-  // 字段变更经 update() 重写整对象时，遗留的 theme:"light" 会经 watch(apply)
-  // 把 dark 类摘掉——深色开关被调色盘「自动关闭」（实测复现）。
-  // useUiPrefs() 单例缓存，此处拿到的是同一 prefs 引用，set 内部 update+apply。
-  const { set } = useUiPrefs()
-  set({ theme: dark.value ? 'dark' : 'light' })
+  // 三态循环：auto（跟随系统）→ light → dark → auto。
+  // 单一真源是 pref.ui.theme；apply() 负责算实际明暗、写 localStorage 兼容值与系统监听。
+  const { set, normalized } = useUiPrefs()
+  set({ theme: nextThemeMode(normalized().theme) })
+  dark.value = document.documentElement.classList.contains('dark')
 }
 
 // —— 帮助 / 反馈 / 更新日志 ——

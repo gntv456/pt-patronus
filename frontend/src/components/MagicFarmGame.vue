@@ -78,7 +78,7 @@ onMounted(refresh)
       <span class="r-msg">{{ last.message }}</span>
     </div>
 
-    <section v-if="farm" class="glass section">
+    <section v-if="farm" class="solid-card section">
       <div class="sec-title">
         <SptIcon name="seed" :size="16" aria-hidden="true" /> {{ t('mf.crops') }} <small>{{ t('mf.valid2d') }}</small>
       </div>
@@ -105,7 +105,7 @@ onMounted(refresh)
       </div>
     </section>
 
-    <section v-if="farm" class="glass section">
+    <section v-if="farm" class="solid-card section">
       <div class="sec-title">
         <SptIcon name="heart" :size="16" aria-hidden="true" /> {{ t('mf.animals') }} <small>{{ t('mf.valid5d') }}</small>
       </div>
@@ -126,7 +126,7 @@ onMounted(refresh)
       </div>
     </section>
 
-    <section v-if="farm?.warehouse?.length" class="glass section">
+    <section v-if="farm?.warehouse?.length" class="solid-card section">
       <div class="sec-title"><SptIcon name="package" :size="16" aria-hidden="true" /> {{ t('mf.barn') }}</div>
       <div class="list">
         <div v-for="(w, i) in farm.warehouse" :key="i" class="row">
@@ -137,7 +137,7 @@ onMounted(refresh)
       </div>
     </section>
 
-    <section v-if="farm?.market?.length" class="glass section">
+    <section v-if="farm?.market?.length" class="solid-card section">
       <div class="sec-title">
         <SptIcon name="tag" :size="16" aria-hidden="true" /> {{ t('mf.market') }} <small>{{ t('mf.marketHint') }}</small>
       </div>

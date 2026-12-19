@@ -87,7 +87,7 @@ onMounted(refreshStats)
       </div>
     </div>
 
-    <section class="glass section">
+    <section class="solid-card section">
       <template v-if="mode === 'bigsmall'">
         <div class="sec-title">{{ t('bg.stake') }}</div>
         <input v-model.number="amount" type="number" class="amt-input" min="1" />

@@ -64,7 +64,7 @@
   gap: var(--sp-3);
   padding: 9px 16px;
   border-top: 1px solid var(--pt-danger-bg);
-  color: var(--pt-danger);
+  color: var(--pt-danger-fg);
   background: var(--pt-danger-bg);
   font-size: var(--fs-xs);
 }
@@ -166,7 +166,7 @@
   padding: 1px 4px;
   overflow: hidden;
   border-radius: var(--radius-2xs);
-  color: var(--pt-primary-2);
+  color: var(--pt-info-fg);
   background: var(--pt-primary-2-bg);
   font-size: var(--fs-2xs);
   text-overflow: ellipsis;
@@ -251,7 +251,7 @@
   font-weight: 600;
 }
 .config-state.is-active {
-  color: var(--pt-success);
+  color: var(--pt-success-fg);
   background: var(--pt-success-bg);
 }
 .config-state.is-disabled {
@@ -295,6 +295,9 @@
 .row-act-spin {
   animation: pt-spin 1.2s linear infinite;
   opacity: 0.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .row-act-spin { animation: none !important; }
 }
 :deep(.matrix-table td:last-child .cell) {
   padding: 0 4px;

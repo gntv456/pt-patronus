@@ -26,6 +26,19 @@ class _ServerConfigPageState extends State<ServerConfigPage> {
   String? _testedUrl;
   bool _allowInsecure = false;
 
+  /// 翻转「允许公网 HTTP」：先更新 UI 再落盘。
+  /// 持久化失败（存储不可用/被系统拒绝）时开关仍要响应，
+  /// 否则用户点了没反应，也看不出是存储的问题。
+  Future<void> _toggleInsecure() async {
+    final v = !_allowInsecure;
+    setState(() {
+      _allowInsecure = v;
+      _ok = false;
+      _msg = v ? '已放行公网 http：凭据将明文传输，风险自负' : null;
+    });
+    await ApiClient().setAllowInsecureHttp(v);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -211,6 +224,11 @@ class _ServerConfigPageState extends State<ServerConfigPage> {
                       ),
                     ),
                     const SizedBox(height: 20),
+                    // 输入框名称交给 Flutter 的 InputDecoration.label：
+                    // 它在语义树里以 hint 呈现，TalkBack 会念「后端地址，编辑框，<当前值>」。
+                    // 不要在外面再套 Semantics(label:)：uiautomator 只能看到 Android 的
+                    // text/content-desc 字段，套壳会得到一个有名字但 text 为空的外层节点，
+                    // 真正的可编辑节点仍是无名——等于把问题藏起来而不是修掉。
                     TextField(
                       controller: _url,
                       decoration: const InputDecoration(
@@ -222,29 +240,47 @@ class _ServerConfigPageState extends State<ServerConfigPage> {
                       autocorrect: false,
                     ),
                     const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        Switch(
-                          value: _allowInsecure,
-                          onChanged: (v) async {
-                            await ApiClient().setAllowInsecureHttp(v);
-                            setState(() {
-                              _allowInsecure = v;
-                              _ok = false;
-                              _msg = v ? '已放行公网 http：凭据将明文传输，风险自负' : null;
-                            });
-                          },
-                        ),
-                        const Expanded(
-                          child: Text(
-                            '允许公网 HTTP（不安全，凭据可被窃听）',
-                            style: TextStyle(
-                              color: Colors.orange,
-                              fontSize: 12,
-                            ),
+                    // 开关与说明文字原本是并列兄弟节点：读屏只念「开关，未选中」，
+                    // 用户不知道它控制什么。合并成一个可点区域并给出单一可访问名。
+                    Semantics(
+                      container: true,
+                      toggled: _allowInsecure,
+                      label: '允许公网 HTTP（不安全，凭据可被窃听）',
+                      child: InkWell(
+                        onTap: _toggleInsecure,
+                        borderRadius: BorderRadius.circular(8),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: Row(
+                            children: [
+                              // 纯展示：交互统一由外层 InkWell/语义节点处理。
+                              // 否则 Switch 会吞掉落在它身上的点击，导致点左半边有效、
+                              // 点右半边无效——同一个控件两种行为。
+                              IgnorePointer(
+                                child: ExcludeSemantics(
+                                  child: Switch(
+                                    value: _allowInsecure,
+                                    onChanged: (_) {},
+                                  ),
+                                ),
+                              ),
+                              const Expanded(
+                                // 语义名已由外层 Semantics 提供；这里排除，
+                                // 否则读屏会把同一句话念两遍。
+                                child: ExcludeSemantics(
+                                  child: Text(
+                                    '允许公网 HTTP（不安全，凭据可被窃听）',
+                                    style: TextStyle(
+                                      color: Colors.orange,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ],
+                      ),
                     ),
                     const SizedBox(height: 12),
                     if (compact)
@@ -290,7 +326,7 @@ class _ServerConfigPageState extends State<ServerConfigPage> {
                     const SizedBox(height: 16),
                     Text(
                       '编译期默认：${Config.baseUrl}',
-                      style: TextStyle(color: context.dimText, fontSize: 11),
+                      style: TextStyle(color: context.dimText, fontSize: PTFs.xs),
                     ),
                   ],
                 ),

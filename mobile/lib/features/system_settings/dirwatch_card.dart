@@ -146,7 +146,11 @@ class _DirwatchCardState extends State<_DirwatchCard> {
                     style:
                         TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
               ),
-              Switch(value: _enabled, onChanged: (v) => setState(() => _enabled = v)),
+              PTSwitch(
+                label: '目录监视',
+                value: _enabled,
+                onChanged: (v) => setState(() => _enabled = v),
+              ),
             ],
           ),
           const SizedBox(height: 4),

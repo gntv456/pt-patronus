@@ -12,8 +12,15 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { computeRange } from './virtualListRange'
 
 const props = withDefaults(
-  defineProps<{ items: readonly unknown[]; itemHeight?: number; overscan?: number; height?: number | string }>(),
-  { itemHeight: 48, overscan: 6, height: '100%' },
+  defineProps<{
+    items: readonly unknown[]
+    itemHeight?: number
+    overscan?: number
+    height?: number | string
+    /** 视口的无障碍名称；调用方可传本地化文案，默认就地中文（不新增 i18n key）。 */
+    ariaLabel?: string
+  }>(),
+  { itemHeight: 48, overscan: 6, height: '100%', ariaLabel: '可滚动列表，使用方向键浏览条目' },
 )
 const viewport = ref<HTMLElement | null>(null)
 const scrollTop = ref(0)
@@ -21,6 +28,28 @@ const viewportH = ref(400)
 let ro: ResizeObserver | null = null
 
 function onScroll(e: Event) { scrollTop.value = (e.target as HTMLElement).scrollTop }
+
+// 键盘可达：焦点落在视口后，Home/End/方向键/PageUp/PageDown 都能移动滚动位置，
+// 从而把视口外条目带进 DOM（配合 list/listitem 语义，读屏可感知条目序号与总数）。
+function onKeydown(e: KeyboardEvent) {
+  const el = viewport.value
+  if (!el) return
+  const max = Math.max(0, totalHeight.value - el.clientHeight)
+  let next: number | null = null
+  switch (e.key) {
+    case 'Home': next = 0; break
+    case 'End': next = max; break
+    case 'ArrowDown': next = el.scrollTop + props.itemHeight; break
+    case 'ArrowUp': next = el.scrollTop - props.itemHeight; break
+    case 'PageDown': next = el.scrollTop + el.clientHeight; break
+    case 'PageUp': next = el.scrollTop - el.clientHeight; break
+    default: return
+  }
+  e.preventDefault()
+  const clamped = Math.min(max, Math.max(0, next))
+  el.scrollTop = clamped
+  scrollTop.value = clamped
+}
 
 const range = computed(() =>
   computeRange(scrollTop.value, viewportH.value, props.itemHeight, props.overscan, props.items.length),
@@ -51,10 +80,26 @@ watch(() => props.items.length, (n) => {
 </script>
 
 <template>
-  <div ref="viewport" class="virtual-list" :style="{ height: heightStyle }" @scroll.passive="onScroll">
+  <div
+    ref="viewport"
+    class="virtual-list"
+    :style="{ height: heightStyle }"
+    tabindex="0"
+    role="region"
+    :aria-label="ariaLabel"
+    @scroll.passive="onScroll"
+    @keydown="onKeydown"
+  >
     <div :style="{ height: totalHeight + 'px', position: 'relative' }">
-      <div :style="{ transform: `translateY(${range.padTop}px)` }">
-        <div v-for="row in visible" :key="row.index" :style="{ height: itemHeight + 'px', boxSizing: 'border-box' }">
+      <div :style="{ transform: `translateY(${range.padTop}px)` }" role="list">
+        <div
+          v-for="row in visible"
+          :key="row.index"
+          role="listitem"
+          :aria-posinset="row.index + 1"
+          :aria-setsize="items.length"
+          :style="{ height: itemHeight + 'px', boxSizing: 'border-box' }"
+        >
           <slot :item="row.item" :index="row.index" />
         </div>
       </div>
@@ -64,4 +109,5 @@ watch(() => props.items.length, (n) => {
 
 <style scoped>
 .virtual-list { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+.virtual-list:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
 </style>

@@ -38,8 +38,18 @@ const presets = [
 const visible = computed(() => {
   const s = status.value
   if (!s) return false
-  return s.pending > 0 || s.failed > 0 || s.silenced.length > 0
+  return s.pending > 0 || s.failed > 0 || silenced(s).length > 0
 })
+
+/**
+ * 静默列表的读取入口。
+ * 后端空库时曾把 nil 切片序列化成 "silenced": null，直接 .length 会抛
+ * 「Cannot read properties of null」把整个通知中心渲染打断——这里统一兜成数组，
+ * 后端已改为始终返回 []，前端仍按不可信输入处理。
+ */
+function silenced(s: NoticeOutboxStatus | null): NoticeSilence[] {
+  return Array.isArray(s?.silenced) ? s.silenced : []
+}
 
 const PENDING_ONE = 'notices.outbox.pendingOne'
 const PENDING_MANY = 'notices.outbox.pendingMany'
@@ -105,11 +115,11 @@ const actions = computed<Action[]>(() => {
   if (status.value?.pending) {
     out.push(action({ key: 'flush', label: K.flush }, flush))
   }
-  for (const s of status.value?.silenced ?? []) {
+  for (const s of silenced(status.value)) {
     const key = 'unsilence-' + s.source
     out.push(action({ key, label: K.unsilence }, () => unsilence(s.source)))
   }
-  if (!status.value?.silenced.length) {
+  if (!silenced(status.value).length) {
     const open = () => (silenceOpen.value = true)
     out.push(action({ key: 'silence', label: K.silence }, open, t(K.hint)))
   }
@@ -204,7 +214,7 @@ onMounted(load)
       <div v-if="status.failed" class="ob-line ob-line--bad">
         {{ t('notices.outbox.failed', { n: status.failed }) }}
       </div>
-      <div v-for="s in status.silenced" :key="s.source" :class="mutedLine">
+      <div v-for="s in silenced(status)" :key="s.source" :class="mutedLine">
         <span>{{ silencedText(s) }}</span>
         <small>{{ silenceScope(s) }}</small>
         <small v-if="s.reason">{{ s.reason }}</small>

@@ -4,4 +4,22 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- 仅 debug：无障碍探针服务，用于把 Android 无障碍框架实际拿到的
+         节点树（含 uiautomator dump 不导出的 hintText）打到 logcat，
+         以便区分「应用真的没有可访问名」与「导出工具的字段盲区」。 -->
+    <application>
+        <service
+            android:name=".A11yProbeService"
+            android:exported="true"
+            android:label="PTPatronus A11y Probe"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/a11y_probe_config" />
+        </service>
+    </application>
 </manifest>

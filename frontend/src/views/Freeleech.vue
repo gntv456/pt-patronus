@@ -8,12 +8,20 @@ import { useRoute } from 'vue-router'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { safeUrl } from '@/utils/safeUrl'
+import { friendlySiteError } from '@/utils/siteError'
 import { ElMessage } from 'element-plus'
 import { freeleechApi, type FreeleechResult, type FreeleechStatus } from '@/api/freeleech'
 import EmptyState from '@/components/EmptyState.vue'
 import SiteFilterDialog from '@/components/SiteFilterDialog.vue'
 
 const { t } = useI18n()
+// 后端英文技术错误走友好映射；已是中文可读文案时保留原文，避免泛化成
+// 「该站点获取失败」丢掉「登录已失效」这类具体原因。
+function displayError(raw?: string): string {
+  if (!raw) return ''
+  const mapped = friendlySiteError(raw)
+  return mapped === '该站点获取失败' && /[\u4e00-\u9fa5]/.test(raw) ? raw : mapped
+}
 const results = ref<FreeleechResult[]>([])
 const loading = ref(false)
 const syncingId = ref<number | null>(null)
@@ -212,7 +220,9 @@ onUnmounted(() => abortCtrl?.abort())
         :key="tile.key"
         class="tile"
         :class="{ active: filter === tile.key }"
+        :aria-pressed="filter === tile.key"
         :title="filter === tile.key ? t('freeleech.filterOff') : t('freeleech.filterOn')"
+        :aria-label="filter === tile.key ? t('freeleech.filterOff') : t('freeleech.filterOn')"
         @click="toggleFilter(tile.key)"
       >
         <span class="num" :style="tile.color ? { color: tile.color } : undefined">{{ tile.value }}</span>
@@ -260,13 +270,13 @@ onUnmounted(() => abortCtrl?.abort())
             t('common.refresh')
           }}</el-button>
         </div>
-        <div v-if="r.error" class="err">{{ r.error }}</div>
+        <div v-if="r.error" class="err">{{ displayError(r.error) }}</div>
         <div v-else-if="r.unsupported" class="text-muted">{{ t('freeleech.notAdapted') }}</div>
         <div v-else-if="!r.notices.length" class="text-muted">{{ t('freeleech.noPromo') }}</div>
         <div v-else class="notices">
           <div v-for="(n, i) in expanded[r.site_id] ? r.notices : r.notices.slice(0, 1)" :key="i" class="notice">
             <div class="notice-title">{{ n.title }}</div>
-            <div class="notice-content">{{ n.content || (n.error ?? '—') }}</div>
+            <div class="notice-content">{{ n.content || displayError(n.error) || '—' }}</div>
             <a v-if="n.link" :href="safeUrl(n.link)" target="_blank" rel="noopener" class="notice-link">{{
               t('freeleech.goTo')
             }}</a>

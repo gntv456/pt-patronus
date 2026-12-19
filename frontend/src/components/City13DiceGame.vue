@@ -67,7 +67,7 @@ onMounted(refresh)
       <div v-if="state" class="hero-sub">啤酒瓶 <b>{{ state.balance.toLocaleString() }}</b></div>
     </div>
 
-    <section class="glass section dice-zone">
+    <section class="solid-card section dice-zone">
       <div class="dice-row">
         <div v-for="(d, i) in dice" :key="i" class="die" :class="{ rolling }" aria-hidden="true">{{ DICE_FACES[d - 1] }}</div>
       </div>
@@ -86,7 +86,7 @@ onMounted(refresh)
       </div>
     </section>
 
-    <section v-if="state?.recent?.length" class="glass section">
+    <section v-if="state?.recent?.length" class="solid-card section">
       <div class="sec-title"><SptIcon name="clock" :size="16" aria-hidden="true" /> 最近开奖</div>
       <div class="recent">
         <div v-for="(r, i) in state.recent" :key="i" class="rec" :class="r.big ? 'big' : 'small'">

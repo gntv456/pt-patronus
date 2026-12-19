@@ -97,7 +97,7 @@ async function remove(url: string) {
   min-height: 18px;
   margin: 0 0 8px;
   font-size: var(--fs-xs);
-  color: var(--color-danger);
+  color: var(--pt-danger-fg);
 }
 .td-hint {
   color: var(--color-text-muted);

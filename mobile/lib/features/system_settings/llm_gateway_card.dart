@@ -108,7 +108,11 @@ class _LlmGatewayCardState extends State<_LlmGatewayCard> {
                     style:
                         TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
               ),
-              Switch(value: _enabled, onChanged: (v) => setState(() => _enabled = v)),
+              PTSwitch(
+                label: 'AI 网关',
+                value: _enabled,
+                onChanged: (v) => setState(() => _enabled = v),
+              ),
             ],
           ),
           const SizedBox(height: 4),

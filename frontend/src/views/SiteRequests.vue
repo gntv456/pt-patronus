@@ -22,10 +22,10 @@
           <div class="site-head">
             <span class="site-name">{{ g.site_name }}</span>
             <el-tag size="small" type="info">{{ t('siterequests.count', { n: g.requests.length }) }}</el-tag>
-            <span v-if="g.error" class="err small">{{ g.error }}</span>
+            <span v-if="g.error" class="err small">{{ friendlySiteError(g.error) }}</span>
           </div>
           <el-table :data="g.requests" size="small" :empty-text="g.error ? t('siterequests.emptyFailed') : t('siterequests.emptySite')">
-            <el-table-column :label="t('siterequests.colTitle')" min-width="260">
+            <el-table-column :label="t('siterequests.colTitle')" min-width="220">
               <template #default="{ row }">
                 <a
                   v-if="row.detail_url"
@@ -38,15 +38,15 @@
                 <span v-else>{{ row.title }}</span>
               </template>
             </el-table-column>
-            <el-table-column :label="t('cloud.status')" width="90">
+            <el-table-column :label="t('cloud.status')" min-width="90">
               <template #default="{ row }">
                 <el-tag size="small" :type="row.filled ? 'success' : 'warning'">{{
                   row.filled ? t('siterequests.filled') : t('siterequests.open')
                 }}</el-tag>
               </template>
             </el-table-column>
-            <el-table-column prop="votes" :label="t('siterequests.votes')" width="70" />
-            <el-table-column prop="time_added" :label="t('siterequests.addedAt')" width="130" />
+            <el-table-column prop="votes" :label="t('siterequests.votes')" min-width="70" />
+            <el-table-column prop="time_added" :label="t('siterequests.addedAt')" min-width="130" />
           </el-table>
         </div>
       </template>
@@ -66,6 +66,7 @@ import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { siteApi, type SiteRequestResult } from '@/api/site'
 import EmptyState from '@/components/EmptyState.vue'
+import { friendlySiteError } from '@/utils/siteError'
 
 const { t } = useI18n()
 
@@ -91,7 +92,7 @@ async function load() {
     for (const s of sites) baseURLs.value[s.id] = s.base_url
     results.value = rs
   } catch (e: unknown) {
-    ElMessage.error((e as Error).message || t('siterequests.loadFailed'))
+    ElMessage.error(friendlySiteError((e as Error).message) || t('siterequests.loadFailed'))
   } finally {
     loading.value = false
   }

@@ -138,7 +138,7 @@
   font-weight: 700;
 }
 .issue-counter.empty {
-  color: var(--pt-success);
+  color: var(--pt-success-fg);
   background: var(--pt-success-bg);
 }
 .action-list {
@@ -228,7 +228,7 @@
   height: 34px;
   margin-bottom: 8px;
   border-radius: 50%;
-  color: var(--pt-success);
+  color: var(--pt-success-fg);
   background: var(--pt-success-bg);
   font-weight: 700;
 }
@@ -247,6 +247,12 @@
   font-size: var(--fs-xs);
   text-align: center;
   text-decoration: none;
+  /* HIG accessibility.md › Mobility：行内链接实测仅 278×20，低于 44pt 命中区。
+     用内边距把可点区域撑到 44px 高，不改变视觉位置（外层已居中）。 */
+  min-height: 44px;
+  padding: 12px 8px;
+  box-sizing: border-box;
+  line-height: 20px;
 }
 
 .setup-card {

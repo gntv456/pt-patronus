@@ -39,7 +39,13 @@
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-control);
   background: var(--color-surface);
-  color: var(--pt-danger-fg);
+  /* 这个角标会落在 primary / warning / default 三种按钮底色上（按钮类型随
+     未读数与拉取失败切换）。原来的 surface 底 + danger 字在 dark 的 warning
+     按钮上实测只有 2.52:1。改成实色 danger 底 + on-accent 字，任何底色上都
+     自成对比对（浅色 4.83:1 / 暗色 5.65:1）。 */
+  background: var(--color-danger);
+  color: var(--color-on-accent);
+  border-color: var(--color-danger);
   font-size: var(--fs-2xs);
   font-weight: 700;
   font-variant-numeric: tabular-nums;

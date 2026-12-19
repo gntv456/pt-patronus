@@ -34,7 +34,7 @@ const { t } = useI18n()
 
 <template>
     <!-- Email -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">{{ t('notif.smtp') }}</div>
         <el-switch v-model="notif.email.enabled" />
@@ -69,7 +69,7 @@ const { t } = useI18n()
     </div>
 
     <!-- PushPlus -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">PushPlus</div>
         <el-switch v-model="notif.pushplus.enabled" />
@@ -86,7 +86,7 @@ const { t } = useI18n()
     </div>
 
     <!-- PushDeer -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">PushDeer</div>
         <el-switch v-model="notif.pushdeer.enabled" />
@@ -105,7 +105,7 @@ const { t } = useI18n()
     </div>
 
     <!-- ntfy -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">ntfy</div>
         <el-switch v-model="notif.ntfy.enabled" />
@@ -127,7 +127,7 @@ const { t } = useI18n()
     </div>
 
     <!-- Gotify -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">Gotify</div>
         <el-switch v-model="notif.gotify.enabled" />
@@ -146,7 +146,7 @@ const { t } = useI18n()
     </div>
 
     <!-- Apprise -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">Apprise</div>
         <el-switch v-model="notif.apprise.enabled" />
@@ -166,7 +166,7 @@ const { t } = useI18n()
     </div>
 
     <!-- 企业微信 -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">{{ t('notif.workwechat') }}</div>
         <el-switch v-model="notif.workwechat.enabled" />
@@ -177,7 +177,7 @@ const { t } = useI18n()
     </div>
 
     <!-- WxPusher -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">WxPusher</div>
         <el-switch v-model="notif.wxpusher.enabled" />
@@ -198,7 +198,7 @@ const { t } = useI18n()
     </div>
 
     <!-- Lark -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">{{ t('notif.lark') }}</div>
         <el-switch v-model="notif.lark.enabled" />
@@ -209,7 +209,7 @@ const { t } = useI18n()
     </div>
 
     <!-- Discord -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">Discord</div>
         <el-switch v-model="notif.discord.enabled" />
@@ -220,7 +220,7 @@ const { t } = useI18n()
     </div>
 
     <!-- Slack -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">Slack</div>
         <el-switch v-model="notif.slack.enabled" />
@@ -231,7 +231,7 @@ const { t } = useI18n()
     </div>
 
     <!-- MQTT -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">MQTT</div>
         <el-switch v-model="notif.mqtt.enabled" />
@@ -260,7 +260,7 @@ const { t } = useI18n()
     </div>
 
     <!-- Server酱 -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">{{ t('notif.serverchan') }}</div>
         <el-switch v-model="notif.serverchan.enabled" />

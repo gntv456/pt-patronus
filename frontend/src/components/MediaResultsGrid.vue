@@ -117,7 +117,7 @@ function sourceBadge(v: string) {
   padding: 1px 7px;
   border-radius: var(--radius-xs);
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--pt-info-fg);
 }
 .rating {
   color: var(--pt-warn-fg);

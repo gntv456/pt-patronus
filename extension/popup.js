@@ -72,8 +72,11 @@ function renderSites(sites) {
     nm.className = 'nm'
     nm.textContent = s.site_name || s.name || ''
     const up = document.createElement('span')
-    up.className = s.uploaded > 0 ? 'up' : 'bad'
-    up.textContent = fmtBytes(s.uploaded || 0)
+    const hasUpload = (s.uploaded || 0) > 0
+    up.className = hasUpload ? 'up' : 'bad'
+    // 状态不只靠颜色：↑ 表示有上传、— 表示零上传；读屏也能拿到同一区分。
+    up.textContent = `${hasUpload ? '↑ ' : '— '}${fmtBytes(s.uploaded || 0)}`
+    up.setAttribute('aria-label', `${hasUpload ? '有上传' : '无上传'} ${fmtBytes(s.uploaded || 0)}`)
     row.append(img, nm, up)
     box.appendChild(row)
   }
@@ -248,10 +251,10 @@ function openDetailDrawer(t) {
     width: '100%', maxHeight: '72%', overflowY: 'auto', boxSizing: 'border-box',
     background: 'var(--bg-overlay)', borderTop: '1px solid var(--border-strong)',
     borderRadius: '10px 10px 0 0', padding: '14px 14px 18px',
-    font: '12.5px system-ui, sans-serif', color: 'var(--ink)',
+    font: '0.78125rem system-ui, sans-serif', color: 'var(--ink)',
   })
   const head = document.createElement('div')
-  head.style.cssText = 'font-weight:700; font-size:13px; margin-bottom:10px; line-height:1.5; word-break:break-all'
+  head.style.cssText = 'font-weight:700; font-size:0.8125rem; margin-bottom:10px; line-height:1.5; word-break:break-all'
   head.textContent = t.title || t.name || ''
   sheet.appendChild(head)
   const fields = [

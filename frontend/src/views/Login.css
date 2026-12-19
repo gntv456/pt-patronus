@@ -47,7 +47,7 @@
 }
 .mode-tabs button.active {
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--pt-info-fg);
   font-weight: 600;
 }
 .mode-tabs button {

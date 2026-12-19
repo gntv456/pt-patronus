@@ -147,7 +147,13 @@ class _NavGroupedListState extends State<NavGroupedList> {
       for (final label in _favorites) {
         final idx = navItems.indexWhere((n) => n.label == label && !n.hidden);
         if (idx < 0) continue;
-        children.add(NavTile(index: idx, favorite: true, onToggleFavorite: () => _toggleFavorite(label)));
+        children.add(
+          NavTile(
+            index: idx,
+            favorite: true,
+            onToggleFavorite: () => _toggleFavorite(label),
+          ),
+        );
       }
     }
 
@@ -158,26 +164,31 @@ class _NavGroupedListState extends State<NavGroupedList> {
       children.add(
         InkWell(
           onTap: () => _toggleGroup(g.title),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 12, 2),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    g.title,
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: muted.withValues(alpha: 0.6),
+          // 命中区下限 44dp：分组标题是折叠开关，实测只有 32dp 高
+          // （padding 14+2 + 11px 字号），低于 HIG 的 44dp 触摸下限。
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 14, 12, 2),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      g.title,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: muted.withValues(alpha: 0.6),
+                      ),
                     ),
                   ),
-                ),
-                Icon(
-                  collapsed ? Icons.chevron_right : Icons.expand_more,
-                  size: 16,
-                  color: muted.withValues(alpha: 0.5),
-                ),
-              ],
+                  Icon(
+                    collapsed ? Icons.chevron_right : Icons.expand_more,
+                    size: 16,
+                    color: muted.withValues(alpha: 0.5),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -186,11 +197,13 @@ class _NavGroupedListState extends State<NavGroupedList> {
       for (final item in visible) {
         final idx = navItems.indexOf(item);
         if (idx < 0) continue;
-        children.add(NavTile(
-          index: idx,
-          favorite: _favorites.contains(item.label),
-          onToggleFavorite: () => _toggleFavorite(item.label),
-        ));
+        children.add(
+          NavTile(
+            index: idx,
+            favorite: _favorites.contains(item.label),
+            onToggleFavorite: () => _toggleFavorite(item.label),
+          ),
+        );
       }
     }
     final footerVisible = navFooter.where((it) => !it.hidden).toList();
@@ -204,11 +217,13 @@ class _NavGroupedListState extends State<NavGroupedList> {
       for (final item in footerVisible) {
         final idx = navItems.indexOf(item);
         if (idx < 0) continue;
-        children.add(NavTile(
-          index: idx,
-          favorite: _favorites.contains(item.label),
-          onToggleFavorite: () => _toggleFavorite(item.label),
-        ));
+        children.add(
+          NavTile(
+            index: idx,
+            favorite: _favorites.contains(item.label),
+            onToggleFavorite: () => _toggleFavorite(item.label),
+          ),
+        );
       }
     }
     children.add(const SizedBox(height: 12));

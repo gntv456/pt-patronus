@@ -71,6 +71,7 @@ class _MoveCopyPickerState extends State<_MoveCopyPicker> {
             IconButton(
               icon: const Icon(Icons.arrow_upward, size: 20),
               onPressed: _path == '/' ? null : () => _cd(_parentOf(_path)),
+              tooltip: '返回上级目录',
             ),
             Expanded(
               child: Text(

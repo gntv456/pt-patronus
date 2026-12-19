@@ -15,8 +15,9 @@ export interface UiPrefs {
   accentCustom: string
   uiStyle: string
   sidebarCollapsed: boolean
-  /** 主题明暗：纳入服务端偏好同步，避免切换只停留在 localStorage */
-  theme: 'light' | 'dark'
+  /** 主题明暗：'auto' 跟随系统（prefers-color-scheme），也可显式锁定浅/深；
+   *  纳入服务端偏好同步，避免切换只停留在 localStorage。 */
+  theme: 'auto' | 'light' | 'dark'
 }
 
 export const UI_PREF_DEFAULTS: UiPrefs = {
@@ -24,7 +25,7 @@ export const UI_PREF_DEFAULTS: UiPrefs = {
   accentCustom: '',
   uiStyle: 'modern',
   sidebarCollapsed: false,
-  theme: 'light',
+  theme: 'auto',
 }
 
 // 主题调色盘：预设分组（参考 QQ「超级调色盘」的分组呈现）+ 自选颜色。
@@ -100,6 +101,40 @@ export function setCustomAccent(hex: string) {
   }
 }
 
+// 系统外观（prefers-color-scheme）：auto 模式下跟随系统，且实时响应切换。
+const DARK_MQ = '(prefers-color-scheme: dark)'
+let systemThemeMq: MediaQueryList | null = null
+let systemThemeApply: (() => void) | null = null
+
+function systemPrefersDark(): boolean {
+  if (typeof window === 'undefined' || !window.matchMedia) return false
+  return window.matchMedia(DARK_MQ).matches
+}
+
+/** 由偏好与系统设置共同决定实际明暗（auto 跟随系统）。 */
+function effectiveDark(pref: UiPrefs['theme']): boolean {
+  return pref === 'dark' || (pref === 'auto' && systemPrefersDark())
+}
+
+/** 只挂一次系统外观监听；系统切换时重新应用偏好（仅 auto 模式会真正变色）。 */
+function ensureSystemThemeListener(apply: () => void) {
+  if (typeof window === 'undefined' || !window.matchMedia) return
+  systemThemeApply = apply
+  if (!systemThemeMq) {
+    systemThemeMq = window.matchMedia(DARK_MQ)
+    const onChange = () => systemThemeApply?.()
+    if (systemThemeMq.addEventListener) systemThemeMq.addEventListener('change', onChange)
+    else systemThemeMq.addListener(onChange) // Safari < 14
+  }
+}
+
+/** 主题三态循环：auto → light → dark → auto（顶栏/设置里的「切换主题」用）。 */
+export function nextThemeMode(current: UiPrefs['theme']): UiPrefs['theme'] {
+  if (current === 'auto') return 'light'
+  if (current === 'light') return 'dark'
+  return 'auto'
+}
+
 export function useUiPrefs() {
   const { prefs, update, loadFromServer } = useUserPrefs('ui')
 
@@ -115,14 +150,13 @@ export function useUiPrefs() {
     }
     if (merged.uiStyle === 'glass') merged.uiStyle = 'modern'
     merged.sidebarCollapsed = !!merged.sidebarCollapsed
-    // 旧版本把主题只存在 localStorage['theme']：偏好域无 theme 字段时沿用，
-    // 避免存量深色用户升级后被强制切成浅色。
-    if (merged.theme !== 'dark' && merged.theme !== 'light') {
-      merged.theme =
-        typeof localStorage !== 'undefined' &&
-        localStorage.getItem('theme') === 'dark'
-          ? 'dark'
-          : 'light'
+    // 主题三态：auto（跟随系统）| light | dark。非法值落回 auto。
+    if (merged.theme !== 'auto' && merged.theme !== 'light' && merged.theme !== 'dark') {
+      // 旧版本把主题只存在 localStorage['theme']（light/dark）：沿用显式值，
+      // 没有旧值的新用户走 auto —— 系统外观是平台默认。
+      const legacy =
+        typeof localStorage !== 'undefined' ? localStorage.getItem('theme') : null
+      merged.theme = legacy === 'dark' ? 'dark' : legacy === 'light' ? 'light' : 'auto'
     }
     return merged
   }
@@ -130,15 +164,17 @@ export function useUiPrefs() {
   function apply() {
     const p = normalized()
     const body = document.body
-    // 主题明暗：与 localStorage['theme'] 保持一致（App.vue 在挂载前读取它避免首帧闪烁），
-    // 同时由 useUserPrefs 同步到服务端，实现跨浏览器一致。
-    const dark = p.theme === 'dark'
+    // 主题明暗：auto 跟随系统（prefers-color-scheme），light/dark 为显式锁定。
+    // 实际明暗由偏好与系统共同决定；写回 localStorage['theme'] 仅作旧版本兼容与首帧兜底。
+    const dark = effectiveDark(p.theme)
     document.documentElement.classList.toggle('dark', dark)
     try {
       localStorage.setItem('theme', dark ? 'dark' : 'light')
     } catch {
       /* 隐私模式 / 配额不可用：DOM 类仍已生效 */
     }
+    // 系统外观切换时重新应用（显式 light/dark 下重算结果不变，仅 auto 会变色）。
+    ensureSystemThemeListener(apply)
     // 默认蓝不写属性（modern.css 的语义别名已统一主色）；其余预设写 data 属性走对应覆盖块。
     if (p.accent === UI_PREF_DEFAULTS.accent)
       body.removeAttribute('data-theme-accent')

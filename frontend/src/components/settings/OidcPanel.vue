@@ -23,7 +23,7 @@ const { callbackURL, oidcCfg, oidcForm, oidcLoading, oidcSaving, saveOIDC,
       {{ t('oidc.intro2Pre') }}<code>{{ callbackURL }}</code
       >{{ t('oidc.intro2Post') }}
     </p>
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">OIDC Provider</div>
         <el-switch v-model="oidcForm.enabled" />

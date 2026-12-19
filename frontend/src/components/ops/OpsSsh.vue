@@ -149,7 +149,7 @@ onMounted(async () => {
 
 <template>
   <div class="ops-ssh">
-    <div class="ssh-toolbar glass">
+    <div class="ssh-toolbar solid-card">
       <div class="toolbar-left">
         <label class="target-label">{{ t('ssh.targetHost') }}</label>
         <el-select v-model="selectedTarget" :placeholder="t('ssh.pickHost')" style="width: 200px" @change="refresh">
@@ -169,10 +169,10 @@ onMounted(async () => {
     </div>
 
     <div v-if="error" class="ssh-error">{{ error }}</div>
-    <div v-if="!sshTargets.length" class="ssh-empty glass">{{ t('ssh.emptyHosts') }}</div>
+    <div v-if="!sshTargets.length" class="ssh-empty solid-card">{{ t('ssh.emptyHosts') }}</div>
 
     <!-- 服务配置 -->
-    <div v-if="view === 'service' && sshTargets.length" v-loading="loading" class="ssh-panel glass">
+    <div v-if="view === 'service' && sshTargets.length" v-loading="loading" class="ssh-panel solid-card">
       <div v-if="status" class="service-grid">
         <div class="svc-card">
           <div class="svc-label">{{ t('opsdocker.runtime') }}</div>
@@ -216,7 +216,7 @@ onMounted(async () => {
     </div>
 
     <!-- 会话列表 -->
-    <div v-if="view === 'sessions' && sshTargets.length" class="ssh-panel glass">
+    <div v-if="view === 'sessions' && sshTargets.length" class="ssh-panel solid-card">
       <div class="table-scroll">
         <table class="ssh-table">
           <thead>
@@ -253,7 +253,7 @@ onMounted(async () => {
     </div>
 
     <!-- 登录日志 -->
-    <div v-if="view === 'logs' && sshTargets.length" class="ssh-panel glass">
+    <div v-if="view === 'logs' && sshTargets.length" class="ssh-panel solid-card">
       <div class="table-scroll">
         <table class="ssh-table">
           <thead>

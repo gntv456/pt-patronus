@@ -108,7 +108,11 @@ class _TgBotCardState extends State<_TgBotCard> {
                     style:
                         TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
               ),
-              Switch(value: _enabled, onChanged: (v) => setState(() => _enabled = v)),
+              PTSwitch(
+                label: 'Telegram Bot',
+                value: _enabled,
+                onChanged: (v) => setState(() => _enabled = v),
+              ),
             ],
           ),
           const SizedBox(height: 4),
@@ -193,7 +197,7 @@ class _TgBotCardState extends State<_TgBotCard> {
       child: Row(
         children: [
           Expanded(child: Text(label, style: const TextStyle(fontSize: 13))),
-          Switch(value: value, onChanged: onChanged),
+          PTSwitch(label: label, value: value, onChanged: onChanged),
         ],
       ),
     );

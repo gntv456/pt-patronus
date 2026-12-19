@@ -78,7 +78,7 @@ onMounted(refresh)
       </div>
     </div>
 
-    <section class="glass section table-zone">
+    <section class="solid-card section table-zone">
       <div class="card-area">
         <div class="card-face" :class="{ active: state?.playing }">
           <span v-if="state?.card" aria-hidden="true">{{ state.card }}</span>

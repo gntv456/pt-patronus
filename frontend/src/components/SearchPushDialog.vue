@@ -192,7 +192,7 @@ const emit = defineEmits<{
   word-break: break-word;
 }
 .sp-t-title .up {
-  color: var(--pt-success, #2ecc71);
+  color: var(--pt-success-fg);
   margin-left: 8px;
   font-size: var(--fs-xs);
   font-weight: 700;
@@ -224,7 +224,7 @@ const emit = defineEmits<{
   padding: 1px 8px;
   border-radius: var(--radius-2xs);
   background: var(--pt-primary-bg);
-  color: var(--pt-primary);
+  color: var(--pt-info-fg);
   font-size: var(--fs-2xs);
   font-weight: 700;
 }
@@ -233,7 +233,7 @@ const emit = defineEmits<{
   padding: 1px 8px;
   border-radius: var(--radius-pill);
   background: var(--pt-success-bg);
-  color: var(--pt-success, #2ecc71);
+  color: var(--pt-success-fg);
   font-size: var(--fs-2xs);
   font-weight: 700;
 }

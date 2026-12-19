@@ -206,7 +206,7 @@ const glyph = computed(() => {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--pt-info-fg);
   flex: none;
 }
 /* 字形容器：绝对填满 tile，给出确定宽高，子 svg 用百分比才能正确解析居中 */

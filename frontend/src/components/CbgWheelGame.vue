@@ -83,7 +83,7 @@ onMounted(refresh)
       </div>
     </div>
 
-    <section class="glass section wheel-zone">
+    <section class="solid-card section wheel-zone">
       <div class="wheel-wrap">
         <div class="wheel" :style="wheelStyle">
           <div
@@ -109,7 +109,7 @@ onMounted(refresh)
       </div>
     </section>
 
-    <section v-if="state?.recent?.length" class="glass section">
+    <section v-if="state?.recent?.length" class="solid-card section">
       <div class="sec-title"><SptIcon name="clock" :size="16" aria-hidden="true" /> 最近中奖</div>
       <div class="recent">
         <el-tag v-for="(r, i) in state.recent" :key="i" size="small" :type="r.amount > 0 ? 'success' : 'info'">

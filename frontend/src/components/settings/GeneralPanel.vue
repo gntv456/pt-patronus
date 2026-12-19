@@ -22,7 +22,6 @@ import {
 } from '@/composables/useUiPrefs'
 
 const {
-  dark,
   version,
   updateChecking,
   updateInfo,
@@ -62,7 +61,15 @@ function pickPreset(value: string) {
         <span class="row-title">{{ t('gp.darkTheme') }}</span>
         <span class="text-muted row-hint">{{ t('gp.darkHint') }}</span>
       </div>
-      <el-switch :model-value="dark" @change="toggleTheme" />
+      <el-radio-group
+        :model-value="normalized().theme"
+        size="small"
+        @change="(v) => set({ theme: v as 'auto' | 'light' | 'dark' })"
+      >
+        <el-radio-button value="auto">{{ t('gp.themeAuto') }}</el-radio-button>
+        <el-radio-button value="light">{{ t('gp.themeLight') }}</el-radio-button>
+        <el-radio-button value="dark">{{ t('gp.themeDark') }}</el-radio-button>
+      </el-radio-group>
     </div>
     <div class="row palette-row">
       <div class="row-label">

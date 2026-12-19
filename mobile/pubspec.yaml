@@ -84,6 +84,12 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
+  # 真机/模拟器上的界面审查：直接跑真实 App、逐页读 Flutter 语义树。
+  # 相比「点按坐标 + uiautomator」，它不受动画时序与坐标漂移影响，
+  # 能稳定拿到每页的可访问名 / 命中区 / 空屏判定。
+  integration_test:
+    sdk: flutter
+
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
   # activated in the `analysis_options.yaml` file located at the root of your

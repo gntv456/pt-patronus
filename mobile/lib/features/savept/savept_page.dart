@@ -40,11 +40,25 @@ class _SaveptPageState extends State<SaveptPage>
     _pulse = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 900),
-    )..repeat(reverse: true);
+    );
     _scroll.addListener(() {
       final show = _scroll.hasClients && _scroll.offset > 240;
       if (show != _showBackToTop) setState(() => _showBackToTop = show);
     });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // HIG motion.md：尊重系统「减少动态效果」。心跳脉冲是装饰性动效，
+    // 关闭后图标保持静止，不承载任何状态含义，不影响信息获取。
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (reduce) {
+      _pulse.stop();
+      _pulse.value = 1;
+    } else if (!_pulse.isAnimating) {
+      _pulse.repeat(reverse: true);
+    }
   }
 
   @override

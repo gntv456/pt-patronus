@@ -14,7 +14,7 @@ import { pluginApi, type PluginInfo } from '@/api/plugin'
 
 const route = useRoute()
 const router = useRouter()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const feedback = useFeedback()
 // 从插件列表带过来的 Tab 深链：进页面时写回，返回列表时带回。
 const tabQuery = useQueryState('tab', '')
@@ -27,6 +27,10 @@ const pluginId = computed(() => String(route.params.pluginId || ''))
 const viewId = computed(() => String(route.params.viewId || ''))
 const view = computed(() => (plugin.value?.contributes?.views || []).find((item) => item.id === viewId.value))
 const title = computed(() => view.value?.title || plugin.value?.name || 'Plugin View')
+// iframe 必须有可访问名称（审查 H2）；不新增 i18n key，按当前语言就地给文案。
+const frameTitle = computed(() =>
+  locale.value.startsWith('zh') ? '插件页面：' + title.value : 'Plugin view: ' + title.value,
+)
 
 function assetPath(path?: string) {
   const clean = (path || 'index.html').replace(/^\/+/, '')
@@ -193,6 +197,7 @@ onBeforeUnmount(() => window.removeEventListener('message', handleBridgeMessage)
         :key="`${pluginId}:${viewId}:${html.length}`"
         ref="frame"
         class="plugin-frame"
+        :title="frameTitle"
         :srcdoc="html"
         sandbox="allow-scripts allow-forms allow-popups allow-modals"
         referrerpolicy="no-referrer"

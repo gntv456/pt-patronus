@@ -258,7 +258,7 @@ async function testConnection() {
   margin: -4px 0 8px;
   padding: 8px 12px;
   font-size: var(--fs-xs);
-  color: var(--text-muted, #909399);
+  color: var(--color-text-muted);
   background: var(--pt-bg-soft, rgba(255, 255, 255, 0.04));
   border-radius: var(--radius-xs);
   line-height: 1.6;
@@ -297,11 +297,11 @@ async function testConnection() {
     border-color var(--dur-fast) var(--ease-out-smooth);
 }
 .mc-item:hover {
-  background: color-mix(in srgb, var(--pt-primary, #4361ee) 10%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
 }
 .mc-empty {
   text-align: center;
-  color: var(--text-muted, #909399);
+  color: var(--color-text-muted);
   padding: 20px;
 }
 </style>

@@ -22,7 +22,7 @@ const { schedCfg, schedForm, schedLoading, schedSaving, schedPresets, saveSchedu
       {{ t('schp.intro1') }}
       {{ t('schp.intro2') }}
     </p>
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">{{ t('schp.title') }}</div>
         <el-select
@@ -87,7 +87,7 @@ const { schedCfg, schedForm, schedLoading, schedSaving, schedPresets, saveSchedu
   line-height: 1.6;
 }
 .tz-warn {
-  color: var(--pt-warning, #e6a23c);
+  color: var(--pt-warn-fg);
 }
 .card {
   padding: 16px 18px;

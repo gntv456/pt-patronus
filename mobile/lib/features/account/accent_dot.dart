@@ -11,7 +11,8 @@ class AccentDot extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  const AccentDot({super.key,
+  const AccentDot({
+    super.key,
     required this.preset,
     required this.selected,
     required this.onTap,
@@ -19,27 +20,41 @@ class AccentDot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
-      message: preset.label,
-      child: InkWell(
-        onTap: onTap,
-        customBorder: const CircleBorder(),
-        child: Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            color: preset.light,
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: selected
-                  ? Theme.of(context).colorScheme.onSurface
-                  : Colors.transparent,
-              width: 2,
+    // 命中区 44dp（HIG 触摸下限）：原 40x40 实测偏小。
+    // 另外 Tooltip 不进无障碍树，读屏只知道这是个「按钮」、听不到颜色名，
+    // 也听不到「已选中」——用 Semantics 显式补上名称与选中态。
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: preset.label,
+      child: Tooltip(
+        message: preset.label,
+        child: InkWell(
+          onTap: onTap,
+          customBorder: const CircleBorder(),
+          child: SizedBox(
+            width: 44,
+            height: 44,
+            child: Center(
+              child: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: preset.light,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: selected
+                        ? Theme.of(context).colorScheme.onSurface
+                        : Colors.transparent,
+                    width: 2,
+                  ),
+                ),
+                child: selected
+                    ? const Icon(Icons.check, size: 18, color: Colors.white)
+                    : null,
+              ),
             ),
           ),
-          child: selected
-              ? const Icon(Icons.check, size: 18, color: Colors.white)
-              : null,
         ),
       ),
     );

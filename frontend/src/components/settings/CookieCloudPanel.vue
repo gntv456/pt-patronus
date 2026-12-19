@@ -39,7 +39,7 @@ const isBuiltin = computed(() => ccForm.value.mode === 'builtin')
     <p class="text-muted oidc-help">
       {{ t('cc.help') }}
     </p>
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">{{ t('cc.enable') }}</div>
         <el-switch v-model="ccForm.enabled" />

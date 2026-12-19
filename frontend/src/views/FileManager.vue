@@ -221,7 +221,7 @@ watch(
             <el-table-column v-if="!curReadOnly" type="selection" width="40" />
             <el-table-column :label="t('filemanager.col.name')" min-width="220">
               <template #default="{ row }">
-                <a v-if="row.is_dir" class="link" @click="enter(row as FileEntry)"
+                <a v-if="row.is_dir" v-a11y-button class="link" @click="enter(row as FileEntry)"
                   ><el-icon><Folder /></el-icon>&nbsp;{{ row.name }}</a
                 >
                 <span v-else
@@ -254,6 +254,7 @@ watch(
                     tag="a"
                     :href="dlUrl(row as FileEntry)"
                     target="_blank"
+                    rel="noopener"
                     >{{ t('harem.down') }}</el-button
                   >
                   <el-button size="small" link :icon="Edit" @click="openRename(row as FileEntry)">{{

@@ -205,13 +205,13 @@ onBeforeUnmount(() => {
 
     <!-- ═══ toast & 降级提示 ═══ -->
     <Transition name="spt-slide">
-      <div v-if="message.show" class="spt-toast" :class="`spt-toast--${message.type}`">
+      <div v-if="message.show" class="spt-toast" :class="`spt-toast--${message.type}`" :role="message.type === 'error' ? 'alert' : 'status'" :aria-live="message.type === 'error' ? 'assertive' : 'polite'">
         <SptIcon
           :name="message.type === 'success' ? 'check-circle' : message.type === 'error' ? 'alert-circle' : 'info'"
           :size="18"
         />
         <span>{{ message.text }}</span>
-        <button class="spt-toast__close" @click="message.show = false"><SptIcon name="x" :size="16" /></button>
+        <button class="spt-toast__close" :aria-label="t('common.close')" @click="message.show = false"><SptIcon name="x" :size="16" /></button>
       </div>
     </Transition>
 
@@ -227,6 +227,7 @@ onBeforeUnmount(() => {
           type="button"
           class="spt-year-group__toggle"
           :class="{ 'spt-year-group__toggle--collapsed': isYearGroupCollapsed(group.year) }"
+          :aria-expanded="!isYearGroupCollapsed(group.year)"
           @click="toggleYearGroup(group.year)"
         >
           <div class="spt-year-group__badge">{{ formatYearLabel(group.year) }}</div>
@@ -235,16 +236,10 @@ onBeforeUnmount(() => {
           }}</span>
           <span class="spt-year-group__count">{{ t('subscriptions.nSites', { n: group.items.length }) }}</span>
         </button>
-        <button
-          type="button"
+        <span
           class="spt-year-group__chevron-btn"
           :class="{ 'spt-year-group__chevron-btn--collapsed': isYearGroupCollapsed(group.year) }"
-          :aria-label="
-            isYearGroupCollapsed(group.year)
-              ? t('savept.expandGroup', { y: formatYearLabel(group.year) })
-              : t('savept.collapseGroup', { y: formatYearLabel(group.year) })
-          "
-          @click="toggleYearGroup(group.year)"
+          aria-hidden="true"
         >
           <SptIcon
             name="chevron-down"
@@ -252,7 +247,7 @@ onBeforeUnmount(() => {
             class="spt-year-group__chevron"
             :class="{ 'spt-year-group__chevron--collapsed': isYearGroupCollapsed(group.year) }"
           />
-        </button>
+        </span>
       </div>
 
       <div v-show="!isYearGroupCollapsed(group.year)" class="spt-grid">
@@ -300,16 +295,16 @@ onBeforeUnmount(() => {
   position: fixed;
   right: 24px;
   bottom: 24px;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border: none;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: var(--pt-primary);
-  color: #fff;
-  opacity: 0.56;
+  color: var(--color-on-accent);
+  opacity: 1;
   cursor: pointer;
   transition:
     transform var(--dur-base) var(--ease-in-out),
@@ -331,8 +326,8 @@ onBeforeUnmount(() => {
   .spt-back-top {
     right: 16px;
     bottom: 16px;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
 }
 .spt-fab-enter-active,

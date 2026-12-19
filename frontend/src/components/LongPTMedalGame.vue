@@ -159,7 +159,7 @@ onMounted(refresh)
     </div>
 
     <!-- 碎片栏 -->
-    <div class="shard-bar glass">
+    <div class="shard-bar solid-card">
       <div class="shard">
         <span class="shard-icon" aria-hidden="true">⚊</span>
         <div>
@@ -237,7 +237,7 @@ onMounted(refresh)
       </div>
     </div>
 
-    <div v-if="!loading && !tree.length" class="empty glass">
+    <div v-if="!loading && !tree.length" class="empty solid-card">
       <div v-if="fetchError" class="err">{{ fetchError }}</div>
       <div v-else class="text-muted">{{ t('mg.noData') }}</div>
     </div>

@@ -34,7 +34,7 @@ const {
 
 <template>
   <div v-loading="notifLoading" class="notif-wrap">
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-label">
           <span class="row-title">{{ t('notif.testTitle') }}</span>
@@ -50,7 +50,7 @@ const {
     </div>
 
     <!-- Telegram -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">Telegram</div>
         <el-switch v-model="notif.telegram.enabled" />
@@ -71,7 +71,7 @@ const {
     </div>
 
     <!-- 微信 ClawBot -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">{{ t('notif.wechatClaw') }}</div>
         <el-switch v-model="notif.wechat.enabled" />
@@ -105,7 +105,7 @@ const {
     </div>
 
     <!-- QQ -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">{{ t('notif.qqBot') }}</div>
         <el-switch v-model="notif.qq.enabled" />
@@ -131,7 +131,7 @@ const {
     </div>
 
     <!-- Bark -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">{{ t('notif.bark') }}</div>
         <el-switch v-model="notif.bark.enabled" />
@@ -150,7 +150,7 @@ const {
     </div>
 
     <!-- Webhook -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">Webhook</div>
         <el-switch v-model="notif.webhook.enabled" />
@@ -161,7 +161,7 @@ const {
     </div>
 
     <!-- DingTalk -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">{{ t('notif.dingtalk') }}</div>
         <el-switch v-model="notif.dingtalk.enabled" />
@@ -172,7 +172,7 @@ const {
     </div>
 
     <!-- Feishu -->
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">{{ t('notif.feishu') }}</div>
         <el-switch v-model="notif.feishu.enabled" />
@@ -225,7 +225,7 @@ const {
   background: var(--pt-primary-bg);
 }
 .test-tag.ok {
-  color: var(--pt-success, #67c23a);
+  color: var(--pt-success-fg);
 }
 .test-tag.fail {
   color: var(--pt-danger);

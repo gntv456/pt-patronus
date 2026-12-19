@@ -36,17 +36,37 @@ const { dashboardActions, totalIssueCount, showAction } = useDashboardActions()
           <h3>{{ t('dts.title') }}</h3>
           <p>{{ t('dts.sub', { n: trendDays }) }}</p>
         </div>
-        <div class="metric-switch" :aria-label="t('dts.metricAria')">
-          <button type="button" :class="{ active: trendMode === 'traffic' }" @click="trendMode = 'traffic'">
+        <div class="metric-switch" role="group" :aria-label="t('dts.metricAria')">
+          <button
+            type="button"
+            :class="{ active: trendMode === 'traffic' }"
+            :aria-pressed="trendMode === 'traffic'"
+            @click="trendMode = 'traffic'"
+          >
             {{ t('dts.mTraffic') }}
           </button>
-          <button type="button" :class="{ active: trendMode === 'seeding' }" @click="trendMode = 'seeding'">
+          <button
+            type="button"
+            :class="{ active: trendMode === 'seeding' }"
+            :aria-pressed="trendMode === 'seeding'"
+            @click="trendMode = 'seeding'"
+          >
             {{ t('dts.mSeeding') }}
           </button>
-          <button type="button" :class="{ active: trendMode === 'size' }" @click="trendMode = 'size'">
+          <button
+            type="button"
+            :class="{ active: trendMode === 'size' }"
+            :aria-pressed="trendMode === 'size'"
+            @click="trendMode = 'size'"
+          >
             {{ t('dts.mSize') }}
           </button>
-          <button type="button" :class="{ active: trendMode === 'bonus' }" @click="trendMode = 'bonus'">
+          <button
+            type="button"
+            :class="{ active: trendMode === 'bonus' }"
+            :aria-pressed="trendMode === 'bonus'"
+            @click="trendMode = 'bonus'"
+          >
             {{ t('dts.mBonus') }}
           </button>
         </div>

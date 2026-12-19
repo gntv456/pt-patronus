@@ -63,7 +63,7 @@
 }
 .filter-btn.on {
   background: var(--pt-primary-bg);
-  color: var(--pt-primary);
+  color: var(--pt-info-fg);
   font-weight: 600;
 }
 .filter-badge {
@@ -72,7 +72,7 @@
   padding: 0 4px;
   border-radius: var(--radius-pill);
   background: var(--pt-primary);
-  color: var(--color-text-inverse);
+  color: var(--color-on-accent);
   font-size: var(--fs-2xs);
   font-weight: 700;
   display: inline-flex;
@@ -214,8 +214,14 @@
   opacity: 0;
   transition: opacity var(--dur-fast) var(--ease-out-smooth);
 }
-.item:hover .item-actions {
+.item:hover .item-actions,
+.item:focus-within .item-actions {
   opacity: 1;
+}
+@media (hover: none) {
+  .item-actions {
+    opacity: 1;
+  }
 }
 .item-act {
   background: none;
@@ -235,11 +241,11 @@
     border-color var(--dur-fast) var(--ease-out-smooth);
 }
 .item-act:hover {
-  color: var(--pt-primary);
+  color: var(--pt-info-fg);
   background: var(--pt-primary-bg);
 }
 .item-act--del:hover {
-  color: var(--pt-danger);
+  color: var(--pt-danger-fg);
   background: var(--pt-danger-bg);
 }
 .group-footer {

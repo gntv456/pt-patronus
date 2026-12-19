@@ -27,7 +27,7 @@ const { logs, logLevel, logLoading, loadLogs, clearLogs, copyLogs, fmtTime, attr
     <el-button type="danger" plain :disabled="!logs.length" @click="clearLogs">{{ t('common.clear') }}</el-button>
     <span class="text-muted log-count">{{ t('lp.count', { n: logs.length }) }}</span>
   </div>
-  <div class="logs-list glass" v-loading="logLoading">
+  <div class="logs-list solid-card" v-loading="logLoading">
     <div v-for="(e, i) in logs" :key="i" class="log-line" :class="e.level.toLowerCase()">
       <span class="log-time">{{ fmtTime(e.time) }}</span>
       <span class="log-level">{{ e.level }}</span>
@@ -73,7 +73,7 @@ const { logs, logLevel, logLoading, loadLogs, clearLogs, copyLogs, fmtTime, attr
   color: var(--pt-danger);
 }
 .log-line.warn {
-  color: var(--pt-warn, #f59e0b);
+  color: var(--pt-warn-fg);
 }
 .log-line.debug {
   color: var(--text-muted);

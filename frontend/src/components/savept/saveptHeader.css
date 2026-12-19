@@ -24,7 +24,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-primary);
+  /* 主色浅底上的主色文字暗色只有 4.08:1；--pt-info-fg 是配对的「主色系文字」token。 */
+  color: var(--pt-info-fg);
   background: var(--color-primary-soft);
   position: relative;
 }
@@ -141,7 +142,7 @@
   border-radius: var(--spt-radius-pill);
   border: 1px solid var(--color-primary-soft);
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--pt-info-fg);
   font-size: var(--fs-sm);
   font-weight: 500;
   cursor: pointer;
@@ -179,6 +180,9 @@
 }
 .spt-spin {
   animation: spt-spin 1s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spt-spin { animation: none !important; }
 }
 @keyframes spt-spin {
   to {
@@ -340,7 +344,7 @@
 }
 .spt-filters__dropdown-item--active {
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--pt-info-fg);
 }
 
 .spt-filters__pills {
@@ -373,7 +377,9 @@
 }
 .spt-pill--active {
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  /* --color-primary 在 primary-soft 底上暗色只有 4.08–4.49:1（实测不达标）；
+     --pt-info-fg 是与之配对的「主色系文字」token，暗色 6.28:1、浅色 6.16:1。 */
+  color: var(--pt-info-fg);
   border-color: var(--color-primary-soft);
 }
 .spt-pill--healthy.spt-pill--active {

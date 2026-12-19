@@ -115,7 +115,10 @@ class _AnnouncementsPageState extends State<AnnouncementsPage> {
             : ListView.builder(
                 padding: const EdgeInsets.all(12),
                 itemCount: _filteredResults.length,
-                itemBuilder: (_, i) => PTListItemEntrance(index: i, child: _group(_filteredResults[i])),
+                itemBuilder: (_, i) => PTListItemEntrance(
+                  index: i,
+                  child: _group(_filteredResults[i]),
+                ),
               ),
       ),
     );
@@ -154,10 +157,7 @@ class _AnnouncementsPageState extends State<AnnouncementsPage> {
                   ),
                   child: Text(
                     '${r.items.length} 条',
-                    style: TextStyle(
-                      color: PTColors.primary,
-                      fontSize: 12,
-                    ),
+                    style: TextStyle(color: PTColors.primary, fontSize: 12),
                   ),
                 )
               else if (r.error.isNotEmpty)
@@ -191,7 +191,12 @@ class _AnnouncementsPageState extends State<AnnouncementsPage> {
                 IconButton(
                   icon: const Icon(Icons.refresh, size: 18),
                   tooltip: '同步该站',
-                  visualDensity: VisualDensity.compact,
+                  // 命中区下限 44dp：visualDensity.compact 会把 48 压到 40，
+                  // 模拟器无障碍树实测「同步该站」只有 40x40dp。
+                  constraints: const BoxConstraints(
+                    minWidth: 44,
+                    minHeight: 44,
+                  ),
                   onPressed: () => _syncOne(r),
                 ),
             ],

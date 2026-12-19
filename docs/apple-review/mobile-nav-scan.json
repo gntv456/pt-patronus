@@ -1,0 +1,34 @@
+[
+  {
+    "name": "系统设置",
+    "total": 36,
+    "interactive": 17,
+    "unnamed": [],
+    "tooSmall": [],
+    "noState": []
+  },
+  {
+    "name": "插件",
+    "total": 27,
+    "interactive": 11,
+    "unnamed": [],
+    "tooSmall": [],
+    "noState": []
+  },
+  {
+    "name": "通知设置",
+    "total": 31,
+    "interactive": 17,
+    "unnamed": [],
+    "tooSmall": [],
+    "noState": []
+  },
+  {
+    "name": "用户中心",
+    "total": 45,
+    "interactive": 27,
+    "unnamed": [],
+    "tooSmall": [],
+    "noState": []
+  }
+]

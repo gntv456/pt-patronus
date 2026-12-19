@@ -162,7 +162,7 @@ onBeforeUnmount(() => {
     <div v-if="errorMsg" class="err">{{ errorMsg }}</div>
 
     <!-- 开局面板：选难度开一局；有进行中局面则不显示 -->
-    <section v-if="!ongoing" class="glass section start">
+    <section v-if="!ongoing" class="solid-card section start">
       <div class="diff-rail">
         <button
           v-for="d in difficulties"
@@ -182,7 +182,7 @@ onBeforeUnmount(() => {
     </section>
 
     <!-- 对局中 -->
-    <section v-else class="glass section arena">
+    <section v-else class="solid-card section arena">
       <div class="arena-head">
         <span class="tag" :class="ongoing?.difficulty.toLowerCase()">{{ difficulties.find((d) => d.id === ongoing?.difficulty)?.label || ongoing?.difficulty }}</span>
         <span class="status" :class="{ my: myTurn }">{{ statusLine }}</span>
@@ -230,7 +230,7 @@ onBeforeUnmount(() => {
     </section>
 
     <!-- 周榜 -->
-    <section class="glass section">
+    <section class="solid-card section">
       <div class="sec-title">各难度周榜</div>
       <el-tabs v-if="state?.leaderboards" v-model="lbTab">
         <el-tab-pane v-for="d in ['STANDARD', 'HARD', 'NIGHTMARE']" :key="d" :label="difficulties.find((x) => x.id === d)?.label || d" :name="d" />

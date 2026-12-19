@@ -18,13 +18,26 @@ const levelColor: Record<string, string> = {
   warning: 'var(--pt-warn-fg)',
   info: 'var(--pt-primary-2)',
 }
+// 级别不能只靠 aria-hidden 的圆点颜色：补可见文字标签（就地中文，不新增 i18n key）。
+const levelLabel: Record<string, string> = {
+  danger: '严重',
+  warning: '警告',
+  info: '提示',
+}
 </script>
 
 <template>
-  <div class="alert-list">
-    <div v-if="!alerts.length" class="empty">{{ t('al.empty') }}</div>
-    <div v-for="a in alerts" :key="a.id" class="alert-item" :class="{ unread: !a.read, resolved: !!a.resolved_at }">
+  <div class="alert-list" role="list">
+    <div v-if="!alerts.length" class="empty" role="status">{{ t('al.empty') }}</div>
+    <div
+      v-for="a in alerts"
+      :key="a.id"
+      class="alert-item"
+      :class="{ unread: !a.read, resolved: !!a.resolved_at }"
+      role="listitem"
+    >
       <span class="dot" aria-hidden="true" :style="{ background: levelColor[a.level] || 'var(--color-text-muted)' }"></span>
+      <span class="al-level" :class="'lv-' + a.level">{{ levelLabel[a.level] || a.level }}</span>
       <div class="al-body">
         <div class="al-msg">{{ a.message }}</div>
         <div class="al-meta">
@@ -86,6 +99,19 @@ const levelColor: Record<string, string> = {
   margin-top: 5px;
   flex: none;
 }
+.al-level {
+  flex: none;
+  align-self: flex-start;
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  border: 1px solid currentColor;
+}
+.al-level.lv-danger { color: var(--pt-danger-fg); }
+.al-level.lv-warning { color: var(--pt-warn-fg); }
+.al-level.lv-info { color: var(--pt-primary-2); }
 .al-body {
   flex: 1;
   min-width: 0;
@@ -120,10 +146,10 @@ const levelColor: Record<string, string> = {
 @media (max-width: 520px) {
   .alert-item {
     display: grid;
-    grid-template-columns: 8px minmax(0, 1fr);
+    grid-template-columns: 8px auto minmax(0, 1fr);
   }
   .alert-actions {
-    grid-column: 2;
+    grid-column: 3;
     justify-content: flex-start;
   }
 }

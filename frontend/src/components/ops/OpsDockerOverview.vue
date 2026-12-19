@@ -19,7 +19,7 @@ const { t } = useI18n()
 <template>
       <!-- 概览卡片 -->
       <div class="docker-stats">
-        <div class="stat-tile glass stat--running">
+        <div class="stat-tile solid-card stat--running">
           <span class="stat-ic"
             ><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg
           ></span>
@@ -28,7 +28,7 @@ const { t } = useI18n()
             ><span>{{ t('opsdocker.running') }}</span>
           </div>
         </div>
-        <div class="stat-tile glass stat--container">
+        <div class="stat-tile solid-card stat--container">
           <span class="stat-ic"
             ><svg viewBox="0 0 24 24">
               <path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2" />
@@ -39,7 +39,7 @@ const { t } = useI18n()
             ><span>{{ t('opsdocker.totalContainers') }}</span>
           </div>
         </div>
-        <div class="stat-tile glass stat--image">
+        <div class="stat-tile solid-card stat--image">
           <span class="stat-ic"
             ><svg viewBox="0 0 24 24">
               <path d="M21 5H3v14h18V5zm-9 2c2.2 0 4 1.8 4 4s-1.8 4-4 4-4-1.8-4-4 1.8-4 4-4z" /></svg
@@ -49,7 +49,7 @@ const { t } = useI18n()
             ><span>{{ t('opsdocker.images') }}</span>
           </div>
         </div>
-        <div class="stat-tile glass stat--volume">
+        <div class="stat-tile solid-card stat--volume">
           <span class="stat-ic"
             ><svg viewBox="0 0 24 24"><path d="M4 6h16l-1 14H5L4 6zm5 0V4h6v2" /></svg
           ></span>
@@ -58,7 +58,7 @@ const { t } = useI18n()
             ><span>{{ t('opsdocker.volumes') }}</span>
           </div>
         </div>
-        <div class="stat-tile glass stat--network">
+        <div class="stat-tile solid-card stat--network">
           <span class="stat-ic"
             ><svg viewBox="0 0 24 24">
               <path

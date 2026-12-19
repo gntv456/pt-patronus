@@ -301,7 +301,7 @@ onMounted(load)
     <el-dialog
       v-model="showLibs"
       :title="t('mediaserver.libsTitle', { name: libsServer?.name ?? '' })"
-      width="720px"
+      width="min(720px, calc(100% - 32px))"
       top="6vh"
     >
       <div class="libs-bar">
@@ -346,7 +346,7 @@ onMounted(load)
     <el-dialog
       v-model="showDup"
       :title="t('mediaserver.dupTitle', { name: libsServer?.name ?? '' })"
-      width="820px"
+      width="min(820px, calc(100% - 32px))"
       top="6vh"
     >
       <div class="libs-bar">

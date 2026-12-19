@@ -71,13 +71,13 @@ const unsignedSwitch = computed(() => ({
   >
     <div v-loading="loading" class="trust-body">
       <div class="trust-field">
-        <label class="trust-label">{{ labels.official }}</label>
-        <el-input :model-value="officialKey" v-bind="officialBox" />
+        <label class="trust-label" for="trust-official">{{ labels.official }}</label>
+        <el-input id="trust-official" :model-value="officialKey" v-bind="officialBox" />
       </div>
 
       <div class="trust-field">
-        <label class="trust-label">{{ labels.extra }}</label>
-        <el-input v-bind="keysInput" />
+        <label class="trust-label" for="trust-extra">{{ labels.extra }}</label>
+        <el-input id="trust-extra" v-bind="keysInput" />
       </div>
 
       <label class="trust-switch">

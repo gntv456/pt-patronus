@@ -261,6 +261,9 @@ watch(
   animation: sf-spin 0.7s linear infinite;
   flex: none;
 }
+@media (prefers-reduced-motion: reduce) {
+  .sf-spinner { animation: none !important; }
+}
 @keyframes sf-spin {
   to {
     transform: rotate(360deg);

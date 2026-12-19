@@ -105,7 +105,7 @@ onMounted(() => {
       </div>
     </div>
 
-    <section class="glass section">
+    <section class="solid-card section">
       <div class="sec-title">
         红球 <b class="cnt" :class="{ ok: selectedRed.length === 6 }">{{ selectedRed.length }}/6</b>
         <span class="hint text-muted">选 6 个（1-33）</span>

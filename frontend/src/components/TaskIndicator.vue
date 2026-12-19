@@ -43,7 +43,15 @@ function kindIcon(kind: string): string {
     >
       <GlassIcon :name="kindIcon(p.kind)" :size="16" class="ti-icon" />
       <span class="ti-count">{{ p.done }}/{{ p.total || '?' }}</span>
-      <span class="ti-bar">
+      <span
+        class="ti-bar"
+        role="progressbar"
+        :aria-label="kindLabel(p.kind)"
+        aria-valuemin="0"
+        :aria-valuemax="p.total || 100"
+        :aria-valuenow="p.done"
+        :aria-valuetext="p.done + '/' + (p.total || '?')"
+      >
         <span class="ti-bar-fill" :style="{ width: p.total ? (p.done / p.total) * 100 + '%' : '100%' }"></span>
       </span>
     </div>

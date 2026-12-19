@@ -227,10 +227,10 @@ onMounted(load)
       </h2>
       <div class="head-tools">
         <div class="filter solid-card">
-          <button class="filter-btn" :class="{ on: filter === 'all' }" @click="filter = 'all'">
+          <button class="filter-btn" :class="{ on: filter === 'all' }" :aria-pressed="filter === 'all'" @click="filter = 'all'">
             {{ t('notices.filter.all') }}
           </button>
-          <button class="filter-btn" :class="{ on: filter === 'unread' }" @click="filter = 'unread'">
+          <button class="filter-btn" :class="{ on: filter === 'unread' }" :aria-pressed="filter === 'unread'" @click="filter = 'unread'">
             {{ t('notices.filter.unread') }}<span v-if="unreadCount" class="filter-badge">{{ unreadCount }}</span>
           </button>
         </div>
@@ -257,9 +257,10 @@ onMounted(load)
           v-a11y-button
           class="group-head"
           :class="{ 'group-head--unread': g.unreadCount > 0 }"
+          :aria-expanded="isGroupExpanded(g.source)"
           @click="toggleGroup(g.source)"
         >
-          <span class="g-ic" :style="{ color: meta(g.source).color, background: meta(g.source).color + '1f' }">
+          <span class="g-ic" :style="{ color: meta(g.source).color, background: `color-mix(in srgb, ${meta(g.source).color} 12%, transparent)` }">
             <SptIcon :name="meta(g.source).icon" :size="18" />
           </span>
           <div class="g-info">
@@ -278,7 +279,7 @@ onMounted(load)
           <div v-for="n in g.items" :key="n.id" class="item" :class="{ 'item--unread': !n.read }">
             <span
               class="g-ic g-ic--sub"
-              :style="{ color: meta(n.source).color, background: meta(n.source).color + '1f' }"
+              :style="{ color: meta(n.source).color, background: `color-mix(in srgb, ${meta(n.source).color} 12%, transparent)` }"
             >
               <SptIcon :name="meta(n.source).icon" :size="15" />
             </span>
@@ -290,10 +291,10 @@ onMounted(load)
               <div v-if="n.body" class="item-text">{{ n.body }}</div>
             </div>
             <div class="item-actions">
-              <button v-if="!n.read" class="item-act" :title="t('notices.markRead')" @click.stop="readOne(n)">
+              <button v-if="!n.read" class="item-act" :title="t('notices.markRead')" :aria-label="t('notices.markRead')" @click.stop="readOne(n)">
                 <SptIcon name="check-circle" :size="15" />
               </button>
-              <button class="item-act item-act--del" :title="t('common.delete')" @click.stop="removeOne(n)">
+              <button class="item-act item-act--del" :title="t('common.delete')" :aria-label="t('common.delete')" @click.stop="removeOne(n)">
                 <SptIcon name="trash" :size="15" />
               </button>
             </div>

@@ -191,6 +191,10 @@ Future<T?> showAdaptiveSheet<T>(
     isScrollControlled: true,
     useSafeArea: true,
     showDragHandle: true,
+    // Medium：原实现忽略 dismissible——窄屏底栏始终可以点外部/下滑关闭，
+    // 与调用方声明的模态契约不符。这里与宽屏对话框保持同一语义。
+    isDismissible: dismissible,
+    enableDrag: dismissible,
     backgroundColor: Colors.transparent,
     builder: (ctx) => _PTBottomSheet(title: title, child: builder(ctx)),
   );
@@ -213,7 +217,8 @@ class PTChipItem<T> {
 
 /// 单行横向滚动筛选条（单选）。收敛各页重复手写的 chip 模板。
 ///
-/// 高度默认 34（比旧散落实现的 38/40 更紧），pill 样式（radius 999），
+/// 高度默认 44pt（Apple HIG `accessibility.md › Mobility` 触控下限），
+/// pill 样式（radius 999），
 /// 选中项用 [PTChipItem.color] 着色。横向滚动永不换行——窄屏省竖向空间。
 /// 用于站免 / 考核 / 推荐(源·分类) / 勋章墙(状态) / 消息(邮箱 tab) 等筛选条。
 class PTChipBar<T> extends StatelessWidget {
@@ -228,14 +233,16 @@ class PTChipBar<T> extends StatelessWidget {
     required this.items,
     required this.selected,
     required this.onSelected,
-    this.height = 34,
+    this.height = 44,
     this.padding = const EdgeInsets.symmetric(horizontal: 12),
   });
 
   @override
   Widget build(BuildContext context) {
+    // 即便调用方传了更小的 height，也不让步 44pt 命中区。
+    final double barHeight = height < 44 ? 44 : height;
     return SizedBox(
-      height: height,
+      height: barHeight,
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: padding,
@@ -244,29 +251,42 @@ class PTChipBar<T> extends StatelessWidget {
           final c = it.color ?? PTColors.primary;
           return Padding(
             padding: const EdgeInsets.only(right: 8),
-            child: GestureDetector(
-              onTap: () => onSelected(it.value),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 6,
-                ),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: on ? c.withValues(alpha: 0.18) : Colors.transparent,
-                  border: Border.all(
-                    color: on
-                        ? c.withValues(alpha: 0.4)
-                        : Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.35),
-                  ),
+            // HIG Mobility + VoiceOver：GestureDetector 无语义、无 ripple，
+            // 改为 Semantics(button/selected) + InkWell + 44×44 最小约束。
+            child: Semantics(
+              container: true,
+              button: true,
+              selected: on,
+              label: it.label,
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: () => onSelected(it.value),
                   borderRadius: BorderRadius.circular(999),
-                ),
-                child: Text(
-                  it.label,
-                  style: TextStyle(
-                    fontSize: PTFs.body,
-                    fontWeight: on ? FontWeight.w600 : FontWeight.w500,
-                    color: on ? c : Theme.of(context).colorScheme.onSurfaceVariant,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
+                    constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: on ? c.withValues(alpha: 0.18) : Colors.transparent,
+                      border: Border.all(
+                        color: on
+                            ? c.withValues(alpha: 0.4)
+                            : Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.35),
+                      ),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      it.label,
+                      style: TextStyle(
+                        fontSize: PTFs.body,
+                        fontWeight: on ? FontWeight.w600 : FontWeight.w500,
+                        color: on ? c : Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
                   ),
                 ),
               ),

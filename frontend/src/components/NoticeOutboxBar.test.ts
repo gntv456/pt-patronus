@@ -121,6 +121,21 @@ describe('NoticeOutboxBar 外发状态条', () => {
     expect(root.querySelector('.outbox')).toBeNull()
   })
 
+  // 回归：后端空库时曾把 nil 切片序列化成 "silenced": null，
+  // 组件里 .length 直接抛 TypeError，整个通知中心被错误边界接管成白屏 + 弹窗。
+  it('silenced 为 null（后端 nil 切片）→ 不崩，按无静默处理', async () => {
+    state.status = { pending: 0, failed: 0, silenced: null as never }
+    const root = await mount()
+    expect(root.querySelector('.outbox')).toBeNull()
+  })
+
+  it('silenced 为 null 但有积压 → 正常显示积压，且不渲染静默行', async () => {
+    state.status = { pending: 2, failed: 0, silenced: null as never }
+    const root = await mount()
+    expect(text()).toContain('2 条通知待推送到外部渠道')
+    expect(root.querySelector('.ob-line--muted')).toBeNull()
+  })
+
   it('有积压 → 报出条数；不足 10 分钟不催「等了多久」', async () => {
     state.status = {
       pending: 3,

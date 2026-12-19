@@ -95,7 +95,7 @@ onBeforeUnmount(() => stopPolling?.())
 
 <template>
   <div class="ops-monitor">
-    <div class="monitor-scope glass">
+    <div class="monitor-scope solid-card">
       <span class="scope-dot"></span>
       <span class="scope-label">{{ t('opsmonitor.localScope') }}</span>
       <span class="text-muted small">{{ t('opsmonitor.localScopeDesc') }}</span>
@@ -103,7 +103,7 @@ onBeforeUnmount(() => stopPolling?.())
     <!-- 顶部指标卡片 -->
     <div class="metric-grid">
       <!-- CPU -->
-      <div class="metric-card glass">
+      <div class="metric-card solid-card">
         <div class="metric-header">
           <GlassIcon name="dashboard" :size="28" />
           <span class="metric-label">CPU</span>
@@ -119,7 +119,7 @@ onBeforeUnmount(() => stopPolling?.())
       </div>
 
       <!-- 内存 -->
-      <div class="metric-card glass">
+      <div class="metric-card solid-card">
         <div class="metric-header">
           <GlassIcon name="dashboard" from="#11998e" to="#38ef7d" :size="28" />
           <span class="metric-label">{{ t('opsmonitor.mem') }}</span>
@@ -135,7 +135,7 @@ onBeforeUnmount(() => stopPolling?.())
       </div>
 
       <!-- 负载 -->
-      <div class="metric-card glass">
+      <div class="metric-card solid-card">
         <div class="metric-header">
           <GlassIcon name="dashboard" from="#f7971e" to="#ff6a00" :size="28" />
           <span class="metric-label">{{ t('opsmonitor.load') }}</span>
@@ -150,7 +150,7 @@ onBeforeUnmount(() => stopPolling?.())
       </div>
 
       <!-- 网络 -->
-      <div class="metric-card glass">
+      <div class="metric-card solid-card">
         <div class="metric-header">
           <GlassIcon name="dashboard" from="#4cc9f0" to="#4361ee" :size="28" />
           <span class="metric-label">{{ t('opsmonitor.net') }}</span>
@@ -182,7 +182,7 @@ onBeforeUnmount(() => stopPolling?.())
       </div>
 
       <!-- 运行时间 -->
-      <div class="metric-card glass">
+      <div class="metric-card solid-card">
         <div class="metric-header">
           <GlassIcon name="dashboard" from="#8e44ad" to="#3498db" :size="28" />
           <span class="metric-label">{{ t('opsmonitor.uptime') }}</span>
@@ -194,7 +194,7 @@ onBeforeUnmount(() => stopPolling?.())
     </div>
 
     <!-- 磁盘 -->
-    <div v-if="metrics.disks?.length" class="disk-section glass">
+    <div v-if="metrics.disks?.length" class="disk-section solid-card">
       <h3 class="section-title">{{ t('opsmonitor.disk') }}</h3>
       <div class="disk-list">
         <div v-for="disk in metrics.disks" :key="disk.device" class="disk-item">
@@ -216,7 +216,7 @@ onBeforeUnmount(() => stopPolling?.())
     </div>
 
     <!-- 温度 -->
-    <div v-if="metrics.temps?.length" class="temp-section glass">
+    <div v-if="metrics.temps?.length" class="temp-section solid-card">
       <h3 class="section-title">{{ t('opsmonitor.temp') }}</h3>
       <div class="temp-list">
         <span

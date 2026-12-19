@@ -113,7 +113,7 @@ const sizeLabel = computed<Record<string, string>>(() => ({
       <span class="widgets-bar-title">{{ t('dwg.barTitle') }}</span>
       <el-button size="small" @click="customizeOpen = true">{{ t('dwg.customize') }}</el-button>
     </div>
-    <div v-if="!visible.length" class="widgets-empty glass">
+    <div v-if="!visible.length" class="widgets-empty solid-card">
       {{ t('dwg.emptyPre') }}
       <el-button link type="primary" @click="customizeOpen = true">{{ t('dwg.addWidget') }}</el-button>
     </div>

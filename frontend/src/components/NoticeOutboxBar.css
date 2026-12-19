@@ -13,7 +13,7 @@
   display: inline-flex;
   flex: none;
   margin-top: 2px;
-  color: var(--pt-warn);
+  color: var(--pt-warn-fg);
   background: var(--pt-warn-bg);
   border-radius: var(--radius-pill);
   padding: 4px;

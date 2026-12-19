@@ -23,7 +23,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <section class="deploy-workspace glass">
+  <section class="deploy-workspace solid-card">
     <div class="exec-head">
       <div>
         <h3>{{ t('ndd.title') }}</h3>

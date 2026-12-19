@@ -59,12 +59,14 @@ const {
   () => site.value?.name,
 )
 
-const statusColor: Record<string, string> = {
-  SAFE: 'var(--color-success)',
-  PROGRESS: 'var(--color-warning)',
-  DANGER: 'var(--color-danger)',
-  EXEMPT: 'var(--color-text-muted)',
-  UNKNOWN: 'var(--color-text-muted)',
+// 评估状态标签：用语义前景 token + soft 底（暗色主题下白字压亮色底只有 2.5:1，不可读）。
+// 具体对比度实测见整改报告；映射为 class，颜色全部交给 SiteDetail.css 的 --pt-*-fg。
+const statusClass: Record<string, string> = {
+  SAFE: 'safe',
+  PROGRESS: 'progress',
+  DANGER: 'danger',
+  EXEMPT: 'neutral',
+  UNKNOWN: 'neutral',
 }
 
 async function loadSite() {
@@ -268,7 +270,12 @@ watch(
             <div v-if="assess" class="card solid-card">
               <div class="row-between">
                 <h3>{{ t('sitedetail.assess') }}</h3>
-                <el-tag :color="statusColor[assess.status]" effect="dark" style="border: 0">{{ assess.status }}</el-tag>
+                <el-tag
+                  class="assess-tag"
+                  :class="'assess-tag--' + (statusClass[assess.status] || 'neutral')"
+                  effect="plain"
+                  >{{ assess.status }}</el-tag
+                >
               </div>
               <p class="text-muted">
                 {{

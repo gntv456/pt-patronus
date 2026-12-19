@@ -60,7 +60,7 @@
   padding: 4px 12px;
   border-radius: 14px;
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--pt-info-fg);
   font-size: 12px;
   cursor: pointer;
   white-space: nowrap;

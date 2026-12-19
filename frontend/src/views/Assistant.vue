@@ -15,7 +15,7 @@ import { useQueryState } from '@/composables/useUrlState'
 import { useFeedback } from '@/composables/useFeedback'
 import { allowAllToggleBlocked, cfgReadFailText, toolsReadFailText } from './assistantHelpers'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 // /agent/* 除 GET /config 外全是 RequireAdmin：非管理员进这个页只会拿到满屏 403，
 // 故按 auth.isAdmin 收口入口（与 Workflow/NasServer 的页内守卫同一惯例）。
 const auth = useAuthStore()
@@ -40,6 +40,12 @@ const {
 
 const feedback = useFeedback()
 const cfgTab = ref('settings')
+// 配置表单的五个英文标签按当前语言统一文案（审查 Medium；不新增 i18n key）。
+const cfgLabels = computed(() =>
+  locale.value.startsWith('zh')
+    ? { provider: '服务商', apiKey: 'API 密钥', baseUrl: '接口地址', temperature: '随机度', maxTokens: '最大 Token 数' }
+    : { provider: 'Provider', apiKey: 'API Key', baseUrl: 'Base URL', temperature: 'Temperature', maxTokens: 'Max Tokens' },
+)
 // 会话 ID 写回 URL query（c），支持刷新 / 分享恢复。
 const convQuery = useQueryState('c', '')
 let restoringConv = true
@@ -49,6 +55,8 @@ watch(activeId, (id) => {
 })
 
 function onKey(e: KeyboardEvent) {
+  // 中文输入法组合期按 Enter 是选字，不是发送（审查 Medium）。
+  if (e.isComposing || (e as KeyboardEvent & { keyCode?: number }).keyCode === 229) return
   if (e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault()
     send()
@@ -324,13 +332,13 @@ onMounted(async () => {
         <el-tabs v-model="cfgTab">
           <el-tab-pane :label="t('assistant.configTitle')" name="settings">
         <el-form-item :label="t('rss.f.enabled')"><el-switch v-model="cfg.enabled" /></el-form-item>
-        <el-form-item label="Provider">
+        <el-form-item :label="cfgLabels.provider">
           <el-select v-model="cfg.provider" style="width: 100%">
             <el-option :label="t('assistant.providerOpenAI')" value="openai" />
             <el-option :label="t('assistant.providerAnthropic')" value="anthropic" />
           </el-select>
         </el-form-item>
-        <el-form-item label="API Key">
+        <el-form-item :label="cfgLabels.apiKey">
           <el-input
             v-model="apiKeyInput"
             type="password"
@@ -338,7 +346,7 @@ onMounted(async () => {
             :placeholder="cfg.api_key_configured ? t('assistant.apiKeySet') : t('assistant.apiKeyPrompt')"
           />
         </el-form-item>
-        <el-form-item label="Base URL"
+        <el-form-item :label="cfgLabels.baseUrl"
           ><el-input v-model="cfg.base_url" placeholder="https://api.openai.com/v1"
         /></el-form-item>
         <el-form-item :label="t('assistant.model')"
@@ -349,10 +357,10 @@ onMounted(async () => {
             t('assistant.deepThinkingHint')
           }}</span></el-form-item
         >
-        <el-form-item label="Temperature"
+        <el-form-item :label="cfgLabels.temperature"
           ><el-input-number v-model="cfg.temperature" :min="0" :max="2" :step="0.1"
         /></el-form-item>
-        <el-form-item label="Max Tokens"
+        <el-form-item :label="cfgLabels.maxTokens"
           ><el-input-number v-model="cfg.max_tokens" :min="256" :step="256"
         /></el-form-item>
         <el-form-item :label="t('assistant.maxIterations')"

@@ -237,7 +237,7 @@ defineExpose({ reload, inactiveSiteCount, visitInactiveSites })
 <template>
   <section
     ref="panelRef"
-    class="operations-matrix glass"
+    class="operations-matrix solid-card"
     :class="{ 'is-mobile': matrixLayout === 'mobile' }"
   >
     <!-- 移动端单行工具条（卡片版）：标题/计数省（页面已有「站点」标题，计数看卡片
@@ -291,12 +291,13 @@ defineExpose({ reload, inactiveSiteCount, visitInactiveSites })
       </div>
       <div class="matrix-tools">
         <el-input v-model="siteQuery" clearable :placeholder="t('som.searchPh')" class="matrix-search" />
-        <div class="matrix-filter" :aria-label="t('som.filterAria')">
+        <div class="matrix-filter" role="group" :aria-label="t('som.filterAria')">
           <button
             v-for="opt in filterOptions"
             :key="opt.value"
             type="button"
             :class="{ active: matrixFilter === opt.value }"
+            :aria-pressed="matrixFilter === opt.value"
             @click="matrixFilter = opt.value"
           >
             {{ opt.label }}

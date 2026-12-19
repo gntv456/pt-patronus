@@ -159,7 +159,7 @@ const tabs = computed(() => [
 }
 .ops-tab.active {
   background: var(--color-primary);
-  color: var(--color-text-inverse);
+  color: var(--color-on-accent);
   font-weight: 600;
   box-shadow: none;
 }
@@ -171,7 +171,7 @@ const tabs = computed(() => [
   flex-shrink: 0;
 }
 .ops-tab.active .ops-tab-ico {
-  fill: var(--color-text-inverse);
+  fill: var(--color-on-accent);
 }
 .ops-tab-label {
   line-height: 1;
@@ -184,7 +184,11 @@ const tabs = computed(() => [
 
 @media (max-width: 760px) {
   .ops-tab-label {
-    display: none;
+    /* 窄屏不隐藏文字：保留可见短标签（超长截断），完整名称仍由 aria-label 提供（审查 H3）。 */
+    max-width: 72px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: var(--fs-xs);
   }
   .ops-tab {
     padding: 8px 10px;

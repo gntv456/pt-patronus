@@ -307,9 +307,10 @@ onMounted(load)
           </div>
 
           <div class="card-actions">
-            <el-button type="primary" :icon="VideoPlay" @click="openTorrents(dl)">{{
-              t('downloaders.card.openTasks')
-            }}</el-button>
+            <!-- 视图级唯一实色主按钮是页头「添加下载器」；卡片操作降为 plain 次级，功能不变 -->
+            <el-button plain :icon="VideoPlay" @click="openTorrents(dl)">
+              {{ t('downloaders.card.openTasks') }}
+            </el-button>
             <el-button :loading="testing === dl.id" :icon="Link" @click="test(dl)">{{
               t('downloaders.card.testConn')
             }}</el-button>
@@ -328,7 +329,7 @@ onMounted(load)
       </template>
     </div>
 
-    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="680px" class="downloader-dialog">
+    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="min(680px, calc(100% - 32px))" class="downloader-dialog">
       <div class="dialog-intro">
         <span class="dialog-kicker">{{ t('downloaders.form.kicker') }}</span>
         <p>{{ t('downloaders.form.hint') }}</p>

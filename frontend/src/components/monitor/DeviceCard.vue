@@ -139,7 +139,7 @@ const serviceRows = computed(() => {
 </script>
 
 <template>
-  <div class="device-card glass glass-hover">
+  <div class="device-card solid-card solid-card-hover">
     <div class="dc-head">
       <GlassIcon :name="icon" :size="20" />
       <div class="dc-title">
@@ -262,7 +262,7 @@ const serviceRows = computed(() => {
   
 }
 .dc-status.offline {
-  color: var(--pt-danger);
+  color: var(--pt-danger-fg);
   background: var(--pt-danger-bg);
 }
 .dc-status.offline .dot {

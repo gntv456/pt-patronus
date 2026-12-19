@@ -24,7 +24,7 @@ const { schedCfg, schedForm, keepalivePresets } = useSchedule()
     <p class="text-muted oidc-help">
       {{ t('tgb.introPre') }}<code>/help</code>、<code>/clear</code>。{{ t('tgb.introPost') }}
     </p>
-    <div class="card glass">
+    <div class="card solid-card">
       <div class="ch-head">
         <div class="row-title">{{ t('tgb.enableTitle') }}</div>
         <el-switch v-model="tgForm.enabled" />
@@ -55,7 +55,7 @@ const { schedCfg, schedForm, keepalivePresets } = useSchedule()
       </div>
     </div>
 
-    <div class="card glass mt8">
+    <div class="card solid-card mt8">
       <div class="ch-head">
         <div class="row-title">{{ t('tgb.keepaliveTitle') }}</div>
       </div>

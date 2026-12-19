@@ -60,6 +60,10 @@
     label { display: block; margin: 10px 0 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
     label:first-of-type { margin-top: 0; }
     input { width: 100%; }
+    /* 密码/令牌可见性切换：按钮有可访问名、键盘可达，不新增 i18n key */
+    .pw-wrap { position: relative; display: flex; align-items: center; gap: 6px; }
+    .pw-wrap input { flex: 1; min-width: 0; }
+    .pw-toggle { flex: none; min-width: 44px; min-height: 32px; padding: 4px 8px; font-size: 0.75rem; }
     .actions { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
 
     /* 设置行 */
@@ -163,7 +167,10 @@
           <label for="localUser">用户名</label>
           <input id="localUser" autocomplete="username" placeholder="用户名" />
           <label for="localPass">密码</label>
-          <input id="localPass" type="password" autocomplete="current-password" placeholder="密码" />
+          <div class="pw-wrap">
+            <input id="localPass" type="password" autocomplete="current-password" placeholder="密码" />
+            <button type="button" class="btn-ghost pw-toggle" data-reveal="localPass" aria-label="显示或隐藏密码" aria-pressed="false">显示</button>
+          </div>
           <div class="hint" style="margin-top:6px">
             全新实例首次登录自动创建账号（成为管理员）；存量实例升级后由运维执行
             <code>ptpatronus reset-admin --password &lt;新密码&gt;</code> 给已有账号补密码。凭据仅存本机。
@@ -171,7 +178,7 @@
         </div>
 
         <div class="actions">
-          <button class="btn-primary" id="test">登 录</button>
+          <button class="btn-primary" id="test" style="letter-spacing:.18em">登录</button>
           <button class="btn-ghost" id="logout" style="display:none">退出登录</button>
         </div>
         <div class="hint" id="whoami" style="margin-top:8px" role="status" aria-live="polite"></div>
@@ -218,7 +225,7 @@
         <div id="hostList" style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px"></div>
         <form id="addHostForm" style="display:flex; gap:8px; margin-top:10px">
           <input id="addHostInput" placeholder="任意域名，如 example.pt / mail.qq.com（回车添加）" style="flex:1" />
-          <button type="submit" class="btn-primary">添 加</button>
+          <button type="submit" class="btn-primary" style="letter-spacing:.18em">添加</button>
         </form>
       </section>
 
@@ -346,7 +353,10 @@
         <div class="hint">条目存本机 chrome.storage.local。PIN 加密（PBKDF2 ×310k → AES-256-GCM），每次打开需解锁。</div>
         <div id="vaultPlainHint" class="hint" role="alert" style="display:none; color:var(--danger)">注意：检测到未加密的明文保险库（旧版本写入）。请输入一个新 PIN 提交——整库将立即重加密，明文清除。</div>
         <form id="unlockForm" style="display:flex; gap:8px; margin-top:10px">
-          <input id="pin" type="password" placeholder="PIN（首次输入即设定，不能为空）" style="flex:1" aria-label="保险库 PIN" />
+          <div class="pw-wrap">
+            <input id="pin" type="password" placeholder="PIN（首次输入即设定，不能为空）" aria-label="保险库 PIN" />
+            <button type="button" class="btn-ghost pw-toggle" data-reveal="pin" aria-label="显示或隐藏 PIN" aria-pressed="false">显示</button>
+          </div>
           <button type="submit" id="unlockBtn" class="btn-primary">解锁 / 设定</button>
         </form>
       </div>
@@ -387,7 +397,10 @@
         <div class="hint" id="credModeHint" style="margin-top:6px">服务器保管：密文 blob 存在你自建服务器的账号偏好里（≤64KB），PIN 不上传——服务器端无法解密；离线时自动回退本地镜像。</div>
         <div id="credPlainHint" class="hint" role="alert" style="display:none; color:var(--danger)">注意：检测到未加密的明文凭据库（旧版本写入）。请输入一个新 PIN 提交——整库将立即重加密，明文清除。</div>
         <form id="credUnlockForm" style="display:flex; gap:8px; margin-top:10px">
-          <input id="credPin" type="password" placeholder="PIN（首次输入即设定，不能为空）" style="flex:1" aria-label="凭据库 PIN" />
+          <div class="pw-wrap">
+            <input id="credPin" type="password" placeholder="PIN（首次输入即设定，不能为空）" aria-label="凭据库 PIN" />
+            <button type="button" class="btn-ghost pw-toggle" data-reveal="credPin" aria-label="显示或隐藏 PIN" aria-pressed="false">显示</button>
+          </div>
           <button type="submit" id="credUnlockBtn" class="btn-primary">解锁 / 设定</button>
         </form>
       </div>
@@ -408,7 +421,7 @@
             <div><label for="ceTitle">标题</label><input id="ceTitle" placeholder="站点名" /></div>
             <div><label for="ceGroup">分组</label><input id="ceGroup" placeholder="如 内网 / PT" /></div>
             <div><label for="ceUser">用户名</label><input id="ceUser" autocomplete="off" /></div>
-            <div><label for="cePass">密码</label><input id="cePass" type="password" autocomplete="new-password" /></div>
+            <div><label for="cePass">密码</label><div class="pw-wrap"><input id="cePass" type="password" autocomplete="new-password" /><button type="button" class="btn-ghost pw-toggle" data-reveal="cePass" aria-label="显示或隐藏密码" aria-pressed="false">显示</button></div></div>
             <div><label for="ceUrl">网址</label><input id="ceUrl" placeholder="https://…" /></div>
             <div><label for="ceTotp">TOTP（可选 otpauth:// 链接）</label><input id="ceTotp" placeholder="otpauth://totp/…" /></div>
           </div>
@@ -453,7 +466,10 @@
       <div class="glass panel" id="aiConfig">
         <div class="panel-title">网关配置</div>
         <label for="aiToken">LLM 网关 Access Token</label>
-        <input id="aiToken" type="password" placeholder="服务器「AI 网关」设置里生成的 token" />
+        <div class="pw-wrap">
+          <input id="aiToken" type="password" placeholder="服务器「AI 网关」设置里生成的 token" />
+          <button type="button" class="btn-ghost pw-toggle" data-reveal="aiToken" aria-label="显示或隐藏令牌" aria-pressed="false">显示</button>
+        </div>
         <label for="aiModel">模型</label>
         <input id="aiModel" placeholder="如 gpt-4o-mini（留空用网关默认）" />
         <div class="actions">
@@ -481,10 +497,10 @@
         <div class="panel-title">Cookie 自动同步</div>
         <div class="setting-row" style="border-top:none; padding-top:0">
           <div class="s-txt">
-            <div class="s-t">自动同步</div>
+            <div class="s-t" id="autosyncTitle">自动同步</div>
             <div class="s-d">浏览器启动 + 每 4 小时：新登录的站推给服务器保活；浏览器失效自动从服务器拉回（回写需管理员）。</div>
           </div>
-          <label class="switch"><input type="checkbox" id="autosyncEnabled" /><span class="knob"></span></label>
+          <label class="switch"><input type="checkbox" id="autosyncEnabled" aria-labelledby="autosyncTitle" /><span class="knob"></span></label>
         </div>
         <div class="actions" style="margin-top:8px">
           <button class="btn-ghost" id="autosyncRun" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>立即同步</button>
@@ -499,7 +515,10 @@
         <label for="wdUser">账号 / 密码</label>
         <div style="display:flex; gap:8px">
           <input id="wdUser" placeholder="用户名" style="flex:1" />
-          <input id="wdPass" type="password" placeholder="密码" style="flex:1" />
+          <div class="pw-wrap">
+            <input id="wdPass" type="password" placeholder="密码" />
+            <button type="button" class="btn-ghost pw-toggle" data-reveal="wdPass" aria-label="显示或隐藏密码" aria-pressed="false">显示</button>
+          </div>
         </div>
         <div class="actions">
           <button class="btn-primary" id="wdPush">推送备份</button>
@@ -536,7 +555,10 @@
         <label for="ccUuid">UUID / 设备密码</label>
         <div style="display:flex; gap:8px">
           <input id="ccUuid" placeholder="uuid" style="flex:1" />
-          <input id="ccPass" type="password" placeholder="密码" style="flex:1" />
+          <div class="pw-wrap">
+            <input id="ccPass" type="password" placeholder="密码" />
+            <button type="button" class="btn-ghost pw-toggle" data-reveal="ccPass" aria-label="显示或隐藏密码" aria-pressed="false">显示</button>
+          </div>
         </div>
         <div class="actions">
           <button class="btn-secondary" id="ccPush">推送 Cookie</button>
@@ -548,10 +570,10 @@
         </div>
         <div class="setting-row">
           <div class="s-txt">
-            <div class="s-t">隐私模式</div>
+            <div class="s-t" id="privacyModeTitle">隐私模式</div>
             <div class="s-d">指纹/魔力/域名自动打码，防截图泄露；导出数据同样应用。</div>
           </div>
-          <label class="switch"><input type="checkbox" id="privacyMode" /><span class="knob"></span></label>
+          <label class="switch"><input type="checkbox" id="privacyMode" aria-labelledby="privacyModeTitle" /><span class="knob"></span></label>
         </div>
       </section>
     </section>

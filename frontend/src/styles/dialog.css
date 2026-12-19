@@ -45,7 +45,7 @@
 }
 
 .el-dialog__footer {
-  background: var(--el-dialog-bg-color, var(--el-bg-color, #fff));
+  background: var(--el-dialog-bg-color, var(--color-surface));
 }
 
 /* 关键：body 硬性上限，长表单只在 body 内滚（不依赖 flex 收缩） */
@@ -116,6 +116,23 @@
     opacity var(--dur-base) var(--ease),
     transform var(--dur-base) var(--ease),
     top var(--dur-base) var(--ease) !important;
+}
+
+/* EP 用 --el-color-{type} 同时当「实色填充」和「软底上的文字」。
+   后者实测只有 4.35:1（#dc2626 on #fef2f2），低于 HIG accessibility.md › Vision 的 4.5:1。
+   这里只针对软底上的文字换成语义前景色（浅色 5.91:1 / 暗色 4.77:1），
+   不动 --el-color-danger 本身——它还是实色按钮的背景。 */
+.el-message--error .el-message__content {
+  color: var(--pt-danger-fg) !important;
+}
+.el-message--success .el-message__content {
+  color: var(--pt-success-fg) !important;
+}
+.el-message--warning .el-message__content {
+  color: var(--pt-warn-fg) !important;
+}
+.el-message--info .el-message__content {
+  color: var(--pt-info-fg) !important;
 }
 
 /* 关键：dialog.css 内多处 !important 会盖过 glass.css 的全局 reduced-motion 兜底，

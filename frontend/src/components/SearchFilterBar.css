@@ -70,7 +70,7 @@
 .sfb-pill.on {
   background: var(--pt-primary-bg);
   border-color: var(--pt-primary);
-  color: var(--pt-primary);
+  color: var(--pt-info-fg);
   font-weight: 600;
 }
 .sfb-free.on {
@@ -87,7 +87,7 @@
   padding: 0 4px;
   border-radius: var(--radius-pill);
   background: var(--pt-primary);
-  color: var(--color-text-inverse);
+  color: var(--color-on-accent);
   font-size: var(--fs-2xs);
   font-weight: 700;
 }
@@ -188,7 +188,7 @@
 .time-chip.on {
   background: var(--pt-primary-bg);
   border-color: var(--pt-primary);
-  color: var(--pt-primary);
+  color: var(--pt-info-fg);
   font-weight: 600;
 }
 :deep(.el-dropdown-menu__item.is-active) {

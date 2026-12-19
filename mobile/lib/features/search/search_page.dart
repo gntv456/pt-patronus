@@ -216,11 +216,12 @@ class _SearchPageState extends State<SearchPage> with SearchOpsMixin {
                       if (tr.t.subtitle.isNotEmpty)
                         Text(
                           tr.t.subtitle,
-                          maxLines: 1,
+                          // Dynamic Type 下副标题允许折行，避免固定 1 行被截断。
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             color: context.dimText,
-                            fontSize: 11,
+                            fontSize: PTFs.xs,
                           ),
                         ),
                     ],
@@ -232,7 +233,7 @@ class _SearchPageState extends State<SearchPage> with SearchOpsMixin {
                 flex: 1,
                 numeric: true,
                 cell: (_, tr) =>
-                    Text(tr.t.size, style: const TextStyle(fontSize: 12)),
+                    Text(tr.t.size, style: const TextStyle(fontSize: PTFs.xs)),
               ),
               PTColumn<_TR>(
                 label: '做种',
@@ -241,7 +242,7 @@ class _SearchPageState extends State<SearchPage> with SearchOpsMixin {
                 cell: (_, tr) => Text(
                   '${tr.t.seeders}',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: PTFs.xs,
                     color: tr.t.seeders > 0 ? PTColors.success : context.dimText,
                   ),
                 ),
@@ -253,7 +254,7 @@ class _SearchPageState extends State<SearchPage> with SearchOpsMixin {
                 cell: (_, tr) => Text(
                   '${tr.t.leechers}',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: PTFs.xs,
                     color: tr.t.leechers > 0 ? PTColors.warn : context.dimText,
                   ),
                 ),
@@ -282,7 +283,7 @@ class _SearchPageState extends State<SearchPage> with SearchOpsMixin {
                       )
                     : Text(
                         '—',
-                        style: TextStyle(color: context.dimText, fontSize: 12),
+                        style: TextStyle(color: context.dimText, fontSize: PTFs.xs),
                       ),
               ),
               PTColumn<_TR>(
@@ -324,11 +325,12 @@ class _SearchPageState extends State<SearchPage> with SearchOpsMixin {
                           const SizedBox(height: 2),
                           Text(
                             tr.t.subtitle,
-                            maxLines: 1,
+                            // Dynamic Type 下副标题允许折行，避免固定 1 行被截断。
+                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color: context.dimText,
-                              fontSize: 12,
+                              fontSize: PTFs.xs,
                             ),
                           ),
                         ],

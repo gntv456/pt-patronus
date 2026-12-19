@@ -174,6 +174,7 @@ onUnmounted(() => abortCtrl?.abort())
         :key="mb.key"
         class="tab"
         :class="{ on: mailbox === mb.key }"
+        :aria-pressed="mailbox === mb.key"
         @click="switchMailbox(mb.key)"
       >
         {{ mb.label }}
@@ -197,9 +198,10 @@ onUnmounted(() => abortCtrl?.abort())
             :key="m.id"
             class="msg"
             :class="{ unread: !m.is_read }"
+            :aria-label="m.title + (m.is_read ? '' : '（' + t('notices.unread') + '）')"
             @click="openDetail(m)"
           >
-            <span class="dot" v-if="!m.is_read"></span>
+            <span class="dot" v-if="!m.is_read" aria-hidden="true"></span>
             <div class="msg-main">
               <div class="msg-title">
                 {{ m.title }}<span v-if="m.subtitle" class="sub"> - {{ m.subtitle }}</span>
@@ -225,7 +227,7 @@ onUnmounted(() => abortCtrl?.abort())
         }
       "
       :title="detail?.title || ''"
-      size="45%"
+      size="min(480px, 92vw)"
     >
       <div v-if="detail" v-loading="detailLoading">
         <div class="detail-meta">
@@ -241,7 +243,7 @@ onUnmounted(() => abortCtrl?.abort())
     </el-drawer>
 
     <el-dialog v-model="replyVisible" :title="t('messages.replyTitle')" width="500">
-      <el-input v-model="replyText" type="textarea" :rows="6" :placeholder="t('messages.replyPlaceholder')" />
+      <el-input v-model="replyText" type="textarea" :rows="6" :placeholder="t('messages.replyPlaceholder')" :aria-label="t('messages.replyPlaceholder')" />
       <template #footer>
         <el-button @click="replyVisible = false">{{ t('common.cancel') }}</el-button>
         <el-button type="primary" @click="sendReply">{{ t('messages.send') }}</el-button>
@@ -292,7 +294,7 @@ onUnmounted(() => abortCtrl?.abort())
 }
 .tab.on {
   background: var(--pt-primary-bg);
-  color: var(--pt-primary);
+  color: var(--pt-info-fg);
   font-weight: 600;
 }
 .groups {

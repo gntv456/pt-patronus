@@ -44,7 +44,7 @@ function imdbUrl(id: string) {
     <div v-loading="loading" class="detail-body">
       <template v-if="detail">
         <!-- 头部：海报 + 标题/副标题 + 规格彩签 + 下载操作 -->
-        <div class="detail-head glass">
+        <div class="detail-head solid-card">
           <div v-if="detail.poster_url" class="dposter"><MediaPoster :url="detail.poster_url" kind="movie" /></div>
           <div class="meta">
             <h3 class="dt-title">{{ detail.title }}</h3>
@@ -72,7 +72,7 @@ function imdbUrl(id: string) {
           </div>
         </div>
 
-        <div v-if="detail.screenshots?.length" class="card glass">
+        <div v-if="detail.screenshots?.length" class="card solid-card">
           <div class="sec-title">
             {{ t('tddr.screenshots') }} <span class="text-muted">({{ detail.screenshots.length }})</span>
           </div>
@@ -89,17 +89,17 @@ function imdbUrl(id: string) {
           </div>
         </div>
 
-        <div v-if="detail.description" class="card glass">
+        <div v-if="detail.description" class="card solid-card">
           <div class="sec-title">{{ t('tddr.desc') }}</div>
           <div class="desc" v-html="sanitizeHtml(detail.description)"></div>
         </div>
 
-        <div v-if="detail.mediainfo" class="card glass">
+        <div v-if="detail.mediainfo" class="card solid-card">
           <div class="sec-title">MediaInfo</div>
           <pre class="mediainfo">{{ detail.mediainfo }}</pre>
         </div>
 
-        <div v-if="detail.file_list?.length" class="card glass">
+        <div v-if="detail.file_list?.length" class="card solid-card">
           <div class="sec-title">
             {{ t('tddr.files') }} <span class="text-muted">({{ detail.file_list.length }})</span>
           </div>

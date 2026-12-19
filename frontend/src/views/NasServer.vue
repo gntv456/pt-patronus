@@ -48,9 +48,15 @@ import { useNasPolling } from './useNasPolling'
 import { useNasNav } from './useNasNav'
 // 在线终端抽屉已自管理 WebSocket（useTerminal 不再需要）
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const auth = useAuthStore()
 const router = useRouter()
+// 头部低频操作入口的文案按当前语言统一（审查 Medium；不新增 i18n key）。
+const moreCopy = computed(() =>
+  locale.value.startsWith('zh')
+    ? { label: '更多', aria: '更多操作', agent: '智能体' }
+    : { label: 'More', aria: 'More actions', agent: 'Agent' },
+)
 
 const targets = ref<MonitorTarget[]>([])
 const latestMap = ref<Record<number, Metrics | null>>({})
@@ -266,7 +272,8 @@ useNasPolling(loadAll, 15000, loadCommandHistory)
         <h2>{{ t('nas.title') }}</h2>
       </div>
       <div class="np-actions">
-        <el-button :type="unreadCount ? 'danger' : alertsFailed ? 'warning' : 'default'" @click="alertVisible = true">
+        <!-- 查看未读告警不是破坏性操作，不用 danger（审查 Medium）。 -->
+        <el-button :type="alertsFailed ? 'warning' : unreadCount ? 'primary' : 'default'" @click="alertVisible = true">
           {{ t('nas.alerts') }}<span v-if="unreadCount" class="badge">{{ unreadCount }}</span>
           <!-- 读不到 / 被上限截断都要说出来：不能因为拉取失败或只取了最近 200 条就显示成「没有未读」 -->
           <span v-else-if="alertsFailed" class="badge">?</span>
@@ -279,13 +286,13 @@ useNasPolling(loadAll, 15000, loadCommandHistory)
         </el-button>
         <!-- 7 个等权头部按钮收敛：仅保留「新增资产」为主 CTA，低频操作进「更多」下拉 -->
         <el-dropdown trigger="click">
-          <el-button aria-label="更多操作">更多<SptIcon name="chevron-down" :size="14" aria-hidden="true" /></el-button>
+          <el-button :aria-label="moreCopy.aria">{{ moreCopy.label }}<SptIcon name="chevron-down" :size="14" aria-hidden="true" /></el-button>
           <template #dropdown>
             <el-dropdown-menu>
               <el-dropdown-item @click="helpVisible = true">{{ t('nas.help') }}</el-dropdown-item>
               <el-dropdown-item v-if="auth.isAdmin" @click="openCredentialCenter">{{ t('nas.credentials') }}</el-dropdown-item>
               <el-dropdown-item v-if="auth.isAdmin" @click="openConfigCenter">{{ t('trakt.config') }}</el-dropdown-item>
-              <el-dropdown-item v-if="auth.isAdmin" @click="agentVisible = true">Agent</el-dropdown-item>
+              <el-dropdown-item v-if="auth.isAdmin" @click="agentVisible = true">{{ moreCopy.agent }}</el-dropdown-item>
               <el-dropdown-item @click="openAddMonitorItem()">{{ t('nas.addMonitorItem') }}</el-dropdown-item>
             </el-dropdown-menu>
           </template>

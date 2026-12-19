@@ -86,7 +86,7 @@ function relLabel(iso: string): string {
     <article
       v-for="row in data"
       :key="row.site_id"
-      class="smc-card glass"
+      class="smc-card solid-card"
       :class="{ alert: cookieAlert(row) }"
     >
       <header
@@ -302,7 +302,7 @@ function relLabel(iso: string): string {
   border-radius: var(--radius-pill);
   font-size: var(--fs-xs);
   background: var(--pt-primary-bg, rgba(99, 102, 241, 0.12));
-  color: var(--pt-primary);
+  color: var(--pt-info-fg);
 }
 /* 上传/下载双大块：iOS 站点卡同构（浅底 + 图标 + 大数值） */
 .smc-hero {

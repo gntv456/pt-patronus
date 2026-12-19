@@ -88,7 +88,7 @@
 .disk-badge {
   display: inline-flex;
   align-items: center;
-  color: var(--color-text-inverse);
+  color: var(--color-on-accent);
   font-size: 12px;
   font-weight: 600;
   padding: 3px 10px;

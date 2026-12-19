@@ -125,9 +125,10 @@ const filterGroupArray = computed<string[]>({
 const saving = ref(false)
 async function save() {
   if (saving.value) return
-  if (!form.value.name || !form.value.url) {
-    ElMessage.warning(t('rss.nameUrlRequired'))
-    return
+  try {
+    await formRef.value?.validate()
+  } catch {
+    return // 错误已由 el-form-item 就地展示，无需再弹通用 toast
   }
   saving.value = true
   try {
@@ -219,8 +220,20 @@ function fmtSize(b: number) {
   return b + ' B'
 }
 function fmtTime(t?: string) {
-  return t ? new Date(t).toLocaleString('zh-CN', { hour12: false }).replace(/\//g, '-') : '—'
+  if (t == null || t === '') return '—'
+  const d = new Date(t)
+  if (Number.isNaN(d.getTime())) return '—'
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`
 }
+
+// 表单就地校验：必填错误显示在对应字段下，不再只在提交后弹 toast
+// 用结构化最小类型，避免新增对 element-plus 的静态 import（ui-a11y 门禁 epStaticInViews 只许减不许增）
+const formRef = ref<{ validate: () => Promise<unknown> }>()
+const formRules = computed(() => ({
+  name: [{ required: true, whitespace: true, message: t('rss.nameUrlRequired'), trigger: 'blur' }],
+  url: [{ required: true, whitespace: true, message: t('rss.nameUrlRequired'), trigger: 'blur' }],
+}))
 </script>
 
 <template>
@@ -271,12 +284,12 @@ function fmtTime(t?: string) {
     <el-dialog
       v-model="showForm"
       :title="editingId ? t('rss.editTitle') : t('rss.addTitle')"
-      width="560px"
+      width="min(560px, calc(100% - 32px))"
       append-to-body
     >
-      <el-form label-width="100px" size="small">
-        <el-form-item :label="t('rss.f.name')"><el-input v-model="form.name" /></el-form-item>
-        <el-form-item :label="t('rss.f.url')"
+      <el-form ref="formRef" :model="form" :rules="formRules" label-width="100px" size="small">
+        <el-form-item :label="t('rss.f.name')" prop="name"><el-input v-model="form.name" /></el-form-item>
+        <el-form-item :label="t('rss.f.url')" prop="url"
           ><el-input v-model="form.url" placeholder="https://site.com/rss.xml"
         /></el-form-item>
         <el-form-item :label="t('rss.f.site')">
@@ -343,7 +356,7 @@ function fmtTime(t?: string) {
     </el-dialog>
 
     <!-- 条目 -->
-    <el-drawer v-model="showItems" :title="t('rss.itemsTitle', { name: itemsTitle })" size="50%" append-to-body>
+    <el-drawer v-model="showItems" :title="t('rss.itemsTitle', { name: itemsTitle })" size="min(720px, calc(100% - 32px))" append-to-body>
       <div v-if="itemsMeta.truncated" class="items-note">
         {{
           itemsMeta.total == null
@@ -358,7 +371,7 @@ function fmtTime(t?: string) {
       <el-table :data="items" size="small">
         <el-table-column :label="t('rss.col.title')" min-width="240">
           <template #default="{ row }">
-            <a v-if="row.link" :href="safeUrl(row.link)" target="_blank" class="lnk">{{ row.title }}</a>
+            <a v-if="row.link" :href="safeUrl(row.link)" target="_blank" rel="noopener" class="lnk">{{ row.title }}</a>
             <span v-else>{{ row.title }}</span>
           </template>
         </el-table-column>

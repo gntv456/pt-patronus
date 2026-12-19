@@ -115,7 +115,7 @@ onMounted(() => refresh())
 
 <template>
   <div class="compose-projects">
-    <div v-if="!available" class="not-available glass">
+    <div v-if="!available" class="not-available solid-card">
       <p v-if="scanError" class="scan-error">{{ scanError }}</p>
       <p>{{ t('cp.noMount') }}</p>
       <!-- 实际检查的是 composeScanDir()（可用 COMPOSE_SCAN_DIR 改），不显示路径时
@@ -130,7 +130,7 @@ onMounted(() => refresh())
         <span v-if="scanError" class="scan-error">{{ scanError }}</span>
         <el-button size="small" @click="refresh">{{ t('common.refresh') }}</el-button>
       </div>
-      <div v-for="p in projects" :key="p.dir" class="project-card glass">
+      <div v-for="p in projects" :key="p.dir" class="project-card solid-card">
         <div class="project-head">
           <div>
             <strong class="project-name">{{ p.name }}</strong>
@@ -197,10 +197,10 @@ onMounted(() => refresh())
 }
 .hint {
   font-size: var(--fs-body);
-  color: var(--text-secondary, #888);
+  color: var(--color-text-secondary);
 }
 .hint code {
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--color-surface-2);
   padding: 2px 6px;
   border-radius: var(--radius-2xs);
   font-size: var(--fs-xs);
@@ -211,7 +211,7 @@ onMounted(() => refresh())
   align-items: center;
   margin-bottom: 12px;
   font-size: var(--fs-body);
-  color: var(--text-secondary, #888);
+  color: var(--color-text-secondary);
 }
 .project-card {
   padding: 14px 16px;
@@ -231,13 +231,13 @@ onMounted(() => refresh())
   font-size: var(--fs-2xs);
   padding: 1px 6px;
   border-radius: var(--radius-2xs);
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--color-surface-2);
   font-family: monospace;
   margin-right: 8px;
 }
 .project-host {
   font-size: var(--fs-2xs);
-  color: var(--text-tertiary, #aaa);
+  color: var(--color-text-muted);
   font-family: monospace;
 }
 .project-actions {
@@ -247,12 +247,12 @@ onMounted(() => refresh())
 .project-preview {
   font-size: var(--fs-xs);
   font-family: monospace;
-  color: var(--text-secondary, #888);
+  color: var(--color-text-secondary);
   max-height: 120px;
   overflow: auto;
   margin: 0;
   white-space: pre-wrap;
-  background: rgba(0, 0, 0, 0.04);
+  background: var(--color-surface-2);
   padding: 8px;
   border-radius: var(--radius-2xs);
 }
@@ -275,6 +275,6 @@ onMounted(() => refresh())
 .empty {
   text-align: center;
   padding: 32px;
-  color: var(--text-tertiary, #aaa);
+  color: var(--color-text-muted);
 }
 </style>

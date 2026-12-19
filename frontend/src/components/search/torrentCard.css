@@ -55,7 +55,7 @@
   z-index: 2;
   padding: 2px 8px;
   border-bottom-left-radius: 8px;
-  color: var(--color-text-inverse);
+  color: var(--color-on-accent);
   font-size: var(--fs-2xs);
   font-weight: 700;
   line-height: 1.4;
@@ -161,7 +161,7 @@
   border-radius: var(--radius-2xs);
   font-size: var(--fs-2xs);
   font-weight: 600;
-  color: var(--color-text-inverse);
+  color: var(--color-on-accent);
   line-height: 1.5;
 }
 .sf-tag.tone-res {
@@ -216,7 +216,7 @@
   padding: 0 6px;
   border-radius: var(--radius-2xs);
   background: var(--pt-primary-bg);
-  color: var(--pt-primary);
+  color: var(--pt-info-fg);
   font-size: var(--fs-2xs);
   font-weight: 700;
 }

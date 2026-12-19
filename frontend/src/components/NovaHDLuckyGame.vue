@@ -73,7 +73,7 @@ onMounted(async () => {
     </div>
 
     <!-- 抽奖信息 -->
-    <section class="glass section">
+    <section class="solid-card section">
       <div class="info-grid">
         <div class="info-card">
           <b>{{ stats?.balance?.toLocaleString() ?? '—' }}</b
@@ -91,7 +91,7 @@ onMounted(async () => {
     </section>
 
     <!-- 奖品列表 -->
-    <section v-if="prizes.length" class="glass section">
+    <section v-if="prizes.length" class="solid-card section">
       <div class="sec-title">{{ t('nlg.prizes') }}</div>
       <div class="prize-strip">
         <div v-for="p in prizes" :key="p.id" class="prize-card">
@@ -102,7 +102,7 @@ onMounted(async () => {
     </section>
 
     <!-- 抽奖操作 -->
-    <section class="glass section ops">
+    <section class="solid-card section ops">
       <button class="op-btn primary" :disabled="spinning" @click="draw(1)">
         {{ spinning ? t('nlg.drawing') : t('nlg.drawNow') }}
       </button>
@@ -125,7 +125,7 @@ onMounted(async () => {
     </div>
 
     <!-- 记录 -->
-    <section v-if="records.length" class="glass section">
+    <section v-if="records.length" class="solid-card section">
       <div class="sec-title">{{ t('sc.history') }}</div>
       <div v-for="(r, i) in records.slice(0, 10)" :key="i" class="rec-row">
         <span :class="{ muted: r.prize_name === NOWIN_SENTINEL }">{{ r.prize_name }}</span>

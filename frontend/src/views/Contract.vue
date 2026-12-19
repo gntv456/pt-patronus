@@ -182,7 +182,7 @@ onMounted(load)
             <div class="name">{{ siteName(r.site_id) }}</div>
             <div class="meta">
               {{ t('contract.ratioGte') }}{{ r.min_ratio || '-' }} · {{ t('contract.seedingGte')
-              }}{{ r.min_seeding || '-' }} · {{ t('contract.uploadGte') }}{{ r.min_upload_gb || '-' }}GiB<template
+              }}{{ r.min_seeding || '-' }} · {{ t('contract.uploadGte') }}{{ r.min_upload_gb ? r.min_upload_gb + 'GiB' : '—' }}<template
                 v-if="r.official_only"
               >
                 · {{ t('subscriptions.officialOnly') }}</template
@@ -233,7 +233,7 @@ onMounted(load)
       </EmptyState>
     </div>
 
-    <el-dialog v-model="showForm" :title="editing ? t('contract.editTitle') : t('contract.newTitle')" width="480px">
+    <el-dialog v-model="showForm" :title="editing ? t('contract.editTitle') : t('contract.newTitle')" width="min(480px, 92vw)">
       <el-form :model="form" label-width="110px">
         <el-form-item :label="t('contract.f.site')">
           <el-select v-model="form.site_id" :disabled="!!editing">

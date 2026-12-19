@@ -260,7 +260,7 @@
 }
 .cmd-error {
   margin: 4px 0 0;
-  color: var(--pt-danger, #e74c3c);
+  color: var(--pt-danger-fg);
   font-size: var(--fs-xs);
 }
 .section-title {

@@ -39,6 +39,14 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   GlobalKey _pageKey(int i) =>
       _pageKeys.putIfAbsent(i, () => GlobalKey(debugLabel: 'home-page-$i'));
 
+  /// H1（HIG `tab-bars.md`）：iPhone 顶层导航必须有 3–5 个可见的固定 tab，
+  /// 让「我在哪 / 能去哪」一眼可见；37 项抽屉退化为顶栏 ☰ 的「更多」。
+  /// tab 仍复用 [navItems] 的索引，保持 IndexedStack 保活与深链不变。
+  int? _navIndex(String label) {
+    final i = navItems.indexWhere((n) => n.label == label && !n.hidden);
+    return i >= 0 ? i : null;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -110,6 +118,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           listenable: _controller,
           builder: (context, _) {
             final wide = MediaQuery.widthOf(context) >= kHomeWideBreakpoint;
+            final isIOS = Theme.of(context).platform == TargetPlatform.iOS;
             // IndexedStack 保活已访问的 tab：切 tab 不重建页面，滚动位置 / 表单 / 下注中途状态都保留
             // （修此前 KeyedSubtree「切 tab 必重建丢状态」问题）。懒加载：仅已访问的 index 才真正构建，
             // 未访问给空占位，避免 25 页全量初始化（各自 onInit 拉数据 / 起 timer）的负担。
@@ -145,51 +154,102 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             } else {
               body = pages;
             }
+            // H1：窄屏（iPhone）固定 4 tab —— 概览 / 消息 / 站点 / 我的。
+            // 每项都指向真实 navItems 索引；找不到时安全回落到仪表盘。
+            const tabDefs =
+                <
+                  (
+                    String navLabel,
+                    String label,
+                    IconData icon,
+                    IconData activeIcon,
+                  )
+                >[
+                  ('仪表盘', '概览', Icons.dashboard_outlined, Icons.dashboard),
+                  ('消息', '消息', Icons.mail_outline, Icons.mail),
+                  ('站点', '站点', Icons.public_outlined, Icons.public),
+                  ('用户中心', '我的', Icons.person_outline, Icons.person),
+                ];
+            final tabIndices = [for (final t in tabDefs) _navIndex(t.$1) ?? 0];
+            final selectedTab = tabIndices.indexOf(_controller.index);
             return Scaffold(
               key: _controller.scaffoldKey,
               backgroundColor: Colors.transparent,
               drawer: const HomeDrawer(),
-              drawerEdgeDragWidth: 48,
+              // H2（HIG `gestures.md`）：iOS 左缘侧滑是系统返回手势，
+              // 48px 拖抽屉会抢手势。iOS 禁用边缘拖拽，仅顶栏 ☰ 打开抽屉；
+              // Android/桌面保留边缘拖拽。
+              drawerEdgeDragWidth: isIOS ? 0 : 48,
               body: body,
+              bottomNavigationBar: wide
+                  ? null
+                  : NavigationBar(
+                      height: 64,
+                      selectedIndex: selectedTab < 0 ? 0 : selectedTab,
+                      onDestinationSelected: (i) =>
+                          _controller.select(tabIndices[i]),
+                      destinations: [
+                        for (final t in tabDefs)
+                          NavigationDestination(
+                            icon: Icon(t.$3),
+                            selectedIcon: Icon(t.$4),
+                            label: t.$2,
+                          ),
+                      ],
+                    ),
               // AI 助手页有底部输入框，左下通知 FAP 会遮挡输入框 → 该页隐藏
               // （通知中心入口从其它页/抽屉进；AI 页对话期间不打断）。
-              floatingActionButton: _controller.index == _controller.assistantIndex
+              floatingActionButton:
+                  _controller.index == _controller.assistantIndex
                   ? null
                   : ValueListenableBuilder<int>(
-                valueListenable: noticeUnread,
-                builder: (_, n, _) => Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    FloatingActionButton(
-                        mini: true,
-                        heroTag: 'home-search-fab',
-                        tooltip: '命令面板 / 搜索',
-                        backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-                        onPressed: () => CommandPaletteSheet.open(context, _controller),
-                        child: const Icon(Icons.search),
-                      ),
-                    const SizedBox(height: 8),
-                    FloatingActionButton(
-                      mini: true,
-                      heroTag: 'home-notice-fab',
-                      tooltip: '通知中心',
-                      backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-                      onPressed: _openNotices,
-                      child: Badge(
-                        isLabelVisible: n > 0,
-                        label: Text(
-                          n > 99 ? '99+' : '$n',
-                          style: const TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
+                      valueListenable: noticeUnread,
+                      builder: (_, n, _) => Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          FloatingActionButton(
+                            mini: true,
+                            heroTag: 'home-search-fab',
+                            tooltip: '命令面板 / 搜索',
+                            backgroundColor: Theme.of(
+                              context,
+                            ).colorScheme.secondaryContainer,
+                            onPressed: () =>
+                                CommandPaletteSheet.open(context, _controller),
+                            child: const Icon(Icons.search),
                           ),
-                        ),
-                        child: const Icon(Icons.notifications),
+                          const SizedBox(height: 8),
+                          FloatingActionButton(
+                            mini: true,
+                            heroTag: 'home-notice-fab',
+                            tooltip: '通知中心',
+                            backgroundColor: Theme.of(
+                              context,
+                            ).colorScheme.primaryContainer,
+                            onPressed: _openNotices,
+                            // 角标里的数字会被合并进按钮的可访问名：模拟器实测
+                            // 有 2 条未读时这个按钮在无障碍树里就叫「2」，
+                            // 读屏用户听到的是「2，按钮」，完全不知道它是什么。
+                            // excludeSemantics 去掉数字文本，改用整句播报。
+                            child: Semantics(
+                              label: n > 0 ? '通知中心，$n 条未读' : '通知中心',
+                              excludeSemantics: true,
+                              child: Badge(
+                                isLabelVisible: n > 0,
+                                label: Text(
+                                  n > 99 ? '99+' : '$n',
+                                  style: const TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                child: const Icon(Icons.notifications),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
-                ),
-              ),
               floatingActionButtonLocation:
                   FloatingActionButtonLocation.endFloat,
             );

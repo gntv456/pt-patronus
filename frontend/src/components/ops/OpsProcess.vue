@@ -158,7 +158,7 @@ onMounted(async () => {
 <template>
   <div class="ops-proc">
     <!-- 工具栏 -->
-    <div class="proc-toolbar glass">
+    <div class="proc-toolbar solid-card">
       <div class="toolbar-left">
         <label class="target-label">{{ t('opsproc.targetHost') }}</label>
         <el-select
@@ -182,12 +182,12 @@ onMounted(async () => {
     </div>
 
     <div v-if="error" class="proc-error">{{ error }}</div>
-    <div v-if="!sshTargets.length" class="proc-empty glass">
+    <div v-if="!sshTargets.length" class="proc-empty solid-card">
       {{ t('opsproc.noHostHint') }}
     </div>
 
     <!-- 进程列表 -->
-    <div v-if="view === 'process' && sshTargets.length" class="proc-table-wrap glass">
+    <div v-if="view === 'process' && sshTargets.length" class="proc-table-wrap solid-card">
       <div class="filter-bar">
         <el-input v-model="procFilter.pid" placeholder="PID" style="width: 90px" clearable />
         <el-input v-model="procFilter.name" :placeholder="t('opsproc.procName')" style="width: 160px" clearable />
@@ -248,7 +248,7 @@ onMounted(async () => {
     </div>
 
     <!-- 网络连接列表 -->
-    <div v-if="view === 'network' && sshTargets.length" class="proc-table-wrap glass">
+    <div v-if="view === 'network' && sshTargets.length" class="proc-table-wrap solid-card">
       <div class="filter-bar">
         <el-input v-model="netFilter.pid" placeholder="PID" style="width: 90px" clearable />
         <el-input v-model="netFilter.name" :placeholder="t('opsproc.procName')" style="width: 160px" clearable />

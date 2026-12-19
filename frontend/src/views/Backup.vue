@@ -64,6 +64,7 @@ async function doExport() {
   try {
     const { value } = await ElMessageBox.prompt(t('backup.exportPasswordHint'), t('backup.exportPasswordTitle'), {
       inputPlaceholder: t('backup.exportPasswordPlaceholder'),
+      inputType: 'password',
       inputValidator: () => true,
     })
     password = (value || '').trim()
@@ -192,6 +193,24 @@ function onPlainFile(file: File, kind: 'own' | 'moviepilot') {
   reader.onload = async () => {
     try {
       const data = JSON.parse(String(reader.result))
+      // H2：外部站点 JSON 同样是覆盖写入。解析成功后先确认条目数并导出快照，
+      // 与自有备份路径保持同一套护栏，避免选错文件即污染现网且不可撤销。
+      const previewSites = Array.isArray(data) ? data.length : Array.isArray(data?.sites) ? data.sites.length : 0
+      try {
+        await ElMessageBox.confirm(
+          t('backup.importConfirmBody', { sites: previewSites, downloaders: 0 }),
+          t('backup.importConfirmTitle'),
+          {
+            type: 'warning',
+            confirmButtonText: t('backup.importConfirmYes'),
+            cancelButtonText: t('common.cancel'),
+          },
+        )
+      } catch {
+        importing.value = false
+        return
+      }
+      await downloadSnapshot()
       const fn = backupApi.importMoviePilot
       const res = await fn(data)
       // 0 条不是「导入完成」：拿自有备份去点外部导入入口就是这种返回，
@@ -217,8 +236,24 @@ function onPlainFile(file: File, kind: 'own' | 'moviepilot') {
 }
 
 // .ptd 是二进制 ZIP，直接以 FormData 上传（不走 readAsText/JSON.parse）。
-function onPTDFile(file: File | undefined) {
+async function onPTDFile(file: File | undefined) {
   if (!file) return
+  // H2：.ptd 是二进制包，无法在读文件前给出条目数，但同样会覆盖写入。
+  // 复用现有确认/快照文案，保证三条导入路径行为一致（确认→快照→导入）。
+  try {
+    await ElMessageBox.confirm(
+      t('backup.importPTDDesc') + '\n' + '该导入会覆盖同域站点配置，且操作不可撤销；将继续自动导出当前配置快照。',
+      t('backup.importConfirmTitle'),
+      {
+        type: 'warning',
+        confirmButtonText: t('backup.importConfirmYes'),
+        cancelButtonText: t('common.cancel'),
+      },
+    )
+  } catch {
+    return
+  }
+  await downloadSnapshot()
   importing.value = true
   backupApi
     .importPTD(file)

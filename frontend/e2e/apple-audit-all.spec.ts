@@ -5,7 +5,7 @@
 //   - 触控目标尺寸（macOS 20px 下限 / 44px 目标）
 //   - 横向溢出（窄屏 390px）
 // 输出 JSON 供文档引用。
-import { test } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import { writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -353,14 +353,29 @@ test('全界面 HIG 运行时审查', async ({ page }) => {
       // 取证途中页面若自己跳走（数据到达后路由重定向），这一轮结果只覆盖了跳转前
       // 的半页——丢掉重来，最多两次；仍不稳定就如实标记，不假装量完了。
       let data = null
-      for (let attempt = 0; attempt < 2 && !data; attempt++) {
-        const cands = await page.evaluate(COLLECT)
-        const got = await auditScrolled(cands)
-        if (!got.navigated) {
-          data = got
-          break
+      for (let attempt = 0; attempt < 3 && !data; attempt++) {
+        try {
+          const cands = await page.evaluate(COLLECT)
+          const got = await auditScrolled(cands)
+          if (!got.navigated) data = got
+        } catch (e) {
+          // 跳转也可能正好发生在第一轮收集时（不只在滚动取证里）。
+          // 只吞「页面跳走了」这一类；其余错误照旧抛，别掩盖真实问题。
+          if (!/Execution context was destroyed|Target closed|navigat/i.test(String(e))) throw e
         }
-        await page.waitForLoadState('domcontentloaded').catch(() => {})
+        if (data) break
+        // 整页重载会把页面带到别处（实测是 Vite 客户端在 HMR
+        // 连接断开重连后执行 location.reload()）。重试前必须回到目标路由，
+        // 否则量的是重载后停下来的那一页，结果张冠李戴。
+        await page.goto(`/${route}`, { waitUntil: 'domcontentloaded' }).catch(() => {})
+        await page.waitForTimeout(800)
+        await page
+          .waitForFunction(
+            () => !document.querySelector('.pt-shimmer, .skeleton, [data-skeleton], .el-skeleton__item'),
+            undefined,
+            { timeout: 5000 },
+          )
+          .catch(() => {})
         await page.waitForTimeout(800)
       }
       if (!data) {
@@ -426,6 +441,9 @@ test('全界面 HIG 运行时审查', async ({ page }) => {
   }
   console.log('AUDIT_SUMMARY ' + JSON.stringify(sum))
   if (unstableRoutes.length) console.log('UNSTABLE ' + unstableRoutes.join(' '))
+  // 取证不稳定不能当没事发生：那几页根本没被量过，“0 违规”是假的。
+  // 失败信息直接列出路由，下次看日志就知道要重跑哪一页。
+  expect(unstableRoutes, `以下页面取证不稳定，未完成量测：${unstableRoutes.join(', ')}`).toEqual([])
   for (const r of results) {
     if (r.lowContrast.length || r.tinyTargets.length || r.unnamed.length || r.overflowX > 1) {
       console.log(`PAGE ${r.scheme}/${r.route} contrast=${r.lowContrast.length} tiny=${r.tinyTargets.length} unnamed=${r.unnamed.length} overflow=${r.overflowX}`)

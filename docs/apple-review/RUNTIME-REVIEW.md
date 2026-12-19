@@ -29,7 +29,7 @@
    （文字像素是少数派），再按 WCAG 相对亮度算对比度；大字号（≥24px，或 ≥18.66px 粗体）用 3:1，其余 4.5:1。
 4. 被其它层遮挡的元素（`elementsFromPoint` 最上层不是自身/祖先/后代）跳过，等下一屏重新量。
 
-本轮覆盖量：**9471 个文本元素、6882 个可交互元素**，`unmeasured = 0`（没有任何元素因坐标问题被漏掉）。
+本轮覆盖量：**6438 个文本元素、6119 个可交互元素**，`unmeasured = 0`（没有任何元素因坐标问题被漏掉）。
 
 ---
 
@@ -223,7 +223,7 @@ $ cd frontend && npm run test
       Tests  712 passed (712)
 
 $ npm run lint:ui
-[ui-gate] PASS：690 个 UI 文件，全部指标未回潮
+[ui-gate] PASS：691 个 UI 文件，全部指标未回潮
 
 $ node scripts/check-contrast.mjs
 [contrast] PASS：全部 token 组合 >= 4.5:1
@@ -239,7 +239,7 @@ $ cd mobile && flutter analyze
 No issues found!
 
 $ cd mobile && flutter test
-00:17 +226: All tests passed!
+00:17 +243: All tests passed!
 
 $ node --test extension/test/*.test.mjs
 ℹ tests 134   ℹ pass 134   ℹ fail 0
@@ -344,7 +344,7 @@ PAGE 用户中心: PASS
    修复后统一为 `--color-text-muted`（4.97:1），实际也不低于门槛。
 4. **未覆盖**：原生移动端手势（滑动返回、长按菜单）、系统级 Dynamic Type 极端档位、打印样式、
    第三方嵌入内容（站点图标来自外网，测试环境解析失败属预期）。
-5. **测试环境 console error**：91 条均为外部资源失败（`ERR_NAME_NOT_RESOLVED` / 503 / 站点 favicon 404），
+5. **测试环境 console error**：12 条均为外部资源失败（`ERR_NAME_NOT_RESOLVED` / 503 / 站点 favicon 404），
    与应用逻辑无关；应用自身渲染错误已为 0。
 
 ---

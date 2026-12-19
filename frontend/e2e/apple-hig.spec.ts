@@ -2,7 +2,37 @@
 // Apple HIG 整改回归测试：防止已修复的无障碍/外观/层级问题回潮。
 // 覆盖：系统外观跟随(auto)、skip link、aria-current、顶栏命中区、
 //       摘要分组、签名流转条、日期问候语、唯一实色主按钮、reduced-motion。
-import { expect, test } from '@playwright/test'
+import { expect, test, type APIRequestContext, type Page } from '@playwright/test'
+
+// 首页工作台/侧栏角标只在「有站点或下载器」时渲染（Dashboard.emptyHome 的
+// 显式设计：空库首屏让位给新手向导）。CI 每次从空库起步，所以这些断言不能
+// 假设环境里有数据——用应用自身 API 造一个最小站点，用完删掉。
+// 不跳过：跳过等于把「元素不存在」当成通过，正是这类用例最容易漏掉的东西。
+async function withTempSite(page: Page, request: APIRequestContext, fn: () => Promise<void>) {
+  // localStorage 只在应用源下可读：先落到登录后首页，再取 token。
+  await page.goto('/dashboard')
+  const token = await page.evaluate(() => localStorage.getItem('token') || '')
+  const headers = { Authorization: `Bearer ${token}` }
+  // 注册域（eTLD+1）去重：所有用例必须落在互不相同的域上，否则第二个会 409。
+  const host = `e2e-hig-${process.pid}-${Date.now()}.test`
+  const list = await (await request.get('/api/v1/sites', { headers })).json()
+  for (const s of list.sites ?? []) {
+    if (s.name === 'E2E HIG 站') await request.delete(`/api/v1/sites/${s.id}`, { headers })
+  }
+  const created = await request.post('/api/v1/sites', {
+    headers,
+    data: { name: 'E2E HIG 站', platform: 'nexusphp', base_url: `https://${host}`, is_active: true },
+  })
+  expect(created.ok(), await created.text()).toBeTruthy()
+  const id = (await created.json()).id as number
+  try {
+    await fn()
+  } finally {
+    // 失败也要清干净：残留站点会让后续用例的角标/计数带上它。
+    // 站点硬删是高危操作，必须显式带 confirm_risk，否则后端直接 400。
+    await request.delete(`/api/v1/sites/${id}`, { headers, data: { confirm_risk: true } })
+  }
+}
 
 test.describe('Apple HIG 整改回归', () => {
   test.beforeEach(async ({ page }) => {
@@ -35,20 +65,26 @@ test.describe('Apple HIG 整改回归', () => {
     expect(size.h).toBeGreaterThanOrEqual(32)
   })
 
-  test('今日摘要分 3 组，流转条为签名元素', async ({ page }) => {
-    await expect(page.locator('.wb-summary-group')).toHaveCount(3)
-    await expect(page.locator('.wb-stat')).toHaveCount(12)
-    await expect(page.locator('.wb-node')).toHaveCount(6)
-    await expect(page.locator('.wb-flow-hint')).toBeVisible()
-    const bg = await page.locator('.wb-flow').evaluate((el) => getComputedStyle(el).backgroundColor)
-    // 浅色 = #eff6ff(239,246,255)，深色 = rgba(76,141,255,0.14)；两者都非空即通过
-    expect(bg).toMatch(/rgb\(239, 246, 255\)|rgba\(76, 141, 255/)
+  test('今日摘要分 3 组，流转条为签名元素', async ({ page, request }) => {
+    await withTempSite(page, request, async () => {
+      await page.goto('/dashboard')
+      await expect(page.locator('.wb-summary-group')).toHaveCount(3)
+      await expect(page.locator('.wb-stat')).toHaveCount(12)
+      await expect(page.locator('.wb-node')).toHaveCount(6)
+      await expect(page.locator('.wb-flow-hint')).toBeVisible()
+      const bg = await page.locator('.wb-flow').evaluate((el) => getComputedStyle(el).backgroundColor)
+      // 浅色 = #eff6ff(239,246,255)，深色 = rgba(76,141,255,0.14)；两者都非空即通过
+      expect(bg).toMatch(/rgb\(239, 246, 255\)|rgba\(76, 141, 255/)
+    })
   })
 
-  test('问候语为日期而非时段词', async ({ page }) => {
-    const h3 = await page.locator('.wb-hello h3').textContent()
-    expect(h3).toMatch(/\d+月\d+日/)
-    expect(h3).not.toMatch(/早上好|上午好|中午好|下午好|晚上好|夜深了/)
+  test('问候语为日期而非时段词', async ({ page, request }) => {
+    await withTempSite(page, request, async () => {
+      await page.goto('/dashboard')
+      const h3 = await page.locator('.wb-hello h3').textContent()
+      expect(h3).toMatch(/\d+月\d+日/)
+      expect(h3).not.toMatch(/早上好|上午好|中午好|下午好|晚上好|夜深了/)
+    })
   })
 
   test('仪表盘页面级主按钮唯一（其余为 plain）', async ({ page }) => {
@@ -95,13 +131,15 @@ test.describe('Apple HIG 运行时缺陷回归', () => {
     })
   }
 
-  test('nav-badge 在选中行上仍是实色填充（不被半透明底压低对比度）', async ({ page }) => {
-    await page.goto('/dashboard')
-    const badge = page.locator('.nav-badge').first()
-    await expect(badge).toBeVisible()
-    const bg = await badge.evaluate((el) => getComputedStyle(el).backgroundColor)
-    // 半透明底叠在选中行蓝底上曾把 warning 徽标压到 1.67:1
-    expect(bg).not.toMatch(/rgba\([^)]*,\s*0?\.\d+\)/)
+  test('nav-badge 在选中行上仍是实色填充（不被半透明底压低对比度）', async ({ page, request }) => {
+    await withTempSite(page, request, async () => {
+      await page.goto('/dashboard')
+      const badge = page.locator('.nav-badge').first()
+      await expect(badge).toBeVisible()
+      const bg = await badge.evaluate((el) => getComputedStyle(el).backgroundColor)
+      // 半透明底叠在选中行蓝底上曾把 warning 徽标压到 1.67:1
+      expect(bg).not.toMatch(/rgba\([^)]*,\s*0?\.\d+\)/)
+    })
   })
 
   test('禁用态按钮文字可读（不是浅色压浅色）', async ({ page }) => {
@@ -121,6 +159,33 @@ test.describe('Apple HIG 运行时缺陷回归', () => {
     expect(fg.fg).not.toBe(fg.bg)
     // 修复前 #fab6b6 on #fef2f2 = 1.54:1；修复后统一为 muted
     expect(fg.fg).toBe('rgb(91, 107, 128)')
+  })
+
+  test('空库引导的步骤按钮命中区 >= 44px（router-link 包按钮曾只有 19px）', async ({ page, request }) => {
+    // 引导向导只在空库出现：先把自建的临时站点删掉，避免前一个用例残留的数据
+    // 把这条变成「未执行」——跳过等于把缺陷当成通过。
+    await page.goto('/dashboard')
+    const token = await page.evaluate(() => localStorage.getItem('token') || '')
+    const headers = { Authorization: `Bearer ${token}` }
+    // 空库定义是「无站点且无下载器」：本用例不关心其他数据，
+    // 但前面用例的临时站点会把它顶成非空，所以这里把站点清空。
+    const list = await (await request.get('/api/v1/sites', { headers })).json()
+    for (const s of list.sites ?? []) {
+      await request.delete(`/api/v1/sites/${s.id}`, { headers, data: { confirm_risk: true } })
+    }
+    // 必须整页重载：上面已经 goto 过 /dashboard，同路由再 goto 会被 vue-router 复用，
+    // 页面不会重新拉 overview，emptyHome 仍停在旧值。
+    await page.reload()
+    await expect(page.locator('.onboarding-wizard')).toBeVisible({ timeout: 15_000 })
+    const links = page.locator('.ob-body > a')
+    const n = await links.count()
+    expect(n).toBeGreaterThan(0)
+    for (let i = 0; i < n; i++) {
+      const box = await links.nth(i).boundingBox()
+      // 行内 router-link 的盒子只有文字行高，手指点在按钮边缘会落空
+      expect(box!.height).toBeGreaterThanOrEqual(44)
+      expect(box!.width).toBeGreaterThanOrEqual(44)
+    }
   })
 
   test('390px 窄屏无横向溢出（WsStatusDot 曾把顶栏撑宽 112px）', async ({ page }) => {

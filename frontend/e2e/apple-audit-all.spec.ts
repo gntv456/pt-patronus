@@ -193,8 +193,20 @@ const ANALYZE = async ({ b64, cands, vw, vh }) => {
 
 test.setTimeout(600000)
 test('全界面 HIG 运行时审查', async ({ page }) => {
-  const results = []
-  const consoleErrors = []
+  const results: {
+    scheme: string
+    route: string
+    lowContrast: { text: string; color: string; bg: string; disabled?: boolean }[]
+    tinyTargets: { w: number; h: number; tag: string; cls: string; text: string }[]
+    unnamed: { html: string }[]
+    unmeasured: unknown[]
+    textCount: number
+    interCount: number
+    overflowX: number
+    unstable?: boolean
+  }[] = []
+  const consoleErrors: string[] = []
+  const unstableRoutes: string[] = []
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text().slice(0, 200)) })
 
   /**
@@ -203,11 +215,43 @@ test('全界面 HIG 运行时审查', async ({ page }) => {
    * 0, h, 2h… 逐屏截屏，每屏只量「当前可见」的文字，最后按元素合并结果。
    */
   const auditScrolled = async (cands) => {
-    const merged = { lowContrast: [], tinyTargets: [], unnamed: [], unmeasured: [], textCount: 0, interCount: 0, overflowX: 0 }
-    const seen = new Set()
+    const merged: {
+      lowContrast: { text: string; color: string; bg: string; disabled?: boolean }[]
+      tinyTargets: { w: number; h: number; tag: string; cls: string; text: string }[]
+      unnamed: { html: string }[]
+      unmeasured: unknown[]
+      textCount: number
+      interCount: number
+      overflowX: number
+      navigated: boolean
+    } = {
+      lowContrast: [],
+      tinyTargets: [],
+      unnamed: [],
+      unmeasured: [],
+      textCount: 0,
+      interCount: 0,
+      overflowX: 0,
+      navigated: false,
+    }
+    const seen = new Set<string>()
     const vp = page.viewportSize() || { width: 1280, height: 720 }
+    // 页面在取证途中自己跳走（路由守卫等数据到达后重定向）会销毁执行上下文，
+    // 让 page.evaluate 抛「Execution context was destroyed」。取证工具不能因此崩掉：
+    // 捕获后标记 navigated，调用方会等页面落定再完整重来一遍，避免把半截结果
+    // 当成整页结果（那样会漏掉跳转后页面上的问题）。
+    const isNav = (e) => /Execution context was destroyed|Target closed|navigat/i.test(String(e))
+    const safeEval = async <A, R>(fn: (a: A) => R, arg?: A): Promise<{ ok: boolean; value: R | undefined }> => {
+      try {
+        return { ok: true, value: (await page.evaluate(fn as never, arg as never)) as R }
+      } catch (e) {
+        if (!isNav(e)) throw e
+        merged.navigated = true
+        return { ok: false, value: undefined }
+      }
+    }
     // 需要滚动的容器：文档 + 所有内部可滚元素
-    const containers = await page.evaluate(() => {
+    const containersEval = await safeEval((): { sel: string; max: number }[] => {
       const list = [{ sel: 'document', max: document.documentElement.scrollHeight - window.innerHeight }]
       document.querySelectorAll('*').forEach((el, i) => {
         const s = getComputedStyle(el)
@@ -217,7 +261,10 @@ test('全界面 HIG 运行时审查', async ({ page }) => {
       })
       return list
     })
+    if (!containersEval.ok || !containersEval.value) return merged
+    const containers = containersEval.value
     for (const c of containers) {
+      if (merged.navigated) break
       // 每个容器从顶部开始，避免沿用上一次的滚动位置
       await page.evaluate((sel) => {
         if (sel === 'document') { window.scrollTo(0, 0); return }
@@ -227,23 +274,35 @@ test('全界面 HIG 运行时审查', async ({ page }) => {
       const steps = Math.max(1, Math.ceil(c.max / Math.max(200, vp.height - 80)) + 1)
       for (let step = 0; step < steps; step++) {
         const top = Math.min(c.max, step * Math.max(200, vp.height - 80))
-        await page.evaluate(({ sel, top }) => {
+        const scrolled = await safeEval(({ sel, top }) => {
           if (sel === 'document') { window.scrollTo(0, top); return }
           const idx = Number(sel.slice(3))
           const el = document.querySelectorAll('*')[idx]
           if (el) el.scrollTop = top
         }, { sel: c.sel, top })
+        if (!scrolled.ok) break
         await page.waitForTimeout(90)
         // 每屏重新收集：滚动后 rect 全部变化，复用首屏快照会量错位置。
-        const inView = (await page.evaluate(COLLECT)).filter((cd) => {
+        const collected = await safeEval(COLLECT)
+        if (!collected.ok || !collected.value) break
+        const inView = collected.value.filter((cd) => {
           const [, y, , h] = cd.rect
           return y + h > 0 && y < vp.height
         })
         if (!inView.length) continue
         const shot = await page.screenshot({ fullPage: false })
-        const part = await page.evaluate(ANALYZE, {
+        const partEval = await safeEval(ANALYZE, {
           b64: shot.toString('base64'), cands: inView, vw: vp.width, vh: vp.height,
         })
+        if (!partEval.ok) break
+        // ANALYZE 是 async 函数（page.evaluate 会等待它），类型上推成 Promise；
+        // 这里按解析后的形状声明，避免整条链路都是 any。
+        const part = partEval.value as unknown as {
+          lowContrast: { text: string; color: string; bg: string; disabled?: boolean }[]
+          tinyTargets: { w: number; h: number; tag: string; cls: string; text: string }[]
+          unnamed: { html: string }[]
+          unmeasured?: unknown[]
+        }
         for (const i of part.lowContrast) {
           const k = i.text + '|' + i.color + '|' + i.bg
           if (seen.has(k)) continue
@@ -266,8 +325,10 @@ test('全界面 HIG 运行时审查', async ({ page }) => {
       }
     }
     merged.textCount = cands.length
-    merged.interCount = await page.evaluate(() => document.querySelectorAll('button, a[href], [role=button], input, select, textarea, [tabindex="0"]').length)
-    merged.overflowX = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    const inter = await safeEval(() => document.querySelectorAll('button, a[href], [role=button], input, select, textarea, [tabindex="0"]').length)
+    if (inter.ok) merged.interCount = inter.value ?? 0
+    const ox = await safeEval(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    if (ox.ok) merged.overflowX = ox.value ?? 0
     return merged
   }
 
@@ -287,10 +348,26 @@ test('全界面 HIG 运行时审查', async ({ page }) => {
         .catch(() => {})
       await page.waitForTimeout(600)
       // 三段式取证：DOM 收集 → 逐屏截屏 → 像素分析背景色
-      const cands = await page.evaluate(COLLECT)
       // 正文在 main.content 内部滚动（document 不滚），整页截屏只能拍到视口。
       // 因此对每个滚动容器逐屏滚动取证，直到所有文字都被量过一遍。
-      const data = await auditScrolled(cands)
+      // 取证途中页面若自己跳走（数据到达后路由重定向），这一轮结果只覆盖了跳转前
+      // 的半页——丢掉重来，最多两次；仍不稳定就如实标记，不假装量完了。
+      let data = null
+      for (let attempt = 0; attempt < 2 && !data; attempt++) {
+        const cands = await page.evaluate(COLLECT)
+        const got = await auditScrolled(cands)
+        if (!got.navigated) {
+          data = got
+          break
+        }
+        await page.waitForLoadState('domcontentloaded').catch(() => {})
+        await page.waitForTimeout(800)
+      }
+      if (!data) {
+        data = { lowContrast: [], tinyTargets: [], unnamed: [], unmeasured: [], textCount: 0, interCount: 0, overflowX: 0, unstable: true }
+        unstableRoutes.push(`${scheme}/${route}`)
+      }
+      delete data.navigated
       results.push({ scheme, route, ...data })
     }
   }
@@ -301,10 +378,14 @@ test('全界面 HIG 运行时审查', async ({ page }) => {
   for (const route of ROUTES) {
     await page.goto(`/${route}`, { waitUntil: 'domcontentloaded' }).catch(() => {})
     await page.waitForTimeout(900)
-    const o = await page.evaluate(() => ({
-      overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    }))
-    narrow.push({ route, ...o })
+    // 同 auditScrolled：页面若在此时跳走，量到的是新页面，不能算这一条的结果。
+    const o = await page
+      .evaluate(() => ({
+        overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      }))
+      .catch(() => null)
+    if (o) narrow.push({ route, ...o })
+    else unstableRoutes.push(`narrow/${route}`)
   }
 
   // 减少动态效果：HIG motion.md 要求尊重系统偏好。
@@ -315,22 +396,25 @@ test('全界面 HIG 运行时审查', async ({ page }) => {
   for (const route of ROUTES) {
     await page.goto(`/${route}`, { waitUntil: 'domcontentloaded' }).catch(() => {})
     await page.waitForTimeout(900)
-    const offenders = await page.evaluate(() => {
-      const out = []
-      for (const el of document.querySelectorAll('body *')) {
-        const s = getComputedStyle(el)
-        if (!s.animationName || s.animationName === 'none') continue
-        if (!s.animationIterationCount.includes('infinite')) continue
-        out.push((el.className || '').toString().slice(0, 50) + ' @ ' + s.animationName)
-      }
-      return out.slice(0, 5)
-    })
-    if (offenders.length) reducedMotion.push({ route, offenders })
+    const offenders = await page
+      .evaluate(() => {
+        const out = []
+        for (const el of document.querySelectorAll('body *')) {
+          const s = getComputedStyle(el)
+          if (!s.animationName || s.animationName === 'none') continue
+          if (!s.animationIterationCount.includes('infinite')) continue
+          out.push((el.className || '').toString().slice(0, 50) + ' @ ' + s.animationName)
+        }
+        return out.slice(0, 5)
+      })
+      .catch(() => null)
+    if (offenders === null) unstableRoutes.push(`reduced-motion/${route}`)
+    else if (offenders.length) reducedMotion.push({ route, offenders })
   }
 
   mkdirSync(join(here, '..', '..', 'docs', 'apple-review'), { recursive: true })
   writeFileSync(join(here, '..', '..', 'docs', 'apple-review', 'runtime-audit.json'),
-    JSON.stringify({ results, narrow, reducedMotion, consoleErrors }, null, 2))
+    JSON.stringify({ results, narrow, reducedMotion, consoleErrors, unstableRoutes }, null, 2))
 
   const sum = { pages: results.length, lowContrast: 0, disabledLowContrast: 0, tinyTargets: 0, unnamed: 0, overflow: 0 }
   for (const r of results) {
@@ -341,6 +425,7 @@ test('全界面 HIG 运行时审查', async ({ page }) => {
     if (r.overflowX > 1) sum.overflow++
   }
   console.log('AUDIT_SUMMARY ' + JSON.stringify(sum))
+  if (unstableRoutes.length) console.log('UNSTABLE ' + unstableRoutes.join(' '))
   for (const r of results) {
     if (r.lowContrast.length || r.tinyTargets.length || r.unnamed.length || r.overflowX > 1) {
       console.log(`PAGE ${r.scheme}/${r.route} contrast=${r.lowContrast.length} tiny=${r.tinyTargets.length} unnamed=${r.unnamed.length} overflow=${r.overflowX}`)

@@ -244,6 +244,19 @@
   color: var(--text-muted);
   line-height: 1.5;
 }
+/* 引导步骤里的按钮由 router-link 包着：链接默认是行内元素，盒子只有文字行高
+   （实测 19px），手指点在按钮边缘会落空。让链接成为块级、由里面的按钮撑满，
+   可点区域就等于按钮本身（HIG 44pt 命中区）。 */
+.ob-body > a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.ob-body > a > .el-button {
+  min-height: 44px;
+}
 @media (max-width: 768px) {
   .ob-steps {
     flex-direction: column;

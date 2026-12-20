@@ -1,0 +1,25 @@
+--------- beginning of main
+12-19 08:20:14.420  7403  7403 I A11YPROBE: === DUMP label=nav-娱乐 pkg=com.hxpt.ptpatronus ===
+12-19 08:20:14.421  7403  7403 I A11YPROBE: cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:20:14.422  7403  7403 I A11YPROBE:  cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:20:14.423  7403  7403 I A11YPROBE:   cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:20:14.424  7403  7403 I A11YPROBE:    cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:20:14.426  7403  7403 I A11YPROBE:     cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:20:14.427  7403  7403 I A11YPROBE:      cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:20:14.428  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,136,1080,116 viewport=-
+12-19 08:20:14.428  7403  7403 I A11YPROBE:        cls=Button text="" desc="主菜单" hint="" checkable=false checked=false clickable=true bounds=0,136,147,116 viewport=-
+12-19 08:20:14.429  7403  7403 I A11YPROBE:        cls=View text="" desc="娱乐" hint="" checkable=false checked=false clickable=false bounds=189,161,89,66 viewport=-
+12-19 08:20:14.430  7403  7403 I A11YPROBE:        cls=Button text="" desc="AI 助手" hint="" checkable=false checked=false clickable=true bounds=954,136,126,116 viewport=-
+12-19 08:20:14.431  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,252,1080,1917 viewport=-
+12-19 08:20:14.432  7403  7403 I A11YPROBE:        cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,252,1080,1917 viewport=-
+12-19 08:20:14.432  7403  7403 I A11YPROBE:         cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,388,1080,252 viewport=-
+12-19 08:20:14.434  7403  7403 I A11YPROBE:         cls=View text="" desc="站点加载失败\n加载站点失败：娱乐游戏自动化默认关闭（可能违反站规）：需设置环境变量 ENTERTAINMENT_ENABLED=true 并重启程序后才可用" hint="" checkable=false checked=false clickable=false bounds=0,640,1080,813 viewport=-
+12-19 08:20:14.435  7403  7403 I A11YPROBE:          cls=Button text="" desc="重试" hint="" checkable=false checked=false clickable=true bounds=440,1264,200,126 viewport=-
+12-19 08:20:14.436  7403  7403 I A11YPROBE:       cls=Button text="" desc="命令面板 / 搜索" hint="" checkable=false checked=false clickable=true bounds=912,1854,126,126 viewport=-
+12-19 08:20:14.437  7403  7403 I A11YPROBE:       cls=Button text="" desc="通知中心，2 条未读" hint="" checkable=false checked=false clickable=true bounds=912,2001,126,126 viewport=-
+12-19 08:20:14.438  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,2169,1080,168 viewport=-
+12-19 08:20:14.439  7403  7403 I A11YPROBE:        cls=Button text="" desc="概览\n第 1 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=0,2169,270,168 viewport=-
+12-19 08:20:14.440  7403  7403 I A11YPROBE:        cls=Button text="" desc="消息\n第 2 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=270,2169,270,168 viewport=-
+12-19 08:20:14.440  7403  7403 I A11YPROBE:        cls=Button text="" desc="站点\n第 3 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=540,2169,270,168 viewport=-
+12-19 08:20:14.441  7403  7403 I A11YPROBE:        cls=Button text="" desc="我的\n第 4 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=810,2169,270,168 viewport=-
+12-19 08:20:14.441  7403  7403 I A11YPROBE: === END ===

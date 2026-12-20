@@ -1,0 +1,24 @@
+=== DUMP label=palette pkg=com.hxpt.ptpatronus ===
+12-19 08:31:07.383  9276  9276 I A11YPROBE: cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:31:07.387  9276  9276 I A11YPROBE:  cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:31:07.389  9276  9276 I A11YPROBE:   cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:31:07.391  9276  9276 I A11YPROBE:    cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:31:07.393  9276  9276 I A11YPROBE:     cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:31:07.395  9276  9276 I A11YPROBE:      cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:31:07.397  9276  9276 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:31:07.398  9276  9276 I A11YPROBE:        cls=EditText text="" desc="" hint="跳转到… 菜单 / PT 黑话（刷流·保级·H&R）" checkable=false checked=false clickable=true bounds=144,245,713,89 viewport=-
+12-19 08:31:07.400  9276  9276 I A11YPROBE:        cls=Button text="" desc="关闭" hint="" checkable=false checked=false clickable=true bounds=857,226,168,126 viewport=-
+12-19 08:31:07.402  9276  9276 I A11YPROBE:        cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=34,376,1012,1000 viewport=-
+12-19 08:31:07.405  9276  9276 I A11YPROBE:         cls=ScrollView text="" desc="" hint="" checkable=false checked=false clickable=false bounds=34,376,1012,1000 viewport=-
+12-19 08:31:07.406  9276  9276 I A11YPROBE:          cls=ImageView text="" desc="AI 助手\n自然语言控制全平台" hint="" checkable=false checked=false clickable=true bounds=34,376,1012,189 viewport=376,1376
+12-19 08:31:07.407  9276  9276 I A11YPROBE:          cls=ImageView text="" desc="搜索" hint="" checkable=false checked=false clickable=true bounds=34,565,1012,147 viewport=376,1376
+12-19 08:31:07.408  9276  9276 I A11YPROBE:          cls=ImageView text="" desc="RSS\n资源源订阅" hint="" checkable=false checked=false clickable=true bounds=34,712,1012,189 viewport=376,1376
+12-19 08:31:07.411  9276  9276 I A11YPROBE:          cls=ImageView text="" desc="整理\n下载完成自动整理入库" hint="" checkable=false checked=false clickable=true bounds=34,901,1012,189 viewport=376,1376
+12-19 08:31:07.414  9276  9276 I A11YPROBE:          cls=ImageView text="" desc="过滤规则\n资源筛选优先级规则" hint="" checkable=false checked=false clickable=true bounds=34,1090,1012,189 viewport=376,1376
+12-19 08:31:07.416  9276  9276 I A11YPROBE:          cls=ImageView text="" desc="辅种\n跨站辅助种子" hint="" checkable=false checked=false clickable=true bounds=34,1279,1012,97 viewport=376,1376
+12-19 08:31:07.419  9276  9276 I A11YPROBE:        cls=View text="" desc="↑↓/点选" hint="" checkable=false checked=false clickable=false bounds=71,1391,111,48 viewport=-
+12-19 08:31:07.422  9276  9276 I A11YPROBE:        cls=View text="" desc="回车打开" hint="" checkable=false checked=false clickable=false bounds=213,1393,129,44 viewport=-
+12-19 08:31:07.423  9276  9276 I A11YPROBE:        cls=View text="" desc="Esc/关闭" hint="" checkable=false checked=false clickable=false bounds=879,1391,130,48 viewport=-
+12-19 08:31:07.424  9276  9276 I A11YPROBE:     cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:31:07.425  9276  9276 I A11YPROBE:      cls=View text="" desc="纱罩" hint="" checkable=false checked=false clickable=true bounds=0,0,1080,0 viewport=-
+12-19 08:31:07.425  9276  9276 I A11YPROBE: 

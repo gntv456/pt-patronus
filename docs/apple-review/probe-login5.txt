@@ -1,0 +1,19 @@
+=== DUMP label=login5 pkg=com.hxpt.ptpatronus ===
+12-19 08:01:28.732  4424  4424 I A11YPROBE: cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=1080x2400
+12-19 08:01:28.734  4424  4424 I A11YPROBE:  cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=1080x2400
+12-19 08:01:28.735  4424  4424 I A11YPROBE:   cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=1080x2400
+12-19 08:01:28.736  4424  4424 I A11YPROBE:    cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=1080x2400
+12-19 08:01:28.738  4424  4424 I A11YPROBE:     cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=1080x2400
+12-19 08:01:28.739  4424  4424 I A11YPROBE:      cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=1080x2400
+12-19 08:01:28.741  4424  4424 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=1080x1224
+12-19 08:01:28.742  4424  4424 I A11YPROBE:        cls=ImageView text="" desc="PTPatronus Logo" hint="" checkable=false checked=false clickable=false bounds=79x79
+12-19 08:01:28.743  4424  4424 I A11YPROBE:        cls=View text="" desc="PTPatronus" hint="" checkable=false checked=false clickable=false bounds=314x81
+12-19 08:01:28.744  4424  4424 I A11YPROBE:        cls=View text="" desc="PT 守护神 · 自托管 PT 管理面板" hint="" checkable=false checked=false clickable=false bounds=844x56
+12-19 08:01:28.745  4424  4424 I A11YPROBE:        cls=EditText text="" desc="" hint="用户名" checkable=false checked=false clickable=true bounds=844x147
+12-19 08:01:28.745  4424  4424 I A11YPROBE:        cls=EditText text="" desc="" hint="密码" checkable=false checked=false clickable=true bounds=844x147
+12-19 08:01:28.746  4424  4424 I A11YPROBE:        cls=Button text="" desc="显示密码" hint="" checkable=false checked=false clickable=false bounds=126x126
+12-19 08:01:28.747  4424  4424 I A11YPROBE:         cls=Button text="" desc="显示密码" hint="" checkable=false checked=false clickable=true bounds=126x126
+12-19 08:01:28.748  4424  4424 I A11YPROBE:        cls=View text="" desc="首次登录自动创建账号（成为管理员）；已有账号请用原密码登录" hint="" checkable=false checked=false clickable=false bounds=844x105
+12-19 08:01:28.749  4424  4424 I A11YPROBE:        cls=Button text="" desc="登录" hint="" checkable=false checked=false clickable=true bounds=844x126
+12-19 08:01:28.750  4424  4424 I A11YPROBE:        cls=Button text="" desc="后端：http://10.0.2.2:8088" hint="" checkable=false checked=false clickable=true bounds=580x126
+12-19 08:01:28.750  4424  4424 I A11YPROBE: 

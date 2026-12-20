@@ -1,0 +1,9 @@
+00:00 +0: loading D:/PTPatronus/mobile/integration_test/ia_target_sizes_test.dart
+Running Gradle task 'assembleDebug'...                             31.2s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        1,760ms
+00:00 +0: PTStatStrip 可点单元格 >= 44dp（监护室指标条）
+MEASURE PTStatStrip cells: 44.0x44.0  44.0x44.0  44.5x44.0  44.0x44.0
+00:02 +1: PTStatStrip 大字号下仍不溢出
+00:02 +2: (tearDownAll)
+00:03 +2: All tests passed!

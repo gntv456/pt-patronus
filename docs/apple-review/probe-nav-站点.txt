@@ -1,0 +1,30 @@
+--------- beginning of main
+12-19 08:19:36.990  7403  7403 I A11YPROBE: === DUMP label=nav-站点 pkg=com.hxpt.ptpatronus ===
+12-19 08:19:36.990  7403  7403 I A11YPROBE: cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:36.991  7403  7403 I A11YPROBE:  cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:36.993  7403  7403 I A11YPROBE:   cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:36.994  7403  7403 I A11YPROBE:    cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:36.995  7403  7403 I A11YPROBE:     cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:36.997  7403  7403 I A11YPROBE:      cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:36.998  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,136,1080,116 viewport=-
+12-19 08:19:36.999  7403  7403 I A11YPROBE:        cls=Button text="" desc="主菜单" hint="" checkable=false checked=false clickable=true bounds=0,136,147,116 viewport=-
+12-19 08:19:37.000  7403  7403 I A11YPROBE:        cls=View text="" desc="站点" hint="" checkable=false checked=false clickable=false bounds=189,161,89,66 viewport=-
+12-19 08:19:37.001  7403  7403 I A11YPROBE:        cls=Button text="" desc="刷新" hint="" checkable=false checked=false clickable=true bounds=576,136,126,116 viewport=-
+12-19 08:19:37.001  7403  7403 I A11YPROBE:        cls=Button text="" desc="添加站点" hint="" checkable=false checked=false clickable=true bounds=702,136,126,116 viewport=-
+12-19 08:19:37.002  7403  7403 I A11YPROBE:        cls=Button text="" desc="更多" hint="" checkable=false checked=false clickable=true bounds=828,136,126,116 viewport=-
+12-19 08:19:37.003  7403  7403 I A11YPROBE:        cls=Button text="" desc="AI 助手" hint="" checkable=false checked=false clickable=true bounds=954,136,126,116 viewport=-
+12-19 08:19:37.004  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,252,1080,1917 viewport=-
+12-19 08:19:37.005  7403  7403 I A11YPROBE:        cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,252,1080,1917 viewport=-
+12-19 08:19:37.006  7403  7403 I A11YPROBE:         cls=View text="" desc="E2E测试站\n未联通\n启用\nhttps://e2e-mock.example.org\n · nexusphp" hint="" checkable=false checked=false clickable=true bounds=32,283,1017,410 viewport=-
+12-19 08:19:37.007  7403  7403 I A11YPROBE:          cls=Button text="" desc="签到" hint="" checkable=false checked=false clickable=true bounds=71,506,168,126 viewport=-
+12-19 08:19:37.008  7403  7403 I A11YPROBE:          cls=Button text="" desc="登录" hint="" checkable=false checked=false clickable=true bounds=250,506,168,126 viewport=-
+12-19 08:19:37.009  7403  7403 I A11YPROBE:          cls=Button text="" desc="编辑" hint="" checkable=false checked=false clickable=true bounds=429,506,168,126 viewport=-
+12-19 08:19:37.009  7403  7403 I A11YPROBE:          cls=Button text="" desc="删除" hint="" checkable=false checked=false clickable=true bounds=608,506,168,126 viewport=-
+12-19 08:19:37.010  7403  7403 I A11YPROBE:       cls=Button text="" desc="命令面板 / 搜索" hint="" checkable=false checked=false clickable=true bounds=912,1854,126,126 viewport=-
+12-19 08:19:37.011  7403  7403 I A11YPROBE:       cls=Button text="" desc="通知中心，2 条未读" hint="" checkable=false checked=false clickable=true bounds=912,2001,126,126 viewport=-
+12-19 08:19:37.012  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,2169,1080,168 viewport=-
+12-19 08:19:37.013  7403  7403 I A11YPROBE:        cls=Button text="" desc="概览\n第 1 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=0,2169,270,168 viewport=-
+12-19 08:19:37.014  7403  7403 I A11YPROBE:        cls=Button text="" desc="消息\n第 2 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=270,2169,270,168 viewport=-
+12-19 08:19:37.015  7403  7403 I A11YPROBE:        cls=Button text="" desc="站点\n第 3 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=540,2169,270,168 viewport=-
+12-19 08:19:37.016  7403  7403 I A11YPROBE:        cls=Button text="" desc="我的\n第 4 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=810,2169,270,168 viewport=-
+12-19 08:19:37.016  7403  7403 I A11YPROBE: === END ===

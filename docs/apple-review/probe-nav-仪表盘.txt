@@ -1,0 +1,35 @@
+--------- beginning of main
+12-19 08:19:03.757  7403  7403 I A11YPROBE: === DUMP label=nav-仪表盘 pkg=com.hxpt.ptpatronus ===
+12-19 08:19:03.757  7403  7403 I A11YPROBE: cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:03.759  7403  7403 I A11YPROBE:  cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:03.760  7403  7403 I A11YPROBE:   cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:03.763  7403  7403 I A11YPROBE:    cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:03.765  7403  7403 I A11YPROBE:     cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:03.767  7403  7403 I A11YPROBE:      cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:03.769  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,136,1080,116 viewport=-
+12-19 08:19:03.773  7403  7403 I A11YPROBE:        cls=Button text="" desc="主菜单" hint="" checkable=false checked=false clickable=true bounds=0,136,147,116 viewport=-
+12-19 08:19:03.774  7403  7403 I A11YPROBE:        cls=View text="" desc="仪表盘" hint="" checkable=false checked=false clickable=false bounds=189,161,134,66 viewport=-
+12-19 08:19:03.776  7403  7403 I A11YPROBE:        cls=Button text="" desc="导出图片" hint="" checkable=false checked=false clickable=true bounds=576,136,126,116 viewport=-
+12-19 08:19:03.777  7403  7403 I A11YPROBE:        cls=Button text="" desc="刷新统计" hint="" checkable=false checked=false clickable=true bounds=702,136,126,116 viewport=-
+12-19 08:19:03.778  7403  7403 I A11YPROBE:        cls=Button text="" desc="更多" hint="" checkable=false checked=false clickable=true bounds=828,136,126,116 viewport=-
+12-19 08:19:03.779  7403  7403 I A11YPROBE:        cls=Button text="" desc="AI 助手" hint="" checkable=false checked=false clickable=true bounds=954,136,126,116 viewport=-
+12-19 08:19:03.780  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=26,273,1028,1865 viewport=-
+12-19 08:19:03.781  7403  7403 I A11YPROBE:        cls=ScrollView text="" desc="" hint="" checkable=false checked=false clickable=false bounds=26,273,1028,1865 viewport=-
+12-19 08:19:03.782  7403  7403 I A11YPROBE:         cls=View text="" desc="站点数据统计\n总站点数：\n1\n总发布数：\n0\n总上传量：\n0 B\n总下载量：\n0 B\n总做种数：\n0\n总做种量：\n0 B\n总积分值：\n-\n小时积分：\n-\n总分享率：\n-\n暂无排行" hint="" checkable=false checked=false clickable=false bounds=26,273,1028,622 viewport=273,2138
+12-19 08:19:03.784  7403  7403 I A11YPROBE:         cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=26,895,1028,26 viewport=273,2138
+12-19 08:19:03.785  7403  7403 I A11YPROBE:         cls=View text="" desc="站点明细（1）" hint="" checkable=false checked=false clickable=false bounds=26,921,1028,748 viewport=273,2138
+12-19 08:19:03.786  7403  7403 I A11YPROBE:          cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=26,992,1028,677 viewport=273,2138
+12-19 08:19:03.787  7403  7403 I A11YPROBE:           cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=26,992,1028,677 viewport=273,2138
+12-19 08:19:03.788  7403  7403 I A11YPROBE:            cls=View text="" desc="E2E测试站\n未联通\n分享率 -\n-\n上传\n0 B\n下载\n0 B\n做种\n0\n做种体积\n-\n发布\n-\n下载中\n0\n魔力\n-\n时魔/h\n-\n分享率\n-\n加入 - · 更新 01-01 00:00" hint="" checkable=false checked=false clickable=true bounds=26,992,1028,677 viewport=273,2138
+12-19 08:19:03.790  7403  7403 I A11YPROBE:             cls=Button text="" desc="用户历史数据" hint="" checkable=false checked=false clickable=true bounds=773,1488,126,126 viewport=273,2138
+12-19 08:19:03.791  7403  7403 I A11YPROBE:             cls=Button text="" desc="刷新数据" hint="" checkable=false checked=false clickable=true bounds=899,1488,126,126 viewport=273,2138
+12-19 08:19:03.792  7403  7403 I A11YPROBE:         cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=26,1669,1028,26 viewport=273,2138
+12-19 08:19:03.794  7403  7403 I A11YPROBE:         cls=View text="" desc="实时运维\n↓ 总下载\n0 B/s\n↑ 总上传\n0 B/s\n下载中 0 · 做种 0 · 1 个下载器\nCPU\n15%\n12 核\n内存\n50%\n16.2 GB / 31.9 GB\nC:\n60%\n529.7 GB / 885.6 GB\nD:\n40%\n386.0 GB / 976.6 GB" hint="" checkable=false checked=false clickable=false bounds=26,1695,1028,443 viewport=273,2138
+12-19 08:19:03.794  7403  7403 I A11YPROBE:       cls=Button text="" desc="命令面板 / 搜索" hint="" checkable=false checked=false clickable=true bounds=912,1854,126,126 viewport=-
+12-19 08:19:03.795  7403  7403 I A11YPROBE:       cls=Button text="" desc="通知中心，2 条未读" hint="" checkable=false checked=false clickable=true bounds=912,2001,126,126 viewport=-
+12-19 08:19:03.796  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,2169,1080,168 viewport=-
+12-19 08:19:03.797  7403  7403 I A11YPROBE:        cls=Button text="" desc="概览\n第 1 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=0,2169,270,168 viewport=-
+12-19 08:19:03.798  7403  7403 I A11YPROBE:        cls=Button text="" desc="消息\n第 2 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=270,2169,270,168 viewport=-
+12-19 08:19:03.799  7403  7403 I A11YPROBE:        cls=Button text="" desc="站点\n第 3 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=540,2169,270,168 viewport=-
+12-19 08:19:03.800  7403  7403 I A11YPROBE:        cls=Button text="" desc="我的\n第 4 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=810,2169,270,168 viewport=-
+12-19 08:19:03.800  7403  7403 I A11YPROBE: === END ===

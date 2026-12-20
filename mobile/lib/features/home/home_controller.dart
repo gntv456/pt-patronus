@@ -60,6 +60,14 @@ class HomeShellScope extends InheritedWidget {
     required super.child,
   });
 
+  /// 读不到 scope 时返回 null：页面被单独渲染（单页测试、无壳集成巡检、
+  /// 深链直达）时不该整页崩掉，由调用方降级为「跳不过去就不显示入口」。
+  static HomeController? maybeOf(BuildContext context) {
+    final scope =
+        context.dependOnInheritedWidgetOfExactType<HomeShellScope>();
+    return scope?.controller;
+  }
+
   static HomeController of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<HomeShellScope>();
     assert(scope != null, 'HomeShellScope not found — 仅在 HomeShell 子树内可用');

@@ -1,0 +1,74 @@
+# 仪表盘空白缺陷：渲染树 / 层树摘录
+#
+# 原树是 flutter run 时 dump 的完整输出（render 树约 2.9MB、widget 树约 1.3MB、
+# layer 树 8KB）。整份太大不适合入库，这里保留能支撑结论的那几段原文；
+# 采集方式见 RUNTIME-REVIEW.md「移动端仪表盘整块空白」一节。
+# 为便于阅读，每行截断到 150 字符（原树是超长单行）。
+# 「widget 树里组件存在、但布局失败」这一点由 dashboard-blank-assertion.txt 的
+# A/B 对照直接证明：同一个空态组件在，A 组照样抛 17 条渲染异常。
+
+==============================================================================
+[1] render 树（final-render-tree3.txt）：该处 SliverPadding 的 geometry 为 null
+    —— 布局没有产出，所以没有东西可画。
+==============================================================================
+                     ╎                             │ ╎           │                         │ axisDirection: down
+                     ╎                             │ ╎           │                         │ crossAxisDirection: right
+                     ╎                             │ ╎           │                         │ offset: ScrollPositionWithSingleContext#623e6(offset: 0.0
+                     ╎                             │ ╎           │                         │   null..null, viewport: 710.5, ScrollableState,
+                     ╎                             │ ╎           │                         │   AlwaysScrollableScrollPhysics -> ClampingScrollPhysics 
+                     ╎                             │ ╎           │                         │   RangeMaintainingScrollPhysics, IdleScrollActivity#dd8e9
+                     ╎                             │ ╎           │                         │   ScrollDirection.idle)
+                     ╎                             │ ╎           │                         │ anchor: 0.0
+                     ╎                             │ ╎           │                         │
+                     ╎                             │ ╎           │                         └─center child: RenderSliverPadding#7d91a relayoutBoundary=
+                     ╎                             │ ╎           │                           │ needs compositing
+                     ╎                             │ ╎           │                           │ creator: SliverPadding ← Viewport ←
+                     ╎                             │ ╎           │                           │   IgnorePointer-[GlobalKey#3183f] ← Semantics ← Listene
+                     ╎                             │ ╎           │                           │   _GestureSemantics ←
+                     ╎                             │ ╎           │                           │   RawGestureDetector-[LabeledGlobalKey<RawGestureDetect
+                     ╎                             │ ╎           │                           │   ← Listener ← _ScrollableScope ←
+                     ╎                             │ ╎           │                           │   _ScrollSemantics-[GlobalKey#a21ed] ←
+                     ╎                             │ ╎           │                           │   NotificationListener<ScrollMetricsNotification> ← Cus
+                     ╎                             │ ╎           │                           │   ⋯
+                     ╎                             │ ╎           │                           │ parentData: paintOffset=Offset(0.0, 0.0) (can use size)
+                     ╎                             │ ╎           │                           │ constraints: SliverConstraints(AxisDirection.down,
+                     ╎                             │ ╎           │                           │   GrowthDirection.forward, ScrollDirection.idle, scroll
+                     ╎                             │ ╎           │                           │   0.0, precedingScrollExtent: 0.0, remainingPaintExtent
+                     ╎                             │ ╎           │                           │   crossAxisExtent: 391.4, crossAxisDirection:
+                     ╎                             │ ╎           │                           │   AxisDirection.right, viewportMainAxisExtent: 710.5,
+                     ╎                             │ ╎           │                           │   remainingCacheExtent: 960.5, cacheOrigin: 0.0)
+                     ╎                             │ ╎           │                           │ geometry: null
+                     ╎                             │ ╎           │                           │ padding: EdgeInsets.zero
+
+==============================================================================
+[2] layer 树（final-layer-tree.txt）：仪表盘的 Viewport 层下面没有子层。
+==============================================================================
+     │   creator: Viewport ← IgnorePointer-[GlobalKey#e5afc] ← Semantics ←
+     │     Listener ← _GestureSemantics ←
+     │     RawGestureDetector-[LabeledGlobalKey<RawGestureDetectorState>#ec802]
+     │     ← Listener ← _ScrollableScope ←
+     │     _ScrollSemantics-[GlobalKey#4f6e7] ←
+     │     NotificationListener<ScrollMetricsNotification> ← CustomPaint ←
+     │     ImageFiltered ← ⋯
+     │   engine layer: OffsetEngineLayer#5ffb5
+     │   handles: 2
+     │   offset: Offset(10.0, 103.8)
+     │
+     ├─child 4: PictureLayer#e6ad6
+
+==============================================================================
+[3] 对照（final-layer-mine.txt，「我的」页）：同样位置的 Viewport 下面
+    有 ClipRRectLayer —— 同一个工具、同一次运行，正常页就有子层。
+==============================================================================
+     │ │ creator: _SingleChildViewport ← IgnorePointer-[GlobalKey#32797] ←
+     │ │   Semantics ← Listener ← _GestureSemantics ←
+     │ │   RawGestureDetector-[LabeledGlobalKey<RawGestureDetectorState>#0342c]
+     │ │   ← Listener ← _ScrollableScope ←
+     │ │   _ScrollSemantics-[GlobalKey#e0672] ←
+     │ │   NotificationListener<ScrollMetricsNotification> ← CustomPaint ←
+     │ │   ImageFiltered ← ⋯
+     │ │ engine layer: OffsetEngineLayer#da77c
+     │ │ handles: 2
+     │ │ offset: Offset(0.0, 117.0)
+     │ │
+     │ └─child 1: ClipRRectLayer#1ef1b

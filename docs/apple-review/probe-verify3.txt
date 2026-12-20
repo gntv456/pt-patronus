@@ -1,0 +1,38 @@
+=== DUMP label=verify3 pkg=com.hxpt.ptpatronus ===
+12-19 08:16:57.445  6421  6421 I A11YPROBE: cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:16:57.445  6421  6421 I A11YPROBE:  cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:16:57.445  6421  6421 I A11YPROBE:   cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:16:57.445  6421  6421 I A11YPROBE:    cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:16:57.445  6421  6421 I A11YPROBE:     cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:16:57.445  6421  6421 I A11YPROBE:      cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:16:57.446  6421  6421 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,798,2400 viewport=-
+12-19 08:16:57.446  6421  6421 I A11YPROBE:        cls=ImageView text="" desc="PTPatronus Logo" hint="" checkable=false checked=false clickable=false bounds=50,183,89,90 viewport=-
+12-19 08:16:57.446  6421  6421 I A11YPROBE:        cls=View text="" desc="PTPatronus" hint="" checkable=false checked=false clickable=false bounds=165,194,259,68 viewport=-
+12-19 08:16:57.446  6421  6421 I A11YPROBE:        cls=Button text="" desc="关闭" hint="" checkable=false checked=false clickable=true bounds=648,165,126,126 viewport=-
+12-19 08:16:57.446  6421  6421 I A11YPROBE:        cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=3,315,792,2019 viewport=-
+12-19 08:16:57.446  6421  6421 I A11YPROBE:         cls=ScrollView text="" desc="" hint="" checkable=false checked=false clickable=false bounds=3,315,792,2019 viewport=-
+12-19 08:16:57.446  6421  6421 I A11YPROBE:          cls=View text="" desc="概览" hint="" checkable=false checked=false clickable=true bounds=3,336,792,84 viewport=315,2334
+12-19 08:16:57.446  6421  6421 I A11YPROBE:          cls=ImageView text="" desc="仪表盘" hint="" checkable=false checked=false clickable=true bounds=3,420,792,157 viewport=315,2334
+12-19 08:16:57.446  6421  6421 I A11YPROBE:           cls=Button text="" desc="收藏" hint="" checkable=false checked=false clickable=true bounds=580,435,126,126 viewport=315,2334
+12-19 08:16:57.447  6421  6421 I A11YPROBE:          cls=ImageView text="" desc="推荐" hint="" checkable=false checked=false clickable=true bounds=3,577,792,158 viewport=315,2334
+12-19 08:16:57.447  6421  6421 I A11YPROBE:           cls=Button text="" desc="收藏" hint="" checkable=false checked=false clickable=true bounds=580,593,126,126 viewport=315,2334
+12-19 08:16:57.447  6421  6421 I A11YPROBE:          cls=ImageView text="" desc="订阅\n追剧自动推送" hint="" checkable=false checked=false clickable=true bounds=3,735,792,199 viewport=315,2334
+12-19 08:16:57.447  6421  6421 I A11YPROBE:           cls=Button text="" desc="收藏" hint="" checkable=false checked=false clickable=true bounds=580,771,126,126 viewport=315,2334
+12-19 08:16:57.447  6421  6421 I A11YPROBE:          cls=ImageView text="" desc="站点" hint="" checkable=false checked=false clickable=true bounds=3,934,792,158 viewport=315,2334
+12-19 08:16:57.448  6421  6421 I A11YPROBE:           cls=Button text="" desc="收藏" hint="" checkable=false checked=false clickable=true bounds=580,950,126,126 viewport=315,2334
+12-19 08:16:57.448  6421  6421 I A11YPROBE:          cls=View text="" desc="动态" hint="" checkable=false checked=false clickable=true bounds=3,1092,792,84 viewport=315,2334
+12-19 08:16:57.448  6421  6421 I A11YPROBE:          cls=ImageView text="" desc="消息" hint="" checkable=false checked=false clickable=true bounds=3,1176,792,157 viewport=315,2334
+12-19 08:16:57.448  6421  6421 I A11YPROBE:           cls=Button text="" desc="收藏" hint="" checkable=false checked=false clickable=true bounds=580,1191,126,126 viewport=315,2334
+12-19 08:16:57.449  6421  6421 I A11YPROBE:          cls=ImageView text="" desc="公告" hint="" checkable=false checked=false clickable=true bounds=3,1333,792,158 viewport=315,2334
+12-19 08:16:57.449  6421  6421 I A11YPROBE:           cls=Button text="" desc="收藏" hint="" checkable=false checked=false clickable=true bounds=580,1349,126,126 viewport=315,2334
+12-19 08:16:57.449  6421  6421 I A11YPROBE:          cls=View text="" desc="站点活动" hint="" checkable=false checked=false clickable=true bounds=3,1491,792,84 viewport=315,2334
+12-19 08:16:57.450  6421  6421 I A11YPROBE:          cls=ImageView text="" desc="娱乐\n站内小游戏" hint="" checkable=false checked=false clickable=true bounds=3,1575,792,199 viewport=315,2334
+12-19 08:16:57.450  6421  6421 I A11YPROBE:           cls=Button text="" desc="收藏" hint="" checkable=false checked=false clickable=true bounds=580,1611,126,126 viewport=315,2334
+12-19 08:16:57.450  6421  6421 I A11YPROBE:          cls=ImageView text="" desc="勋章墙\n勋章收集" hint="" checkable=false checked=false clickable=true bounds=3,1774,792,200 viewport=315,2334
+12-19 08:16:57.451  6421  6421 I A11YPROBE:           cls=Button text="" desc="收藏" hint="" checkable=false checked=false clickable=true bounds=580,1811,126,126 viewport=315,2334
+12-19 08:16:57.451  6421  6421 I A11YPROBE:          cls=ImageView text="" desc="后宫\n邀请管理" hint="" checkable=false checked=false clickable=true bounds=3,1974,792,199 viewport=315,2334
+12-19 08:16:57.451  6421  6421 I A11YPROBE:           cls=Button text="" desc="收藏" hint="" checkable=false checked=false clickable=true bounds=580,2010,126,126 viewport=315,2334
+12-19 08:16:57.452  6421  6421 I A11YPROBE:          cls=View text="" desc="基础设施" hint="" checkable=false checked=false clickable=true bounds=3,2173,792,84 viewport=315,2334
+12-19 08:16:57.452  6421  6421 I A11YPROBE:          cls=ImageView text="" desc="下载器" hint="" checkable=false checked=false clickable=true bounds=3,2257,792,77 viewport=315,2334
+12-19 08:16:57.452  6421  6421 I A11YPROBE:           cls=Button text="" desc="收藏" hint="" checkable=false checked=false clickable=true bounds=580,2273,126,61 viewport=315,2334
+12-19 08:16:57.453  6421  6421 I A11YPROBE: 

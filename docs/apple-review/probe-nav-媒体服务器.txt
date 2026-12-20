@@ -1,0 +1,26 @@
+--------- beginning of main
+12-19 08:21:04.740  7403  7403 I A11YPROBE: === DUMP label=nav-媒体服务器 pkg=com.hxpt.ptpatronus ===
+12-19 08:21:04.741  7403  7403 I A11YPROBE: cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:21:04.742  7403  7403 I A11YPROBE:  cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:21:04.743  7403  7403 I A11YPROBE:   cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:21:04.744  7403  7403 I A11YPROBE:    cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:21:04.745  7403  7403 I A11YPROBE:     cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:21:04.746  7403  7403 I A11YPROBE:      cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:21:04.747  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,136,1080,116 viewport=-
+12-19 08:21:04.747  7403  7403 I A11YPROBE:        cls=Button text="" desc="主菜单" hint="" checkable=false checked=false clickable=true bounds=0,136,147,116 viewport=-
+12-19 08:21:04.748  7403  7403 I A11YPROBE:        cls=View text="" desc="媒体服务器" hint="" checkable=false checked=false clickable=false bounds=189,161,223,66 viewport=-
+12-19 08:21:04.750  7403  7403 I A11YPROBE:        cls=Button text="" desc="刷新" hint="" checkable=false checked=false clickable=true bounds=702,136,126,116 viewport=-
+12-19 08:21:04.751  7403  7403 I A11YPROBE:        cls=Button text="" desc="添加" hint="" checkable=false checked=false clickable=true bounds=828,136,126,116 viewport=-
+12-19 08:21:04.752  7403  7403 I A11YPROBE:        cls=Button text="" desc="AI 助手" hint="" checkable=false checked=false clickable=true bounds=954,136,126,116 viewport=-
+12-19 08:21:04.753  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,252,1080,1917 viewport=-
+12-19 08:21:04.754  7403  7403 I A11YPROBE:        cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,252,1080,1917 viewport=-
+12-19 08:21:04.754  7403  7403 I A11YPROBE:         cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,388,1080,252 viewport=-
+12-19 08:21:04.755  7403  7403 I A11YPROBE:         cls=View text="" desc="尚未添加媒体服务器\n点右上「添加」接入 Emby / Jellyfin / Plex" hint="" checkable=false checked=false clickable=false bounds=0,640,1080,456 viewport=-
+12-19 08:21:04.756  7403  7403 I A11YPROBE:       cls=Button text="" desc="命令面板 / 搜索" hint="" checkable=false checked=false clickable=true bounds=912,1854,126,126 viewport=-
+12-19 08:21:04.757  7403  7403 I A11YPROBE:       cls=Button text="" desc="通知中心，2 条未读" hint="" checkable=false checked=false clickable=true bounds=912,2001,126,126 viewport=-
+12-19 08:21:04.758  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,2169,1080,168 viewport=-
+12-19 08:21:04.759  7403  7403 I A11YPROBE:        cls=Button text="" desc="概览\n第 1 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=0,2169,270,168 viewport=-
+12-19 08:21:04.760  7403  7403 I A11YPROBE:        cls=Button text="" desc="消息\n第 2 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=270,2169,270,168 viewport=-
+12-19 08:21:04.761  7403  7403 I A11YPROBE:        cls=Button text="" desc="站点\n第 3 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=540,2169,270,168 viewport=-
+12-19 08:21:04.762  7403  7403 I A11YPROBE:        cls=Button text="" desc="我的\n第 4 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=810,2169,270,168 viewport=-
+12-19 08:21:04.763  7403  7403 I A11YPROBE: === END ===

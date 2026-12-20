@@ -117,6 +117,57 @@ void main() {
     final sites = File('lib/features/sites/sites_page.dart').readAsStringSync();
     expect(sites, isNot(contains('color: Colors.black87')));
   });
+
+  // 回归：PTEmptyState 曾固定渲染为 ListView。它一旦被嵌进外层 ListView
+  // （仪表盘站点明细 PTAdaptiveTable(embedded:true) 的空库分支），就是同向嵌套，
+  // 会抛「Vertical viewport was given unbounded height」——不只该区段空，外层
+  // 整个 ListView 布局失败、正文整块不绘制（模拟器实测仪表盘全空白）。
+  // 因此空态必须支持 embedded：内嵌时只用 Column，不自带滚动视图。
+  testWidgets('PTEmptyState 内嵌外层 ListView 不抛无界高度（仪表盘空库空白回归）', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ListView(
+            children: const [
+              PTEmptyState(text: '暂无数据，等待统计同步', embedded: true),
+            ],
+          ),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    expect(find.text('暂无数据，等待统计同步'), findsOneWidget);
+    // 内嵌分支不得再产生第二个滚动视图（否则又回到同向嵌套）。
+    expect(
+      find.descendant(
+        of: find.byType(PTEmptyState),
+        matching: find.byType(Scrollable),
+      ),
+      findsNothing,
+    );
+  });
+
+  testWidgets('PTEmptyState 作滚动根时仍可滚动（保留下拉刷新能力）', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: PTEmptyState(text: '空')),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    expect(
+      find.descendant(
+        of: find.byType(PTEmptyState),
+        matching: find.byType(Scrollable),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  test('PTAdaptiveTable 内嵌时空态必须透传 embedded（否则同向嵌套复发）', () {
+    final table = File('lib/widgets/adaptive_table.dart').readAsStringSync();
+    expect(table, contains('PTEmptyState(text: emptyText, embedded: embedded)'));
+    expect(table, contains('PTEmptyState(text: emptyText, embedded: embedded);'));
+  });
 }
 
 void _noop() {}

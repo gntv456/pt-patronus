@@ -1,0 +1,30 @@
+--------- beginning of main
+12-19 08:30:03.361  9276  9276 I A11YPROBE: === DUMP label=nav-插件 pkg=com.hxpt.ptpatronus ===
+12-19 08:30:03.362  9276  9276 I A11YPROBE: cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:30:03.365  9276  9276 I A11YPROBE:  cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:30:03.370  9276  9276 I A11YPROBE:   cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:30:03.373  9276  9276 I A11YPROBE:    cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:30:03.375  9276  9276 I A11YPROBE:     cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:30:03.377  9276  9276 I A11YPROBE:      cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:30:03.379  9276  9276 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,136,1080,116 viewport=-
+12-19 08:30:03.380  9276  9276 I A11YPROBE:        cls=Button text="" desc="主菜单" hint="" checkable=false checked=false clickable=true bounds=0,136,147,116 viewport=-
+12-19 08:30:03.381  9276  9276 I A11YPROBE:        cls=View text="" desc="插件" hint="" checkable=false checked=false clickable=false bounds=189,161,89,66 viewport=-
+12-19 08:30:03.382  9276  9276 I A11YPROBE:        cls=Button text="" desc="AI 助手" hint="" checkable=false checked=false clickable=true bounds=954,136,126,116 viewport=-
+12-19 08:30:03.383  9276  9276 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,252,1080,1917 viewport=-
+12-19 08:30:03.384  9276  9276 I A11YPROBE:        cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,252,1080,1917 viewport=-
+12-19 08:30:03.386  9276  9276 I A11YPROBE:         cls=View text="" desc="插件配置、动作执行与市场安装请在 Web 端「插件」页完成；移动端可查看状态并启停。" hint="" checkable=false checked=false clickable=false bounds=32,283,1017,244 viewport=-
+12-19 08:30:03.388  9276  9276 I A11YPROBE:         cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=32,527,1017,32 viewport=-
+12-19 08:30:03.390  9276  9276 I A11YPROBE:         cls=View text="" desc="MCP 服务端\nv1.0.0 · 【MCP 协议】开启后宿主在 /api/v1/mcp 暴露 JSON-RPC MCP 服务端，把站点/订阅/下载器/搜索等能力暴露为 MCP 工具，供 AI Agent / IDE（Claude Desktop、Cursor 等）或自动化客户端调用。建议设置鉴权令牌。" hint="" checkable=false checked=false clickable=false bounds=32,559,1017,309 viewport=-
+12-19 08:30:03.391  9276  9276 I A11YPROBE:          cls=Switch text="" desc="MCP 服务端" hint="" checkable=true checked=false clickable=true bounds=783,651,158,126 viewport=-
+12-19 08:30:03.392  9276  9276 I A11YPROBE:         cls=View text="" desc="远程 WOL 唤醒\nv1.0.0 · 向局域网设备发送 Wake-on-LAN 魔术包远程唤醒（NAS/主机开机）。" hint="" checkable=false checked=false clickable=false bounds=32,868,1017,310 viewport=-
+12-19 08:30:03.394  9276  9276 I A11YPROBE:          cls=Switch text="" desc="远程 WOL 唤醒" hint="" checkable=true checked=false clickable=true bounds=783,960,158,126 viewport=-
+12-19 08:30:03.395  9276  9276 I A11YPROBE:         cls=View text="" desc="豆瓣榜单订阅\nv1.0.0 · 定时同步豆瓣榜单（Top250 电影/剧集、一周口碑榜）为订阅，榜单变化自动跟进。" hint="" checkable=false checked=false clickable=false bounds=32,1178,1017,305 viewport=-
+12-19 08:30:03.396  9276  9276 I A11YPROBE:          cls=Switch text="" desc="豆瓣榜单订阅" hint="" checkable=true checked=false clickable=true bounds=783,1267,158,126 viewport=-
+12-19 08:30:03.399  9276  9276 I A11YPROBE:       cls=Button text="" desc="命令面板 / 搜索" hint="" checkable=false checked=false clickable=true bounds=912,1854,126,126 viewport=-
+12-19 08:30:03.401  9276  9276 I A11YPROBE:       cls=Button text="" desc="通知中心，2 条未读" hint="" checkable=false checked=false clickable=true bounds=912,2001,126,126 viewport=-
+12-19 08:30:03.403  9276  9276 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,2169,1080,168 viewport=-
+12-19 08:30:03.405  9276  9276 I A11YPROBE:        cls=Button text="" desc="概览\n第 1 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=0,2169,270,168 viewport=-
+12-19 08:30:03.406  9276  9276 I A11YPROBE:        cls=Button text="" desc="消息\n第 2 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=270,2169,270,168 viewport=-
+12-19 08:30:03.408  9276  9276 I A11YPROBE:        cls=Button text="" desc="站点\n第 3 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=540,2169,270,168 viewport=-
+12-19 08:30:03.410  9276  9276 I A11YPROBE:        cls=Button text="" desc="我的\n第 4 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=810,2169,270,168 viewport=-
+12-19 08:30:03.411  9276  9276 I A11YPROBE: === END ===

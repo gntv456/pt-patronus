@@ -1,0 +1,39 @@
+--------- beginning of main
+12-19 08:29:49.110  9276  9276 I A11YPROBE: === DUMP label=nav-系统设置 pkg=com.hxpt.ptpatronus ===
+12-19 08:29:49.131  9276  9276 I A11YPROBE: cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:29:49.136  9276  9276 I A11YPROBE:  cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:29:49.139  9276  9276 I A11YPROBE:   cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:29:49.141  9276  9276 I A11YPROBE:    cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:29:49.144  9276  9276 I A11YPROBE:     cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:29:49.146  9276  9276 I A11YPROBE:      cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:29:49.148  9276  9276 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,136,1080,116 viewport=-
+12-19 08:29:49.149  9276  9276 I A11YPROBE:        cls=Button text="" desc="主菜单" hint="" checkable=false checked=false clickable=true bounds=0,136,147,116 viewport=-
+12-19 08:29:49.150  9276  9276 I A11YPROBE:        cls=View text="" desc="系统设置" hint="" checkable=false checked=false clickable=false bounds=189,161,178,66 viewport=-
+12-19 08:29:49.151  9276  9276 I A11YPROBE:        cls=Button text="" desc="日志" hint="" checkable=false checked=false clickable=true bounds=702,136,126,116 viewport=-
+12-19 08:29:49.152  9276  9276 I A11YPROBE:        cls=Button text="" desc="刷新" hint="" checkable=false checked=false clickable=true bounds=828,136,126,116 viewport=-
+12-19 08:29:49.153  9276  9276 I A11YPROBE:        cls=Button text="" desc="AI 助手" hint="" checkable=false checked=false clickable=true bounds=954,136,126,116 viewport=-
+12-19 08:29:49.155  9276  9276 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,252,1080,1917 viewport=-
+12-19 08:29:49.156  9276  9276 I A11YPROBE:        cls=ScrollView text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,252,1080,1917 viewport=-
+12-19 08:29:49.157  9276  9276 I A11YPROBE:         cls=View text="" desc="AI 网关\n把内置 AI Agent 以 OpenAI / Anthropic 兼容协议对外暴露，供 Cursor / Claude Desktop / continue.dev 等客户端接入。\nOpenAI 端点\nAnthropic 端点\n默认模型\n访问令牌\n允许的模型（可选，逗号分隔；留空 = 接受任意）\n并发上限（0 = 不限）" hint="" checkable=false checked=false clickable=false bounds=32,273,1017,1443 viewport=252,2169
+12-19 08:29:49.159  9276  9276 I A11YPROBE:          cls=ImageView text="" desc="" hint="" checkable=false checked=false clickable=false bounds=88,350,50,50 viewport=252,2169
+12-19 08:29:49.160  9276  9276 I A11YPROBE:          cls=Switch text="" desc="AI 网关" hint="" checkable=true checked=false clickable=true bounds=852,312,157,126 viewport=252,2169
+12-19 08:29:49.161  9276  9276 I A11YPROBE:          cls=View text="http://10.0.2.2:8088/api/v1/openai/v1" desc="" hint="" checkable=false checked=false clickable=false bounds=323,574,686,90 viewport=252,2169
+12-19 08:29:49.162  9276  9276 I A11YPROBE:          cls=View text="http://10.0.2.2:8088/api/v1/anthropic/v1" desc="" hint="" checkable=false checked=false clickable=false bounds=323,674,686,89 viewport=252,2169
+12-19 08:29:49.163  9276  9276 I A11YPROBE:          cls=View text="ptpatronus-agent" desc="" hint="" checkable=false checked=false clickable=false bounds=323,774,686,45 viewport=252,2169
+12-19 08:29:49.164  9276  9276 I A11YPROBE:          cls=EditText text="" desc="" hint="留空 = 保留原令牌" checkable=false checked=false clickable=true bounds=71,921,938,131 viewport=252,2169
+12-19 08:29:49.165  9276  9276 I A11YPROBE:          cls=EditText text="" desc="" hint="如：ptpatronus-agent, gpt-4o" checkable=false checked=false clickable=true bounds=71,1147,938,131 viewport=252,2169
+12-19 08:29:49.166  9276  9276 I A11YPROBE:          cls=EditText text="4" desc="" hint="" checkable=false checked=false clickable=true bounds=71,1372,938,126 viewport=252,2169
+12-19 08:29:49.168  9276  9276 I A11YPROBE:          cls=Button text="" desc="保存" hint="" checkable=false checked=false clickable=true bounds=71,1551,247,126 viewport=252,2169
+12-19 08:29:49.169  9276  9276 I A11YPROBE:         cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=32,1716,1017,32 viewport=252,2169
+12-19 08:29:49.172  9276  9276 I A11YPROBE:         cls=View text="" desc="Telegram Bot\n入站 bot：长轮询收消息 → 斜杠命令或自然语言 → 复用 AI Agent → 回帖。\nBot Token\n允许用户 ID（逗号分隔）\n允许群聊响应\nAPI 地址（可选，国内反代；留空 = 官方）" hint="" checkable=false checked=false clickable=false bounds=32,1748,1017,421 viewport=252,2169
+12-19 08:29:49.173  9276  9276 I A11YPROBE:          cls=ImageView text="" desc="" hint="" checkable=false checked=false clickable=false bounds=88,1825,50,50 viewport=252,2169
+12-19 08:29:49.175  9276  9276 I A11YPROBE:          cls=Switch text="" desc="Telegram Bot" hint="" checkable=true checked=false clickable=true bounds=852,1787,157,126 viewport=252,2169
+12-19 08:29:49.177  9276  9276 I A11YPROBE:          cls=EditText text="" desc="" hint="留空 = 保留原 Token" checkable=false checked=false clickable=true bounds=71,2110,938,59 viewport=252,2169
+12-19 08:29:49.178  9276  9276 I A11YPROBE:       cls=Button text="" desc="命令面板 / 搜索" hint="" checkable=false checked=false clickable=true bounds=912,1854,126,126 viewport=-
+12-19 08:29:49.179  9276  9276 I A11YPROBE:       cls=Button text="" desc="通知中心，2 条未读" hint="" checkable=false checked=false clickable=true bounds=912,2001,126,126 viewport=-
+12-19 08:29:49.180  9276  9276 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,2169,1080,168 viewport=-
+12-19 08:29:49.181  9276  9276 I A11YPROBE:        cls=Button text="" desc="概览\n第 1 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=0,2169,270,168 viewport=-
+12-19 08:29:49.182  9276  9276 I A11YPROBE:        cls=Button text="" desc="消息\n第 2 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=270,2169,270,168 viewport=-
+12-19 08:29:49.183  9276  9276 I A11YPROBE:        cls=Button text="" desc="站点\n第 3 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=540,2169,270,168 viewport=-
+12-19 08:29:49.184  9276  9276 I A11YPROBE:        cls=Button text="" desc="我的\n第 4 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=810,2169,270,168 viewport=-
+12-19 08:29:49.184  9276  9276 I A11YPROBE: === END ===

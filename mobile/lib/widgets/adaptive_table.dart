@@ -151,7 +151,7 @@ class PTAdaptiveTable<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!isWideScreen(context)) {
       return items.isEmpty
-          ? PTEmptyState(text: emptyText)
+          ? PTEmptyState(text: emptyText, embedded: embedded)
           : ListView.builder(
               shrinkWrap: embedded,
               physics: embedded ? const NeverScrollableScrollPhysics() : null,
@@ -166,7 +166,9 @@ class PTAdaptiveTable<T> extends StatelessWidget {
               ),
             );
     }
-    if (items.isEmpty) return PTEmptyState(text: emptyText);
+    if (items.isEmpty) {
+      return PTEmptyState(text: emptyText, embedded: embedded);
+    }
     return _WideTable(
       items: items,
       columns: columns,

@@ -1,0 +1,24 @@
+--------- beginning of main
+12-19 08:21:18.857  7403  7403 I A11YPROBE: === DUMP label=nav-文件 pkg=com.hxpt.ptpatronus ===
+12-19 08:21:18.857  7403  7403 I A11YPROBE: cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:21:18.859  7403  7403 I A11YPROBE:  cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:21:18.860  7403  7403 I A11YPROBE:   cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:21:18.861  7403  7403 I A11YPROBE:    cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:21:18.863  7403  7403 I A11YPROBE:     cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:21:18.864  7403  7403 I A11YPROBE:      cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:21:18.865  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,136,1080,116 viewport=-
+12-19 08:21:18.866  7403  7403 I A11YPROBE:        cls=Button text="" desc="主菜单" hint="" checkable=false checked=false clickable=true bounds=0,136,147,116 viewport=-
+12-19 08:21:18.867  7403  7403 I A11YPROBE:        cls=View text="" desc="文件管理" hint="" checkable=false checked=false clickable=false bounds=189,161,178,66 viewport=-
+12-19 08:21:18.867  7403  7403 I A11YPROBE:        cls=Button text="" desc="刷新" hint="" checkable=false checked=false clickable=false bounds=702,136,126,116 viewport=-
+12-19 08:21:18.868  7403  7403 I A11YPROBE:        cls=Button text="" desc="更多" hint="" checkable=false checked=false clickable=true bounds=828,136,126,116 viewport=-
+12-19 08:21:18.869  7403  7403 I A11YPROBE:        cls=Button text="" desc="AI 助手" hint="" checkable=false checked=false clickable=true bounds=954,136,126,116 viewport=-
+12-19 08:21:18.870  7403  7403 I A11YPROBE:       cls=View text="" desc="无存储后端" hint="" checkable=false checked=false clickable=false bounds=42,262,174,50 viewport=-
+12-19 08:21:18.871  7403  7403 I A11YPROBE:       cls=View text="" desc="暂无存储后端，请点右上角更多添加 本机 / WebDAV / Alist / SMB / Agent（云盘在「云盘」页管理）" hint="" checkable=false checked=false clickable=false bounds=0,1185,1080,111 viewport=-
+12-19 08:21:18.872  7403  7403 I A11YPROBE:       cls=Button text="" desc="命令面板 / 搜索" hint="" checkable=false checked=false clickable=true bounds=912,1854,126,126 viewport=-
+12-19 08:21:18.873  7403  7403 I A11YPROBE:       cls=Button text="" desc="通知中心，2 条未读" hint="" checkable=false checked=false clickable=true bounds=912,2001,126,126 viewport=-
+12-19 08:21:18.874  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,2169,1080,168 viewport=-
+12-19 08:21:18.874  7403  7403 I A11YPROBE:        cls=Button text="" desc="概览\n第 1 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=0,2169,270,168 viewport=-
+12-19 08:21:18.876  7403  7403 I A11YPROBE:        cls=Button text="" desc="消息\n第 2 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=270,2169,270,168 viewport=-
+12-19 08:21:18.877  7403  7403 I A11YPROBE:        cls=Button text="" desc="站点\n第 3 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=540,2169,270,168 viewport=-
+12-19 08:21:18.878  7403  7403 I A11YPROBE:        cls=Button text="" desc="我的\n第 4 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=810,2169,270,168 viewport=-
+12-19 08:21:18.878  7403  7403 I A11YPROBE: === END ===

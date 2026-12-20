@@ -1,0 +1,16 @@
+=== DUMP label=transfer2 pkg=com.hxpt.ptpatronus ===
+12-19 08:39:52.690 11398 11398 I A11YPROBE: cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:39:52.691 11398 11398 I A11YPROBE:  cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:39:52.691 11398 11398 I A11YPROBE:   cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:39:52.691 11398 11398 I A11YPROBE:    cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:39:52.691 11398 11398 I A11YPROBE:     cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:39:52.692 11398 11398 I A11YPROBE:      cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:39:52.692 11398 11398 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:39:52.692 11398 11398 I A11YPROBE:        cls=EditText text="" desc="" hint="跳转到… 菜单 / PT 黑话（刷流·保级·H&R）" checkable=false checked=false clickable=false bounds=144,2001,713,115 viewport=-
+12-19 08:39:52.692 11398 11398 I A11YPROBE:        cls=Button text="" desc="关闭" hint="" checkable=false checked=false clickable=false bounds=857,1996,168,126 viewport=-
+12-19 08:39:52.693 11398 11398 I A11YPROBE:        cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=34,2145,1012,255 viewport=-
+12-19 08:39:52.694 11398 11398 I A11YPROBE:         cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=34,2145,1012,255 viewport=-
+12-19 08:39:52.694 11398 11398 I A11YPROBE:          cls=ImageView text="" desc="AI 助手\n自然语言控制全平台" hint="" checkable=false checked=false clickable=false bounds=34,2145,1012,189 viewport=-
+12-19 08:39:52.695 11398 11398 I A11YPROBE:          cls=ImageView text="" desc="搜索" hint="" checkable=false checked=false clickable=false bounds=34,2334,1012,66 viewport=-
+12-19 08:39:52.695 11398 11398 I A11YPROBE:     cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:39:52.695 11398 11398 I A11YPROBE: 

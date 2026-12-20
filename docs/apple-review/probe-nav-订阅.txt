@@ -1,0 +1,27 @@
+--------- beginning of main
+12-19 08:19:25.965  7403  7403 I A11YPROBE: === DUMP label=nav-订阅 pkg=com.hxpt.ptpatronus ===
+12-19 08:19:25.965  7403  7403 I A11YPROBE: cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:25.967  7403  7403 I A11YPROBE:  cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:25.969  7403  7403 I A11YPROBE:   cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:25.970  7403  7403 I A11YPROBE:    cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:25.972  7403  7403 I A11YPROBE:     cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:25.973  7403  7403 I A11YPROBE:      cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:25.975  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,136,1080,116 viewport=-
+12-19 08:19:25.976  7403  7403 I A11YPROBE:        cls=Button text="" desc="主菜单" hint="" checkable=false checked=false clickable=true bounds=0,136,147,116 viewport=-
+12-19 08:19:25.976  7403  7403 I A11YPROBE:        cls=View text="" desc="订阅" hint="" checkable=false checked=false clickable=false bounds=189,161,89,66 viewport=-
+12-19 08:19:25.977  7403  7403 I A11YPROBE:        cls=Button text="" desc="全局设置" hint="" checkable=false checked=false clickable=true bounds=702,136,126,116 viewport=-
+12-19 08:19:25.978  7403  7403 I A11YPROBE:        cls=Button text="" desc="刷新" hint="" checkable=false checked=false clickable=true bounds=828,136,126,116 viewport=-
+12-19 08:19:25.979  7403  7403 I A11YPROBE:        cls=Button text="" desc="AI 助手" hint="" checkable=false checked=false clickable=true bounds=954,136,126,116 viewport=-
+12-19 08:19:25.980  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,252,1080,1917 viewport=-
+12-19 08:19:25.980  7403  7403 I A11YPROBE:        cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,252,1080,1917 viewport=-
+12-19 08:19:25.981  7403  7403 I A11YPROBE:         cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,388,1080,252 viewport=-
+12-19 08:19:25.982  7403  7403 I A11YPROBE:         cls=View text="" desc="暂无订阅\n去搜索/推荐找到影视 → 进详情页 → 订阅" hint="" checkable=false checked=false clickable=false bounds=0,640,1080,630 viewport=-
+12-19 08:19:25.983  7403  7403 I A11YPROBE:          cls=Button text="" desc="去搜索影视" hint="" checkable=false checked=false clickable=true bounds=361,1081,358,126 viewport=-
+12-19 08:19:25.984  7403  7403 I A11YPROBE:       cls=Button text="" desc="命令面板 / 搜索" hint="" checkable=false checked=false clickable=true bounds=912,1854,126,126 viewport=-
+12-19 08:19:25.985  7403  7403 I A11YPROBE:       cls=Button text="" desc="通知中心，2 条未读" hint="" checkable=false checked=false clickable=true bounds=912,2001,126,126 viewport=-
+12-19 08:19:25.986  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,2169,1080,168 viewport=-
+12-19 08:19:25.986  7403  7403 I A11YPROBE:        cls=Button text="" desc="概览\n第 1 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=0,2169,270,168 viewport=-
+12-19 08:19:25.987  7403  7403 I A11YPROBE:        cls=Button text="" desc="消息\n第 2 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=270,2169,270,168 viewport=-
+12-19 08:19:25.988  7403  7403 I A11YPROBE:        cls=Button text="" desc="站点\n第 3 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=540,2169,270,168 viewport=-
+12-19 08:19:25.989  7403  7403 I A11YPROBE:        cls=Button text="" desc="我的\n第 4 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=810,2169,270,168 viewport=-
+12-19 08:19:25.989  7403  7403 I A11YPROBE: === END ===

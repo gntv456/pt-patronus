@@ -1,0 +1,34 @@
+--------- beginning of main
+12-19 08:19:14.746  7403  7403 I A11YPROBE: === DUMP label=nav-推荐 pkg=com.hxpt.ptpatronus ===
+12-19 08:19:14.746  7403  7403 I A11YPROBE: cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:14.749  7403  7403 I A11YPROBE:  cls=FrameLayout text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:14.750  7403  7403 I A11YPROBE:   cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:14.752  7403  7403 I A11YPROBE:    cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:14.754  7403  7403 I A11YPROBE:     cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:14.755  7403  7403 I A11YPROBE:      cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,0,1080,2400 viewport=-
+12-19 08:19:14.757  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,136,1080,116 viewport=-
+12-19 08:19:14.758  7403  7403 I A11YPROBE:        cls=Button text="" desc="主菜单" hint="" checkable=false checked=false clickable=true bounds=0,136,147,116 viewport=-
+12-19 08:19:14.759  7403  7403 I A11YPROBE:        cls=View text="" desc="推荐" hint="" checkable=false checked=false clickable=false bounds=189,161,89,66 viewport=-
+12-19 08:19:14.760  7403  7403 I A11YPROBE:        cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=744,168,52,52 viewport=-
+12-19 08:19:14.761  7403  7403 I A11YPROBE:        cls=Button text="" desc="筛选" hint="" checkable=false checked=false clickable=true bounds=828,136,126,116 viewport=-
+12-19 08:19:14.762  7403  7403 I A11YPROBE:        cls=Button text="" desc="AI 助手" hint="" checkable=false checked=false clickable=true bounds=954,136,126,116 viewport=-
+12-19 08:19:14.763  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,252,1080,1917 viewport=-
+12-19 08:19:14.764  7403  7403 I A11YPROBE:        cls=ScrollView text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,252,1080,1917 viewport=-
+12-19 08:19:14.765  7403  7403 I A11YPROBE:         cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,252,1080,5 viewport=252,2169
+12-19 08:19:14.766  7403  7403 I A11YPROBE:         cls=ImageView text="" desc="复仇者联盟5\n豆瓣 · 2026 · ⭐ 5.8\n2026 / 美国 / 动作 科幻 冒险 / 安东尼·罗素 乔·罗素 / 小罗伯特·唐尼 克里斯·埃文斯" hint="" checkable=false checked=false clickable=true bounds=0,257,1080,459 viewport=252,2169
+12-19 08:19:14.767  7403  7403 I A11YPROBE:          cls=Button text="" desc="在站点查找" hint="" checkable=false checked=false clickable=true bounds=270,525,327,126 viewport=252,2169
+12-19 08:19:14.768  7403  7403 I A11YPROBE:         cls=ImageView text="" desc="悲惨世界\n豆瓣 · 2026 · ⭐ 8.4\n2026 / 法国 / 剧情 历史 / 弗雷德·卡瓦耶 / 文森特·林顿 塔哈·拉希姆" hint="" checkable=false checked=false clickable=true bounds=0,716,1080,454 viewport=252,2169
+12-19 08:19:14.770  7403  7403 I A11YPROBE:          cls=Button text="" desc="在站点查找" hint="" checkable=false checked=false clickable=true bounds=270,979,327,126 viewport=252,2169
+12-19 08:19:14.771  7403  7403 I A11YPROBE:         cls=ImageView text="" desc="泥面人\n豆瓣 · 2026 · ⭐ 7.5\n2026 / 美国 / 科幻 惊悚 恐怖 犯罪 / 詹姆斯·瓦特金斯 / 汤姆·里斯·哈里斯 娜奥米·阿基" hint="" checkable=false checked=false clickable=true bounds=0,1170,1080,454 viewport=252,2169
+12-19 08:19:14.772  7403  7403 I A11YPROBE:          cls=Button text="" desc="在站点查找" hint="" checkable=false checked=false clickable=true bounds=270,1433,327,126 viewport=252,2169
+12-19 08:19:14.772  7403  7403 I A11YPROBE:         cls=ImageView text="" desc="戴高乐之战：淬炼时代\n豆瓣 · 2026 · ⭐ 7.7\n2026 / 法国 / 剧情 传记 历史 战争 / 安东·鲍德里 / 西蒙·阿布卡瑞安 西蒙·拉塞尔·比尔" hint="" checkable=false checked=false clickable=true bounds=0,1624,1080,455 viewport=252,2169
+12-19 08:19:14.774  7403  7403 I A11YPROBE:          cls=Button text="" desc="在站点查找" hint="" checkable=false checked=false clickable=true bounds=270,1887,327,126 viewport=252,2169
+12-19 08:19:14.774  7403  7403 I A11YPROBE:         cls=ImageView text="" desc="沧海琴声\n豆瓣 · 2026 · ⭐ 8.0\n2026 / 新加坡 西班牙 意大利 / 动画 / 韩蕴光 劳尔·加西亚 / 符芳榕 孙政" hint="" checkable=false checked=false clickable=true bounds=0,2079,1080,90 viewport=252,2169
+12-19 08:19:14.775  7403  7403 I A11YPROBE:       cls=Button text="" desc="命令面板 / 搜索" hint="" checkable=false checked=false clickable=true bounds=912,1854,126,126 viewport=-
+12-19 08:19:14.776  7403  7403 I A11YPROBE:       cls=Button text="" desc="通知中心，2 条未读" hint="" checkable=false checked=false clickable=true bounds=912,2001,126,126 viewport=-
+12-19 08:19:14.777  7403  7403 I A11YPROBE:       cls=View text="" desc="" hint="" checkable=false checked=false clickable=false bounds=0,2169,1080,168 viewport=-
+12-19 08:19:14.778  7403  7403 I A11YPROBE:        cls=Button text="" desc="概览\n第 1 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=0,2169,270,168 viewport=-
+12-19 08:19:14.779  7403  7403 I A11YPROBE:        cls=Button text="" desc="消息\n第 2 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=270,2169,270,168 viewport=-
+12-19 08:19:14.781  7403  7403 I A11YPROBE:        cls=Button text="" desc="站点\n第 3 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=540,2169,270,168 viewport=-
+12-19 08:19:14.782  7403  7403 I A11YPROBE:        cls=Button text="" desc="我的\n第 4 个标签，共 4 个" hint="" checkable=false checked=false clickable=true bounds=810,2169,270,168 viewport=-
+12-19 08:19:14.782  7403  7403 I A11YPROBE: === END ===

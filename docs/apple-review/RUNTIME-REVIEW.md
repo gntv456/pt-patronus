@@ -275,20 +275,24 @@ flutter test integration_test/a11y_sweep_test.dart -d emulator-5554   # 37 页�
 node scripts/a11y-tree-check.mjs --name <页面名>                        # 单页 + 探针交叉校验
 ```
 
-最终结果（`docs/apple-review/a11y-sweep.log`）：
+最终结果（`docs/apple-review/a11y-sweep-final.txt`，逐字取自该次运行输出）：
 
 ```
-PAGE login: PASS      PAGE 仪表盘: PASS    PAGE AI 助手: PASS   PAGE 推荐: PASS
-PAGE 订阅: PASS       PAGE 站点: PASS      PAGE 消息: PASS      PAGE 公告: PASS
-PAGE 搜索: PASS       PAGE RSS: PASS       PAGE 整理: PASS      PAGE 过滤规则: PASS
-PAGE 辅种: PASS       PAGE 娱乐: PASS      PAGE 勋章墙: PASS    PAGE 后宫: PASS
-PAGE 考核: PASS       PAGE 站免: PASS      PAGE 监护室: PASS    PAGE 刷流: PASS
-PAGE 保种契约: PASS   PAGE 下载器: PASS    PAGE 媒体服务器: PASS PAGE 文件: PASS
-PAGE NAS: PASS        PAGE 云盘·STRM: PASS PAGE 字幕: PASS      PAGE Trakt: PASS
-PAGE 媒体质量: PASS   PAGE 备份: PASS      PAGE 诊断: PASS      PAGE 系统设置: PASS
-PAGE 工作流: PASS     PAGE 插件: PASS      PAGE 通知设置: PASS  PAGE 运行日志: PASS
-PAGE 用户中心: PASS
-02:05 +1: All tests passed!
+PAGE login: PASS (可读 1 / 可交互 0)      PAGE 仪表盘: PASS (可读 8 / 可交互 4)      PAGE AI 助手: PASS (可读 3 / 可交互 1)
+PAGE 搜索: PASS (可读 8 / 可交互 7)      PAGE 推荐: PASS (可读 6 / 可交互 4)      PAGE 订阅: PASS (可读 4 / 可交互 2)
+PAGE 站点: PASS (可读 6 / 可交互 4)      PAGE 消息: PASS (可读 5 / 可交互 3)      PAGE 公告: PASS (可读 3 / 可交互 1)
+PAGE RSS: PASS (可读 5 / 可交互 3)      PAGE 整理: PASS (可读 7 / 可交互 4)      PAGE 过滤规则: PASS (可读 8 / 可交互 5)
+PAGE 娱乐: PASS (可读 3 / 可交互 1)      PAGE 勋章墙: PASS (可读 7 / 可交互 5)      PAGE 后宫: PASS (可读 6 / 可交互 4)
+PAGE 辅种: PASS (可读 10 / 可交互 6)      PAGE 刷流: PASS (可读 5 / 可交互 2)      PAGE 考核: PASS (可读 6 / 可交互 4)
+PAGE 站免: PASS (可读 4 / 可交互 2)      PAGE 监护室: PASS (可读 5 / 可交互 3)      PAGE 保种契约: PASS (可读 4 / 可交互 2)
+PAGE 下载器: PASS (可读 4 / 可交互 3)      PAGE 媒体服务器: PASS (可读 4 / 可交互 2)      PAGE 文件: PASS (可读 5 / 可交互 2)
+PAGE NAS: PASS (可读 6 / 可交互 4)      PAGE 云盘·STRM: PASS (可读 7 / 可交互 5)      PAGE 字幕: PASS (可读 7 / 可交互 5)
+PAGE Trakt: PASS (可读 5 / 可交互 2)      PAGE 媒体质量: PASS (可读 4 / 可交互 2)      PAGE 诊断: PASS (可读 2 / 可交互 0)
+PAGE 备份: PASS (可读 4 / 可交互 2)      PAGE 运行日志: PASS (可读 3 / 可交互 1)      PAGE 系统设置: PASS (可读 3 / 可交互 1)
+PAGE 工作流: PASS (可读 4 / 可交互 2)      PAGE 插件: PASS (可读 2 / 可交互 1)      PAGE 通知设置: PASS (可读 3 / 可交互 1)
+PAGE 用户中心: PASS (可读 32 / 可交互 24)
+02:04 +1: (tearDownAll)
+02:04 +1: All tests passed!
 ```
 
 判定规则：可交互节点必须有可访问名（`content-desc`/`text`/`hintText`/`tooltip` 任一，
@@ -312,6 +316,71 @@ PAGE 用户中心: PASS
 | 12 | 媒体整理 | 首屏加载时**整页空白**（`_loading` 为真且列表为空 → 渲染空 `Column`） | 加加载态（进度 + 文案），空态才显示空状态 | 见 `docs/apple-review/emu-transfer5.png` 前后对比 |
 | 13 | 全局 | 系统字号放大时统计条 `RenderFlex overflowed by 5.0 pixels` | 内容 `FittedBox(scaleDown)` | 巡检 0 overflow |
 
+### 移动端仪表盘整块空白（debug 构建，本轮修掉）
+
+这是本轮最严重的移动端缺陷：**仪表盘正文一个字都不画**，只有顶栏可见。
+
+取证链条（每一步都可复现）：
+
+| 步骤 | 做法 | 结果 |
+|---|---|---|
+| 1 | `flutter run`（debug）截屏 | 正文全空：`docs/apple-review/final-32-debug-again.png` |
+| 2 | `flutter run --profile` 截屏 | **正常渲染**：`final-31-profile.png`（排除 release/profile 路径） |
+| 3 | 关掉 Impeller（`--no-enable-impeller`） | 仍空白：`final-33-no-impeller.png`（排除渲染后端） |
+| 4 | 抓 render / layer 两棵树 | render 树该处 `geometry: null`（布局没产出），layer 树 `Viewport` 层无子层：`docs/apple-review/dashboard-blank-trees.txt` |
+| 5 | 读 `flutter run` 控制台 | 拿到断言栈（见下） |
+
+断言原文（`docs/apple-review/dashboard-blank-assertion.txt`，完整输出已入库）：
+
+```
+The following assertion was thrown during performResize():
+Vertical viewport was given unbounded height.
+...
+The relevant error-causing widget was:
+  ListView
+```
+
+这份文件同时是一组 **A/B 对照**：A 用修复前的写法（空态内部固定 `ListView`）放进仪表盘同款外层
+`ListView`，捕获到 **17 条渲染异常**；B 用当前写法（内嵌时给 `Column`），**0 条异常**，
+空态文案正常显示。`All tests passed!` —— 两组断言都成立，不是「跑过去就算」。
+
+**根因**：`DashboardPage` 的 `ListView` → `PTAdaptiveTable(embedded: true)` → 空态 `PTEmptyState`
+→ 内部又是一个 `ListView`。同向嵌套 + 外层高度无界 → 断言 → **外层整个 `ListView` 布局失败**，
+于是正文不绘制（不是「数据为空」导致的空白，数据为空只会画空态）。这也解释了为什么只有空库
+（无后端）时暴露：有数据时走表格分支，不经过空态。
+
+对照实验（同一份 `dashboard-blank-trees.txt` 第 2、3 段）：「我的」页同位置的 `Viewport` 下有
+`ClipRRectLayer`，正常绘制；仪表盘的没有 —— 同一个工具、同一次运行，差异只在出问题的页面。
+
+**修法**（两处，都在 widget 层，不动页面）：
+
+1. `mobile/lib/widgets/adaptive_empty.dart`：`PTEmptyState` 增加 `embedded`（默认 `false`）。
+   内容抽成 `Column(mainAxisSize: min)`，再用 `LayoutBuilder` 兜底：
+   ```dart
+   if (embedded || !constraints.hasBoundedHeight) return content;
+   return ListView(children: [content]);
+   ```
+   `LayoutBuilder` 这一层是关键——调用点漏传 `embedded` 时，靠「高度无界」也能自动降级，
+   不会再把上层撑坏。
+2. `mobile/lib/widgets/adaptive_table.dart`：两处空态改为透传 `embedded`。
+
+顺带修掉同一路径上的第二个雷：`dashboard_sections.dart` 的引导卡用 `HomeShellScope.of(context)`，
+页面被单独渲染（单页测试、无壳巡检、深链直达）时断言直接失败。改为新增的
+`HomeShellScope.maybeOf(context)`，读不到就降级为「不显示跳转」，不再整页崩。
+
+**修复后实测**：
+
+| 证据 | 内容 |
+|---|---|
+| `fix-01-dashboard.png` | 引导卡 + 指标卡 + 站点明细(0) 全部渲染 |
+| `fix-02-scroll.png` / `fix-03-scroll.png` | 继续下滚：空态「暂无数据，等待统计同步」、实时运维（CPU 28% / 内存 52% / C: 60% / D: 39%）、自动化运行 |
+| 巡检 `PAGE 仪表盘: PASS (可读 8 / 可交互 4)` | 修复前该页正文不绘制；修复后语义节点恢复（各批次随异步数据到达先后略有浮动，均为 PASS） |
+
+**回归防护**：`mobile/test/apple_flutter_hig_test.dart` 新增 3 条用例——内嵌外层 `ListView`
+不抛无界高度、作滚动根时仍可滚动（保住下拉刷新）、`PTAdaptiveTable` 空态必须透传 `embedded`。
+已验证有效性：把两个 widget 修复 `git stash` 掉后该用例**编译失败**
+（`No named parameter with the name 'embedded'`），恢复后通过 —— 即它真的锁住了这个缺陷。
+
 ### 取证过程中修掉的三个「工具误报」（不是应用缺陷）
 
 这三条同样重要——如果不查清，会去改本来正确的代码：
@@ -334,7 +403,7 @@ PAGE 用户中心: PASS
 1. **读屏验证到什么程度**：Web 端只验证了可访问名存在（`aria-label`/`title`/文本）。
    移动端已在 **Android 15 模拟器**上用两条通道实测：无障碍探针读 `AccessibilityNodeInfo`
    （与 TalkBack 同源，含 `hintText`）＋ `integration_test` 遍历 Flutter 语义树；
-   证据见 `docs/apple-review/a11y-sweep.log`、`docs/apple-review/probe-*.log`、
+   证据见 `docs/apple-review/a11y-sweep-final.txt`、`docs/apple-review/probe-*.txt`、
    `docs/apple-review/ui-*.xml`。**仍未做**：真机 TalkBack / iOS VoiceOver 的**语音输出**听取
    （朗读顺序、语调、分组停顿），以及手势导航下的焦点遍历顺序。模拟器未安装 TalkBack，
    无法替代真人听取。
@@ -369,18 +438,30 @@ PAGE 用户中心: PASS
 
 ```
 mobile  : flutter analyze                    No issues found
-          flutter test                       243 passed（原 237 + nav_ia 6）
-          integration_test a11y_sweep (设备)   37/37 PAGE PASS
+          flutter test                       246 passed（原 237 + nav_ia 6 + 仪表盘回归 3）
+          integration_test a11y_sweep (设备)   37/37 PAGE PASS（日志 a11y-sweep-final.txt）
           integration_test ia_target_sizes     2 passed（44.0x44.0dp 实测）
-frontend: npm run typecheck                 pass
-          npm run lint:ui                   PASS（690 文件，指标未回潮）
-          npm run test                      712 passed
+frontend: vue-tsc --noEmit                  0 error
+          npm run lint:ui                   PASS（691 文件，10 项指标全部 +0）
+          npm run check:contrast            PASS（全部 token >= 4.5:1）
+          npm run test                      712 passed / 138 files
+          npx eslint src                    0 error（382 warning，均为既有）
+          npx stylelint                     0 error（421 warning，均为既有）
+          npm run build                     成功
+backend : go vet / go build / go test       全 exit 0
+other   : check_file_length.sh              exit 0
+          check_perf.mjs                    2 PASS / 0 不达标
+          check-extension-bundle.py         OK（42 files match）
 ```
 
 本轮改动文件：`home_nav_items.dart`（信息架构）、`glyphs.dart`（+transfer/+plugin/+bell）、
 `command_palette.dart`（别名与注释）、`adaptive_stats.dart`（命中区）、
 `assistant_widgets.dart`、`freeleech_page.dart`、`notification_settings_widgets.dart`（命中区/可访问名）、
 `a11y_sweep_test.dart`（修工具误报）。
+
+本轮（仪表盘空白）改动文件：`adaptive_empty.dart`（新增 `embedded` + `LayoutBuilder` 兜底）、
+`adaptive_table.dart`（空态透传 `embedded`）、`home_controller.dart`（新增 `maybeOf`）、
+`dashboard_sections.dart`（引导卡改用 `maybeOf` 降级）、`apple_flutter_hig_test.dart`（+3 条回归用例）。
 
 取证工具本身也留在仓库里，可复核：`scripts/a11y-tree-check.mjs`（单页探针 + 交叉校验）、
 `mobile/android/app/src/debug/`（探针服务，仅 debug 构建；已用 aapt2 核对 release 包里 0 处引用）。

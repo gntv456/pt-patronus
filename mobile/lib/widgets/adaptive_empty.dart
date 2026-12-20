@@ -17,6 +17,11 @@ class PTEmptyState extends StatelessWidget {
   final VoidCallback? onAction;
   final VoidCallback? onRetry;
   final IconData actionIcon; // actionLabel 按钮图标（默认 add；原硬编码 refresh 语义错——审计 P2）
+  /// 内嵌于外层滚动视图时置 true：不再用 ListView。
+  /// 否则同向嵌套会抛「Vertical viewport was given unbounded height」，
+  /// 连带外层整个 ListView 布局失败、正文不绘制（仪表盘空库时实测空白）。
+  /// 内嵌时不需要下拉刷新（由外层滚动视图承担）。
+  final bool embedded;
 
   const PTEmptyState({
     super.key,
@@ -28,13 +33,18 @@ class PTEmptyState extends StatelessWidget {
     this.onAction,
     this.onRetry,
     this.actionIcon = Icons.add,
+    this.embedded = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final main = text ?? title ?? '暂无数据';
-    return ListView(
+    // 正文本身（图标 + 文案 + 动作）两种宿主共用：
+    // 作滚动根时裹一层 ListView（保证空列表也能下拉刷新）；
+    // 内嵌在外层滚动视图时只能是普通 Column（见 embedded）。
+    final content = Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         const SizedBox(height: 96),
         Center(
@@ -87,6 +97,15 @@ class PTEmptyState extends StatelessWidget {
           ),
         ),
       ],
+    );
+    // 兜底：外层若已是滚动视图，这里拿到的最大高度是无穷大，再套 ListView 就是
+    // 同向嵌套（会抛 Vertical viewport was given unbounded height，连带外层整块
+    // 不绘制）。调用点漏传 embedded 时也靠这条约束检测自动降级为 Column。
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (embedded || !constraints.hasBoundedHeight) return content;
+        return ListView(children: [content]);
+      },
     );
   }
 }

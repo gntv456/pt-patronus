@@ -239,7 +239,9 @@ extension on _DashboardPageState {
 
   // 首登向导：无站点且无下载器时置顶，3 步引导（加站点→配下载器→同步），每步直达对应页。
   Widget _onboardingCard(BuildContext context) {
-    final c = HomeShellScope.of(context);
+    // 无 HomeShell（单页渲染 / 集成巡检 / 深链直达）时拿不到控制器：
+    // 仍要显示向导，只是三步不可跳转——不能因此让整页 build 断言失败。
+    final c = HomeShellScope.maybeOf(context);
     int indexOf(String glyph) => navItems.indexWhere((n) => n.glyph == glyph);
     return GlassCard(
       padding: const EdgeInsets.all(16),
@@ -271,14 +273,14 @@ extension on _DashboardPageState {
             '添加 PT 站点',
             '粘贴 cookie 或 WebView 登录',
             Icons.add_link,
-            () => c.select(indexOf('sites')),
+            () { if (c != null) c.select(indexOf('sites')); },
           ),
           _onboardStep(
             '2',
             '配置下载器',
             'qBittorrent / Transmission',
             Icons.download_outlined,
-            () => c.select(indexOf('downloaders')),
+            () { if (c != null) c.select(indexOf('downloaders')); },
           ),
           _onboardStep('3', '同步统计', '一键拉取，签到 / 辅种自动运行', Icons.sync, _refresh),
         ],

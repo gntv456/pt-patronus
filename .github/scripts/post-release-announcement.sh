@@ -44,9 +44,13 @@ if [ -n "$existing" ]; then
   exit 0
 fi
 
+# 注意编码：正文含大量中文，必须按 UTF-8 读 stdin。直接 sys.stdin.read()
+# 用的是系统默认编码（Windows 上是 GBK），会把中文读成乱码后发出去；
+# 实测：本机跑这个脚本发出的帖子全是乱码（CI 上 Linux 默认 UTF-8 才没暴露）。
+# 改走 stdin.buffer 显式 decode('utf-8')，不依赖平台默认。
 payload="$(mktemp)"
 trap 'rm -f "$payload"' EXIT
 cat > "$payload" <<VAR_EOF
-{"query":"mutation(\$repo: ID!, \$cat: ID!, \$title: String!, \$body: String!) { createDiscussion(input: {repositoryId: \$repo, categoryId: \$cat, title: \$title, body: \$body}) { discussion { url } } }","variables":{"repo":"$repo_id","cat":"$cat_id","title":"$title","body":$(python -c 'import json,sys;print(json.dumps(sys.stdin.read()))' <<< "$body")}}
+{"query":"mutation(\$repo: ID!, \$cat: ID!, \$title: String!, \$body: String!) { createDiscussion(input: {repositoryId: \$repo, categoryId: \$cat, title: \$title, body: \$body}) { discussion { url } } }","variables":{"repo":"$repo_id","cat":"$cat_id","title":"$title","body":$(python -c 'import json,sys;sys.stdout.write(json.dumps(sys.stdin.buffer.read().decode("utf-8")))' <<< "$body")}}
 VAR_EOF
 gh api graphql --input "$payload" --jq '.data.createDiscussion.discussion.url'

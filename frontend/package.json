@@ -2,7 +2,7 @@
   "name": "ptpatronus-frontend",
   "private": true,
   "license": "AGPL-3.0-or-later",
-  "version": "1.03.34",
+  "version": "1.03.35",
   "type": "module",
   "scripts": {
     "dev": "vite",

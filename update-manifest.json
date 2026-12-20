@@ -1,13 +1,13 @@
 {
-  "latestVersion": "1.03.34",
+  "latestVersion": "1.03.35",
   "minVersion": "0.60.00",
-  "releaseName": "修复监控 Agent 无法安装",
-  "releaseNotes": "1.03.34：修复监控 Agent 的一键安装命令在 1.03.22 到 1.03.33 的面板上会失败（报「缺少 agent sha256 校验值」）。升级面板后，在「设备监控 → Agent 管理」里重新复制安装命令即可正常安装；已装好的 Agent 不受影响，不需要重装。暂时不能升级面板时，在安装命令里带上 AGENT_SHA256 可以绕过，做法见发布说明。",
+  "releaseName": "界面按 Apple 规范复核：入口补齐与三处真缺陷修复",
+  "releaseNotes": "1.03.35：按 Apple 设计规范把全部界面复核了一遍，修掉三个真实缺陷。① 网页版左侧栏有 9 个入口只藏在命令面板里，不知道关键词就永远点不到，现已按内容归回可见分组，同时修掉三对同屏重复图标；② 手机端补齐「求种」「适配器健康」「运维」三个页面，与网页版对齐；③ 修「保存后端地址后停在配置页、必须重启才进得去」，以及 AI 助手输入框点击区域过小（34dp→50dp）。另外适配器健康页不再把英文报错原文贴在卡片上，改成先说人话（如「域名解析失败：确认站点域名是否变更，或检查 DNS / 代理设置」）。升级后无需改动配置；已登录的账号不受影响。",
   "isForced": false,
-  "publishedAt": "2026-12-13T20:00:00+08:00",
+  "publishedAt": "2026-12-20T12:00:00+08:00",
   "targets": {
     "docker": {
-      "image": "ghcr.io/gntv456/pt-patronus:1.03.34",
+      "image": "ghcr.io/gntv456/pt-patronus:1.03.35",
       "instructions": "docker compose pull && docker compose up -d"
     },
     "android": {

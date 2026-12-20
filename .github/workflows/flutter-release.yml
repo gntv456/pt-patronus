@@ -164,6 +164,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      # 发布公告要建 Discussions 帖；不声明就是默认只读，
+      # createDiscussion 直接 FORBIDDEN。实测：1.03.35 首次跑通公告步骤就因此标红。
+      discussions: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       # 安装包命名规范：ptpatronus-<版本>-<平台>.<扩展>，下载后一眼识别版本/平台。
@@ -249,8 +252,11 @@ jobs:
       # 发版公告自动发到 Discussions → Announcements（幂等：已有同名帖跳过；
       # 仓库 Variables DISCUSSION_REPO_ID / DISCUSSION_ANNOUNCE_CATEGORY_ID 未配
       # 或 CHANGELOG 无该版本段落时安静跳过，不卡发版）。
+      # continue-on-error：公告是发版最后一步，Release 已经发出，
+      # 它失败不应把整个发版 job 标红（用户看到红叉会以为客户端没发出去）。
       - name: Post release announcement
         if: startsWith(github.ref, 'refs/tags/')
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           DISCUSSION_REPO_ID: ${{ vars.DISCUSSION_REPO_ID }}

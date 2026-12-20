@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ptpatronus/theme/glass.dart';
 import 'package:ptpatronus/widgets/adaptive.dart';
 import 'package:ptpatronus/widgets/pt_page_scaffold.dart';
+import 'package:ptpatronus/widgets/pt_filter_sheet.dart';
 
 void main() {
   testWidgets('C2 统一页壳顶栏被 SafeArea(top) 保护，不被灵动岛遮挡', (tester) async {
@@ -161,6 +162,39 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  testWidgets('筛选面板：toggle 维度只出现一次标题，不上下重复', (tester) async {
+    // HIG：同一件事不说两遍。改前节标题 + 开关行标题都取 dims[i].label，
+    // 弹窗里会出现上下两行完全相同的「仅看近期站庆」。
+    var value = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: Center(
+              child: ElevatedButton(
+                onPressed: () => showMultiFilterSheet(
+                  context,
+                  title: '筛选',
+                  dimensions: [
+                    PTFilterDimension.toggle(
+                      label: '仅看近期站庆',
+                      value: value,
+                      onChanged: (v) => value = v,
+                    ),
+                  ],
+                ),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    expect(find.text('仅看近期站庆'), findsOneWidget);
   });
 
   test('PTAdaptiveTable 内嵌时空态必须透传 embedded（否则同向嵌套复发）', () {

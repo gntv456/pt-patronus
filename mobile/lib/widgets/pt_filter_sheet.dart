@@ -128,8 +128,11 @@ class _MultiFilterBodyState extends State<_MultiFilterBody> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (int i = 0; i < dims.length; i++) ...[
-          _sectionHeader(dims[i].label),
-          if (dims[i].kind == PTFilterKind.choice)
+          // choice 多选项，需要一行节标题把它们归组；
+          // toggle 本身就是一行带标题的开关，再加节标题会把同一句话
+          // 上下重复一次（用户看不出两行区别）。
+          if (dims[i].kind == PTFilterKind.choice) ...[
+            _sectionHeader(dims[i].label),
             for (final opt in dims[i].options)
               ListTile(
                 dense: true,
@@ -139,8 +142,8 @@ class _MultiFilterBodyState extends State<_MultiFilterBody> {
                     ? Icon(Icons.check, color: PTColors.primary, size: 20)
                     : null,
                 onTap: () => _onChoice(i, opt.value),
-              )
-          else
+              ),
+          ] else
             SwitchListTile(
               dense: true,
               contentPadding: const EdgeInsets.symmetric(horizontal: 8),

@@ -154,9 +154,10 @@ extension on _AssistantPageState {
         child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           Expanded(
             child: Container(
-              // 命中区下限 44dp：isDense 会把输入框压到 34dp（模拟器实测
-              // 「输入指令…」315x34dp），低于 HIG 的 44pt 触摸目标。
-              constraints: const BoxConstraints(minHeight: 44),
+              // 命中区下限 44dp。不能靠外层 Container 的 minHeight 撑：可点的语义节点是
+              // TextField 自己，外层只是背景。而 InputDecorator 在 isDense 时把
+              // minContainerHeight 取成 inputHeight（约 34dp）而非 kMinInteractiveDimension（48dp）。
+              // 所以这里不用 isDense，改用 contentPadding 压内边距；看起来一样高，命中区却真的是 48dp。
               alignment: Alignment.centerLeft,
               padding: const EdgeInsets.symmetric(horizontal: 10),
               decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(10)),
@@ -166,7 +167,11 @@ extension on _AssistantPageState {
                 maxLines: 4,
                 enabled: !_sending,
                 onSubmitted: (_) => _send(),
-                decoration: const InputDecoration(border: InputBorder.none, isDense: true, hintText: '输入指令…'),
+                decoration: const InputDecoration(
+                  border: InputBorder.none,
+                  contentPadding: EdgeInsets.symmetric(vertical: 12),
+                  hintText: '输入指令…',
+                ),
               ),
             ),
           ),

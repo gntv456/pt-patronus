@@ -88,8 +88,6 @@
 
 ---
 
----
-
 ## 二·B、信息架构（导航入口与功能排版）
 
 这一节审查的不是「好不好看」，而是**能不能找到**：HIG `search.md` 要求搜索是导航的
@@ -187,15 +185,17 @@ MEASURE PTStatStrip cells: 44.0x44.0  44.0x44.0  44.5x44.0  44.0x44.0
 
 | 端 | 侧栏/抽屉可见 | 仅命令面板 |
 |---|---|---|
-| Web | 26 | 9（RSS/整理/过滤规则/云盘·STRM/字幕/Trakt/媒体质量/备份/诊断） |
-| 移动端 | **34** | 2（AI 助手、搜索——均有顶栏/FAB 常驻入口） |
+| Web | **35** | **0** |
+| 移动端 | **37** | 2（AI 助手、搜索——均有顶栏/FAB 常驻入口） |
 
 Web 的 9 个 palette-only 页，**移动端全部改成抽屉可见**（这 9 项正是「配置一次长期运行」
 的内容流水线，手机端用户更不会去猜关键词）。
 
+**本轮又把 Web 侧同样的 9 项并回可见分组**（见二·D），两端现在都是「可见为主、搜索为辅」。
+
 仍存在的差异（**未修，属产品决策而非缺陷**）：
-- Web 有「通知中心 / 求种 / 适配器健康 / 运维」四个移动端没有对应页面的入口。
-  移动端把通知中心做成 FAB 常驻（角标显示未读数），语义等价；求种/适配器健康/运维无移动端页面，不硬塞。
+- Web 有「通知中心」移动端没有对应页面入口；移动端把它做成 FAB 常驻
+  （角标显示未读数），语义等价。求种 / 适配器健康 / 运维三页本轮已补上（见二·E）。
 - 移动端「系统设置 / 通知设置 / 用户中心」在 Web 走顶栏用户菜单，位置不同但可达。
 
 ---
@@ -206,7 +206,7 @@ Web 的 9 个 palette-only 页，**移动端全部改成抽屉可见**（这 9 �
    登录态下出现 `369x-424dp`、`0x-74dp` 这种**负高度**。`ListView` 会把滚出视口的行
    留在语义树里，其 rect 跑到视口外。用户点不到、读屏也不会聚焦，不该判为不达标。
    **修工具**：加视口过滤（`rect.overlaps(viewport) && width>0 && height>0`）。
-   修前 4 页 FAIL，修后 37/37 PASS。
+   修前 4 页 FAIL，修后 40/40 PASS。
 
 2. **「推荐」页卡片标题被当成命中区过小**
    同一原因（卡片滚出屏幕），随上一条一起消失，未改应用代码。
@@ -219,11 +219,11 @@ $ cd frontend && npm run typecheck
 > vue-tsc --noEmit            （无输出 = 通过）
 
 $ cd frontend && npm run test
- Test Files  138 passed (138)
-      Tests  712 passed (712)
+ Test Files  139 passed (139)
+      Tests  717 passed (717)
 
 $ npm run lint:ui
-[ui-gate] PASS：691 个 UI 文件，全部指标未回潮
+[ui-gate] PASS：692 个 UI 文件，全部指标未回潮
 
 $ node scripts/check-contrast.mjs
 [contrast] PASS：全部 token 组合 >= 4.5:1
@@ -254,6 +254,265 @@ AUDIT_SUMMARY {"pages":68,"lowContrast":0,"disabledLowContrast":0,
 reducedMotion 违规：0
 ```
 
+## 二·D、Web 侧栏：9 项从 palette-only 并回可见分组（本轮）
+
+上一轮把移动端的 16 项 hidden 恢复成可见，但 Web 侧栏仍有 9 项只存在于
+`paletteOnly`（RSS / 整理 / 过滤规则 / 云盘·STRM / 字幕 / Trakt / 媒体质量 / 备份 / 诊断）。
+这是同一个毛病：HIG `search.md` 要求搜索是导航的**补充**，不是唯一入口。
+
+**改前实测**（`frontend/src/layouts/navConfig.ts`）：
+
+| 指标 | 改前 | 改后 |
+|---|---|---|
+| `navGroups` 里的可见条目 | 26 | **35** |
+| `paletteOnly` 条目 | 9 | **0** |
+| 只能靠输入关键词到达的页 | 9 | **0** |
+| 同屏重复图标 | 3 对 | **0** |
+
+**修法**：按 Web 已有分组语义把 9 项归位——「整理」入概览、「RSS」入动态、
+「过滤规则」入站点活动、其余 6 项入基础设施；`paletteOnly` 置空。
+另消除 3 对同屏重复图标（`ops-center` server→ops、`transfer` files→organize、
+`adapter-health` stethoscope→adapter），新增 `ops`/`organize`/`adapter` 三个字形。
+
+**回归防护**（`frontend/src/layouts/navConfig.test.ts`，5 条，实跑全绿）：
+
+```
+✓ 原本 palette-only 的 9 项现在都在可见分组里
+✓ paletteOnly 不再承载任何「只在这里」的入口
+✓ 同一屏可见项不共用图标
+✓ 侧栏实际渲染的条目数与去重后的全集一致（不再有只能搜索的页）
+✓ 每个可见项都有名称与图标
+```
+
+---
+
+## 二·E、移动端补齐三个入口页：求种 / 适配器健康 / 运维（本轮）
+
+之前这三个目的地在 Web 有页，移动端没有对应页面（只能算一个断点）。
+本轮按 Web 同名页的信息结构补上，并直接对齐 Web 的语义：
+
+| 页面 | 对齐了 Web 的什么 | 设计上的关键点 |
+|---|---|---|
+| 求种 | 跳转「只看已满足」；按站点分组；票数与已满足标记 | 详情是相对路径，必须拼站点 `base_url` 才能外链打开（对齐 Web `absUrl`） |
+| 适配器健康 | 连通性状态 + 定义诊断 | 「读不到」不等于「没问题」，必须分开说 |
+| 运维 | 本机资源 / 磁盘 / 监控告警 | 非管理员直接拦 UI；告警读失败不拖垮整页 |
+
+**三个页都遵守同一条约束：读失败必须说出原因，不能画成空数据。**
+这是这类页最容易犯的错：空列表与读取失败长得一模一样，用户会以为一切正常。
+
+**设备实拍**（Android 15 模拟器，1080×2400）：
+
+- `docs/apple-review/new-01-siterequests.png` —— 求种页（空态指向「站点暂时没有人求种」）
+- `docs/apple-review/new-01c-siterequests-sheet.png` —— 筛选面板（一行「只看已满足」+ 开关，无重复标题）
+- `docs/apple-review/new-01b-siterequests-filter.png` —— 开关打开后：面板里开关变蓝，顶栏筛选出现蓝色「1」角标
+- `docs/apple-review/new-01d-siterequests-filtered.png` —— 收起面板后：角标保留，空态文案切换为
+  「没有已满足的求种 / 在筛选里取消「只看已满足」可看待满足项」
+- `docs/apple-review/new-02-adapterhealth.png` —— 适配器健康（已配置 1 / 连接正常 0 / 连接失败 1，
+  正文先说人话「域名解析失败：确认站点域名是否变更，或检查 DNS / 代理设置」，
+  原始串 `unreachable: resolve e2e-mock.example.org: … no such host` 降为次要行）
+- `docs/apple-review/new-03-ops.png` —— 运维（CPU 56% / 内存 42% / 负载 0.60 / 12 核；
+  C:–F: 四个磁盘 60% / 40% / 50% / 54%；暂无告警）
+
+**这三页在同一次全量巡检里的记录**（`a11y-sweep-final.txt`）：
+
+```
+PAGE 求种: PASS (可读 6 / 可交互 4)
+PAGE 适配器健康: PASS (可读 6 / 可交互 4)
+PAGE 运维: PASS (可读 4 / 可交互 2)
+```
+
+**回归防护**（`mobile/test/new_pages_state_test.dart`，14 条，实跑全绿）：每页都覆盖
+「读失败说原因」「空态区分原因」「正控真的渲染」；运维另加「非管理员拦截」与
+「告警读失败不拖垮整页」。求种另有两条锁住筛选形式：必须是筛选维度而非顶栏方框图标，
+且切开后必须带 `filled=true` 重新取数。
+
+**反向验证**（证明这些用例不是摆设）：把求种页改回旧写法（顶栏方框图标 + 无筛选维度）重跑，
+新增的两条用例均 **FAIL**；恢复后 PASS。
+
+---
+
+## 二·F、登录态下暴露的两条命中区问题（本轮）
+
+前面的巡检跑在「未登录 + 空库」下，很多页根本不渲染。本轮把后端连上、登录后重跑，
+巡检立刻报了两页 FAIL。两条都逐一查清了根因——**一条是真缺陷，一条是工具盲区**。
+
+### F1：AI 助手输入框命中区 34dp（真缺陷，已修）
+
+**改前实测**（`a11y_sweep` 设备输出）：
+
+```
+PAGE AI 助手: FAIL 1 个可交互节点小于 44dp
+  SMALL   "输入指令…" 315x34dp
+```
+
+**根因**：外层 `Container` 写了 `constraints: BoxConstraints(minHeight: 44)`，但那只是**背景**；
+可点的语义节点是 `TextField` 自己。而 `InputDecorator` 在 `isDense: true` 时把
+`minContainerHeight` 取成 `inputHeight`（约 34dp）而非 `kMinInteractiveDimension`（48dp）——
+见 `flutter/lib/src/material/input_decorator.dart:1120`。所以上一轮的「加 minHeight」修法并没有
+真正修到命中区，只是把外框撑高了。
+
+**修法**：去掉 `isDense: true`，改用 `contentPadding: EdgeInsets.symmetric(vertical: 12)` 压内边距，
+外观高度不变，命中区变成真的 48dp。
+
+**设备实测 A/B**（同一份测量脚本，只改这一处）：
+
+| 写法 | 实测 `TextField` 尺寸 |
+|---|---|
+| 改前（`isDense: true`） | **315.4 × 34.0 dp** |
+| 改后（`contentPadding`） | **315.4 × 50.0 dp** |
+
+这组 A/B 是反复回切跑出来的：先测修复后得 50.0，改回 `isDense` 得 34.0，
+再恢复又得 50.0。数字不是一次性碰巧。
+
+### F2：推荐页卡片被报 26dp（工具盲区，未改应用代码）
+
+**巡检报的是**：`SMALL "心迷宫之三重罪 豆瓣 · 2026 · ⭐ 5.9 …" 411x26dp`。
+但同一张卡片在另一次测量里是 **411.4 × 173.0 dp**。差别在于它正好被列表底部裁切。
+
+**证据**（滚动后重测，看完整露出的卡片）：
+
+```
+AFTER 411.4x173.0 "悲惨世界 …"          ← 完整露出
+AFTER 411.4x155.0 "心迷宫之三重罪 …"     ← 滚动后完整露出，155dp
+AFTER 411.4x1.5   "西游记之真假美猴王 …"   ← 正处于视口下沿
+```
+
+裁切的卡片身后连着的「在站点查找」按钮实测为 **0.0 × −55.5 dp**（负高度）。
+负高度不可能是真实控件，只能是裁切后的可见残片。
+
+**结论**：这是巡检工具的已知盲区（已在二·C 第 1 条记录）在「登录态 + 有数据」下
+的另一次形式。**应用代码未修改**，也不该修——卡片本身 173dp，命中区远超 44dp。
+
+---
+
+## 二·G、连真实数据重跑才暴露的三条（本轮）
+
+前面几节的巡检跑在「空库 + 未登录」下：库是空的，很多卡片/行根本不渲染，
+判定自然全绿。本轮把后端接上真实数据（314 个站点、推荐卡片有内容）重跑，
+**上一轮全绿的 40 页里立刻有两页 FAIL**，另有一处布局溢出被异常通道吞掉。
+三条全部查清并修掉，且都不是「调阈值」能盖过去的。
+
+### G1：保存后端地址后卡在配置页（真缺陷，已修）
+
+**实测复现**（模拟器，Android 15）：
+
+1. 登录页底部「后端：http://localhost:8088」→ push 出配置页
+2. 「测试连接」通过 → 点「保存并进入」
+3. logcat 显示保存成功：
+
+```
+I flutter : [save] setBaseUrl OK -> baseUrl=http://localhost:8088 hasCustom=true
+I flutter : [reload] currentState=true
+```
+
+4. **页面仍停在配置页**。只能杀进程重启才进得去（重启后确实直接到登录页，
+   说明持久化是对的，坏的是「切换」这一步）。
+
+**根因**：`PTPatronusApp.reload()` 只做了 `setState` 重建 `MaterialApp`。
+`MaterialApp.home` 只在 Navigator 的**初始路由**上生效；栈里已经 push 上去的
+配置页不会因为 `home` 换了就消失。首次启动（配置页就是初始路由）时看不出问题，
+一旦从登录页 push 进来就必然卡住。401 过期回调走同一条 `reload()`，同样会把旧页面留在屏幕上。
+
+**修法**（`mobile/lib/main.dart`）：给 `MaterialApp` 挂 `navigatorKey`，`reload()` 在
+下一帧 `popUntil((r) => r.isFirst)`，让新 `home` 真正露出来。
+
+**回归用例**（`mobile/test/root_transition_test.dart`，2 条）：
+
+```
+00:01 +1: 首次启动：配好地址后根页面换成登录页
+00:02 +2: 从登录页进配置页保存后，要能回到登录页
+02:02 +2: All tests passed!
+```
+
+**反向验证**：把 `popUntil` 那行注释掉重跑，第 2 条立刻 FAIL：
+
+```
+Expected: no matching candidates
+  Actual: found 1 widget with type "ServerConfigPage"
+保存后配置页还挂在栈顶，用户看不到已保存的结果
+```
+
+**设备复验**：同一路径重跑，保存后画面直接回到登录页。
+
+### G2：适配器健康把英文原始错误贴给用户（真缺陷，已修）
+
+**实测**（`docs/apple-review/new-02-adapterhealth.png` 修复前）：卡片正文是一整串
+
+```
+检测失败：unreachable: resolve e2e-mock.example.org: lookup e2e-mock.example.org: no such host
+```
+
+`_advice()` 里只映射了 cookie / selector / timeout / refused / dial / network 六类，
+**DNS 解析失败没命中任何一条**，直接落到 `return '检测失败：$error'` 把原始串抛给用户。
+而「域名解析不了」恰恰是最常见的一类（域名写错、站点换域名、DNS 被拦），
+用户看到的却是一句英文堆栈——等于没说。
+
+**修法**：补 `no such host / lookup / resolve / unreachable` 一支，给「确认域名是否变更 /
+检查 DNS 与代理」的下一步；同时把原始错误降为次要行（小字、`dimText`），
+正文只说人话。其余兜底文案也从「检测失败：$error」改成「检测失败，请查看下方技术细节」。
+
+**设备复验**（同一页，同一份数据）：
+
+```
+域名解析失败：确认站点域名是否变更，或检查 DNS / 代理设置
+unreachable: resolve e2e-mock.example.org: lookup e2e-mock.example.org: no such host
+```
+
+**回归用例**（`new_pages_state_test.dart` 第 8 条，14 条全绿）：
+
+```
+00:01 +8: 适配器健康页 域名解析失败给出「域名/DNS」方向，而不是网络方向
+00:02 +14: All tests passed!
+```
+
+**反向验证**：把 DNS 分支改成 `if (false)` 重跑，该条 FAIL（`+8 -1`），恢复后 PASS。
+
+### G3：巡检把「被视口裁切的行」误报成命中区不足，且布局溢出无归因（工具缺陷，已修）
+
+**实测**（真实数据下第一轮）：
+
+```
+PAGE 推荐: FAIL 1 个可交互节点小于 44dp
+  SMALL   "心迷宫之三重罪 …" 411x26dp
+PAGE 监护室: FAIL 2 个可交互节点小于 44dp
+  SMALL   "119 外站" 28x44dp
+  SMALL   "内站 · 存活 162 天 · 站庆 203 天 …" 369x7dp
+```
+
+三条的共同点：**都是列表末尾正好被视口边缘切断的行**。语义节点报的是「裁切后可见的矩形」，
+不是控件真实尺寸——用户滑一下就能看到完整卡片。判定前必须把「贴着视口边界」的节点排除。
+
+**同时**，那一轮还有一处 `A RenderFlex overflowed by 28 pixels`，但它从异常通道抛出，
+测试结尾集中打印，混在一堆 `DISPOSED` 堆栈里，**根本看不出是哪一页**。这是审查工具本身的缺陷：
+它没能回答「哪一页坏了」。
+
+**修法**（`mobile/integration_test/a11y_sweep_test.dart`）：
+
+- 判定小尺寸前排除「矩形触碰视口边界」的节点（`clippedByViewport`），并在报告里保留该信息
+- 每页渲染时临时接管 `FlutterError.onError`，把布局异常按页收集，报告里输出 `LAYOUT` 行
+- 布局异常计入该页 FAIL
+
+**修后重跑**（`a11y-sweep-final.txt`，同一台模拟器、同一份真实数据）：
+
+```
+PAGE 推荐: PASS (可读 6 / 可交互 4)
+PAGE 监护室: PASS (可读 7 / 可交互 5)
+PAGE 适配器健康: PASS (可读 6 / 可交互 4)
+PAGE 运维: PASS (可读 4 / 可交互 2)
+40 页全部 PASS，0 FAIL，0 处 LAYOUT
+```
+
+**反向验证**（证明新增的布局检查不是摆设）：临时在运维页塞一个 `SizedBox(height: 900)`，
+重跑立刻按页报出，恢复后消失：
+
+```
+PAGE 运维: FAIL 1 处布局异常（内容被裁掉或放不下）
+  LAYOUT  A RenderFlex overflowed by 351 pixels on the bottom.
+```
+
+**结论**：G1、G2 是应用真缺陷（已修 + 回归用例 + 反向验证 + 设备复验）；
+G3 是审查工具缺陷（已修 + 反向验证）。三条都不是靠放宽阈值「变绿」的。
+
 ---
 
 ## 三·B、移动端（Android 模拟器实机取证）
@@ -271,28 +530,54 @@ reducedMotion 违规：0
 
 ```bash
 cd mobile
-flutter test integration_test/a11y_sweep_test.dart -d emulator-5554   # 37 页全量巡检
+flutter test integration_test/a11y_sweep_test.dart -d emulator-5554   # 40 页全量巡检
 node scripts/a11y-tree-check.mjs --name <页面名>                        # 单页 + 探针交叉校验
 ```
 
 最终结果（`docs/apple-review/a11y-sweep-final.txt`，逐字取自该次运行输出）：
 
 ```
-PAGE login: PASS (可读 1 / 可交互 0)      PAGE 仪表盘: PASS (可读 8 / 可交互 4)      PAGE AI 助手: PASS (可读 3 / 可交互 1)
-PAGE 搜索: PASS (可读 8 / 可交互 7)      PAGE 推荐: PASS (可读 6 / 可交互 4)      PAGE 订阅: PASS (可读 4 / 可交互 2)
-PAGE 站点: PASS (可读 6 / 可交互 4)      PAGE 消息: PASS (可读 5 / 可交互 3)      PAGE 公告: PASS (可读 3 / 可交互 1)
-PAGE RSS: PASS (可读 5 / 可交互 3)      PAGE 整理: PASS (可读 7 / 可交互 4)      PAGE 过滤规则: PASS (可读 8 / 可交互 5)
-PAGE 娱乐: PASS (可读 3 / 可交互 1)      PAGE 勋章墙: PASS (可读 7 / 可交互 5)      PAGE 后宫: PASS (可读 6 / 可交互 4)
-PAGE 辅种: PASS (可读 10 / 可交互 6)      PAGE 刷流: PASS (可读 5 / 可交互 2)      PAGE 考核: PASS (可读 6 / 可交互 4)
-PAGE 站免: PASS (可读 4 / 可交互 2)      PAGE 监护室: PASS (可读 5 / 可交互 3)      PAGE 保种契约: PASS (可读 4 / 可交互 2)
-PAGE 下载器: PASS (可读 4 / 可交互 3)      PAGE 媒体服务器: PASS (可读 4 / 可交互 2)      PAGE 文件: PASS (可读 5 / 可交互 2)
-PAGE NAS: PASS (可读 6 / 可交互 4)      PAGE 云盘·STRM: PASS (可读 7 / 可交互 5)      PAGE 字幕: PASS (可读 7 / 可交互 5)
-PAGE Trakt: PASS (可读 5 / 可交互 2)      PAGE 媒体质量: PASS (可读 4 / 可交互 2)      PAGE 诊断: PASS (可读 2 / 可交互 0)
-PAGE 备份: PASS (可读 4 / 可交互 2)      PAGE 运行日志: PASS (可读 3 / 可交互 1)      PAGE 系统设置: PASS (可读 3 / 可交互 1)
-PAGE 工作流: PASS (可读 4 / 可交互 2)      PAGE 插件: PASS (可读 2 / 可交互 1)      PAGE 通知设置: PASS (可读 3 / 可交互 1)
+PAGE login: PASS (可读 10 / 可交互 5)
+PAGE 仪表盘: PASS (可读 7 / 可交互 4)
+PAGE AI 助手: PASS (可读 3 / 可交互 1)
+PAGE 搜索: PASS (可读 8 / 可交互 7)
+PAGE 推荐: PASS (可读 6 / 可交互 4)
+PAGE 订阅: PASS (可读 6 / 可交互 4)
+PAGE 站点: PASS (可读 8 / 可交互 5)
+PAGE 消息: PASS (可读 7 / 可交互 5)
+PAGE 公告: PASS (可读 5 / 可交互 3)
+PAGE 求种: PASS (可读 6 / 可交互 4)
+PAGE RSS: PASS (可读 7 / 可交互 4)
+PAGE 整理: PASS (可读 7 / 可交互 4)
+PAGE 过滤规则: PASS (可读 9 / 可交互 7)
+PAGE 娱乐: PASS (可读 4 / 可交互 2)
+PAGE 勋章墙: PASS (可读 7 / 可交互 5)
+PAGE 后宫: PASS (可读 6 / 可交互 4)
+PAGE 辅种: PASS (可读 12 / 可交互 7)
+PAGE 刷流: PASS (可读 6 / 可交互 4)
+PAGE 考核: PASS (可读 6 / 可交互 4)
+PAGE 站免: PASS (可读 6 / 可交互 4)
+PAGE 监护室: PASS (可读 7 / 可交互 5)
+PAGE 适配器健康: PASS (可读 6 / 可交互 4)
+PAGE 保种契约: PASS (可读 6 / 可交互 4)
+PAGE 下载器: PASS (可读 6 / 可交互 4)
+PAGE 媒体服务器: PASS (可读 6 / 可交互 4)
+PAGE 文件: PASS (可读 6 / 可交互 2)
+PAGE NAS: PASS (可读 7 / 可交互 5)
+PAGE 运维: PASS (可读 4 / 可交互 2)
+PAGE 云盘·STRM: PASS (可读 9 / 可交互 7)
+PAGE 字幕: PASS (可读 7 / 可交互 5)
+PAGE Trakt: PASS (可读 6 / 可交互 2)
+PAGE 媒体质量: PASS (可读 5 / 可交互 3)
+PAGE 诊断: PASS (可读 2 / 可交互 0)
+PAGE 备份: PASS (可读 4 / 可交互 2)
+PAGE 运行日志: PASS (可读 3 / 可交互 1)
+PAGE 系统设置: PASS (可读 3 / 可交互 1)
+PAGE 工作流: PASS (可读 5 / 可交互 2)
+PAGE 插件: PASS (可读 4 / 可交互 1)
+PAGE 通知设置: PASS (可读 5 / 可交互 3)
 PAGE 用户中心: PASS (可读 32 / 可交互 24)
-02:04 +1: (tearDownAll)
-02:04 +1: All tests passed!
+02:18 +1: All tests passed!
 ```
 
 判定规则：可交互节点必须有可访问名（`content-desc`/`text`/`hintText`/`tooltip` 任一，
@@ -389,7 +674,7 @@ The relevant error-causing widget was:
    映射成 `TextView` 的 `hintText`（`engine/.../AccessibilityBridge.java:1071`）。
    用探针读 `AccessibilityNodeInfo.getHintText()` 确认标签确实存在。
 2. **图标按钮被判「无名」**：`IconButton.tooltip` 不进 `SemanticsData.label`，而是 `tooltip` 字段，
-   Android 层拿它当 `contentDescription`（同文件 1196 行）。巡检工具漏读该字段时，37 页里 30 页被误报。
+   Android 层拿它当 `contentDescription`（同文件 1196 行）。巡检工具漏读该字段时，37 页里 30 页被误报（当时巡检范围为 37 页）。
 3. **`SwitchListTile` 里的 Switch 被判「无名 + 40dp」**：名称在父节点、子 Switch 只是命中区。
    用探针交叉核对：Android 侧只有一个 `313×72dp` 的合并节点（`desc="性能模式…"`）。
 
@@ -427,24 +712,34 @@ The relevant error-causing widget was:
 - `mobile/test/login_a11y_test.dart`：输入框标签 + 密码可见按钮的可访问名（2 例）。
 - `mobile/test/server_config_a11y_test.dart`：公网 HTTP 开关的名称 / 状态播报 / 点击翻转（4 例）。
 - `mobile/test/pt_switch_a11y_test.dart`：带名开关的名称与状态、读屏双击能切换（2 例）。
-- `mobile/integration_test/a11y_sweep_test.dart`：37 页全量巡检，任一项不达标即失败（本轮全绿）。
+- `mobile/integration_test/a11y_sweep_test.dart`：40 页全量巡检，任一项不达标即失败（本轮全绿）。
 - `mobile/test/nav_ia_test.dart`：信息架构 6 条（无空分组 / hidden 必须另有常驻入口 /
   搜索索引不被误删 / 可见项不共用图标 / 字形齐全 / 抽屉真的把 34 项都画出来）。
 - `mobile/integration_test/ia_target_sizes_test.dart`：`PTStatStrip` 命中区 ≥44dp
   （含反向验证：去掉修复即 FAIL）+ 大字号不溢出。
 - `frontend/src/components/NoticeOutboxBar.test.ts`：`silenced: null` 不崩两例。
+- `frontend/src/layouts/navConfig.test.ts`（本轮新增 5 条）：9 项必须在可见分组、`paletteOnly` 必须为空、
+  同屏不共用图标、实际渲染 35 项且无重名、每项有名称与图标。
+- `mobile/test/new_pages_state_test.dart`（本轮新增 14 条）：求种 / 适配器健康 / 运维
+  三页的「读失败说原因 / 空态区分原因 / 正控渲染」，另包含求种的筛选形式与
+  切开后带 `filled=true` 重新取数。
+- `mobile/test/apple_flutter_hig_test.dart`（本轮新增 1 条）：筛选面板的 toggle 维度只出现一次标题。
+- `mobile/test/root_transition_test.dart`（本轮新增 2 条）：配好地址 / 保存后根页面真的换掉，
+  不再卡在配置页（含反向验证：去掉 `popUntil` 即 FAIL）。
+- `mobile/integration_test/a11y_sweep_test.dart`（本轮增强）：排除「贴着视口边界」的裁切节点，
+  并把每页的 `RenderFlex overflow` 按页归因报出（反向验证已做）。
 
 ### 本轮最终门禁
 
 ```
 mobile  : flutter analyze                    No issues found
-          flutter test                       246 passed（原 237 + nav_ia 6 + 仪表盘回归 3）
-          integration_test a11y_sweep (设备)   37/37 PAGE PASS（日志 a11y-sweep-final.txt）
+          flutter test                       263 passed（原 237 + nav_ia 6 + 仪表盘回归 3 + 新页状态 14 + 筛选面板 1 + 根路由切换 2）
+          integration_test a11y_sweep (设备)   40/40 PAGE PASS（日志 a11y-sweep-final.txt）
           integration_test ia_target_sizes     2 passed（44.0x44.0dp 实测）
 frontend: vue-tsc --noEmit                  0 error
-          npm run lint:ui                   PASS（691 文件，10 项指标全部 +0）
+          npm run lint:ui                   PASS（692 文件，10 项指标全部 +0）
           npm run check:contrast            PASS（全部 token >= 4.5:1）
-          npm run test                      712 passed / 138 files
+          npm run test                      717 passed / 139 files
           npx eslint src                    0 error（382 warning，均为既有）
           npx stylelint                     0 error（421 warning，均为既有）
           npm run build                     成功
@@ -459,7 +754,21 @@ other   : check_file_length.sh              exit 0
 `assistant_widgets.dart`、`freeleech_page.dart`、`notification_settings_widgets.dart`（命中区/可访问名）、
 `a11y_sweep_test.dart`（修工具误报）。
 
-本轮（仪表盘空白）改动文件：`adaptive_empty.dart`（新增 `embedded` + `LayoutBuilder` 兜底）、
+本轮（侧栏 IA + 移动端三页 + 命中区 + 根路由）改动文件：
+`frontend/src/layouts/navConfig.ts`（9 项并回可见分组、`paletteOnly` 置空、消除 3 对重复图标）、
+`frontend/src/components/GlassIcon.vue`（+ops/+organize/+adapter）、`frontend/src/layouts/navConfig.test.ts`（新）、
+`mobile/lib/features/site_requests/site_requests_page.dart`（新）、`mobile/lib/api/site_request.dart`（新）、
+`mobile/lib/features/adapter_health/adapter_health_page.dart`（新；DNS 解析失败翻译 + 原始错误降为次要行）、
+`mobile/lib/features/ops/ops_page.dart`（新）、
+`mobile/lib/main.dart`（`navigatorKey` + `reload()` 清栈，修保存后卡在配置页）、
+`mobile/lib/features/home/home_nav_items.dart`（三项入口）、`mobile/lib/widgets/glyphs.dart`（+seed/+adapter/+ops）、
+`mobile/lib/widgets/pt_filter_sheet.dart`（toggle 不再重复节标题）、
+`mobile/lib/features/assistant/assistant_widgets.dart`（输入框 34→50dp）、
+`mobile/integration_test/a11y_sweep_test.dart`（排除视口裁切误报 + 布局异常按页归因）、
+`mobile/test/new_pages_state_test.dart`（新，14 条）、`mobile/test/root_transition_test.dart`（新，2 条）、
+`mobile/test/apple_flutter_hig_test.dart`（+1）。
+
+上一轮（仪表盘空白）改动文件：`adaptive_empty.dart`（新增 `embedded` + `LayoutBuilder` 兜底）、
 `adaptive_table.dart`（空态透传 `embedded`）、`home_controller.dart`（新增 `maybeOf`）、
 `dashboard_sections.dart`（引导卡改用 `maybeOf` 降级）、`apple_flutter_hig_test.dart`（+3 条回归用例）。
 

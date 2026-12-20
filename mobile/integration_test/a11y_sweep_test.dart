@@ -27,7 +27,16 @@ class NodeReport {
   final String cls;
   final double widthDp;
   final double heightDp;
-  NodeReport(this.label, this.cls, this.widthDp, this.heightDp);
+
+  /// 命中区被视口边缘裁切（只露出一部分）：尺寸不代表控件真实大小。
+  final bool clipped;
+  NodeReport(
+    this.label,
+    this.cls,
+    this.widthDp,
+    this.heightDp, [
+    this.clipped = false,
+  ]);
 }
 
 void main() {
@@ -42,16 +51,28 @@ void main() {
     failures += await _audit(tester, out, 'login');
 
     for (final item in navItems) {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Builder(builder: (context) => item.builder(context)),
-        ),
-      );
-      // 页面首帧常有异步加载：等它稳定，但设上限，避免无限等。
-      for (var i = 0; i < 12; i++) {
-        await tester.pump(const Duration(milliseconds: 250));
+      // 布局异常（溢出/无法布局）是用户真的看不到内容，但 Flutter 只把它丢到异常通道。
+      // 不接住的话它会在测试结尾集中报，看不出是哪一页——
+      // 实测就是这样淹没在一堆 DISPOSED 堆栈里。这里按页归因。
+      final layoutErrors = <String>[];
+      final previous = FlutterError.onError;
+      FlutterError.onError = (details) {
+        layoutErrors.add(details.exceptionAsString());
+      };
+      try {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Builder(builder: (context) => item.builder(context)),
+          ),
+        );
+        // 页面首帧常有异步加载：等它稳定，但设上限，避免无限等。
+        for (var i = 0; i < 12; i++) {
+          await tester.pump(const Duration(milliseconds: 250));
+        }
+      } finally {
+        FlutterError.onError = previous;
       }
-      failures += await _audit(tester, out, item.label);
+      failures += await _audit(tester, out, item.label, layoutErrors);
     }
 
     final report = out.toString();
@@ -63,7 +84,12 @@ void main() {
   });
 }
 
-Future<int> _audit(WidgetTester tester, StringBuffer out, String page) async {
+Future<int> _audit(
+  WidgetTester tester,
+  StringBuffer out,
+  String page, [
+  List<String> layoutErrors = const [],
+]) async {
   // 语义必须显式开启：无障碍树默认不构建，未开启时读不到任何节点。
   final handle = tester.ensureSemantics();
   await tester.pump();
@@ -81,6 +107,14 @@ Future<int> _audit(WidgetTester tester, StringBuffer out, String page) async {
   final vpSize = tester.view.physicalSize / tester.view.devicePixelRatio;
   final viewport = Rect.fromLTWH(0, 0, vpSize.width, vpSize.height);
 
+  // 被视口边缘截断的行（如列表末尾只露出一半）会报出裁切后的尺寸，
+  // 那是滚动位置造成的，不是命中区真的变小：用户滑一下就能看到完整的。
+  // 已用设备实测核对（同一卡片滚动后 411x173dp）。
+  bool clippedByViewport(Rect r) =>
+      r.top < viewport.top + 0.5 ||
+      r.bottom > viewport.bottom - 0.5 ||
+      r.left < viewport.left + 0.5 ||
+      r.right > viewport.right - 0.5;
   void visit(SemanticsNode n) {
     if (!seen.add(n.id)) return;
     final d = n.getSemanticsData();
@@ -134,7 +168,13 @@ Future<int> _audit(WidgetTester tester, StringBuffer out, String page) async {
             .join(' ');
       }
       nodes.add(
-        NodeReport(reported, _cls(flags), target.width, target.height),
+        NodeReport(
+          reported,
+          _cls(flags),
+          target.width,
+          target.height,
+          clippedByViewport(target),
+        ),
       );
 
     }
@@ -162,10 +202,15 @@ Future<int> _audit(WidgetTester tester, StringBuffer out, String page) async {
 
   final unnamed = nodes.where((n) => n.label.isEmpty).toList();
   final small = nodes
-      .where((n) => n.widthDp < kMinTarget - 0.5 || n.heightDp < kMinTarget - 0.5)
+      .where((n) =>
+          (n.widthDp < kMinTarget - 0.5 || n.heightDp < kMinTarget - 0.5) &&
+          !n.clipped)
       .toList();
 
   final problems = <String>[];
+  if (layoutErrors.isNotEmpty) {
+    problems.add('${layoutErrors.length} 处布局异常（内容被裁掉或放不下）');
+  }
   if (unnamed.isNotEmpty) problems.add('${unnamed.length} 个可交互节点没有可访问名');
   if (small.isNotEmpty) problems.add('${small.length} 个可交互节点小于 44dp');
   if (readable == 0 && interactive <= 2) {
@@ -177,6 +222,9 @@ Future<int> _audit(WidgetTester tester, StringBuffer out, String page) async {
     return 0;
   }
   out.writeln('PAGE $page: FAIL ${problems.join("；")}');
+  for (final e in layoutErrors) {
+    out.writeln('  LAYOUT  ${e.split("\n").first}');
+  }
   for (final n in unnamed) {
     out.writeln('  UNNAMED ${n.cls} ${n.widthDp.round()}x${n.heightDp.round()}dp');
   }

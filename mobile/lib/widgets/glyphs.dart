@@ -63,6 +63,16 @@ const Map<String, String> kGlyphs = {
       '<path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M5 3H7"/><path d="M11 '
       '3h2"/><path d="M9 12v3a4 4 0 0 0 4 4h1a3 3 0 1 0 0-2h-1a2 2 0 0 '
       '1-2-2v-3"/><circle cx="17" cy="16" r="2.2"/>',
+  // 运维：仪表盘式监视器（本机资源 + 告警）——
+  // 不能与「NAS」共用机箱字形：同屏两个入口长得像用户分不出来。
+  'ops':
+      '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10"/>'
+      '<path d="M12 16v4"/><path d="M6 10l2-2 2 3 2-3 2 2 2-2"/>',
+  // 适配器健康：带脉搏折线的插头（连通性检测）——
+  // 不能与「诊断」共用 stethoscope：同一屏两个入口同图标用户分不出来（nav_ia 门禁）。
+  'adapter':
+      '<path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-6 6"'
+      '/><path d="M12 17v4"/><path d="M8 13l2-2 2 3 2-3 2 2"/>',
   // 品牌：盾牌（patronus 守护）
   'shield':
       '<path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 '
@@ -106,6 +116,10 @@ const Map<String, String> kGlyphs = {
   'camera':
       '<path d="M2 7l4 2V7a2 2 0 0 1 2-2h9a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H8a2 2 '
       '0 0 1-2-2v-2L2 11z"/><circle cx="15" cy="9.5" r="1.4"/>',
+  // 求种：带勾的盾牌（站点求种请求）
+  'seed':
+      '<path d="M12 22c4-1 7-4 7-9V6l-7-3-7 3v7c0 5 3 8 7 9z"/>'
+      '<path d="M9 12l2 2 4-4"/>',
   // 站免：礼物盒（全站免费/促销）
   'freeleech':
       '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 '

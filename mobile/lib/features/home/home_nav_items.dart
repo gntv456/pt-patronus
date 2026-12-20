@@ -3,6 +3,7 @@
 
 import 'package:flutter/material.dart';
 import '../account/account_page.dart';
+import '../adapter_health/adapter_health_page.dart';
 import '../announcements/announcements_page.dart';
 import '../assistant/assistant_page.dart';
 import '../assessment/assessment_page.dart';
@@ -18,6 +19,7 @@ import '../harem/harem_page.dart';
 import '../medal_wall/medal_wall_page.dart';
 import '../messages/messages_page.dart';
 import '../monitor/monitor_page.dart';
+import '../ops/ops_page.dart';
 import '../notification/notification_settings_page.dart';
 import '../plugin/plugin_page.dart';
 import '../recommend/recommend_page.dart';
@@ -33,6 +35,7 @@ import '../subtitle/subtitle_page.dart';
 import '../transfer/transfer_page.dart';
 import '../trakt/trakt_page.dart';
 import '../search/search_page.dart';
+import '../site_requests/site_requests_page.dart';
 import '../sites/sites_page.dart';
 import '../subscriptions/subscriptions_page.dart';
 import '../workflow/workflow_list_page.dart';
@@ -100,6 +103,14 @@ final List<({String title, List<NavItem> items})> navGroups = [
     items: [
       NavItem(label: '消息', glyph: 'message', from: const Color(0xFF2193B0), to: const Color(0xFF6DD5ED), builder: (_) => const MessagesPage()),
       NavItem(label: '公告', glyph: 'announcement', from: const Color(0xFFF7971E), to: const Color(0xFFFFD200), builder: (_) => const AnnouncementsPage()),
+      NavItem(
+        label: '求种',
+        glyph: 'seed',
+        from: const Color(0xFF0EA5E9),
+        to: const Color(0xFF22D3EE),
+        builder: (_) => const SiteRequestsPage(),
+        desc: '站点求种请求聚合',
+      ),
     ],
   ),
   // 「搜索」不在此组：它是 FAB / 顶栏的常驻主入口（hidden），不重复出现在菜单里。
@@ -123,6 +134,14 @@ final List<({String title, List<NavItem> items})> navGroups = [
       NavItem(label: '考核', glyph: 'assessment', from: const Color(0xFF0F9B0F), to: const Color(0xFF43CEA2), builder: (_) => const AssessmentPage(), desc: '保级 / 升级条件'),
       NavItem(label: '站免', glyph: 'freeleech', from: const Color(0xFF11998E), to: const Color(0xFF38EF7D), builder: (_) => const FreeleechPage(), desc: '全站免费促销'),
       NavItem(label: '监护室', glyph: 'savept', from: const Color(0xFFE74C3C), to: const Color(0xFFF39C12), builder: (_) => const SaveptPage(), desc: '站点健康监控'),
+      NavItem(
+        label: '适配器健康',
+        glyph: 'adapter',
+        from: const Color(0xFF0F2027),
+        to: const Color(0xFFEF4444),
+        builder: (_) => const AdapterHealthPage(),
+        desc: '连通性 + 站点定义诊断',
+      ),
       NavItem(label: '保种契约', glyph: 'contract', from: const Color(0xFF6C5CE7), to: const Color(0xFF4285F4), builder: (_) => const ContractPage(), desc: '分享率/做种下限告警'),
     ],
   ),
@@ -133,6 +152,14 @@ final List<({String title, List<NavItem> items})> navGroups = [
       NavItem(label: '媒体服务器', glyph: 'mediaserver', from: const Color(0xFF52B788), to: const Color(0xFF2D6A4F), builder: (_) => const MediaServerPage(), desc: 'Emby/Jellyfin/Plex'),
       NavItem(label: '文件', glyph: 'files', from: const Color(0xFFF7971E), to: const Color(0xFFFFD200), builder: (_) => const FileManagePage()),
       NavItem(label: 'NAS', glyph: 'server', from: const Color(0xFF0F2027), to: const Color(0xFF2C5364), builder: (_) => const MonitorPage()),
+      NavItem(
+        label: '运维',
+        glyph: 'ops',
+        from: const Color(0xFF334155),
+        to: const Color(0xFF0F172A),
+        builder: (_) => const OpsPage(),
+        desc: '本机资源 + 监控告警',
+      ),
       NavItem(label: '云盘·STRM', glyph: 'cloud', from: const Color(0xFF4CC9F0), to: const Color(0xFF4361EE), builder: (_) => const CloudPage(), desc: '115/夸克/123 浏览+STRM'),
       NavItem(label: '字幕', glyph: 'subtitle', from: const Color(0xFF4361EE), to: const Color(0xFF7209B7), builder: (_) => const SubtitlePage(), desc: '跨源字幕搜索下载'),
       NavItem(label: 'Trakt', glyph: 'trakt', from: const Color(0xFFB5179E), to: const Color(0xFFF72585), builder: (_) => const TraktPage(), desc: 'WatchList→订阅'),

@@ -27,6 +27,7 @@ export const navGroups: NavGroup[] = [
       { name: 'recommend', label: '推荐', icon: 'recommend' },
       { name: 'subscriptions', label: '订阅', icon: 'subscribe' },
       { name: 'sites', label: '站点', icon: 'sites' },
+      { name: 'transfer', label: '整理', icon: 'organize' },
     ],
   },
   {
@@ -37,6 +38,7 @@ export const navGroups: NavGroup[] = [
       { name: 'messages', label: '消息', icon: 'message' },
       { name: 'announcements', label: '公告', icon: 'announcement' },
       { name: 'site-requests', label: '求种', icon: 'seed' },
+      { name: 'rss', label: 'RSS', icon: 'rss' },
     ],
   },
   {
@@ -48,8 +50,9 @@ export const navGroups: NavGroup[] = [
       { name: 'assessment', label: '考核', icon: 'assessment' },
       { name: 'freeleech', label: '站免', icon: 'freeleech' },
       { name: 'savept', label: '监护室', icon: 'savept' },
-      { name: 'adapter-health', label: '适配器健康', icon: 'stethoscope' },
+      { name: 'adapter-health', label: '适配器健康', icon: 'adapter' },
       { name: 'contract', label: '保种契约', icon: 'contract' },
+      { name: 'filter-rules', label: '过滤规则', icon: 'settings' },
     ],
   },
   {
@@ -69,7 +72,13 @@ export const navGroups: NavGroup[] = [
       { name: 'mediaserver', label: '媒体服务器', icon: 'mediaserver' },
       { name: 'files', label: '文件', icon: 'files' },
       { name: 'nas-server', label: 'NAS', icon: 'server' },
-      { name: 'ops-center', label: '运维', icon: 'server' },
+      { name: 'ops-center', label: '运维', icon: 'ops' },
+      { name: 'cloud', label: '云盘·STRM', icon: 'cloud' },
+      { name: 'subtitle', label: '字幕', icon: 'subtitle' },
+      { name: 'trakt', label: 'Trakt', icon: 'trakt' },
+      { name: 'mediaquality', label: '媒体质量', icon: 'mediaquality' },
+      { name: 'backup', label: '备份', icon: 'backup' },
+      { name: 'doctor', label: '诊断', icon: 'stethoscope' },
     ],
   },
   {
@@ -82,18 +91,10 @@ export const navGroups: NavGroup[] = [
   },
 ]
 
-// P2 移出侧栏但仍可 ⌘K / 深链 / 收藏：全局页与配置页保留在 paletteOnly。
-export const paletteOnly: (NavItem & { group: string })[] = [
-  { name: 'rss', label: 'RSS', icon: 'rss', group: '内容获取' },
-  { name: 'transfer', label: '整理', icon: 'files', group: '内容获取' },
-  { name: 'filter-rules', label: '过滤规则', icon: 'settings', group: '内容获取' },
-  { name: 'cloud', label: '云盘·STRM', icon: 'cloud', group: '基础设施' },
-  { name: 'subtitle', label: '字幕', icon: 'subtitle', group: '基础设施' },
-  { name: 'trakt', label: 'Trakt', icon: 'trakt', group: '基础设施' },
-  { name: 'mediaquality', label: '媒体质量', icon: 'mediaquality', group: '基础设施' },
-  { name: 'backup', label: '备份', icon: 'backup', group: '基础设施' },
-  { name: 'doctor', label: '诊断', icon: 'stethoscope', group: '基础设施' },
-]
+// 侧栏外入口：曾经有 9 项只留在命令面板（palette-only），用户不知道关键词就永远
+// 点不到 —— HIG `search.md` 要求搜索是导航的补充而非唯一入口。这 9 项已按语义并回
+// 上面的 navGroups，此清单保留为空数组以兼容既有引用（palette 合并逻辑不再需要额外项）。
+export const paletteOnly: (NavItem & { group: string })[] = []
 
 export const navDesc: Record<string, string> = {
   reseed: '辅种 · 跨站辅助种子',

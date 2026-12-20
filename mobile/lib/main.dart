@@ -46,6 +46,9 @@ void main() async {
 ///  保存后端地址后 reload 成 no-op → 卡在服务器配置页进不去）。
 final appRootKey = GlobalKey<_PTPatronusAppState>(debugLabel: 'PTPatronusApp');
 
+/// 根 Navigator 的 key：reload 需要把栈清到根路由，否则新 home 被旧页面盖着。
+final appNavKey = GlobalKey<NavigatorState>(debugLabel: 'PTPatronusNav');
+
 class PTPatronusApp extends StatefulWidget {
   const PTPatronusApp({super.key});
   @override
@@ -60,7 +63,16 @@ class PTPatronusApp extends StatefulWidget {
 }
 
 class _PTPatronusAppState extends State<PTPatronusApp> {
-  void reload() => setState(() {});
+  void reload() {
+    setState(() {});
+    // 只重建 MaterialApp 不够：Navigator 栈里的旧页面不会自己消失。
+    // 实测（模拟器）：登录页「后端：…」push 出配置页→保存成功→页面仍停在配置页，
+    // 必须杀进程重启才能进去。同理 401 过期后也会把旧页面留在屏幕上。
+    // 放到帧后执行：避开构建期，且等新 home 已经装上去再弹。
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      appNavKey.currentState?.popUntil((r) => r.isFirst);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -87,6 +99,7 @@ class _PTPatronusAppState extends State<PTPatronusApp> {
       builder: (context, mode, _) => ValueListenableBuilder<String>(
         valueListenable: accentNotifier,
         builder: (context, accent, app) => MaterialApp(
+        navigatorKey: appNavKey,
         title: 'PTPatronus',
         debugShowCheckedModeBanner: false,
         // i18n：业务文案为中文硬编码（产品定位中文用户），这里固定 zh locale 让

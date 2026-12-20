@@ -213,17 +213,23 @@ jobs:
           if [ -f ohos/*.hap ]; then mv ohos/*.hap "ptpatronus-${VERSION}-ohos-release-signed.hap"; else echo "ohos 缺失,跳过"; fi
       - name: Write checksums
         run: |
-          shopt -s nullglob
-          files=(
-            ptpatronus-${VERSION}-android-*.apk
-            ptpatronus-${VERSION}-macos.zip
-            ptpatronus-${VERSION}-windows-x64.zip
-            ptpatronus-${VERSION}-linux-x64.zip
-            ptpatronus-${VERSION}-web-dist.zip
-            ptpatronus-${VERSION}-ios-unsigned.ipa
-            ptpatronus-${VERSION}-ohos-release-signed.hap
-          )
+          # 逐个判存在： ios/ohos 是 best-effort（job 失败或自托管 runner 离线时没有 artifact）。
+          # nullglob 只对含通配符的词生效，字面量路径会原样留在数组里，
+          # sha256sum 直接 No such file 让整步失败——曾因此让「缺 ios/ohos
+          # 不阻塞发版」的承诺失效、Release 页连续两个版本缺客户端包。
+          files=()
+          for f in ptpatronus-${VERSION}-android-*.apk \
+                   ptpatronus-${VERSION}-macos.zip \
+                   ptpatronus-${VERSION}-windows-x64.zip \
+                   ptpatronus-${VERSION}-linux-x64.zip \
+                   ptpatronus-${VERSION}-web-dist.zip \
+                   ptpatronus-${VERSION}-ios-unsigned.ipa \
+                   ptpatronus-${VERSION}-ohos-release-signed.hap; do
+            if [ -f "$f" ]; then files+=("$f"); else echo "校验和跳过缺失文件：$f"; fi
+          done
+          if [ ${#files[@]} -eq 0 ]; then echo '没有可校验的产物'; exit 1; fi
           sha256sum "${files[@]}" > SHA256SUMS-clients.txt
+          cat SHA256SUMS-clients.txt
       - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           body: ${{ env.CHANGELOG_BODY }}   # CHANGELOG 段落；空时下方 generate 兜底

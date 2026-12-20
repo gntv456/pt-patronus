@@ -104,6 +104,57 @@ Assert-Path $FpOhos '鸿蒙 file_picker 实现'
 $FlutterBat = Join-Path $FlutterSdk 'bin\flutter.bat'
 $restored = $false
 
+# 建一个插件 junction，失败返回 $false 而不抛异常。
+# 为什么需要它：ohos fork 工具用真 symlink 建 windows 插件链接，普通会话无
+# SeCreateSymbolicLinkPrivilege 时 ERROR_ACCESS_DENIED；junction 不需要该特权，因此做兜底。
+# 目标已存在（含 pub get 失败时留下的断链/空目录）时先清掉再建，
+# 否则 New-Item 会报 "cannot be removed because it is not empty" / "Could not find a part of the path"。
+function New-PluginJunction([string]$Path, [string]$Target) {
+    try {
+        if (Test-Path -LiteralPath $Path) {
+            $item = Get-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue
+            if ($item -and $item.LinkType) {
+                [System.IO.Directory]::Delete($Path, $false)
+            } elseif ($item) {
+                [System.IO.Directory]::Delete($Path, $true)
+            }
+        }
+    } catch {
+        Write-Warning "[链接] 清理旧链接失败 $Path：$($_.Exception.Message)"
+        return $false
+    }
+    # Access denied 很容易是「刚退出的 pub get 子进程还没释放目录句柄」，
+    # 而不是真的没权限（本机手动建同一个 junction 立刻成功）。
+    # 因此对这种瞬态错误短重试；真没权限时三次后自然转向下面的 mklink/拷贝。
+    for ($attempt = 1; $attempt -le 3; $attempt++) {
+        try {
+            New-Item -ItemType Junction -Path $Path -Value $Target -ErrorAction Stop | Out-Null
+            return $true
+        } catch {
+            if ($attempt -eq 3) {
+                Write-Warning "[链接] New-Item junction 失败（$Path）：$($_.Exception.Message)，改用 mklink /J"
+            } else {
+                Start-Sleep -Milliseconds 800
+            }
+        }
+    }
+    # 不同实现对同一目标的容忍度不一样（实测 New-Item 报错而 mklink 成功），
+    # 因此两条路都试；都不行时退化为目录拷贝（不需特权、不依赖重分析点）。
+    $mk = & cmd /c mklink /J "`"$Path`"" "`"$Target`"" 2>&1
+    if ($LASTEXITCODE -eq 0) { return $true }
+    Write-Warning "[链接] mklink /J 失败（$Path）：$($mk -join ' ')，退化为目录拷贝"
+    try {
+        New-Item -ItemType Directory -Force -Path $Path | Out-Null
+        & robocopy $Target $Path /E /NFL /NDL /NJH /NJS /R:1 /W:1 | Out-Null
+        # robocopy 0-7 为成功（含有差异/副本），>=8 才是真失败。
+        if ($LASTEXITCODE -lt 8) { return $true }
+        Write-Warning "[链接] 目录拷贝也失败（$Path），robocopy=$LASTEXITCODE"
+    } catch {
+        Write-Warning "[链接] 目录拷贝异常（$Path）：$($_.Exception.Message)"
+    }
+    return $false
+}
+
 function Restore-BuildSwitches {
     if ($restored) { return }
     $restored = $true
@@ -200,10 +251,14 @@ try {
         # 5.1 把原 stderr 行包装成 ErrorRecord 顺管道传递时，flutter 工具
         # 的进度输出会触发 "Unhandled exception"（实测复现）；改用 cmd /c
         # 在子进程内合并输出、整体字符串数组返回，稳定。
-                if (-not $SkipPubGet) {
+        if (-not $SkipPubGet) {
             Write-Host '[构建] flutter pub get（ohos 依赖）'
             $pubOut = & cmd /c "`"$FlutterBat`" pub get 2>&1"
             if ($LASTEXITCODE -ne 0) {
+                # 首次失败的原始输出必须留在日志里：上一版只打「重试（junction 兜底）」，
+                # CI 上 junction 也失败时日志里完全看不到 pub get 为什么失败，只能猜。
+                Write-Host "[诊断] pub get 首次失败（exit=$LASTEXITCODE），末 30 行："
+                $pubOut | Select-Object -Last 30 | ForEach-Object { Write-Host "  $_" }
                 # ohos fork 旧工具在 windows/.plugin_symlinks 用真 symlink（无权限即
                 # ERROR_ACCESS_DENIED）。依赖已解析完；给全部 windows 插件建 junction
                 # 兜底后重试（链接已存在时工具跳过创建，实测存活）。
@@ -222,9 +277,16 @@ try {
                     if (-not $src -or -not (Test-Path -LiteralPath $src)) {
                         $src = (Get-ChildItem -LiteralPath $cache -Directory -Filter ($pkg + '-*') | Sort-Object Name -Descending | Select-Object -First 1).FullName
                     }
-                    if ($src -and (Test-Path -LiteralPath $src)) {
-                        New-Item -ItemType Junction -Path $dst -Value $src | Out-Null
-                        Write-Host "[链接] junction $pkg（symlink 权限兜底）"
+                    if ($src -and -not (Test-Path -LiteralPath $src)) {
+                        # 目标不存在（pub get 失败时 git 源包可能根本没拉下来）就不要建链接：
+                        # 建到不存在目标的 junction 会留下断链，反而让重试更糟。
+                        Write-Warning "[链接] 跳过 $pkg：目标不存在（$src）"
+                    } elseif ($src) {
+                        # 单个链接失败不能终止整个构建：上一版 CI 就是第一个
+                        # junction 报 Access denied 后直接把脚本炸掉，连 pub get 重试都没跑到。
+                        if (New-PluginJunction -Path $dst -Target $src) {
+                            Write-Host "[链接] junction $pkg（symlink 权限兜底）"
+                        }
                     }
                 }
                 Write-Host '[构建] flutter pub get 重试（junction 兜底）'
@@ -297,8 +359,9 @@ try {
                         Sort-Object Name -Descending | Select-Object -First 1).FullName
                 }
                 if ($src -and (Test-Path -LiteralPath $src)) {
-                    New-Item -ItemType Junction -Path $dst -Value $src | Out-Null
-                    Write-Host "[链接] junction $pkg -> $src（symlink 权限兜底）"
+                    if (New-PluginJunction -Path $dst -Target $src) {
+                        Write-Host "[链接] junction $pkg -> $src（symlink 权限兜底）"
+                    }
                 }
             }
             Write-Host '[构建] flutter build hap 重试（junction 兜底）'
@@ -307,14 +370,19 @@ try {
             $buildExit = $LASTEXITCODE
         }
 
-        # 判定标准用「HAP 是否在本次构建窗口内新鲜产出」而非退出码：hvigor 成功
-        # 末尾会打印「请配置调试签名」提示（正常流程），但 flutter.bat 经
-        # cmd /c 包装后退出码偶发误报 1（Windows 批处理 errorlevel 传递怪癖，
-        # 实测 HAP 已产出）。产物新鲜度 + 存在性是唯一可信信号。
+        # 判定标准：退出码不可信（flutter.bat 经 cmd /c 包装后退出码偶发误报 1，
+        # 实测 HAP 已产出），但「HAP 时间戳新鲜」也不可信：增量构建无变更时
+        # hvigor 直接跳过重写 HAP，时间戳停在上次（实测复现：构建 16.3s 成功但被误判为失败）。
+        # 可靠信号是「产物存在 + 输出无 hvigor/ohpm 错误标记」；新鲜度仅用于提示是否复用了旧产物。
         $hap = Join-Path $MobileDir 'ohos\entry\build\default\outputs\default\entry-default-unsigned.hap'
-        $hapFresh = (Test-Path -LiteralPath $hap) -and ((Get-Item -LiteralPath $hap).LastWriteTime -ge $buildStart.AddSeconds(-5))
-        if (-not $hapFresh) {
-            throw "build hap 失败（exit=$buildExit，无新鲜 HAP 产出）：`n$($buildOut | Select-Object -Last 30 | Out-String)"
+        $hapExists = Test-Path -LiteralPath $hap
+        $buildText = $buildOut -join "`n"
+        $buildHadError = $buildText -match 'hvigor ERROR|ohpm ERROR|BUILD FAILED'
+        if (-not $hapExists -or $buildHadError) {
+            throw "build hap 失败（exit=$buildExit，HAP 存在=$hapExists，错误标记=$buildHadError）：`n$($buildOut | Select-Object -Last 30 | Out-String)"
+        }
+        if ((Get-Item -LiteralPath $hap).LastWriteTime -lt $buildStart.AddSeconds(-5)) {
+            Write-Host '[提示] 本次无源码变更，hvigor 未重写 HAP，复用上次产物'
         }
         $buildOut | Select-Object -Last 5 | ForEach-Object { Write-Host "  $_" }
 

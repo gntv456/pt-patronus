@@ -1,3 +1,4 @@
+# 2027-01-01 域名迁移：https://pt.ying.us.kg/ → https://pt.yinghuapt.top/；旧地址保留在 legacy_urls。
 # schema: nexusphp。selectors/user_info 若未列出则由 EnsureDefaults 自填校准默认。
 
 aka:
@@ -108,6 +109,8 @@ tags:
     - 影视
 timezone_offset: "+0800"
 urls:
+    - https://pt.yinghuapt.top/
+legacy_urls:
     - https://pt.ying.us.kg/
 user_info:
     path: index.php

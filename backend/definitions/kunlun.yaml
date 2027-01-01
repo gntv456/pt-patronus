@@ -1,3 +1,4 @@
+# 站点已关停，标 dead：保留信息供展示，不参与抓取。
 # schema: nexusphp。selectors/user_info 若未列出则由 EnsureDefaults 自填校准默认。
 
 aka:
@@ -22,6 +23,7 @@ categories:
       name: 音轨
     - id: "409"
       name: 其他
+dead: true
 description: 生生不息，相伴永恒
 id: kunlun
 level_requirements:

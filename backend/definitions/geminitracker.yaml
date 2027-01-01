@@ -1,0 +1,79 @@
+# geminitracker - G3MINI TR4CK3R：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+
+aka:
+    - G3MINI
+    - GeminiTracker
+    - GT
+description: G3MINI TR4CK3R is a French Private Torrent Tracker for MOVIES / TV / GENERAL.
+id: geminitracker
+level_requirements:
+    - id: 1
+      name: Newbie
+      privilege: 10 下载槽；可上传种子；可发送邀请
+    - id: 2
+      name: Leech
+      privilege: 1 下载槽；可上传种子；可发送邀请
+    - id: 3
+      name: Geminien
+      privilege: 10 下载槽；可上传种子；可发送邀请
+    - id: 4
+      interval: P1M
+      name: PowerUser
+      name_aka:
+          - Power User
+      privilege: 无限下载槽；可上传种子；可发送邀请
+      ratio: 0.75
+      uploaded: 1TiB
+    - id: 5
+      interval: P2M
+      name: SuperUser
+      name_aka:
+          - Super User
+      privilege: 无限下载槽；可上传种子；可发送邀请
+      ratio: 1
+      uploaded: 5TiB
+    - id: 6
+      interval: P3M
+      name: ExtremeUser
+      name_aka:
+          - Extreme User
+      privilege: 无限下载槽；可上传种子；可发送邀请
+      ratio: 1
+      uploaded: 20TiB
+    - id: 7
+      interval: P6M
+      name: InsaneUser
+      name_aka:
+          - Insane User
+      privilege: 无限下载槽；可上传种子；可发送邀请
+      ratio: 1
+      uploaded: 50TiB
+    - id: 8
+      interval: P1Y
+      name: Veteran
+      privilege: 无限下载槽；可上传种子；可发送邀请；Freeleech
+      ratio: 1.5
+      uploaded: 100TiB
+    - id: 9
+      interval: P1M
+      name: Seeder
+      privilege: 无限下载槽；可上传种子；可发送邀请
+      ratio: 1
+    - id: 10
+      interval: P6M
+      name: Archivist
+      privilege: 无限下载槽；可上传种子；可发送邀请；Freeleech；免疫 H&R；可绕过种子审核
+      ratio: 1
+name: G3MINI TR4CK3R
+schema: unit3d
+selectors:
+    rows:
+        selectors:
+            - table.data-table > tbody > tr
+            - div.torrent-search--list__results > table > tbody > tr
+            - div.table-responsive table > tbody > tr
+tags:
+    - 影视
+    - 综合
+urls:
+    - https://gemini-tracker.org/

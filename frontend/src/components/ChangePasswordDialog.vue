@@ -4,7 +4,7 @@
 -->
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { nextTick, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { authApi } from '@/api/auth'
@@ -21,6 +21,7 @@ const props = withDefaults(
 const emit = defineEmits<{ setupDone: [] }>()
 
 const { t } = useI18n()
+const form = ref<{ $el: HTMLFormElement }>()
 const oldPwd = ref('')
 const newPwd = ref('')
 const confirmPwd = ref('')
@@ -49,7 +50,14 @@ async function submit() {
     newPwd.value.length < 8
   )
     errors.value.new = t('login.localForm.passwordRule')
-  if (Object.keys(errors.value).length) return
+  if (Object.keys(errors.value).length) {
+    await nextTick()
+    const field = form.value?.$el.querySelector<HTMLInputElement>(
+      'input[aria-invalid="true"]',
+    )
+    field?.focus()
+    return
+  }
   saving.value = true
   try {
     const old = props.setupMode ? '' : oldPwd.value
@@ -77,11 +85,12 @@ function onClose() {
   <el-dialog
     v-model="visible"
     :title="t(setupMode ? 'pwdDialog.setupTitle' : 'pwdDialog.title')"
+    class="pt-entry-dialog"
     width="380px"
     :close-on-click-modal="!setupMode"
     @closed="onClose"
   >
-    <el-form label-position="top" @submit.prevent="submit">
+    <el-form ref="form" label-position="top" @submit.prevent="submit">
       <el-form-item v-if="!setupMode" :label="t('pwdDialog.old')">
         <el-input
           v-model="oldPwd"
@@ -146,13 +155,15 @@ function onClose() {
 <style scoped>
 .rule-hint {
   margin: 0 0 8px;
-  font-size: 12px;
+  font-size: 0.875rem;
   color: var(--el-text-color-secondary);
 }
+.pwd-error:empty {
+  display: none;
+}
 .pwd-error {
-  min-height: 16px;
-  margin: 0 0 8px;
-  font-size: var(--fs-xs);
+  margin: -12px 0 16px;
+  font-size: 0.875rem;
   color: var(--pt-danger-fg);
 }
 </style>

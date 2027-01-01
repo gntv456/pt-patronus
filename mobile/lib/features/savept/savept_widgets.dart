@@ -69,6 +69,19 @@ extension on _SaveptPageState {
 
   // 品牌头部：心跳脉冲图标 + 标题 + 副标题（对齐 Web Savept.vue 的 spt-pulse 头部）。
   Widget _headerTitle() {
+    // 搜索、筛选和刷新都占据工具栏空间；窄屏优先保留标题，副标题仍可朗读。
+    if (MediaQuery.sizeOf(context).width < 400 ||
+        MediaQuery.textScalerOf(context).scale(16) > 18) {
+      return const FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Text(
+          'PT监护室',
+          semanticsLabel: 'PT监护室，站点运行状态实时监护',
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+        ),
+      );
+    }
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -89,7 +102,8 @@ extension on _SaveptPageState {
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
             ),
             Text(
-              '站点运行状态实时监护',
+              '站点运行状态',
+              semanticsLabel: '站点运行状态实时监护',
               style: TextStyle(
                 fontSize: 11,
                 color: context.dimText,

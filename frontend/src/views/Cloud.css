@@ -46,7 +46,7 @@
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: var(--sp-3);
 }
 .card {
@@ -91,6 +91,14 @@
   display: block;
   margin-top: 4px;
 }
+.tab-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.tab-toolbar .el-button {
+  margin: 0;
+}
 .browse-bar {
   display: flex;
   align-items: center;
@@ -109,6 +117,8 @@
   overflow-y: auto;
 }
 .browse-item {
+  min-height: 44px;
+  overflow-wrap: anywhere;
   padding: 8px 10px;
   border-radius: var(--radius-xs);
   cursor: pointer;
@@ -126,4 +136,20 @@
 }
 .browse-item.file {
   cursor: default;
+}
+
+@media (max-width: 760px) {
+  .head, .head-actions, .pane-bar { flex-wrap: wrap; gap: var(--sp-2); }
+  .head-actions .el-button { margin: 0; min-height: 44px; }
+}
+
+.cloud-tabs :deep(:is(.tab-toolbar, .actions, .pane-bar)) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  align-items: center;
+  margin-bottom: var(--sp-2);
+}
+.cloud-tabs :deep(.el-button) {
+  margin-inline-start: 0;
 }

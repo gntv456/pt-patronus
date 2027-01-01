@@ -15,12 +15,11 @@ level_requirements:
       id: 2
       name: 初级魔法少女
       privilege: 新用户的默认级别。可以更新过期的外部信息，如IMDb信息。
-    - downloaded: 50GB
-      group_type: user
+    - group_type: user
       id: 3
       interval: P5W
       name: 有点经验的魔法少女
-      privilege: 可以发布趣味盒内容。
+      privilege: 可以发布趣味盒内容。可以访问特别区。
       ratio: 1.05
       seeding_bonus: 50000
     - downloaded: 120GB

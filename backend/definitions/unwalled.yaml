@@ -1,0 +1,12 @@
+# unwalled - Unwalled：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+
+aka:
+    - UNW
+description: Unwalled 是一个 UNIT3D 架构的私有 PT 站（适配待验证：搜索为通用 Unit3D 列表页规则）
+id: unwalled
+legacy_urls:
+    - https://unwalled.cc/
+name: Unwalled
+schema: unit3d
+urls:
+    - https://unwalled.me/

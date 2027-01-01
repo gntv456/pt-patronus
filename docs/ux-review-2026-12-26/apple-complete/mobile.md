@@ -1,0 +1,71 @@
+# Flutter · 逐界面索引
+
+[运行记录](matrix.log) · 设备像素比 1，iOS 主题，离线 HTTP。两处 WebView 以测试替身展示示例域名。
+
+| 界面 | 360 浅色 | 360 深色 2 倍 | 320 深色 | 1024 浅色 1.3 倍 | 源码 |
+|---|---|---|---|---|---|
+| AccountPage | 通过 | 通过 | 通过 | 通过 | [account_page.dart](../../../mobile/lib/features/account/account_page.dart#L24) |
+| AdapterHealthPage | 通过 | 通过 | 通过 | 通过 | [adapter_health_page.dart](../../../mobile/lib/features/adapter_health/adapter_health_page.dart#L17) |
+| AnnouncementsPage | 通过 | 通过 | 通过 | 通过 | [announcements_page.dart](../../../mobile/lib/features/announcements/announcements_page.dart#L14) |
+| AssessmentPage | 通过 | 通过 | 通过 | 通过 | [assessment_page.dart](../../../mobile/lib/features/assessment/assessment_page.dart#L15) |
+| AssistantPage | 通过 | 通过 | 通过 | 通过 | [assistant_page.dart](../../../mobile/lib/features/assistant/assistant_page.dart#L18) |
+| BackupPage | 通过 | 通过 | 通过 | 通过 | [backup_page.dart](../../../mobile/lib/features/backup/backup_page.dart#L17) |
+| BrushFlowPage | 通过 | 通过 | 通过 | 通过 | [brushflow_page.dart](../../../mobile/lib/features/brushflow/brushflow_page.dart#L24) |
+| CloudPage | 通过 | 通过 | 通过 | 通过 | [cloud_page.dart](../../../mobile/lib/features/cloud/cloud_page.dart#L21) |
+| ContractPage | 通过 | 通过 | 通过 | 通过 | [contract_page.dart](../../../mobile/lib/features/contract/contract_page.dart#L20) |
+| DashboardPage | 通过 | 通过 | 通过 | 通过 | [dashboard_page.dart](../../../mobile/lib/features/dashboard/dashboard_page.dart#L73) |
+| DoctorPage | 通过 | 通过 | 通过 | 通过 | [doctor_page.dart](../../../mobile/lib/features/doctor/doctor_page.dart#L10) |
+| DownloadersPage | 通过 | 通过 | 通过 | 通过 | [downloaders_page.dart](../../../mobile/lib/features/downloaders/downloaders_page.dart#L124) |
+| BetGameView | 通过 | 通过 | 通过 | 通过 | [bet_game_view.dart](../../../mobile/lib/features/entertainment/bet_game_view.dart#L10) |
+| BigSmallView | 通过 | 通过 | 通过 | 通过 | [bigsmall_view.dart](../../../mobile/lib/features/entertainment/bigsmall_view.dart#L19) |
+| BlackjackGameView | 通过 | 通过 | 通过 | 通过 | [blackjack_game_view.dart](../../../mobile/lib/features/entertainment/blackjack_game_view.dart#L9) |
+| CardSynthView | 通过 | 通过 | 通过 | 通过 | [card_synth_view.dart](../../../mobile/lib/features/entertainment/card_synth_view.dart#L10) |
+| CsptScratchView | 通过 | 通过 | 通过 | 通过 | [cspt_scratch_view.dart](../../../mobile/lib/features/entertainment/cspt_scratch_view.dart#L13) |
+| EntertainmentPage | 通过 | 通过 | 通过 | 通过 | [entertainment_page.dart](../../../mobile/lib/features/entertainment/entertainment_page.dart#L32) |
+| EventBetView | 通过 | 通过 | 通过 | 通过 | [event_bet_view.dart](../../../mobile/lib/features/entertainment/event_bet_view.dart#L11) |
+| JggGameView | 通过 | 通过 | 通过 | 通过 | [jgg_game_view.dart](../../../mobile/lib/features/entertainment/jgg_game_view.dart#L13) |
+| LongPTDailyView | 通过 | 通过 | 通过 | 通过 | [longpt_daily_view.dart](../../../mobile/lib/features/entertainment/longpt_daily_view.dart#L11) |
+| LongPTMedalView | 通过 | 通过 | 通过 | 通过 | [longpt_medal_view.dart](../../../mobile/lib/features/entertainment/longpt_medal_view.dart#L11) |
+| LongPTWheelView | 通过 | 通过 | 通过 | 通过 | [longpt_wheel_view.dart](../../../mobile/lib/features/entertainment/longpt_wheel_view.dart#L14) |
+| MagicFarmView | 通过 | 通过 | 通过 | 通过 | [magic_farm_view.dart](../../../mobile/lib/features/entertainment/magic_farm_view.dart#L11) |
+| MagicScratchView | 通过 | 通过 | 通过 | 通过 | [magic_scratch_view.dart](../../../mobile/lib/features/entertainment/magic_scratch_view.dart#L10) |
+| NovaHDLuckyView | 通过 | 通过 | 通过 | 通过 | [novahd_lucky_view.dart](../../../mobile/lib/features/entertainment/novahd_lucky_view.dart#L11) |
+| NovaHDScratchView | 通过 | 通过 | 通过 | 通过 | [novahd_scratch_view.dart](../../../mobile/lib/features/entertainment/novahd_scratch_view.dart#L11) |
+| PandaFlipView | 通过 | 通过 | 通过 | 通过 | [panda_flip_view.dart](../../../mobile/lib/features/entertainment/panda_flip_view.dart#L17) |
+| SpinnerGameView | 通过 | 通过 | 通过 | 通过 | [spinner_game_view.dart](../../../mobile/lib/features/entertainment/spinner_game_view.dart#L12) |
+| FileManagePage | 通过 | 通过 | 通过 | 通过 | [file_manage_page.dart](../../../mobile/lib/features/file_manage/file_manage_page.dart#L70) |
+| FilterRulesPage | 通过 | 通过 | 通过 | 通过 | [filter_rules_page.dart](../../../mobile/lib/features/filter_rules/filter_rules_page.dart#L27) |
+| FreeleechPage | 通过 | 通过 | 通过 | 通过 | [freeleech_page.dart](../../../mobile/lib/features/freeleech/freeleech_page.dart#L17) |
+| HaremPage | 通过 | 通过 | 通过 | 通过 | [harem_page.dart](../../../mobile/lib/features/harem/harem_page.dart#L35) |
+| HomeShell | 通过 | 通过 | 通过 | 通过 | [home_shell.dart](../../../mobile/lib/features/home/home_shell.dart#L24) |
+| LoginPage | 通过 | 通过 | 通过 | 通过 | [login_page.dart](../../../mobile/lib/features/login/login_page.dart#L18) |
+| ServerConfigPage | 通过 | 通过 | 通过 | 通过 | [server_config_page.dart](../../../mobile/lib/features/login/server_config_page.dart#L16) |
+| MedalWallPage | 通过 | 通过 | 通过 | 通过 | [medal_wall_page.dart](../../../mobile/lib/features/medal_wall/medal_wall_page.dart#L19) |
+| MediaDetailPage | 通过 | 通过 | 通过 | 通过 | [media_detail_page.dart](../../../mobile/lib/features/media/media_detail_page.dart#L29) |
+| MediaSettingsPage | 通过 | 通过 | 通过 | 通过 | [media_settings_page.dart](../../../mobile/lib/features/media/media_settings_page.dart#L11) |
+| MediaQualityPage | 通过 | 通过 | 通过 | 通过 | [media_quality_page.dart](../../../mobile/lib/features/media_quality/media_quality_page.dart#L15) |
+| MediaServerPage | 通过 | 通过 | 通过 | 通过 | [media_server_page.dart](../../../mobile/lib/features/media_server/media_server_page.dart#L21) |
+| MessagesPage | 通过 | 通过 | 通过 | 通过 | [messages_page.dart](../../../mobile/lib/features/messages/messages_page.dart#L13) |
+| InAppWebViewPage | 外框 | 外框 | 外框 | 外框 | [inapp_webview_page.dart](../../../mobile/lib/features/monitor/inapp_webview_page.dart#L8) |
+| MonitorDetailPage | 通过 | 通过 | 通过 | 通过 | [monitor_detail_page.dart](../../../mobile/lib/features/monitor/monitor_detail_page.dart#L21) |
+| MonitorPage | 通过 | 通过 | 通过 | 通过 | [monitor_page.dart](../../../mobile/lib/features/monitor/monitor_page.dart#L26) |
+| NoticePage | 通过 | 通过 | 通过 | 通过 | [notice_page.dart](../../../mobile/lib/features/notice/notice_page.dart#L17) |
+| NotificationSettingsPage | 通过 | 通过 | 通过 | 通过 | [notification_settings_page.dart](../../../mobile/lib/features/notification/notification_settings_page.dart#L17) |
+| OpsPage | 通过 | 通过 | 通过 | 通过 | [ops_page.dart](../../../mobile/lib/features/ops/ops_page.dart#L19) |
+| PluginPage | 通过 | 通过 | 通过 | 通过 | [plugin_page.dart](../../../mobile/lib/features/plugin/plugin_page.dart#L11) |
+| RecommendPage | 通过 | 通过 | 通过 | 通过 | [recommend_page.dart](../../../mobile/lib/features/recommend/recommend_page.dart#L22) |
+| ReseedPage | 通过 | 通过 | 通过 | 通过 | [reseed_page.dart](../../../mobile/lib/features/reseed/reseed_page.dart#L25) |
+| RssPage | 通过 | 通过 | 通过 | 通过 | [rss_page.dart](../../../mobile/lib/features/rss/rss_page.dart#L21) |
+| SaveptPage | 通过 | 通过 | 通过 | 通过 | [savept_page.dart](../../../mobile/lib/features/savept/savept_page.dart#L27) |
+| SearchPage | 通过 | 通过 | 通过 | 通过 | [search_page.dart](../../../mobile/lib/features/search/search_page.dart#L35) |
+| SiteRequestsPage | 通过 | 通过 | 通过 | 通过 | [site_requests_page.dart](../../../mobile/lib/features/site_requests/site_requests_page.dart#L17) |
+| SitesPage | 通过 | 通过 | 通过 | 通过 | [sites_page.dart](../../../mobile/lib/features/sites/sites_page.dart#L25) |
+| SubscriptionsPage | 通过 | 通过 | 通过 | 通过 | [subscriptions_page.dart](../../../mobile/lib/features/subscriptions/subscriptions_page.dart#L24) |
+| SubtitlePage | 通过 | 通过 | 通过 | 通过 | [subtitle_page.dart](../../../mobile/lib/features/subtitle/subtitle_page.dart#L18) |
+| LogsPage | 通过 | 通过 | 通过 | 通过 | [logs_page.dart](../../../mobile/lib/features/system/logs_page.dart#L17) |
+| SystemSettingsPage | 通过 | 通过 | 通过 | 通过 | [system_settings_page.dart](../../../mobile/lib/features/system_settings/system_settings_page.dart#L30) |
+| TraktPage | 通过 | 通过 | 通过 | 通过 | [trakt_page.dart](../../../mobile/lib/features/trakt/trakt_page.dart#L15) |
+| TransferPage | 通过 | 通过 | 通过 | 通过 | [transfer_page.dart](../../../mobile/lib/features/transfer/transfer_page.dart#L19) |
+| WebViewLoginPage | 外框 | 外框 | 外框 | 外框 | [webview_login_page.dart](../../../mobile/lib/features/webview_login/webview_login_page.dart#L12) |
+| WorkflowEditorPage | 通过 | 通过 | 通过 | 通过 | [workflow_editor_page.dart](../../../mobile/lib/features/workflow/workflow_editor_page.dart#L20) |
+| WorkflowListPage | 通过 | 通过 | 通过 | 通过 | [workflow_list_page.dart](../../../mobile/lib/features/workflow/workflow_list_page.dart#L18) |

@@ -9,7 +9,7 @@
 import type { PluginConfigField } from '@/api/plugin'
 
 /** 一份配置表单的值。 */
-export type ConfigForm = Record<string, any>
+export type ConfigForm = Record<string, unknown>
 
 /** 一组配置字段（来自插件的 config_schema）。 */
 export type Fields = PluginConfigField[]

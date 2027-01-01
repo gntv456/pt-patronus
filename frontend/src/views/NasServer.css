@@ -144,32 +144,3 @@
   right: 8px;
   z-index: 2;
 }
-
-/* 告警记录抽屉：自定义头部 + 列表撑满剩余高度 */
-.alert-drawer {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-.alert-drawer-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 20px 12px;
-  border-bottom: 1px solid var(--color-border);
-}
-.alert-drawer-title {
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  color: var(--text-strong);
-}
-.alert-drawer-body {
-  flex: 1;
-  min-height: 0;
-  padding: 12px 20px;
-  overflow: hidden;
-  display: flex;
-}
-.alert-drawer-body > .alert-list {
-  width: 100%;
-}

@@ -14,9 +14,10 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-// five_sites_test.go 锁定 Audiences / 藏宝阁(cbg) / 躺平(tangpt) / NovaHD / UBits 五站
-// 用户明细解析的回归测试。用真实 YAML 定义（生产配置）+ 内联 HTML（忠实还原各站 DOM），
-// 不依赖本机 D:\html，CI 可跑。
+// five_sites_test.go 锁定 Audiences / 躺平(tangpt) / NovaHD / UBits 四站用户明细解析的
+// 回归测试。用真实 YAML 定义（生产配置）+ 内联 HTML（忠实还原各站 DOM），不依赖本机
+// D:\html，CI 可跑。cbg 原在表内：已迁自研 mTorrent 契约适配器（schemas/cbg.go），
+// NexusPHP 用户条断言随之移除。
 //
 // 覆盖三类修复：
 //  1. 逐键合并（mergeDefaultFields）：站点只配 bonus 时仍继承 uploaded/downloaded/ratio。
@@ -91,11 +92,11 @@ func audiencesDetailHTML() string {
 </body></html>`
 }
 
-// TestFiveSitesDefaultsPerKeyMerge 锁定逐键合并修复：四站（cbg 只配 bonus、tangpt 只配 bonus、
+// TestFiveSitesDefaultsPerKeyMerge 锁定逐键合并修复：四站（tangpt 只配 bonus、
 // novahd 不配、ubits 不配）经 EnsureDefaults 后，UserInfo.Fields 必须同时含
 // uploaded/downloaded/ratio/bonus/seeding——否则站点明细恒空（原「整段非空就不填默认」bug）。
 func TestFiveSitesDefaultsPerKeyMerge(t *testing.T) {
-	for _, id := range []string{"cbg", "tangpt", "novahd", "ubits", "audiences"} {
+	for _, id := range []string{"tangpt", "novahd", "ubits", "audiences"} {
 		def := defOf(t, id)
 		for _, key := range []string{"uploaded", "downloaded", "ratio", "bonus", "seeding"} {
 			if _, ok := def.UserInfo.Fields[key]; !ok {
@@ -110,12 +111,13 @@ func TestFiveSitesDefaultsPerKeyMerge(t *testing.T) {
 	}
 }
 
-// TestFourStandardSitesUserBar cbg/novahd/ubits/tangpt 共享 NexusPHP 用户条 DOM，
-// 用各自生产配置解析同一份忠实 HTML，断言统计值正确（cbg/tangpt bonus 走自定义 rowhead，
-// novahd/ubits bonus 走默认 [使用]）。
+// TestFourStandardSitesUserBar novahd/ubits/tangpt 共享 NexusPHP 用户条 DOM，
+// 用各自生产配置解析同一份忠实 HTML，断言统计值正确（tangpt bonus 走自定义 rowhead，
+// novahd/ubits bonus 走默认 [使用]）。cbg 已迁 cbg 适配器（schemas/cbg.go），不再是
+// NexusPHP 页面站，用户条断言随之移除。
 func TestFourStandardSitesUserBar(t *testing.T) {
 	doc := mustDoc(t, nexusphpUserBarHTML())
-	for _, id := range []string{"cbg", "tangpt", "novahd", "ubits"} {
+	for _, id := range []string{"tangpt", "novahd", "ubits"} {
 		t.Run(id, func(t *testing.T) {
 			def := defOf(t, id)
 			u := ParseUserInfo(doc, def)

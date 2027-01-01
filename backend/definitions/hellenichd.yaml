@@ -1,0 +1,17 @@
+# hellenichd - HELLENIC-HD：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+
+description: HELLENIC-HD 是一个希腊私有站点，提供电影/剧集/音乐/游戏/软件/书籍/体育资源。支持 Unit3D 官方 JSON API（api/torrents/filter）。
+id: hellenichd
+name: HELLENIC-HD
+schema: unit3d
+selectors:
+    rows:
+        selectors:
+            - table.data-table > tbody > tr[data-torrent-id]
+            - div.torrent-search--list__results > table > tbody > tr
+            - div.table-responsive table > tbody > tr
+tags:
+    - 影视
+    - 综合
+urls:
+    - https://hellenic-hd.cc/

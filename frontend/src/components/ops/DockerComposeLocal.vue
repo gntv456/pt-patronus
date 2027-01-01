@@ -4,6 +4,7 @@
 -->
 
 <script setup lang="ts">
+import { requestError } from '@/utils/requestError'
 import { useI18n } from 'vue-i18n'
 import { ref, computed, watch } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -101,7 +102,8 @@ async function fetchFromUrl() {
     content.value = text
     sourceType.value = 'url'
     ElMessage.success(t('dcl.fetched'))
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     ElMessage.error(t('dcl.fetchFailed', { err: e.message }))
   } finally {
     urlLoading.value = false
@@ -133,10 +135,11 @@ async function action(act: 'up' | 'down' | 'validate') {
       emit('done')
     }
     if (res.ok && act === 'validate') ElMessage.success(t('dcl.validated'))
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     // 后端失败已改 errcode 信封（compose_action_failed）：CLI 原文在
     // e.response.data.output；没有 output 时退回拦截器给的友好文案。
-    output.value = e?.response?.data?.output || e.message
+    output.value = e.output || e.message
   } finally {
     loading.value = false
   }

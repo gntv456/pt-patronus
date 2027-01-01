@@ -9,8 +9,10 @@ import { useRouter } from 'vue-router'
 import { ref, computed, onMounted } from 'vue'
 import { siteApi, type Site, type SiteDef, type DefinitionDiagnostic } from '@/api/site'
 import SiteDefinitionDiagnostics from '@/components/sites/SiteDefinitionDiagnostics.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 import SitesRecordsDrawer from '@/components/sites/SitesRecordsDrawer.vue'
 import { useAuthStore } from '@/stores/auth'
+import { useCreateOnArrival } from '@/composables/useCreateOnArrival'
 import { useWs } from '@/composables/useWs'
 import { useSiteConnectivity } from '@/composables/useSiteConnectivity'
 import SiteOperationsMatrix from '@/components/sites/SiteOperationsMatrix.vue'
@@ -30,7 +32,8 @@ const defs = ref<SiteDef[]>([])
 const defDiags = ref<DefinitionDiagnostic[]>([])
 const defDiagsFailed = ref(false)
 const defDiagsErrText = ref('')
-const loading = ref(false)
+const loading = ref(true)
+const loadError = ref('')
 // Cookie 获取引导：默认折叠，避免遮挡主表单；F12 手工方式降为兜底说明。
 const cookieHelpVisible = ref(false)
 // 站点连通状态：进页面瞬时显示上次结果 + 后台 SSE 逐站刷新（composable 封装缓存/节流/中断）。
@@ -43,9 +46,6 @@ const inactiveSiteCount = computed(() => operationsMatrixRef.value?.inactiveSite
 async function matrixReload() {
   return operationsMatrixRef.value?.reload() ?? Promise.resolve()
 }
-async function reload() {
-  await load()
-}
 
 const {
   dialogVisible,
@@ -55,8 +55,10 @@ const {
   submitting,
   form,
   needsApiKey,
+  showsApiKey,
   needsPasskey,
   apiKeyPlaceholder,
+  cookiePlaceholder,
   baseUrlPlaceholder,
   baseUrlOptions,
   filteredDefs,
@@ -65,7 +67,7 @@ const {
   openCreate,
   openEdit,
   submit,
-} = useSitesForm(defs, matrixReload, reload)
+} = useSitesForm(defs, matrixReload, load)
 
 const {
   testing,
@@ -81,33 +83,34 @@ const {
   openRecords,
   removeSite,
   batchRemoveSites,
-} = useSitesActions(sites, connectivity, reload, matrixReload)
+} = useSitesActions(sites, connectivity, load, matrixReload)
 
+// 矩阵只读取统计快照。没有快照的站点及操作所需的配置由这里加载。
+onMounted(load)
+useCreateOnArrival(openCreate)
 async function load() {
   loading.value = true
+  loadError.value = ''
   try {
-    // 站点列表为主数据（失败即报）；definitions 仅建站下拉用，降级为空。
-    const [nextSites, nextDefs] = await Promise.all([siteApi.list(), siteApi.definitions().catch(() => [])])
-    // 诊断单独读、读失败要标出来：静默退回空数组＝把「有 N 条规则没生效」这件事再丢一次。
-    const nextDiags = await siteApi
-      .definitionDiagnostics()
-      .then((d) => ((defDiagsFailed.value = false), (defDiagsErrText.value = ''), d))
-      .catch((e) => {
-        defDiagsFailed.value = true
-        defDiagsErrText.value = String((e as Error)?.message ?? e)
-        return [] as DefinitionDiagnostic[]
-      })
-    sites.value = nextSites
-    defs.value = nextDefs
-    defDiags.value = nextDiags
-  } catch (e) {
-    ElMessage.error(t('sites.loadFailed'))
+    sites.value = await siteApi.list()
+  } catch (e: unknown) {
+    loadError.value = (e as Error).message || t('common.loadFailed')
+    return
   } finally {
     loading.value = false
   }
-  // 进页面瞬时填充上次检测结果，随后后台 SSE 逐站刷新（带 2 分钟节流，频繁进出不反复探测）。
-  void loadCached().then(() => refreshConnectivity())
+  if (sites.value.length) void loadCached().then(() => refreshConnectivity())
 }
+
+onMounted(async () => {
+  // 诊断不阻塞站点清单；定义在打开表单时按需读取。
+  try {
+    defDiags.value = await siteApi.definitionDiagnostics()
+  } catch (e) {
+    defDiagsFailed.value = true
+    defDiagsErrText.value = String((e as Error)?.message ?? e)
+  }
+})
 
 function openDetail(s: Site) {
   router.push({ name: 'site-detail', params: { id: String(s.id) } })
@@ -174,7 +177,7 @@ const staleVisitLabel = computed(() =>
         <!-- 移动端（<560px）：低频动作收进 ⋯ 下拉，只留「+ 添加站点」常驻（UX 实测桌面工具条占近一整屏）。 -->
         <template v-if="isMobile">
           <el-dropdown trigger="click">
-            <el-button text aria-label="更多站点操作">⋯</el-button>
+            <el-button text :aria-label="t('nextStep.siteActions')">⋯</el-button>
             <template #dropdown>
               <el-dropdown-menu>
                 <el-dropdown-item :disabled="checkinAllLoading" @click="checkinAll">{{
@@ -215,7 +218,10 @@ const staleVisitLabel = computed(() =>
       </div>
     </div>
 
+    <LoadFailure v-if="loadError" :title="t('dashboard.loadSitesFailed')"
+      :detail="loadError" @retry="load" />
     <SiteOperationsMatrix
+      v-else
       ref="operationsMatrixRef"
       :sites="sites"
       :connectivity="connectivity"
@@ -234,8 +240,14 @@ const staleVisitLabel = computed(() =>
       @checkin="checkinSite"
     />
 
-    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="min(480px, calc(100% - 32px))">
-      <el-form ref="siteFormRef" :model="form" :rules="siteFormRules" label-width="80">
+    <el-dialog
+      v-model="dialogVisible"
+      class="pt-entry-dialog"
+      :title="dialogTitle"
+      width="480px"
+    >
+      <el-form ref="siteFormRef" :model="form" :rules="siteFormRules"
+        :label-position="isMobile ? 'top' : 'right'" label-width="88px">
         <el-form-item :label="t('sites.name')" prop="name">
           <el-input v-model="form.name" :placeholder="t('sites.namePlaceholder')" />
         </el-form-item>
@@ -279,8 +291,9 @@ const staleVisitLabel = computed(() =>
           </el-select>
           <el-input v-else v-model="form.base_url" :placeholder="baseUrlPlaceholder" />
         </el-form-item>
-        <!-- API 型站点（M-Team/YemaPT/FluxTorrent 等）走 token 鉴权，无 cookie/账密概念 -->
-        <el-form-item v-if="needsApiKey" label="API Key">
+        <!-- API 型站点（M-Team/YemaPT/FluxTorrent/StageAbove/藏宝阁）走 token 鉴权；
+             BitPorn Token 选填仍展示（showsApiKey 与必填校验分离） -->
+        <el-form-item v-if="showsApiKey" label="API Key">
           <el-input v-model="form.api_key" type="password" show-password :placeholder="apiKeyPlaceholder" />
         </el-form-item>
         <!-- FluxTorrent：passkey 用于下载直链，留空则首次用户信息抓取时自动获取回写 -->
@@ -289,7 +302,7 @@ const staleVisitLabel = computed(() =>
             v-model="form.passkey"
             type="password"
             show-password
-            :placeholder="isEdit ? t('sites.keepIfEdit') : '留空则自动从站点获取'"
+            :placeholder="isEdit ? t('sites.keepIfEdit') : t('sites.autoPasskey')"
           />
         </el-form-item>
         <el-form-item v-if="!needsApiKey" label="Cookie">
@@ -297,19 +310,23 @@ const staleVisitLabel = computed(() =>
             v-model="form.cookie"
             type="password"
             show-password
-            :placeholder="isEdit ? t('sites.keepIfEdit') : t('sites.cookiePlaceholder')"
+            :placeholder="cookiePlaceholder"
           />
           <div class="cookie-guide">
             <span>{{ t('sites.cookieGuide') }}</span>
-            <el-button link type="primary" size="small" @click="cookieHelpVisible = !cookieHelpVisible">
+            <button
+              type="button"
+              :aria-expanded="cookieHelpVisible"
+              @click="cookieHelpVisible = !cookieHelpVisible"
+            >
               {{ cookieHelpVisible ? t('sites.cookieGuideHide') : t('sites.cookieGuideShow') }}
-            </el-button>
+            </button>
           </div>
           <div v-if="cookieHelpVisible" class="cookie-help">
             <p>{{ t('sites.cookieGuideStep1') }}</p>
             <p>{{ t('sites.cookieGuideStep2') }}</p>
             <p>{{ t('sites.cookieGuideStep3') }}</p>
-            <router-link to="/settings?section=about">{{ t('sites.cookieGuideExtension') }}</router-link>
+            <router-link to="/settings#about">{{ t('sites.cookieGuideExtension') }}</router-link>
           </div>
         </el-form-item>
         <el-form-item v-if="!needsApiKey" :label="t('sites.account')">
@@ -344,84 +361,4 @@ const staleVisitLabel = computed(() =>
   </div>
 </template>
 
-<style scoped>
-.cookie-guide {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  margin-top: 4px;
-  font-size: var(--fs-xs, 12px);
-  color: var(--el-text-color-secondary);
-}
-.cookie-help {
-  margin-top: 6px;
-  padding: 8px 10px;
-  border-radius: 6px;
-  background: var(--el-fill-color-light);
-  font-size: var(--fs-xs, 12px);
-  line-height: 1.6;
-  color: var(--el-text-color-regular);
-}
-.cookie-help p {
-  margin: 0 0 4px;
-}
-.sites {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-}
-.head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-3);
-}
-.head-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: var(--sp-2);
-}
-.page-title {
-  margin: 4px 0;
-  font-size: var(--fs-title);
-  font-weight: 700;
-}
-.pill {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: var(--radius-pill);
-  font-size: var(--fs-xs);
-}
-.pill.on {
-  background: var(--pt-success-bg);
-  color: var(--pt-success-fg);
-}
-.pill.off {
-  background: var(--pt-danger-bg);
-  color: var(--pt-danger-fg);
-}
-.empty {
-  padding: 40px;
-  text-align: center;
-}
-.def-url {
-  margin-left: 8px;
-  color: var(--pt-text-muted);
-  font-size: var(--fs-xs);
-}
-:deep(.el-table),
-:deep(.el-table tr),
-:deep(.el-table td) {
-  background-color: transparent !important;
-}
-:deep(.el-table th.el-table__cell) {
-  background-color: var(--color-surface-2) !important;
-  position: sticky;
-  top: 0;
-  z-index: 2;
-}
-:deep(.el-table) {
-  --el-table-border-color: var(--divider);
-}
-</style>
+<style scoped src="./Sites.css"></style>

@@ -4,6 +4,8 @@
 // @vitest-environment jsdom
 // 渲染层回归：公告页的「该平台没适配公告抓取」不能和「抓到了，暂无公告」共用一行文案
 // （与站免/消息页同一口径：配置事实 vs 站点现状）。
+import { a11yButton } from '@/directives/a11yButton'
+import { createTestRouter } from '@/test-setup/router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createApp, nextTick } from 'vue'
 import { createI18n } from 'vue-i18n'
@@ -40,6 +42,8 @@ async function mount(): Promise<HTMLElement> {
   const app = createApp(Announcements)
   app.use(i18n)
   app.use(ElementPlus)
+  app.directive('a11y-button', a11yButton)
+  app.use(createTestRouter())
   app.mount(el)
   await nextTick()
   await Promise.resolve()

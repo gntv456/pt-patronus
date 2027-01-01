@@ -1,0 +1,155 @@
+/* Keep every pane in reach, including panes inside dialogs and drawers. */
+.el-tabs:not(.settings-sections, .nested-tabs) > .el-tabs__header {
+  .el-tabs__nav-wrap {
+    padding: 0;
+  }
+  .el-tabs__nav-prev,
+  .el-tabs__nav-next,
+  .el-tabs__active-bar {
+    display: none;
+  }
+  .el-tabs__nav {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 2px;
+    transform: none !important;
+  }
+  .el-tabs__item {
+    height: auto;
+    min-height: 44px;
+    min-width: 44px;
+    max-width: 100%;
+    padding: 6px 12px;
+    white-space: normal;
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: anywhere;
+    border-radius: var(--radius-control);
+  }
+  .el-tabs__item.is-active {
+    font-weight: 600;
+    background: var(--color-primary-soft);
+    color: var(--pt-info-fg);
+    box-shadow: inset 0 -2px var(--color-primary);
+  }
+  .el-tabs__item:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+}
+@media (max-width: 720px) {
+  .el-tabs:not(.settings-sections, .nested-tabs) > .el-tabs__header {
+    .el-tabs__item {
+      flex: 1 1 5rem;
+      padding-inline: 4px;
+    }
+    .el-tabs__nav:has(> [role='tab']:nth-child(4 of [role='tab'])) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .el-tabs__nav:has(> [role='tab']:nth-child(6 of [role='tab'])) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .cloud-tabs .empty-state {
+    padding-block: var(--sp-2);
+  }
+  .np-tabs .el-button,
+  .side-actions .el-button,
+  .pt-dialog .tab-toolbar .el-button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .el-drawer:is(.rtl, .ltr) {
+    width: min(100%, 36rem) !important;
+  }
+}
+@media (pointer: coarse), (max-width: 720px) {
+  :is(.list-actions, .header .actions, .toolbar, .cloud-tabs,
+    .media-actions, .el-dialog__footer, .el-drawer__footer,
+    .el-dialog__body .el-form-item, .load-failure) .el-button,
+  .list-actions :is(.el-select__wrapper, .el-radio-button__inner),
+  .cloud-tabs .el-select__wrapper {
+    min-height: 44px;
+    min-width: 44px;
+    height: auto;
+    white-space: normal;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .list-actions .el-radio-button__inner {
+    display: inline-flex;
+    align-items: center;
+  }
+  .el-dialog .el-dialog__footer,
+  .el-drawer .el-drawer__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--sp-2);
+  }
+  .el-dialog__footer > .el-button + .el-button {
+    margin: 0;
+  }
+  .el-drawer .el-drawer__close-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 560px) {
+  .stacked-fields .el-form-item {
+    display: block;
+    margin-bottom: 18px;
+  }
+  .el-form.stacked-fields .el-form-item .el-form-item__label {
+    width: auto !important;
+    display: flex;
+    justify-content: flex-start;
+    text-align: start;
+    padding: 0 0 4px;
+    line-height: 1.4;
+    height: auto;
+  }
+  .stacked-fields .el-form-item__content {
+    margin-inline-start: 0 !important;
+  }
+  .stacked-fields :is(.el-input__wrapper, .el-select__wrapper, .el-switch),
+  .global-subscribe-dialog .gd-row :is(.el-input__wrapper, .el-select__wrapper) {
+    min-height: 44px;
+    line-height: 1.4;
+    font-size: var(--fs-body);
+  }
+  .stacked-fields .el-input-number {
+    --el-input-number-width: 100%;
+    height: auto;
+    line-height: 44px;
+    min-width: min(100%, 160px);
+    max-width: 100%;
+  }
+  .stacked-fields .el-input-number .el-input {
+    height: 44px;
+  }
+  .stacked-fields .el-input-number :is(.el-input-number__decrease,
+    .el-input-number__increase) {
+    width: 44px;
+  }
+  .stacked-fields .el-input-number .el-input__wrapper {
+    padding-inline: 46px;
+  }
+}
+@media (pointer: coarse), (max-width: 720px) {
+  .el-dialog .el-dialog__headerbtn, .el-dialog .el-radio, .el-drawer .el-radio,
+  .el-dialog .el-radio-button__inner, .el-drawer .el-radio-button__inner {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .el-dialog .el-radio-button__inner, .el-drawer .el-radio-button__inner {
+    display: inline-flex;
+    align-items: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .el-dialog .el-dialog__title { overflow-wrap: anywhere; }
+  .el-dialog .el-dialog__header.show-close { padding-inline-end: 40px; }
+}

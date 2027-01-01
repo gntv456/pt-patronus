@@ -8,7 +8,9 @@ import { useI18n } from 'vue-i18n'
 import { computed, onMounted, ref } from 'vue'
 import { downloaderApi, type Downloader } from '@/api/downloader'
 import TorrentDrawer from '@/components/downloader/TorrentDrawer.vue'
+import { useTaskOnArrival } from '@/composables/useTaskOnArrival'
 import { useAuthStore } from '@/stores/auth'
+import { useCreateOnArrival } from '@/composables/useCreateOnArrival'
 import { ruleRequired, ruleURL } from '@/composables/useFormRules'
 import EmptyState from '@/components/EmptyState.vue'
 import {
@@ -28,7 +30,7 @@ const { t } = useI18n()
 const auth = useAuthStore()
 
 const list = ref<Downloader[]>([])
-const loading = ref(false)
+const loading = ref(true)
 const error = ref('')
 const dialogVisible = ref(false)
 const form = ref({ name: '', type: 'qb', url: '', username: '', password: '', is_default: false })
@@ -106,13 +108,14 @@ async function submit() {
     try {
       await formRef.value.validate()
     } catch {
+      formRef.value.$el.querySelector('.el-form-item.is-error input')?.focus()
       return
     }
   }
   submitting.value = true
   try {
-    if (isEdit.value) {
-      await downloaderApi.update(editingId.value!, form.value)
+    if (editingId.value !== null) {
+      await downloaderApi.update(editingId.value, form.value)
       ElMessage.success(t('downloaders.updated'))
     } else {
       await downloaderApi.create(form.value)
@@ -201,7 +204,9 @@ function openTorrents(dl: Downloader) {
   drawerVisible.value = true
 }
 
+useTaskOnArrival(list, loading, error, openTorrents)
 onMounted(load)
+useCreateOnArrival(openCreate)
 </script>
 
 <template>
@@ -214,7 +219,8 @@ onMounted(load)
       <el-button type="primary" :icon="Plus" @click="openCreate">{{ t('downloaders.add') }}</el-button>
     </header>
 
-    <section class="overview-strip" :aria-label="t('downloaders.overview.label')">
+    <section v-if="!loading && !error" class="overview-strip"
+      :aria-label="t('downloaders.overview.label')">
       <div class="overview-item">
         <span class="overview-label">{{ t('downloaders.overview.configured') }}</span>
         <strong>{{ list.length }}</strong>
@@ -329,11 +335,12 @@ onMounted(load)
       </template>
     </div>
 
-    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="min(680px, calc(100% - 32px))" class="downloader-dialog">
-      <div class="dialog-intro">
-        <span class="dialog-kicker">{{ t('downloaders.form.kicker') }}</span>
-        <p>{{ t('downloaders.form.hint') }}</p>
-      </div>
+    <el-dialog
+      v-model="dialogVisible"
+      :title="dialogTitle"
+      width="680px"
+      class="pt-entry-dialog downloader-dialog"
+    >
       <el-form ref="formRef" :model="form" :rules="formRules" label-position="top" class="config-form">
         <div class="form-grid">
           <el-form-item :label="t('downloaders.form.name')" prop="name" required>
@@ -351,7 +358,6 @@ onMounted(load)
         <el-form-item :label="t('downloaders.form.type')" required>
           <el-radio-group v-model="form.type" class="type-grid">
             <el-radio v-for="option in typeOptions" :key="option.value" :value="option.value" class="type-option">
-              <SptIcon name="hard-drive" :size="18" aria-hidden="true" />
               <span>{{ option.label }}</span>
             </el-radio>
           </el-radio-group>
@@ -374,6 +380,7 @@ onMounted(load)
             />
           </el-form-item>
         </div>
+        <p class="field-hint">{{ t('downloaders.form.hint') }}</p>
       </el-form>
       <template #footer>
         <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
@@ -383,7 +390,7 @@ onMounted(load)
       </template>
     </el-dialog>
 
-    <TorrentDrawer v-if="drawerDl" :downloader="drawerDl" v-model:visible="drawerVisible" />
+    <TorrentDrawer v-if="drawerDl" :key="drawerDl.id" :downloader="drawerDl" v-model:visible="drawerVisible" />
   </div>
 </template>
 

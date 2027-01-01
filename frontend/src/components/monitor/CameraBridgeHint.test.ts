@@ -3,7 +3,6 @@
 
 import { describe, expect, it } from 'vitest'
 import zhCN from '@/i18n/locales/zh-CN'
-import enUS from '@/i18n/locales/en-US'
 import cameraBridge from '@/i18n/locales/cameraBridge'
 
 // 摄像头接入指引（cameraBridge 独立模块）的文案覆盖。
@@ -25,9 +24,7 @@ function flatten(obj: Node, prefix = ''): string[] {
 
 // 用 Record 中转：as Node 可能被 TS 判成 string（联合类型），拒绝展开。
 const zh = { ...(zhCN as unknown as Record<string, Node>), ...(cameraBridge.zh as unknown as Record<string, Node>) }
-const en = { ...(enUS as unknown as Record<string, Node>), ...(cameraBridge.en as unknown as Record<string, Node>) }
 const zhKeys = new Set(flatten(zh))
-const enKeys = new Set(flatten(en))
 
 describe('CameraBridgeHint 摄像头接入指引', () => {
   it('指引段落已合入（否则组件里 t() 会渲染出 key 原文）', () => {

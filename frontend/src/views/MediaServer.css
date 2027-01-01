@@ -108,3 +108,20 @@
 .muted {
   color: var(--text-muted);
 }
+.library-line, .media-actions, .libs-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.library-line {
+  justify-content: space-between;
+  padding-block: 10px;
+  border-top: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+.library-line .dup-item { flex-basis: 100%; white-space: normal; overflow-wrap: anywhere; }
+.libs-bar .hint { margin: 0; overflow-wrap: anywhere; font-size: 0.875rem; }
+.libs-bar .el-select { max-width: 100%; }
+.media-actions .el-button + .el-button { margin: 0; }
+@media (pointer: coarse), (max-width: 720px) {
+  .libs-bar .el-button, .libs-bar :deep(.el-select__wrapper), .media-actions .el-button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

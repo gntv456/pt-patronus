@@ -46,26 +46,22 @@ watch(
 // 两个来源各记一笔（谁先回来都能被另一笔冲掉，共用一个字符串会看运气）。
 const listError = ref('')
 const statsError = ref('')
-const readError = computed(() => listError.value || statsError.value)
+const readError = computed(() =>
+  (!snapshot.value?.torrents?.length && listError.value) ||
+  (!snapshot.value?.stats && statsError.value),
+)
 async function restFallback(force = false) {
   if (!force && Date.now() - lastWsHit < 10_000) return
   try {
     restList.value = await downloaderApi.torrents(props.downloader.id)
     listError.value = ''
   } catch (e: unknown) {
-    if (!snapshot.value) {
+    if (!snapshot.value?.torrents?.length) {
       listError.value = `${t('tw.restListErr')}：${(e as Error).message || t('tw.restUnknown')}（${t('tw.retryRefresh')}）`
     }
   }
 }
-// #381 从前是 `snapshot.value?.torrents ?? (... ? [] : restList.value)`：把「本台有没有 WS 帧」
-// 与「帧里有没有种子」折叠成了一个 ??。帧存在但 torrents 为空时取到的是 **[]**，而 [] 不是
-// null/undefined ⇒ ?? 不再往下走 ⇒ restList 永远读不到。于是 restFallback() 把 REST 结果拉回来
-// 写进了 restList，list 却当它不存在：接口全绿、统计条算对（任务总数 1）、表格却空。
-// 竞态窗口真实存在——watch(visible) 里先 connect() 再 lastWsHit=0 + restFallback()（后者
-// fire-and-forget 没 await），WS 首帧与 REST 响应谁先落地看时序：Playwright 核心链路 E2E
-// 实测同一份代码两次跑，一次「1 / 1」一次「0 / 1」。
-// 现在按**数据**取：WS 帧里有种子就用它，没有才用 REST（REST 已拉到且更新）。
+// #381 WS 首帧可能是空数组；有任务才优先用它，否则显示 REST 已读到的任务。
 const wsList = computed(() => snapshot.value?.torrents ?? null)
 const list = computed(() => {
   const w = wsList.value
@@ -82,7 +78,11 @@ let statsStop: (() => void) | null = null
 
 async function refreshStats() {
   try {
-    polledStats.value = await downloaderApi.stats(props.downloader.id)
+    const r = await downloaderApi.stats(props.downloader.id)
+    if (r?.ok === false || r?.error) {
+      throw new Error(r.error || t('tw.restUnknown'))
+    }
+    polledStats.value = r
     statsError.value = ''
   } catch (e: unknown) {
     statsError.value = `${t('tw.restStatsErr')}：${(e as Error).message || t('tw.restUnknown')}（${t('tw.retryRefresh')}）`
@@ -117,6 +117,7 @@ async function loadCats() {
 
 function refresh() {
   loadCats()
+  if (props.downloader.type !== 'qb') refreshStats()
   lastUpdated.value = new Date()
   restFallback(true)
 }

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 The PTPatronus Authors
 
-import type { DashboardExportConfig, ExportTheme, RankMetric } from './dashboardExportConfig'
+import type { RankMetric } from './dashboardExportConfig'
 
 export interface DashboardShareSite {
   site_id: number

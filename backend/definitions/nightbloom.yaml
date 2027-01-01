@@ -1,0 +1,101 @@
+# nightbloom - NightBloom：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+
+aka:
+    - NB
+description: NightBloom is a Private Torrent Tracker for MOVIES / TV / GENERAL
+id: nightbloom
+level_requirements:
+    - id: 0
+      name: Wilted
+      privilege: 分享率低于 0.40 时的降级状态：禁止下载、上传与发送邀请，直到分享率恢复后的下一次每日检查
+    - id: 1
+      name: Sprout
+      ratio: 0.4
+    - id: 2
+      interval: P14D
+      name: Seedling
+      ratio: 0.4
+      uploaded: 250 GiB
+    - id: 3
+      interval: P30D
+      name: Bud
+      ratio: 0.4
+      uploaded: 1 TiB
+    - id: 4
+      interval: P60D
+      name: Sapling
+      ratio: 0.4
+      uploaded: 2 TiB
+    - id: 5
+      interval: P60D
+      name: Bloom
+      ratio: 0.4
+      uploaded: 5 TiB
+    - id: 6
+      interval: P90D
+      name: Moonflower
+      ratio: 0.4
+      uploaded: 20 TiB
+    - id: 7
+      interval: P180D
+      name: Night Queen
+      ratio: 0.4
+      uploaded: 50 TiB
+    - id: 8
+      interval: P1Y
+      name: Crown
+      ratio: 0.4
+      uploaded: 75 TiB
+    - id: 9
+      interval: P1Y
+      name: Evergreen
+      ratio: 0.4
+      uploaded: 100 TiB
+    - id: 10
+      interval: P2Y
+      name: Monarch
+      ratio: 0.4
+      uploaded: 150 TiB
+    - group_type: manager
+      id: 200
+      name: Greenhouse
+      privilege: 站点自有压制组成员，由 staff 授予
+    - group_type: manager
+      id: 201
+      name: Gardener
+      privilege: 被信任可以带来资源的成员，由 staff 授予
+    - group_type: manager
+      id: 202
+      name: Grove Keeper
+      privilege: 长期成员，由 staff 担保
+    - group_type: manager
+      id: 203
+      name: Botanist
+      privilege: Staff：发布详情维护
+    - group_type: manager
+      id: 204
+      name: Groundskeeper
+      privilege: Staff：发布维护
+    - group_type: manager
+      id: 205
+      name: Warden
+      privilege: Staff：发布审核、举报与内容管理
+    - group_type: manager
+      id: 206
+      name: Head Gardener
+      privilege: Staff：站点设置
+    - group_type: manager
+      id: 207
+      name: Moonkeeper
+      privilege: Sysop
+    - group_type: manager
+      id: 208
+      name: Firefly
+      privilege: 站点机器人账号
+name: NightBloom
+schema: unit3d
+tags:
+    - 影视
+    - 综合
+urls:
+    - https://nightbloom.cx/

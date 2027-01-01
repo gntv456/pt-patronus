@@ -9,6 +9,7 @@ import 'package:ptpatronus/core/version.dart';
 import 'package:ptpatronus/core/update_checker.dart';
 import 'package:ptpatronus/core/ws_client.dart';
 import 'package:ptpatronus/theme/glass.dart';
+import 'package:ptpatronus/widgets/pt_logo.dart';
 import 'package:ptpatronus/theme/accent.dart';
 import 'package:ptpatronus/widgets/adaptive.dart';
 import 'package:ptpatronus/features/account/accent_dot.dart';
@@ -209,23 +210,7 @@ class _AccountPageState extends State<AccountPage> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.shield_outlined,
-                        size: 28,
-                        color: PTColors.primary,
-                      ),
-                      SizedBox(width: 10),
-                      Text(
-                        'PTPatronus',
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ],
-                  ),
+                  const PTBrandHeading(),
                   const SizedBox(height: 8),
                   Builder(
                     builder: (_) {

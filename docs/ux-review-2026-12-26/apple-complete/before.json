@@ -1,0 +1,785 @@
+[
+  {
+    "id": "360-zh-CN",
+    "colorScheme": "light",
+    "checks": [
+      {
+        "key": "cloud-active",
+        "pass": false
+      },
+      {
+        "key": "cloud-fit",
+        "pass": false
+      },
+      {
+        "key": "cloud-content",
+        "pass": false
+      },
+      {
+        "key": "click-custom",
+        "pass": true
+      },
+      {
+        "key": "rules-active",
+        "pass": true
+      },
+      {
+        "key": "rules-fit",
+        "pass": false
+      },
+      {
+        "key": "rules-content",
+        "pass": true
+      },
+      {
+        "key": "one-empty",
+        "pass": false
+      },
+      {
+        "key": "monitor-active",
+        "pass": false
+      },
+      {
+        "key": "monitor-fit",
+        "pass": false
+      },
+      {
+        "key": "monitor-content",
+        "pass": false
+      },
+      {
+        "key": "alert",
+        "pass": false
+      },
+      {
+        "key": "subscriptions-active",
+        "pass": false
+      },
+      {
+        "key": "subscriptions-fit",
+        "pass": false
+      },
+      {
+        "key": "subscriptions-content",
+        "pass": false
+      },
+      {
+        "key": "site-active",
+        "pass": true
+      },
+      {
+        "key": "site-fit",
+        "pass": false
+      },
+      {
+        "key": "site-content",
+        "pass": true
+      },
+      {
+        "key": "transfer-targets",
+        "pass": false
+      }
+    ],
+    "errors": [],
+    "measurements": {
+      "cloud": [
+        {
+          "key": "drives",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 48
+        },
+        {
+          "key": "rules",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 108.859375
+        },
+        {
+          "key": "records",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 108.859375
+        },
+        {
+          "key": "tasks",
+          "active": false,
+          "visible": false,
+          "height": 40,
+          "width": 76
+        }
+      ],
+      "rules": [
+        {
+          "key": "builtin",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 76
+        },
+        {
+          "key": "custom",
+          "active": true,
+          "visible": true,
+          "height": 40,
+          "width": 110
+        },
+        {
+          "key": "group",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 62
+        }
+      ],
+      "emptyCopies": 2,
+      "monitor": [
+        {
+          "key": "http",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 101.390625
+        },
+        {
+          "key": "tcp",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 121.390625
+        },
+        {
+          "key": "process",
+          "active": false,
+          "visible": false,
+          "height": 40,
+          "width": 121.390625
+        },
+        {
+          "key": "script",
+          "active": false,
+          "visible": false,
+          "height": 40,
+          "width": 101.390625
+        }
+      ],
+      "alertPath": "/settings",
+      "subscriptions": [
+        {
+          "key": "media",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 76
+        },
+        {
+          "key": "rss",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 43.96875
+        }
+      ],
+      "site": [
+        {
+          "key": "overview",
+          "active": true,
+          "visible": true,
+          "height": 40,
+          "width": 48
+        },
+        {
+          "key": "assessment",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 99.390625
+        },
+        {
+          "key": "brushflow",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 68
+        },
+        {
+          "key": "reseed",
+          "active": false,
+          "visible": false,
+          "height": 40,
+          "width": 68
+        },
+        {
+          "key": "freeleech",
+          "active": false,
+          "visible": false,
+          "height": 40,
+          "width": 68
+        },
+        {
+          "key": "savept",
+          "active": false,
+          "visible": false,
+          "height": 40,
+          "width": 48
+        }
+      ],
+      "transferButtons": [
+        {
+          "label": "刷新",
+          "height": 24
+        },
+        {
+          "label": "扫描兜底",
+          "height": 24
+        },
+        {
+          "label": "手动整理",
+          "height": 24
+        },
+        {
+          "label": "整理设置",
+          "height": 24
+        },
+        {
+          "label": "目录监视",
+          "height": 24
+        },
+        {
+          "label": "批量删除",
+          "height": 24
+        },
+        {
+          "label": "清除失败",
+          "height": 24
+        }
+      ]
+    },
+    "dialogs": []
+  },
+  {
+    "id": "1360-zh-CN",
+    "colorScheme": "light",
+    "checks": [
+      {
+        "key": "cloud-active",
+        "pass": false
+      },
+      {
+        "key": "cloud-fit",
+        "pass": false
+      },
+      {
+        "key": "cloud-content",
+        "pass": false
+      },
+      {
+        "key": "click-custom",
+        "pass": true
+      },
+      {
+        "key": "rules-active",
+        "pass": true
+      },
+      {
+        "key": "rules-fit",
+        "pass": false
+      },
+      {
+        "key": "rules-content",
+        "pass": true
+      },
+      {
+        "key": "one-empty",
+        "pass": false
+      },
+      {
+        "key": "monitor-active",
+        "pass": false
+      },
+      {
+        "key": "monitor-fit",
+        "pass": false
+      },
+      {
+        "key": "monitor-content",
+        "pass": false
+      },
+      {
+        "key": "alert",
+        "pass": false
+      },
+      {
+        "key": "subscriptions-active",
+        "pass": false
+      },
+      {
+        "key": "subscriptions-fit",
+        "pass": false
+      },
+      {
+        "key": "subscriptions-content",
+        "pass": false
+      },
+      {
+        "key": "site-active",
+        "pass": true
+      },
+      {
+        "key": "site-fit",
+        "pass": false
+      },
+      {
+        "key": "site-content",
+        "pass": true
+      },
+      {
+        "key": "transfer-targets",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "measurements": {
+      "cloud": [
+        {
+          "key": "drives",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 48
+        },
+        {
+          "key": "rules",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 108.859375
+        },
+        {
+          "key": "records",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 108.859375
+        },
+        {
+          "key": "tasks",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 76
+        }
+      ],
+      "rules": [
+        {
+          "key": "builtin",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 76
+        },
+        {
+          "key": "custom",
+          "active": true,
+          "visible": true,
+          "height": 40,
+          "width": 110
+        },
+        {
+          "key": "group",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 62
+        }
+      ],
+      "emptyCopies": 2,
+      "monitor": [
+        {
+          "key": "http",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 101.390625
+        },
+        {
+          "key": "tcp",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 121.390625
+        },
+        {
+          "key": "process",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 121.390625
+        },
+        {
+          "key": "script",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 101.390625
+        }
+      ],
+      "alertPath": "/settings",
+      "subscriptions": [
+        {
+          "key": "media",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 76
+        },
+        {
+          "key": "rss",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 43.96875
+        }
+      ],
+      "site": [
+        {
+          "key": "overview",
+          "active": true,
+          "visible": true,
+          "height": 40,
+          "width": 48
+        },
+        {
+          "key": "assessment",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 99.390625
+        },
+        {
+          "key": "brushflow",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 68
+        },
+        {
+          "key": "reseed",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 68
+        },
+        {
+          "key": "freeleech",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 68
+        },
+        {
+          "key": "savept",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 48
+        }
+      ],
+      "transferButtons": [
+        {
+          "label": "刷新",
+          "height": 24
+        },
+        {
+          "label": "扫描兜底",
+          "height": 24
+        },
+        {
+          "label": "手动整理",
+          "height": 24
+        },
+        {
+          "label": "整理设置",
+          "height": 24
+        },
+        {
+          "label": "目录监视",
+          "height": 24
+        },
+        {
+          "label": "批量删除",
+          "height": 24
+        },
+        {
+          "label": "清除失败",
+          "height": 24
+        }
+      ]
+    },
+    "dialogs": []
+  },
+  {
+    "id": "320-en-US",
+    "colorScheme": "dark",
+    "checks": [
+      {
+        "key": "cloud-active",
+        "pass": false
+      },
+      {
+        "key": "cloud-fit",
+        "pass": false
+      },
+      {
+        "key": "cloud-content",
+        "pass": false
+      },
+      {
+        "key": "click-custom",
+        "pass": true
+      },
+      {
+        "key": "rules-active",
+        "pass": true
+      },
+      {
+        "key": "rules-fit",
+        "pass": false
+      },
+      {
+        "key": "rules-content",
+        "pass": true
+      },
+      {
+        "key": "one-empty",
+        "pass": false
+      },
+      {
+        "key": "monitor-active",
+        "pass": false
+      },
+      {
+        "key": "monitor-fit",
+        "pass": false
+      },
+      {
+        "key": "monitor-content",
+        "pass": false
+      },
+      {
+        "key": "alert",
+        "pass": false
+      },
+      {
+        "key": "subscriptions-active",
+        "pass": false
+      },
+      {
+        "key": "subscriptions-fit",
+        "pass": false
+      },
+      {
+        "key": "subscriptions-content",
+        "pass": false
+      },
+      {
+        "key": "site-active",
+        "pass": true
+      },
+      {
+        "key": "site-fit",
+        "pass": false
+      },
+      {
+        "key": "site-content",
+        "pass": true
+      },
+      {
+        "key": "transfer-targets",
+        "pass": false
+      }
+    ],
+    "errors": [],
+    "measurements": {
+      "cloud": [
+        {
+          "key": "drives",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 59.359375
+        },
+        {
+          "key": "rules",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 114.875
+        },
+        {
+          "key": "records",
+          "active": false,
+          "visible": false,
+          "height": 40,
+          "width": 131.109375
+        },
+        {
+          "key": "tasks",
+          "active": false,
+          "visible": false,
+          "height": 40,
+          "width": 92.71875
+        }
+      ],
+      "rules": [
+        {
+          "key": "builtin",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 65.75
+        },
+        {
+          "key": "custom",
+          "active": true,
+          "visible": true,
+          "height": 40,
+          "width": 88.640625
+        },
+        {
+          "key": "group",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 65.828125
+        }
+      ],
+      "emptyCopies": 2,
+      "monitor": [
+        {
+          "key": "http",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 134.546875
+        },
+        {
+          "key": "tcp",
+          "active": false,
+          "visible": false,
+          "height": 40,
+          "width": 147.0625
+        },
+        {
+          "key": "process",
+          "active": false,
+          "visible": false,
+          "height": 40,
+          "width": 168.046875
+        },
+        {
+          "key": "script",
+          "active": false,
+          "visible": false,
+          "height": 40,
+          "width": 136.890625
+        }
+      ],
+      "alertPath": "/settings",
+      "subscriptions": [
+        {
+          "key": "media",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 149.03125
+        },
+        {
+          "key": "rss",
+          "active": false,
+          "visible": true,
+          "height": 40,
+          "width": 43.96875
+        }
+      ],
+      "site": [
+        {
+          "key": "overview",
+          "active": true,
+          "visible": true,
+          "height": 40,
+          "width": 79.546875
+        },
+        {
+          "key": "assessment",
+          "active": false,
+          "visible": false,
+          "height": 40,
+          "width": 179.546875
+        },
+        {
+          "key": "brushflow",
+          "active": false,
+          "visible": false,
+          "height": 40,
+          "width": 107.28125
+        },
+        {
+          "key": "reseed",
+          "active": false,
+          "visible": false,
+          "height": 40,
+          "width": 85.140625
+        },
+        {
+          "key": "freeleech",
+          "active": false,
+          "visible": false,
+          "height": 40,
+          "width": 100.234375
+        },
+        {
+          "key": "savept",
+          "active": false,
+          "visible": false,
+          "height": 40,
+          "width": 71.65625
+        }
+      ],
+      "transferButtons": [
+        {
+          "label": "Refresh",
+          "height": 24
+        },
+        {
+          "label": "Sweep fallback",
+          "height": 24
+        },
+        {
+          "label": "Manual organize",
+          "height": 24
+        },
+        {
+          "label": "Organizer settings",
+          "height": 24
+        },
+        {
+          "label": "Directory watch",
+          "height": 24
+        },
+        {
+          "label": "Batch delete",
+          "height": 24
+        },
+        {
+          "label": "Clear failed",
+          "height": 24
+        }
+      ]
+    },
+    "dialogs": []
+  }
+]

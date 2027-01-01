@@ -1,0 +1,332 @@
+{
+  "webkitFirstPass": [
+    {
+      "path": "/filter-rules",
+      "width": 1360,
+      "errors": [
+        "TimeoutError"
+      ]
+    },
+    {
+      "path": "/ops-center?tab=database",
+      "width": 1360,
+      "errors": [
+        "TimeoutError"
+      ]
+    },
+    {
+      "path": "/ops-center?tab=docker",
+      "width": 360,
+      "errors": [
+        "TimeoutError"
+      ]
+    },
+    {
+      "path": "/savept",
+      "width": 360,
+      "errors": [
+        "TimeoutError"
+      ]
+    },
+    {
+      "path": "/settings?section=maintain&tab=backup",
+      "width": 360,
+      "errors": [
+        "TimeoutError"
+      ]
+    },
+    {
+      "path": "/settings?section=maintain&tab=doctor",
+      "width": 360,
+      "errors": [
+        "TimeoutError"
+      ]
+    },
+    {
+      "path": "/transfer",
+      "width": 360,
+      "errors": [
+        "TimeoutError"
+      ]
+    }
+  ],
+  "webkitSecondPass": [
+    {
+      "path": "/filter-rules",
+      "width": 1360,
+      "errors": [],
+      "textLength": 1246,
+      "overflow": 0,
+      "clipped": 0
+    },
+    {
+      "path": "/ops-center?tab=database",
+      "width": 1360,
+      "errors": [],
+      "textLength": 1001,
+      "overflow": 0,
+      "clipped": 0
+    },
+    {
+      "path": "/ops-center?tab=docker",
+      "width": 360,
+      "errors": [],
+      "textLength": 283,
+      "overflow": 0,
+      "clipped": 0
+    },
+    {
+      "path": "/savept",
+      "width": 360,
+      "errors": [],
+      "textLength": 12563,
+      "overflow": 0,
+      "clipped": 0
+    },
+    {
+      "path": "/settings?section=maintain&tab=backup",
+      "width": 360,
+      "errors": [],
+      "textLength": 685,
+      "overflow": 0,
+      "clipped": 0
+    },
+    {
+      "path": "/settings?section=maintain&tab=doctor",
+      "width": 360,
+      "errors": [],
+      "textLength": 925,
+      "overflow": 0,
+      "clipped": 0
+    },
+    {
+      "path": "/transfer",
+      "width": 360,
+      "errors": [],
+      "textLength": 298,
+      "overflow": 0,
+      "clipped": 0
+    }
+  ],
+  "components": [
+    {
+      "id": 204,
+      "width": 360,
+      "info": {
+        "title": "执行结果\n状态：success · 耗时 7ms · OK\nSample",
+        "bounds": [
+          12,
+          24,
+          336,
+          149
+        ],
+        "over": 0,
+        "close": [
+          48,
+          48
+        ]
+      },
+      "covered": [
+        204
+      ],
+      "error": "locator.click: Timeout 1400ms exceeded.",
+      "issues": [],
+      "run": "cases-c",
+      "finalResult": "see depth-chromium.json"
+    },
+    {
+      "id": 152,
+      "width": 1360,
+      "info": {
+        "title": "插件签名信任配置官方公钥（只读，始终受信）\n追加受信公钥（每行一个 ba",
+        "bounds": [
+          400,
+          24,
+          560,
+          396
+        ],
+        "over": 0,
+        "close": [
+          48,
+          48
+        ]
+      },
+      "covered": [
+        152
+      ],
+      "error": "locator.click: Timeout 1400ms exceeded.",
+      "issues": [],
+      "run": "cases-w",
+      "finalResult": "see depth-webkit.json"
+    },
+    {
+      "id": 205,
+      "width": 1360,
+      "info": {
+        "title": "运行历史#\t\n状态\t\n触发\t\n时间\n暂无数据",
+        "bounds": [
+          400,
+          24,
+          560,
+          164
+        ],
+        "over": 0,
+        "close": [
+          48,
+          48
+        ]
+      },
+      "covered": [
+        205
+      ],
+      "error": "locator.click: Timeout 1400ms exceeded.",
+      "issues": [],
+      "run": "recheck-w",
+      "finalResult": "see depth-webkit.json"
+    }
+  ],
+  "initialBuild": "sha256:5e91cb59a911a7442f01439de2f809dbf79f20d32976c80fff16d7e3a48ca9e1",
+  "fixedBuild": "sha256:605774aa3a0c8ebaa735da5b836d1bcda2f8236b1da70ea641f942ec3d534587",
+  "cloud": {
+    "firstPass": [
+      {
+        "id": "320-en-US",
+        "errors": [
+          "XMLHttpRequest cannot load http /settings",
+          "XMLHttpRequest cannot load http /settings",
+          "XMLHttpRequest cannot load http /settings"
+        ]
+      }
+    ],
+    "change": "页面切换前等待云盘三组预取和筛选响应完成，核对成功状态，无忽略错误。",
+    "rerun": {
+      "c": [
+        {
+          "passed": 77,
+          "errors": [],
+          "failed": []
+        },
+        {
+          "passed": 77,
+          "errors": [],
+          "failed": []
+        },
+        {
+          "passed": 77,
+          "errors": [],
+          "failed": []
+        }
+      ],
+      "w": [
+        {
+          "passed": 77,
+          "errors": [],
+          "failed": []
+        },
+        {
+          "passed": 77,
+          "errors": [],
+          "failed": []
+        },
+        {
+          "passed": 77,
+          "errors": [],
+          "failed": []
+        }
+      ]
+    }
+  },
+  "keyboard": {
+    "case": "768-en-US-dark-2",
+    "before": [
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 490.8125,
+        "bottomGap": -58.375,
+        "correct": true,
+        "visible": false,
+        "paintMs": 1000
+      }
+    ],
+    "change": "仅键盘选中时跟随选项和列表的尺寸变化；不由测试程序滚动。重新选中末项后实测 16 → 32 CSS px。",
+    "after": {
+      "webkit": {
+        "first": {
+          "expected": 29,
+          "id": "cp-option-29",
+          "topGap": 432.8125,
+          "bottomGap": -0.375,
+          "correct": true,
+          "visible": true,
+          "paintMs": 57,
+          "focused": true,
+          "listHeight": 3406
+        },
+        "maxTraversalMs": 57,
+        "resize": [
+          {
+            "expected": 29,
+            "id": "cp-option-29",
+            "topGap": 465.0625,
+            "bottomGap": 7.75,
+            "correct": true,
+            "visible": true,
+            "paintMs": 81,
+            "focused": true,
+            "listHeight": 1909
+          },
+          {
+            "expected": 29,
+            "id": "cp-option-29",
+            "topGap": 432.8125,
+            "bottomGap": -0.375,
+            "correct": true,
+            "visible": true,
+            "paintMs": 81,
+            "focused": true,
+            "listHeight": 3406
+          }
+        ]
+      },
+      "chromium": {
+        "first": {
+          "expected": 29,
+          "id": "cp-option-29",
+          "topGap": 432.8125,
+          "bottomGap": -0.375,
+          "correct": true,
+          "visible": true,
+          "paintMs": 76,
+          "focused": true,
+          "listHeight": 3406
+        },
+        "maxTraversalMs": 76,
+        "resize": [
+          {
+            "expected": 29,
+            "id": "cp-option-29",
+            "topGap": 465.0625,
+            "bottomGap": 7.75,
+            "correct": true,
+            "visible": true,
+            "paintMs": 2,
+            "focused": true,
+            "listHeight": 1909
+          },
+          {
+            "expected": 29,
+            "id": "cp-option-29",
+            "topGap": 432.8125,
+            "bottomGap": -0.375,
+            "correct": true,
+            "visible": true,
+            "paintMs": 3,
+            "focused": true,
+            "listHeight": 3406
+          }
+        ]
+      }
+    }
+  }
+}

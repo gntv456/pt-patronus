@@ -44,7 +44,9 @@ async function refresh() {
     state.value = await entertainmentApi.tangptLotteryState(props.siteId, props.game)
   } catch (e: unknown) {
     const msg = (e as { response?: { data?: { error?: string } } })?.response?.data?.error
-    ElMessage.error(msg || '状态获取失败')
+    ElMessage.error({
+      message: msg || t('common.loadFailed'), grouping: true,
+    })
   }
 }
 
@@ -156,7 +158,18 @@ onMounted(refresh)
 .slice-label { position: absolute; left: 50%; top: 10px; transform-origin: 0 128px; font-size: 12px; font-weight: 700; color: var(--color-text-inverse); text-shadow: 0 1px 2px rgba(0,0,0,.6); white-space: nowrap; }
 .hub { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; border-radius: 50%; background: var(--color-surface); color: var(--color-text); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-popover); z-index: 2; }
 .pointer { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); color: var(--pt-danger-fg); z-index: 3; }
-.ops { display: flex; gap: 12px; align-items: center; }
+.ops {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
+  gap: 12px;
+  align-items: center;
+}
+@media (max-width: 400px) {
+  .wheel-zone { padding-inline: 8px; }
+  .ops .el-button { min-height: 44px; }
+}
 .prob-table { display: flex; flex-direction: column; gap: 8px; }
 .prob-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
 .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }

@@ -5,10 +5,10 @@
 
 <script setup lang="ts">
 // 表单对象经 props 传入并双向编辑(宿主 ref 直改深层字段),整文件豁免。
-/* eslint-disable vue/no-mutating-props */
 // 工作台（天序工作台）：问候语 + 体检分 + 今日流转节点（可点选过滤今日摘要）
 // + 今日待办/动态（带进度条）双栏 + 今日摘要指标 + 媒体库态势。
 // 数据源：GET /dashboard/workbench 单接口聚合；60s 自动轮询。
+import { requestError } from '@/utils/requestError'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { dashboardApi, type Workbench, type WorkbenchNode } from '@/api/dashboard'
@@ -21,6 +21,7 @@ import { registerPolling } from '@/composables/usePolling'
 import SptIcon from '@/components/SptIcon.vue'
 import DashboardNextAction from './DashboardNextAction.vue'
 
+defineProps<{ siteCount?: number; downloaderCount?: number }>()
 const router = useRouter()
 const auth = useAuthStore()
 
@@ -34,8 +35,9 @@ async function load(silent = false) {
   loadError.value = ''
   try {
     wb.value = await dashboardApi.workbench()
-  } catch (e: any) {
-    loadError.value = e?.message || t('wb.loadFailed')
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    loadError.value = e.message || t('wb.loadFailed')
   } finally {
     if (!silent) loading.value = false
   }
@@ -293,7 +295,9 @@ function timeAgo(iso: string): string {
     </div>
 
     <!-- 下一最佳行动：按数据派生的中段引导（可关闭，三步走完自动消失） -->
-    <DashboardNextAction :wb="wb" />
+    <DashboardNextAction
+      :wb="wb" :site-count="siteCount" :downloader-count="downloaderCount"
+    />
 
 
     <!-- 待办 / 动态 -->

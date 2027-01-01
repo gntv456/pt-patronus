@@ -80,12 +80,18 @@ import type {
   CbgSlotState,
   TangptLotteryState,
   OverviewResp,
-  OverviewSite,
-  OverviewGame,
 } from './entertainmentTypes'
 import type { Site } from './site'
 
 export const entertainmentApi = {
+  enabled: () => http.get<{ entertainment: boolean }>('/system/features')
+    .then((r) => r.data.entertainment)
+    .catch((err: unknown) => {
+      // 旧后端没有功能清单，继续由原接口判断是否可以使用。
+      const res = (err as { response?: { status?: number } })?.response
+      if (res?.status === 404) return true
+      throw err
+    }),
   /** 某站点可玩的游戏 */
   games: (siteId: number) =>
     http.get<{ games: Game[] }>(`/entertainment/${siteId}/games`).then((r) => r.data.games ?? []),

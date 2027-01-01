@@ -1,3 +1,4 @@
+# 2027-01-01 域名迁移：https://zrpt.cc/ → https://naturept.top/；旧地址保留在 legacy_urls。
 # schema: nexusphp。selectors/user_info 若未列出则由 EnsureDefaults 自填校准默认。
 aka:
     - 探索自然美
@@ -94,6 +95,8 @@ tags:
     - 自然
     - 教育
 urls:
+    - https://naturept.top/
+legacy_urls:
     - https://zrpt.cc/
 user_info:
     fields:

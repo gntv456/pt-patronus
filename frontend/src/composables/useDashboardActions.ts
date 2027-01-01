@@ -3,8 +3,7 @@
 
 // 仪表盘待处理事项：聚合 Cookie 失效 / 站点未联通 / H&R 危险 / 同步失败。
 // 从 Dashboard.vue 抽出。
-import { computed } from 'vue'
-import { ElMessageBox } from 'element-plus'
+import { computed, inject, provide, type InjectionKey } from 'vue'
 import { useWs } from '@/composables/useWs'
 import { useNotices } from '@/composables/useNotices'
 import { useSiteConnectivity } from '@/composables/useSiteConnectivity'
@@ -24,7 +23,22 @@ export type DashboardAction = {
   siteId?: number
 }
 
+// 由仪表盘拥有检测流和生命周期，健康条、趋势面板只消费同一份结果。
+// 独立挂载面板时才创建本地状态，不跨页面、跨账号缓存。
+type Actions = ReturnType<typeof createDashboardActions>
+const actionsKey: InjectionKey<Actions> = Symbol('dashboardActions')
+
+export function provideDashboardActions() {
+  const actions = createDashboardActions()
+  provide(actionsKey, actions)
+  return actions
+}
+
 export function useDashboardActions() {
+  return inject(actionsKey, createDashboardActions, true)
+}
+
+function createDashboardActions() {
   const { hrAlerts, cookieAlerts } = useWs()
   // 未读通知数用通知中心共享状态（useNotices 单例，启动时拉全量 + WS 增量合并），
   // 而非 useWs 的实时流——后者只有本次会话 WS 推到的通知，首屏必为 0，

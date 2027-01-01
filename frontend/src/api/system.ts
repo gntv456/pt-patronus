@@ -36,12 +36,12 @@ export interface DoctorFinding {
   recommendation?: string
   fixable: boolean
   fixed: boolean
-  context?: Record<string, any>
+  context?: Record<string, unknown>
 }
 export interface DoctorReport {
   generated_at: string
   version?: string
-  environment?: Record<string, any>
+  environment?: Record<string, unknown>
   findings: DoctorFinding[]
   status: 'healthy' | 'degraded' | 'failed'
   summary: { total: number; info: number; warn: number; error: number; fixed: number }

@@ -64,7 +64,7 @@ function pickPreset(value: string) {
       <el-radio-group
         :model-value="normalized().theme"
         size="small"
-        @change="(v) => set({ theme: v as 'auto' | 'light' | 'dark' })"
+        @change="set({ theme: $event as 'auto' | 'light' | 'dark' })"
       >
         <el-radio-button value="auto">{{ t('gp.themeAuto') }}</el-radio-button>
         <el-radio-button value="light">
@@ -139,7 +139,7 @@ function pickPreset(value: string) {
     </div>
   </div>
   <div class="card solid-card">
-    <div class="row about">
+    <div id="about" class="row about" tabindex="-1">
       <div class="row-label">
         <span class="row-title">PTPatronus</span>
         <span class="text-muted row-hint">{{ t('gp.aboutHint') }}</span>

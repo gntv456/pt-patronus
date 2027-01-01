@@ -4,6 +4,7 @@
 // @vitest-environment jsdom
 // /agent/* 除 GET /config 外全是 RequireAdmin：非管理员打开 AI 助手必然满屏 403。
 // 页内守卫要在渲染层证明两件事——请求根本没发出去、界面不是「暂无会话」的死胡同。
+import { createTestRouter } from '@/test-setup/router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createApp, h, nextTick } from 'vue'
 import { createPinia } from 'pinia'
@@ -47,6 +48,7 @@ async function mountAs(isAdmin: boolean): Promise<HTMLElement> {
   app.use(ElementPlus)
   // vitest 配置没挂 unplugin-vue-components：指令手工注册，否则 warn 刷屏埋掉真告警。
   app.directive('a11y-button', {})
+  app.use(createTestRouter())
   app.mount(el)
   await nextTick()
   await new Promise((r) => setTimeout(r, 0))

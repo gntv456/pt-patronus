@@ -3,6 +3,7 @@
 
 // Docker 运维页对话框/抽屉的可见性与内容状态 + 日志拉取/镜像删除动作。
 // 从 OpsDocker.vue 迁出;mode/selectedTarget/refresh/t 经 getter 注入保持响应式。
+import { requestError } from '@/utils/requestError'
 import { ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { dockerApi, type DockerContainer, type DockerImage } from '@/api/docker'
@@ -51,8 +52,9 @@ async function removeImage(img: DockerImage) {
     }
     ElMessage.success(t('opsdocker.imageRemoved'))
     refresh()
-  } catch (e: any) {
-    if (e !== 'cancel') ElMessage.error(e.message)
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    if (reason !== 'cancel') ElMessage.error(e.message)
   } finally {
     actionLoading.value = false
   }
@@ -68,7 +70,8 @@ async function showLogs(container: DockerContainer) {
         ? await dockerApi.localLogs(logContainer.value, 200)
         : await dockerApi.logs(selectedTarget(), logContainer.value, 200)
     logContent.value = res.logs || '(' + t('opsdocker.noLogs') + ')'
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     logContent.value = t('opsdocker.logFailed') + ': ' + e.message
   } finally {
     logLoading.value = false

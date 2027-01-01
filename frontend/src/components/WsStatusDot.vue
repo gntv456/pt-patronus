@@ -15,7 +15,9 @@ import { useWs } from '@/composables/useWs'
 const { t } = useI18n()
 const { connected } = useWs()
 
-const label = computed(() => (connected.value ? t('wsDot.online') : t('wsDot.offline')))
+const label = computed(() =>
+  connected.value ? t('wsDot.online') : t('wsDot.offline'),
+)
 </script>
 
 <template>
@@ -28,9 +30,9 @@ const label = computed(() => (connected.value ? t('wsDot.online') : t('wsDot.off
     :aria-label="label"
   >
     <span class="ws-dot" :class="{ off: !connected }"></span>
-    <!-- 数字与文字兜底：状态不只靠颜色表达；静态点，不用无限 pulse -->
-    <span class="ws-num" aria-hidden="true">{{ connected ? '1' : '0' }}</span>
-    <span v-if="!connected" class="ws-text">{{ t('wsDot.offline') }}</span>
+    <span class="ws-text" aria-hidden="true">{{
+      connected ? t('ml.live') : t('ml.reconnecting')
+    }}</span>
   </span>
 </template>
 
@@ -38,13 +40,14 @@ const label = computed(() => (connected.value ? t('wsDot.online') : t('wsDot.off
 .ws-dot-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 0 4px;
-  align-self: center;
-  /* 断线时多出的「已断开」文字会把顶栏顶出视口（实测 390px 下撑到 208px，
-     整页横向溢出 112px）。允许收缩，并按下面断点隐藏文字。 */
-  min-width: 0;
-  flex: 0 1 auto;
+  gap: 5px;
+  flex: none;
+  color: var(--color-text-secondary);
+  padding-inline: 4px;
+  font-size: var(--fs-xs);
+}
+.ws-dot-wrap.off {
+  color: var(--pt-warn-fg);
 }
 .ws-dot {
   width: 8px;
@@ -57,23 +60,15 @@ const label = computed(() => (connected.value ? t('wsDot.online') : t('wsDot.off
 .ws-dot.off {
   background: var(--color-warning);
 }
-.ws-num {
-  font-size: var(--fs-xs);
-  color: var(--color-text-secondary);
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-.ws-text {
-  font-size: var(--fs-xs);
-  color: var(--pt-warn-fg);
-  white-space: nowrap;
-}
-
-/* 窄屏顶栏没有空间放「已断开」三个字：只留状态点。
-   状态语义不丢——role="status" + aria-label 仍在，读屏照常播报；视觉上点变琥珀色。 */
-@media (max-width: 720px) {
-  .ws-text {
+@media (max-width: 420px) {
+  .off .ws-text {
     display: none;
+  }
+  .ws-dot.off {
+    width: 14px;
+    height: 14px;
+    background: none;
+    border: 2px dashed currentColor;
   }
 }
 </style>

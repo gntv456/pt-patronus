@@ -1,0 +1,3878 @@
+[
+  {
+    "id": 0,
+    "width": 360,
+    "info": {
+      "title": "演员简介",
+      "bounds": [
+        12,
+        309,
+        336,
+        192
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      0
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 18,
+    "width": 360,
+    "info": {
+      "title": "未辅种检查选择目标站点（检查这些站是否已辅种）\n检查\n\n源做种 · 提交",
+      "bounds": [
+        12,
+        24,
+        336,
+        260
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      18
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 19,
+    "width": 360,
+    "info": {
+      "title": "确认下载\n样本记录 ↑0↓0\n样本站点\n下载器\n选择下载器\n保存目录\n自",
+      "bounds": [
+        12,
+        241,
+        336,
+        329
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      19
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 20,
+    "width": 360,
+    "info": {
+      "title": "选择站点已选 全部 / 共 1\n清空\n全选 1 个站点\n样本库\n前往站点",
+      "bounds": [
+        12,
+        24,
+        336,
+        318
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      20
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 21,
+    "width": 360,
+    "info": {
+      "title": "在站点查找：命中 <b>0</b> 个站点，共 <b>0</b> 条种子",
+      "bounds": [
+        12,
+        259,
+        336,
+        292
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      21
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 22,
+    "width": 360,
+    "info": {
+      "title": "种子详情",
+      "bounds": [
+        0,
+        0,
+        360,
+        810
+      ],
+      "over": 0,
+      "close": [
+        44,
+        44
+      ]
+    },
+    "covered": [
+      22
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 23,
+    "width": 360,
+    "info": {
+      "title": "新建任务名称\n站点\n请选择\n下载器\n请选择\n启用\n关键字\n分类\n请选择\n",
+      "bounds": [
+        12,
+        24,
+        336,
+        786
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      23,
+      24,
+      25,
+      26
+    ],
+    "choice": "任一命中",
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 27,
+    "width": 360,
+    "info": {
+      "title": "115 开放平台授权AppID\n关闭\n生成二维码",
+      "bounds": [
+        12,
+        292,
+        336,
+        226
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      27
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 36,
+    "width": 360,
+    "info": {
+      "title": "导出仪表盘图片主题\n深色\n浅色\n玻璃\n「玻璃」建议搭配背景图；有背景图时",
+      "bounds": [
+        12,
+        24,
+        336,
+        786
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      36,
+      37
+    ],
+    "choice": "浅色",
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 38,
+    "width": 360,
+    "info": {
+      "title": "AES-128\nAES-256",
+      "bounds": [
+        34,
+        211,
+        292,
+        22
+      ],
+      "over": 0
+    },
+    "covered": [
+      38
+    ],
+    "choice": "AES-128",
+    "issues": []
+  },
+  {
+    "id": 39,
+    "width": 360,
+    "info": {
+      "title": "首页部件定制快捷工具\nTOTP 验证码 / AES 密钥 / 网络测试 ",
+      "bounds": [
+        12,
+        312,
+        336,
+        187
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      39
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 40,
+    "width": 360,
+    "info": {
+      "title": "链接 / 磁力\n种子文件",
+      "bounds": [
+        2,
+        3,
+        152,
+        22
+      ],
+      "over": 0
+    },
+    "covered": [
+      40
+    ],
+    "choice": "种子文件",
+    "issues": []
+  },
+  {
+    "id": 48,
+    "width": 360,
+    "info": {
+      "title": "删除任务 (0)\n\n确认删除 0 个任务？\n\n同时删除已下载的文件\n取消",
+      "bounds": [
+        12,
+        313,
+        336,
+        185
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      48
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 49,
+    "width": 360,
+    "info": {
+      "title": "分类管理添加\n无分类",
+      "bounds": [
+        12,
+        341,
+        336,
+        129
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      49
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 50,
+    "width": 360,
+    "info": {
+      "title": "更多操作重新校验\n重新汇报\n设置限速\n做种限制\n文件优先级\n复制磁力链\n",
+      "bounds": [
+        12,
+        180,
+        336,
+        451
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      50
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 51,
+    "width": 360,
+    "info": {
+      "title": "媒体健康中心本地字幕扫描（需后端可访问媒体路径）可升级检测（同 TMDB",
+      "bounds": [
+        12,
+        24,
+        336,
+        239
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      51
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 52,
+    "width": 360,
+    "info": {
+      "title": "添加服务器名称\n类型\n请选择\n地址\nAPI Key / Token\n用户",
+      "bounds": [
+        12,
+        24,
+        336,
+        786
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      52
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 53,
+    "width": 360,
+    "info": {
+      "title": "观影报告 ·近  天 · 共 0 次播放\n\n刷新",
+      "bounds": [
+        12,
+        24,
+        336,
+        121
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      53
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 54,
+    "width": 360,
+    "info": {
+      "title": "Agent 管理添加新 agent 请用顶部「+ 添加设备」选「Agen",
+      "bounds": [
+        12,
+        24,
+        336,
+        278
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      54
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 55,
+    "width": 360,
+    "info": {
+      "title": "样本库\nqb · 本机\n未知\n设备名称\n样本库\n设备ID #0001\n本",
+      "bounds": [
+        0,
+        0,
+        360,
+        810
+      ],
+      "over": 0,
+      "close": [
+        44,
+        44
+      ]
+    },
+    "covered": [
+      55
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 56,
+    "width": 360,
+    "info": {
+      "title": "编辑设备名称\n类型\nqb\n采集间隔\n秒\n超时\n秒（SSH 建议 ≥3）\n",
+      "bounds": [
+        12,
+        24,
+        336,
+        446
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      56
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 60,
+    "width": 360,
+    "info": {
+      "title": "KV\n文本\nJSON",
+      "bounds": [
+        110,
+        230,
+        170,
+        44
+      ],
+      "over": 0
+    },
+    "covered": [
+      60
+    ],
+    "choice": "KV",
+    "issues": []
+  },
+  {
+    "id": 64,
+    "width": 360,
+    "info": {
+      "title": "使用说明选哪种监控方式？\n\n服务器\n\n本机：监控 PTPatronus ",
+      "bounds": [
+        12,
+        24,
+        336,
+        732
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      64
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 65,
+    "width": 360,
+    "info": {
+      "title": "样本库 · 在线终端\n○ 未连接\n\n重连\nCtrl+C",
+      "bounds": [
+        0,
+        0,
+        360,
+        810
+      ],
+      "over": 0,
+      "close": [
+        44,
+        44
+      ]
+    },
+    "covered": [
+      65
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 66,
+    "width": 360,
+    "info": {
+      "title": "项目:\n编辑",
+      "bounds": [
+        0,
+        0,
+        360,
+        810
+      ],
+      "over": 0,
+      "close": [
+        44,
+        44
+      ]
+    },
+    "covered": [
+      66
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 67,
+    "width": 360,
+    "info": {
+      "title": "命令输出",
+      "bounds": [
+        0,
+        0,
+        360,
+        810
+      ],
+      "over": 0,
+      "close": [
+        44,
+        44
+      ]
+    },
+    "covered": [
+      67
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 68,
+    "width": 360,
+    "info": {
+      "title": "应用商店\n 单容器\n\n Compose 编排\n62 个应用\nqBitto",
+      "bounds": [
+        12,
+        24,
+        336,
+        732
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      68
+    ],
+    "modes": [
+      "single",
+      "compose"
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 69,
+    "width": 360,
+    "info": {
+      "title": "新建 Compose 项目\n\n请选择 Compose 文件来源方式\n\n从",
+      "bounds": [
+        12,
+        24,
+        336,
+        675
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      69
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 70,
+    "width": 360,
+    "info": {
+      "title": "选择 Compose 模板\n影音下载套件（qBittorrent + J",
+      "bounds": [
+        0,
+        0,
+        360,
+        810
+      ],
+      "over": 0,
+      "close": [
+        44,
+        44
+      ]
+    },
+    "covered": [
+      70
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 71,
+    "width": 360,
+    "info": {
+      "title": "创建容器镜像\n名称\n端口映射\n环境变量\n卷挂载\n启动命令\n重启策略\n除非",
+      "bounds": [
+        12,
+        24,
+        336,
+        592
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      71
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 72,
+    "width": 360,
+    "info": {
+      "title": "创建容器1\n2\n3\n4\n5\n6\n1 / 6 · 选择镜像\n镜像名\n容器名",
+      "bounds": [
+        12,
+        24,
+        336,
+        521
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      72,
+      73
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "over": 0
+      },
+      {
+        "step": 2,
+        "over": 0
+      },
+      {
+        "step": 3,
+        "over": 0
+      },
+      {
+        "step": 4,
+        "over": 0
+      },
+      {
+        "step": 5,
+        "over": 0
+      },
+      {
+        "step": 6,
+        "over": 0
+      }
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 83,
+    "width": 360,
+    "info": {
+      "title": "终端: 样本容器",
+      "bounds": [
+        0,
+        0,
+        360,
+        810
+      ],
+      "over": 0,
+      "close": [
+        44,
+        44
+      ]
+    },
+    "covered": [
+      83
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 84,
+    "width": 360,
+    "info": {
+      "title": "分区并挂载\n\n将对 创建 GPT 分区表并格式化，原有数据将被清除。\n\n",
+      "bounds": [
+        12,
+        24,
+        336,
+        500
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      84,
+      85
+    ],
+    "choice": "xfs",
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 86,
+    "width": 360,
+    "info": {
+      "title": "挂载分区设备\n挂载点\n自动挂载\n取消\n挂载",
+      "bounds": [
+        12,
+        24,
+        336,
+        282
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      86
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 88,
+    "width": 360,
+    "info": {
+      "title": "Docker Compose 部署目录\n关闭\nCompose Down\n",
+      "bounds": [
+        12,
+        24,
+        336,
+        234
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      88
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 89,
+    "width": 360,
+    "info": {
+      "title": "拉取镜像镜像名\n关闭\n拉取",
+      "bounds": [
+        12,
+        24,
+        336,
+        182
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      89
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 90,
+    "width": 360,
+    "info": {
+      "title": "修改 SSH 配置\n\n修改后会自动备份原配置并 reload。改端口后需",
+      "bounds": [
+        12,
+        24,
+        336,
+        306
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      90
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 91,
+    "width": 360,
+    "info": {
+      "title": "快速命令系统信息\nuname -a\n删除\n磁盘\ndf -h\n删除\n内存\n",
+      "bounds": [
+        12,
+        24,
+        336,
+        413
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      91
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 92,
+    "width": 360,
+    "info": {
+      "title": "终端配置字号\n主题\n深色\n浅色\n配置保存在浏览器本地。",
+      "bounds": [
+        12,
+        24,
+        336,
+        202
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      92,
+      93
+    ],
+    "choice": "浅色",
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 94,
+    "width": 360,
+    "info": {
+      "title": "动作：示例关闭\n执行",
+      "bounds": [
+        12,
+        24,
+        336,
+        310
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      94
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 95,
+    "width": 360,
+    "info": {
+      "title": "站庆日历2026 年 12 月\n回到今天\n一\n二\n三\n四\n五\n六\n日\n1",
+      "bounds": [
+        12,
+        24,
+        336,
+        432
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      95
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 96,
+    "width": 360,
+    "info": {
+      "title": "样\n样本库\n未知\n站点网址\nhttp://localhost\n开站时间\n",
+      "bounds": [
+        12,
+        534,
+        336,
+        264
+      ],
+      "over": 0
+    },
+    "covered": [
+      96
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 97,
+    "width": 360,
+    "info": {
+      "title": "其他来源样\n样本站点\n\n 0\n\n 0",
+      "bounds": [
+        14,
+        348,
+        331,
+        114
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      97
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 98,
+    "width": 360,
+    "info": {
+      "title": "确认下载\n样本记录 ↑0↓0\n下载器\n选择下载器\n保存目录\n自动（下载器",
+      "bounds": [
+        12,
+        252,
+        336,
+        307
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      98
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 99,
+    "width": 360,
+    "info": {
+      "title": "内置服务端（推荐）\n外部服务器",
+      "bounds": [
+        129,
+        183,
+        212,
+        60
+      ],
+      "over": 0
+    },
+    "covered": [
+      99
+    ],
+    "choice": "内置服务端（推荐）",
+    "issues": []
+  },
+  {
+    "id": 100,
+    "width": 360,
+    "info": {
+      "title": "跟随系统\n浅色\n深色",
+      "bounds": [
+        185,
+        27,
+        156,
+        44
+      ],
+      "over": 0
+    },
+    "covered": [
+      100
+    ],
+    "choice": "浅色",
+    "issues": []
+  },
+  {
+    "id": 101,
+    "width": 360,
+    "info": {
+      "title": "发现新版本 v稍后再说",
+      "bounds": [
+        12,
+        339,
+        336,
+        132
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      101
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 102,
+    "width": 360,
+    "info": {
+      "title": "使用帮助核心价值\n\nPTPatronus 是 PT 站点保号防封利器。推",
+      "bounds": [
+        12,
+        50,
+        336,
+        710
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      102
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 103,
+    "width": 360,
+    "info": {
+      "title": "微信 ClawBot 扫码登录请用微信扫码完成登录，成功后自动关闭",
+      "bounds": [
+        20,
+        359,
+        320,
+        93
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      103
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 104,
+    "width": 360,
+    "info": {
+      "title": "仅白名单用户\n允许所有人",
+      "bounds": [
+        0,
+        39,
+        202,
+        24
+      ],
+      "over": 0
+    },
+    "covered": [
+      104
+    ],
+    "choice": "仅白名单用户",
+    "issues": []
+  },
+  {
+    "id": 105,
+    "width": 360,
+    "info": {
+      "title": "· 历史数据时间\t\n等级\t\n上传\t\n下载\t\n分享率\t\n做种\t\n发布\t\n魔",
+      "bounds": [
+        12,
+        24,
+        336,
+        164
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      105
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 106,
+    "width": 360,
+    "info": {
+      "title": "签到记录\n时间\t\n站点\t\n结果\t\n来源\n暂无数据\n暂无签到记录",
+      "bounds": [
+        0,
+        0,
+        360,
+        810
+      ],
+      "over": 0,
+      "close": [
+        44,
+        44
+      ]
+    },
+    "covered": [
+      106
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 109,
+    "width": 360,
+    "info": {
+      "title": "目录同步任务\n\n本地目录间同步：硬链（保种推荐）/软链/复制/移动/ST",
+      "bounds": [
+        12,
+        24,
+        336,
+        381
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      109
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 110,
+    "width": 360,
+    "info": {
+      "title": "目录标签 / 种子排序规则目录标签（订阅保存路径 / STRM 目录 /",
+      "bounds": [
+        12,
+        24,
+        336,
+        685
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      110
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 111,
+    "width": 360,
+    "info": {
+      "title": "识别词\n\n整理识别前按序应用到种子名/文件名：replace=子串替换（",
+      "bounds": [
+        12,
+        24,
+        336,
+        628
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      111
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 112,
+    "width": 360,
+    "info": {
+      "title": "自动分类规则\n\n按媒体类型/国家/年份匹配，first-match-wi",
+      "bounds": [
+        12,
+        24,
+        336,
+        678
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      112
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 115,
+    "width": 360,
+    "info": {
+      "title": "样本库\n· sample",
+      "bounds": [
+        28,
+        105,
+        75,
+        44
+      ],
+      "over": 0
+    },
+    "covered": [
+      115
+    ],
+    "choice": "样本库\n· sample",
+    "issues": []
+  },
+  {
+    "id": 122,
+    "width": 360,
+    "info": {
+      "title": "种子历史 ·标题\t\n大小\t\n加入时间\n暂无记录",
+      "bounds": [
+        14,
+        24,
+        331,
+        164
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      122
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 124,
+    "width": 360,
+    "info": {
+      "title": "新建契约站点\n0\n启用\n分享率 ≥\n做种数 ≥\n上传(GiB) ≥\n扩展",
+      "bounds": [
+        14,
+        24,
+        331,
+        730
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      124
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 126,
+    "width": 360,
+    "info": {
+      "title": "qBittorrent\nTransmission\nuTorrent\nDe",
+      "bounds": [
+        28,
+        278,
+        304,
+        208
+      ],
+      "over": 0
+    },
+    "covered": [
+      126
+    ],
+    "choice": "Transmission",
+    "issues": []
+  },
+  {
+    "id": 131,
+    "width": 360,
+    "info": {
+      "title": "药单关闭\n复制",
+      "bounds": [
+        14,
+        24,
+        331,
+        394
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      131
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 132,
+    "width": 360,
+    "info": {
+      "title": "样本站点 后宫成员用户\t\n状态\t\n上传\t\n下载\t\n分享率\n暂无数据\n关闭",
+      "bounds": [
+        14,
+        24,
+        331,
+        232
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      132
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 133,
+    "width": 360,
+    "info": {
+      "title": "样本库\n样\n样本库\n来源站\n样本站点",
+      "bounds": [
+        0,
+        0,
+        360,
+        810
+      ],
+      "over": 0,
+      "close": [
+        44,
+        44
+      ]
+    },
+    "covered": [
+      133
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 134,
+    "width": 360,
+    "info": {
+      "title": "演员阵容演员 1\n演员 2\n演员 3\n演员 4\n演员 5\n演员 6\n演员",
+      "bounds": [
+        28,
+        24,
+        304,
+        623
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      134
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 135,
+    "width": 360,
+    "info": {
+      "title": "媒体库 · 样本库全库扫描\n播放回调地址：POST /api/v1/me",
+      "bounds": [
+        12,
+        24,
+        336,
+        241
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "contrast": [
+      {
+        "text": "rgb(29, 78, 216)",
+        "bg": "rgb(255, 255, 255)",
+        "ratio": 6.7
+      },
+      {
+        "text": "rgb(121, 184, 255)",
+        "bg": "rgb(22, 26, 33)",
+        "ratio": 8.4
+      }
+    ],
+    "covered": [
+      135
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 136,
+    "width": 360,
+    "info": {
+      "title": "重复检测 · 样本库选择媒体库\n检测\n按 TMDB/IMDb ID（优先",
+      "bounds": [
+        12,
+        24,
+        336,
+        194
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      136
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 137,
+    "width": 360,
+    "info": {
+      "title": "样本记录\n· · 样本站点\n（无正文）\n回复\n删除",
+      "bounds": [
+        0,
+        0,
+        360,
+        810
+      ],
+      "over": 0,
+      "close": [
+        44,
+        44
+      ]
+    },
+    "covered": [
+      137
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 138,
+    "width": 360,
+    "info": {
+      "title": "回复消息取消\n发送",
+      "bounds": [
+        12,
+        24,
+        336,
+        268
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      138
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 141,
+    "width": 360,
+    "info": {
+      "title": "样本库 · 实时画面该摄像头未配置 RTSP 地址",
+      "bounds": [
+        12,
+        24,
+        336,
+        243
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      141
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 145,
+    "width": 360,
+    "info": {
+      "title": "动作：示例关闭\n执行",
+      "bounds": [
+        12,
+        24,
+        336,
+        310
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      145
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 146,
+    "width": 360,
+    "info": {
+      "title": "插件审计：样本库运行状态\n状态\n已停止\n运行时\n进程\n-\n托管进程\n否\n",
+      "bounds": [
+        12,
+        24,
+        336,
+        732
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      146
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 147,
+    "width": 360,
+    "info": {
+      "title": "配置：样本库基础\n取消\n保存",
+      "bounds": [
+        12,
+        24,
+        336,
+        180
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      147,
+      148
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 149,
+    "width": 360,
+    "info": {
+      "title": "插件日志全部插件\n刷新\n手动\n时间\t\n插件\t\n级别\t\n事件/动作\t\n消息",
+      "bounds": [
+        12,
+        24,
+        336,
+        264
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      149
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 150,
+    "width": 360,
+    "info": {
+      "title": "分身管理 ·分神\n分身\t\n启停\t\n天序\t\n操作\n暂无分身（主配置在插件配",
+      "bounds": [
+        12,
+        24,
+        336,
+        264
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      150
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 151,
+    "width": 360,
+    "info": {
+      "title": "市场源管理默认已内置官方仓库，可删除或追加第三方仓库。支持 GitHub",
+      "bounds": [
+        12,
+        24,
+        336,
+        313
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      151
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 152,
+    "width": 360,
+    "info": {
+      "title": "插件签名信任配置官方公钥（只读，始终受信）\n追加受信公钥（每行一个 ba",
+      "bounds": [
+        12,
+        24,
+        336,
+        428
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      152
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 156,
+    "width": 360,
+    "info": {
+      "title": "待处理\n已添加\n已跳过\n失败\n全部",
+      "bounds": [
+        107,
+        386,
+        236,
+        44
+      ],
+      "over": 0
+    },
+    "covered": [
+      156
+    ],
+    "choice": "已添加",
+    "issues": []
+  },
+  {
+    "id": 158,
+    "width": 360,
+    "info": {
+      "title": "条目：\n标题\t\n大小\t\n已下载\t\n发现时间\n暂无数据",
+      "bounds": [
+        0,
+        0,
+        360,
+        810
+      ],
+      "over": 0,
+      "close": [
+        44,
+        44
+      ]
+    },
+    "covered": [
+      158
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 159,
+    "width": 360,
+    "info": {
+      "title": "种子\n影视",
+      "bounds": [
+        0,
+        46,
+        104,
+        32
+      ],
+      "over": 0
+    },
+    "covered": [
+      159
+    ],
+    "choice": "影视",
+    "issues": []
+  },
+  {
+    "id": 199,
+    "width": 360,
+    "info": {
+      "title": "字幕源设置ASSRT Token\nOpenSubtitles Key\nS",
+      "bounds": [
+        12,
+        164,
+        336,
+        482
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      199
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 200,
+    "width": 360,
+    "info": {
+      "title": "Trakt 配置启用定时同步\nClient ID\nClient Secr",
+      "bounds": [
+        28,
+        164,
+        304,
+        482
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      200
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 201,
+    "width": 360,
+    "info": {
+      "title": "历史\n待入库",
+      "bounds": [
+        17,
+        228,
+        130,
+        44
+      ],
+      "over": 0
+    },
+    "covered": [
+      201
+    ],
+    "choice": "待入库",
+    "issues": []
+  },
+  {
+    "id": 204,
+    "width": 360,
+    "info": {
+      "title": "执行结果状态：success · 耗时 7ms · OK\nSample ",
+      "bounds": [
+        12,
+        24,
+        336,
+        149
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      204
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 205,
+    "width": 360,
+    "info": {
+      "title": "运行历史#\t\n状态\t\n触发\t\n时间\n暂无数据",
+      "bounds": [
+        12,
+        24,
+        336,
+        164
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      205
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 0,
+    "width": 1360,
+    "info": {
+      "title": "演员简介",
+      "bounds": [
+        400,
+        309,
+        560,
+        192
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      0
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 18,
+    "width": 1360,
+    "info": {
+      "title": "未辅种检查选择目标站点（检查这些站是否已辅种）\n检查\n\n源做种 · 提交",
+      "bounds": [
+        360,
+        24,
+        640,
+        237
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      18
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 19,
+    "width": 1360,
+    "info": {
+      "title": "确认下载\n样本记录 ↑0↓0\n样本站点\n下载器\n选择下载器\n保存目录\n自",
+      "bounds": [
+        420,
+        273,
+        520,
+        265
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      19
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 20,
+    "width": 1360,
+    "info": {
+      "title": "选择站点已选 全部 / 共 1\n清空\n全选 1 个站点\n样本库\n前往站点",
+      "bounds": [
+        300,
+        24,
+        760,
+        258
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      20
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 21,
+    "width": 1360,
+    "info": {
+      "title": "在站点查找：命中 <b>0</b> 个站点，共 <b>0</b> 条种子",
+      "bounds": [
+        14,
+        265,
+        1333,
+        280
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      21
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 22,
+    "width": 1360,
+    "info": {
+      "title": "种子详情",
+      "bounds": [
+        680,
+        0,
+        680,
+        810
+      ],
+      "over": 0,
+      "close": [
+        20,
+        20
+      ]
+    },
+    "covered": [
+      22
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 23,
+    "width": 1360,
+    "info": {
+      "title": "新建任务名称\n站点\n请选择\n下载器\n请选择\n启用\n关键字\n分类\n请选择\n",
+      "bounds": [
+        360,
+        24,
+        640,
+        723
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      23,
+      24,
+      25,
+      26
+    ],
+    "choice": "任一命中",
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 27,
+    "width": 1360,
+    "info": {
+      "title": "115 开放平台授权AppID\n\n关闭\n生成二维码",
+      "bounds": [
+        440,
+        320,
+        480,
+        170
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      27
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 36,
+    "width": 1360,
+    "info": {
+      "title": "导出仪表盘图片主题\n深色\n浅色\n玻璃\n「玻璃」建议搭配背景图；有背景图时",
+      "bounds": [
+        400,
+        24,
+        560,
+        780
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      36,
+      37
+    ],
+    "choice": "浅色",
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 38,
+    "width": 1360,
+    "info": {
+      "title": "AES-128\nAES-256",
+      "bounds": [
+        367,
+        92,
+        295,
+        22
+      ],
+      "over": 0
+    },
+    "covered": [
+      38
+    ],
+    "choice": "AES-128",
+    "issues": []
+  },
+  {
+    "id": 39,
+    "width": 1360,
+    "info": {
+      "title": "首页部件定制快捷工具\nTOTP 验证码 / AES 密钥 / 网络测试 ",
+      "bounds": [
+        440,
+        322,
+        480,
+        167
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      39
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 40,
+    "width": 1360,
+    "info": {
+      "title": "链接 / 磁力\n种子文件",
+      "bounds": [
+        2,
+        3,
+        152,
+        22
+      ],
+      "over": 0
+    },
+    "covered": [
+      40
+    ],
+    "choice": "种子文件",
+    "issues": []
+  },
+  {
+    "id": 48,
+    "width": 1360,
+    "info": {
+      "title": "删除任务 (0)\n\n确认删除 0 个任务？\n\n同时删除已下载的文件\n\n取",
+      "bounds": [
+        440,
+        319,
+        480,
+        173
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      48
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 49,
+    "width": 1360,
+    "info": {
+      "title": "分类管理添加\n无分类",
+      "bounds": [
+        440,
+        341,
+        480,
+        129
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      49
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 50,
+    "width": 1360,
+    "info": {
+      "title": "更多操作重新校验\n重新汇报\n设置限速\n做种限制\n文件优先级\n复制磁力链\n",
+      "bounds": [
+        470,
+        240,
+        420,
+        331
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      50
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 51,
+    "width": 1360,
+    "info": {
+      "title": "媒体健康中心本地字幕扫描（需后端可访问媒体路径）可升级检测（同 TMDB",
+      "bounds": [
+        250,
+        24,
+        860,
+        191
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      51
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 52,
+    "width": 1360,
+    "info": {
+      "title": "添加服务器名称\n类型\n请选择\n地址\nAPI Key / Token\n用户",
+      "bounds": [
+        400,
+        24,
+        560,
+        672
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      52
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 53,
+    "width": 1360,
+    "info": {
+      "title": "观影报告 ·近  天 · 共 0 次播放\n\n刷新",
+      "bounds": [
+        270,
+        24,
+        820,
+        121
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      53
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 54,
+    "width": 1360,
+    "info": {
+      "title": "Agent 管理添加新 agent 请用顶部「+ 添加设备」选「Agen",
+      "bounds": [
+        300,
+        24,
+        760,
+        197
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      54
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 55,
+    "width": 1360,
+    "info": {
+      "title": "样本库\nqb · 本机\n未知\n设备名称\n样本库\n设备ID #0001\n本",
+      "bounds": [
+        460,
+        0,
+        900,
+        810
+      ],
+      "over": 0,
+      "close": [
+        20,
+        20
+      ]
+    },
+    "covered": [
+      55
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 56,
+    "width": 1360,
+    "info": {
+      "title": "编辑设备名称\n类型\nqb\n采集间隔\n秒\n超时\n秒（SSH 建议 ≥3）\n",
+      "bounds": [
+        440,
+        24,
+        480,
+        434
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      56
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 60,
+    "width": 1360,
+    "info": {
+      "title": "KV\n文本\nJSON",
+      "bounds": [
+        498,
+        230,
+        170,
+        32
+      ],
+      "over": 0
+    },
+    "covered": [
+      60
+    ],
+    "choice": "KV",
+    "issues": []
+  },
+  {
+    "id": 64,
+    "width": 1360,
+    "info": {
+      "title": "使用说明选哪种监控方式？\n\n服务器\n\n本机：监控 PTPatronus ",
+      "bounds": [
+        370,
+        24,
+        620,
+        732
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      64
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 65,
+    "width": 1360,
+    "info": {
+      "title": "样本库 · 在线终端\n○ 未连接\n\n重连\nCtrl+C",
+      "bounds": [
+        500,
+        0,
+        860,
+        810
+      ],
+      "over": 0,
+      "close": [
+        20,
+        20
+      ]
+    },
+    "covered": [
+      65
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 66,
+    "width": 1360,
+    "info": {
+      "title": "项目:\n编辑",
+      "bounds": [
+        544,
+        0,
+        816,
+        810
+      ],
+      "over": 0,
+      "close": [
+        20,
+        20
+      ]
+    },
+    "covered": [
+      66
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 67,
+    "width": 1360,
+    "info": {
+      "title": "命令输出",
+      "bounds": [
+        680,
+        0,
+        680,
+        810
+      ],
+      "over": 0,
+      "close": [
+        20,
+        20
+      ]
+    },
+    "covered": [
+      67
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 68,
+    "width": 1360,
+    "info": {
+      "title": "应用商店\n 单容器\n\nCompose 编排\n全部\n62\n下载工具\n12\n",
+      "bounds": [
+        210,
+        24,
+        940,
+        639
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      68
+    ],
+    "modes": [
+      "single",
+      "compose"
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 69,
+    "width": 1360,
+    "info": {
+      "title": "新建 Compose 项目\n\n请选择 Compose 文件来源方式\n\n从",
+      "bounds": [
+        270,
+        24,
+        820,
+        544
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      69
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 70,
+    "width": 1360,
+    "info": {
+      "title": "选择 Compose 模板\n影音下载套件（qBittorrent + J",
+      "bounds": [
+        880,
+        0,
+        480,
+        810
+      ],
+      "over": 0,
+      "close": [
+        20,
+        20
+      ]
+    },
+    "covered": [
+      70
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 71,
+    "width": 1360,
+    "info": {
+      "title": "创建容器镜像\n名称\n端口映射\n环境变量\n卷挂载\n启动命令\n重启策略\n除非",
+      "bounds": [
+        400,
+        24,
+        560,
+        580
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      71
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 72,
+    "width": 1360,
+    "info": {
+      "title": "创建容器1\n选择镜像\n2\n基础配置\n3\n网络端口\n4\n存储卷\n5\n环境变",
+      "bounds": [
+        320,
+        24,
+        720,
+        517
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      72,
+      73
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "over": 0
+      },
+      {
+        "step": 2,
+        "over": 0
+      },
+      {
+        "step": 3,
+        "over": 0
+      },
+      {
+        "step": 4,
+        "over": 0
+      },
+      {
+        "step": 5,
+        "over": 0
+      },
+      {
+        "step": 6,
+        "over": 0
+      }
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 83,
+    "width": 1360,
+    "info": {
+      "title": "终端: 样本容器",
+      "bounds": [
+        408,
+        0,
+        952,
+        810
+      ],
+      "over": 0,
+      "close": [
+        20,
+        20
+      ]
+    },
+    "covered": [
+      83
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 84,
+    "width": 1360,
+    "info": {
+      "title": "分区并挂载\n\n将对 创建 GPT 分区表并格式化，原有数据将被清除。\n\n",
+      "bounds": [
+        440,
+        24,
+        480,
+        430
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      84,
+      85
+    ],
+    "choice": "xfs",
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 86,
+    "width": 1360,
+    "info": {
+      "title": "挂载分区设备\n挂载点\n自动挂载\n\n取消\n挂载",
+      "bounds": [
+        470,
+        24,
+        420,
+        270
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      86
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 88,
+    "width": 1360,
+    "info": {
+      "title": "Docker Compose 部署目录\n\n关闭\nCompose Down",
+      "bounds": [
+        430,
+        24,
+        500,
+        170
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      88
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 89,
+    "width": 1360,
+    "info": {
+      "title": "拉取镜像镜像名\n\n关闭\n拉取",
+      "bounds": [
+        430,
+        24,
+        500,
+        170
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      89
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 90,
+    "width": 1360,
+    "info": {
+      "title": "修改 SSH 配置\n\n修改后会自动备份原配置并 reload。改端口后需",
+      "bounds": [
+        460,
+        24,
+        440,
+        294
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      90
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 91,
+    "width": 1360,
+    "info": {
+      "title": "快速命令系统信息\nuname -a\n删除\n磁盘\ndf -h\n删除\n内存\n",
+      "bounds": [
+        430,
+        24,
+        500,
+        413
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      91
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 92,
+    "width": 1360,
+    "info": {
+      "title": "终端配置字号\n主题\n深色\n浅色\n配置保存在浏览器本地。",
+      "bounds": [
+        480,
+        24,
+        400,
+        190
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      92,
+      93
+    ],
+    "choice": "浅色",
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 94,
+    "width": 1360,
+    "info": {
+      "title": "动作：示例\n关闭\n执行",
+      "bounds": [
+        360,
+        24,
+        640,
+        298
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      94
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 95,
+    "width": 1360,
+    "info": {
+      "title": "站庆日历2026 年 12 月\n回到今天\n一\n二\n三\n四\n五\n六\n日\n1",
+      "bounds": [
+        370,
+        24,
+        620,
+        381
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      95
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 96,
+    "width": 1360,
+    "info": {
+      "title": "样\n样本库\n未知\n站点网址\nhttp://localhost\n开站时间\n",
+      "bounds": [
+        460,
+        273,
+        440,
+        264
+      ],
+      "over": 0
+    },
+    "covered": [
+      96
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 97,
+    "width": 1360,
+    "info": {
+      "title": "其他来源样\n样本站点\n\n 0\n\n 0",
+      "bounds": [
+        470,
+        348,
+        420,
+        114
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      97
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 98,
+    "width": 1360,
+    "info": {
+      "title": "确认下载\n样本记录 ↑0↓0\n下载器\n选择下载器\n保存目录\n自动（下载器",
+      "bounds": [
+        420,
+        284,
+        520,
+        243
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      98
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 99,
+    "width": 1360,
+    "info": {
+      "title": "内置服务端（推荐）\n外部服务器",
+      "bounds": [
+        129,
+        138,
+        256,
+        30
+      ],
+      "over": 0
+    },
+    "covered": [
+      99
+    ],
+    "choice": "内置服务端（推荐）",
+    "issues": []
+  },
+  {
+    "id": 100,
+    "width": 1360,
+    "info": {
+      "title": "跟随系统\n浅色\n深色",
+      "bounds": [
+        1179,
+        28,
+        162,
+        22
+      ],
+      "over": 0
+    },
+    "covered": [
+      100
+    ],
+    "choice": "浅色",
+    "issues": []
+  },
+  {
+    "id": 101,
+    "width": 1360,
+    "info": {
+      "title": "发现新版本 v\n稍后再说",
+      "bounds": [
+        400,
+        345,
+        560,
+        120
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      101
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 102,
+    "width": 1360,
+    "info": {
+      "title": "使用帮助核心价值\n\nPTPatronus 是 PT 站点保号防封利器。推",
+      "bounds": [
+        400,
+        175,
+        560,
+        460
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      102
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 103,
+    "width": 1360,
+    "info": {
+      "title": "微信 ClawBot 扫码登录请用微信扫码完成登录，成功后自动关闭",
+      "bounds": [
+        520,
+        359,
+        320,
+        93
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      103
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 104,
+    "width": 1360,
+    "info": {
+      "title": "仅白名单用户\n允许所有人",
+      "bounds": [
+        0,
+        39,
+        202,
+        24
+      ],
+      "over": 0
+    },
+    "covered": [
+      104
+    ],
+    "choice": "仅白名单用户",
+    "issues": []
+  },
+  {
+    "id": 105,
+    "width": 1360,
+    "info": {
+      "title": "· 历史数据时间\t\n等级\t\n上传\t\n下载\t\n分享率\t\n做种\t\n发布\t\n魔",
+      "bounds": [
+        290,
+        24,
+        780,
+        164
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      105
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 106,
+    "width": 1360,
+    "info": {
+      "title": "签到记录\n时间\t\n站点\t\n结果\t\n来源\n暂无数据\n暂无签到记录",
+      "bounds": [
+        760,
+        0,
+        600,
+        810
+      ],
+      "over": 0,
+      "close": [
+        20,
+        20
+      ]
+    },
+    "covered": [
+      106
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 109,
+    "width": 1360,
+    "info": {
+      "title": "目录同步任务\n\n本地目录间同步：硬链（保种推荐）/软链/复制/移动/ST",
+      "bounds": [
+        300,
+        24,
+        760,
+        327
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      109
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 110,
+    "width": 1360,
+    "info": {
+      "title": "目录标签 / 种子排序规则目录标签（订阅保存路径 / STRM 目录 /",
+      "bounds": [
+        320,
+        24,
+        720,
+        553
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      110
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 111,
+    "width": 1360,
+    "info": {
+      "title": "识别词\n\n整理识别前按序应用到种子名/文件名：replace=子串替换（",
+      "bounds": [
+        320,
+        24,
+        720,
+        511
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      111
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 112,
+    "width": 1360,
+    "info": {
+      "title": "自动分类规则\n\n按媒体类型/国家/年份匹配，first-match-wi",
+      "bounds": [
+        360,
+        24,
+        640,
+        582
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      112
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 115,
+    "width": 1360,
+    "info": {
+      "title": "样本库\n· sample",
+      "bounds": [
+        376,
+        105,
+        75,
+        32
+      ],
+      "over": 0
+    },
+    "covered": [
+      115
+    ],
+    "choice": "样本库\n· sample",
+    "issues": []
+  },
+  {
+    "id": 122,
+    "width": 1360,
+    "info": {
+      "title": "种子历史 ·标题\t\n大小\t\n加入时间\n暂无记录",
+      "bounds": [
+        360,
+        24,
+        640,
+        164
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      122
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 124,
+    "width": 1360,
+    "info": {
+      "title": "新建契约站点\n0\n启用\n分享率 ≥\n做种数 ≥\n上传(GiB) ≥\n扩展",
+      "bounds": [
+        440,
+        24,
+        480,
+        622
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      124
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 126,
+    "width": 1360,
+    "info": {
+      "title": "qBittorrent\nTransmission\nuTorrent\nDe",
+      "bounds": [
+        356,
+        176,
+        648,
+        100
+      ],
+      "over": 0
+    },
+    "covered": [
+      126
+    ],
+    "choice": "Transmission",
+    "issues": []
+  },
+  {
+    "id": 131,
+    "width": 1360,
+    "info": {
+      "title": "药单\n关闭\n复制",
+      "bounds": [
+        400,
+        24,
+        560,
+        382
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      131
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 132,
+    "width": 1360,
+    "info": {
+      "title": "样本站点 后宫成员用户\t\n状态\t\n上传\t\n下载\t\n分享率\n暂无数据\n\n关",
+      "bounds": [
+        360,
+        24,
+        640,
+        220
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      132
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 133,
+    "width": 1360,
+    "info": {
+      "title": "样本库\n样\n样本库\n来源站\n样本站点",
+      "bounds": [
+        980,
+        0,
+        380,
+        810
+      ],
+      "over": 0,
+      "close": [
+        20,
+        20
+      ]
+    },
+    "covered": [
+      133
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 134,
+    "width": 1360,
+    "info": {
+      "title": "演员阵容演员 1\n演员 2\n演员 3\n演员 4\n演员 5\n演员 6\n演员",
+      "bounds": [
+        200,
+        24,
+        960,
+        311
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      134
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 135,
+    "width": 1360,
+    "info": {
+      "title": "媒体库 · 样本库全库扫描\n播放回调地址：POST /api/v1/me",
+      "bounds": [
+        320,
+        24,
+        720,
+        148
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "contrast": [
+      {
+        "text": "rgb(29, 78, 216)",
+        "bg": "rgb(255, 255, 255)",
+        "ratio": 6.7
+      },
+      {
+        "text": "rgb(121, 184, 255)",
+        "bg": "rgb(22, 26, 33)",
+        "ratio": 8.4
+      }
+    ],
+    "covered": [
+      135
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 136,
+    "width": 1360,
+    "info": {
+      "title": "重复检测 · 样本库选择媒体库\n检测\n按 TMDB/IMDb ID（优先",
+      "bounds": [
+        270,
+        24,
+        820,
+        154
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      136
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 137,
+    "width": 1360,
+    "info": {
+      "title": "样本记录\n· · 样本站点\n（无正文）\n回复\n删除",
+      "bounds": [
+        880,
+        0,
+        480,
+        810
+      ],
+      "over": 0,
+      "close": [
+        20,
+        20
+      ]
+    },
+    "covered": [
+      137
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 138,
+    "width": 1360,
+    "info": {
+      "title": "回复消息\n取消\n发送",
+      "bounds": [
+        430,
+        24,
+        500,
+        256
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      138
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 141,
+    "width": 1360,
+    "info": {
+      "title": "样本库 · 实时画面该摄像头未配置 RTSP 地址",
+      "bounds": [
+        360,
+        24,
+        640,
+        414
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      141
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 145,
+    "width": 1360,
+    "info": {
+      "title": "动作：示例\n关闭\n执行",
+      "bounds": [
+        360,
+        24,
+        640,
+        298
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      145
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 146,
+    "width": 1360,
+    "info": {
+      "title": "插件审计：样本库运行状态\n状态\n已停止\n运行时\n进程\n-\n托管进程\n否\n",
+      "bounds": [
+        190,
+        24,
+        980,
+        732
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      146
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 147,
+    "width": 1360,
+    "info": {
+      "title": "配置：样本库基础\n\n取消\n保存",
+      "bounds": [
+        340,
+        24,
+        680,
+        168
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      147,
+      148
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 149,
+    "width": 1360,
+    "info": {
+      "title": "插件日志全部插件\n刷新\n手动\n时间\t\n插件\t\n级别\t\n事件/动作\t\n消息",
+      "bounds": [
+        230,
+        24,
+        900,
+        200
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      149
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 150,
+    "width": 1360,
+    "info": {
+      "title": "分身管理 ·分神\n分身\t\n启停\t\n天序\t\n操作\n暂无分身（主配置在插件配",
+      "bounds": [
+        400,
+        24,
+        560,
+        204
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      150
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 151,
+    "width": 1360,
+    "info": {
+      "title": "市场源管理默认已内置官方仓库，可删除或追加第三方仓库。支持 GitHub",
+      "bounds": [
+        400,
+        24,
+        560,
+        238
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      151
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 152,
+    "width": 1360,
+    "info": {
+      "title": "插件签名信任配置官方公钥（只读，始终受信）\n追加受信公钥（每行一个 ba",
+      "bounds": [
+        400,
+        24,
+        560,
+        396
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      152
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 156,
+    "width": 1360,
+    "info": {
+      "title": "待处理\n已添加\n已跳过\n失败\n全部",
+      "bounds": [
+        1077,
+        228,
+        266,
+        22
+      ],
+      "over": 0
+    },
+    "covered": [
+      156
+    ],
+    "choice": "已添加",
+    "issues": []
+  },
+  {
+    "id": 158,
+    "width": 1360,
+    "info": {
+      "title": "条目：\n标题\t\n大小\t\n已下载\t\n发现时间\n暂无数据",
+      "bounds": [
+        640,
+        0,
+        720,
+        810
+      ],
+      "over": 0,
+      "close": [
+        20,
+        20
+      ]
+    },
+    "covered": [
+      158
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 159,
+    "width": 1360,
+    "info": {
+      "title": "种子\n影视",
+      "bounds": [
+        1256,
+        1,
+        104,
+        32
+      ],
+      "over": 0
+    },
+    "covered": [
+      159
+    ],
+    "choice": "影视",
+    "issues": []
+  },
+  {
+    "id": 199,
+    "width": 1360,
+    "info": {
+      "title": "字幕源设置ASSRT Token\nOpenSubtitles Key\nS",
+      "bounds": [
+        400,
+        202,
+        560,
+        406
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      199
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 200,
+    "width": 1360,
+    "info": {
+      "title": "Trakt 配置启用定时同步\nClient ID\nClient Secr",
+      "bounds": [
+        420,
+        170,
+        520,
+        470
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      200
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 201,
+    "width": 1360,
+    "info": {
+      "title": "历史\n待入库",
+      "bounds": [
+        29,
+        114,
+        130,
+        30
+      ],
+      "over": 0
+    },
+    "covered": [
+      201
+    ],
+    "choice": "待入库",
+    "issues": []
+  },
+  {
+    "id": 204,
+    "width": 1360,
+    "info": {
+      "title": "执行结果状态：success · 耗时 7ms · OK\nSample ",
+      "bounds": [
+        360,
+        24,
+        640,
+        149
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      204
+    ],
+    "exit": "close",
+    "issues": []
+  },
+  {
+    "id": 205,
+    "width": 1360,
+    "info": {
+      "title": "运行历史#\t\n状态\t\n触发\t\n时间\n暂无数据",
+      "bounds": [
+        400,
+        24,
+        560,
+        164
+      ],
+      "over": 0,
+      "close": [
+        48,
+        48
+      ]
+    },
+    "covered": [
+      205
+    ],
+    "exit": "close",
+    "issues": []
+  }
+]

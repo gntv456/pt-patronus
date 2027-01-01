@@ -1,0 +1,9 @@
+{
+  "image": "ptp-ux-local:apple1226",
+  "id": "sha256:a1e162d79570e156a70ad1d8879ed427bdd33de8c0de1d4fef847df6c7f9a13b",
+  "productionGoFilesCompared": 835,
+  "distFilesCompared": 245,
+  "differences": 0,
+  "binarySHA256": "b2dc485acf43f9f6e264c33ba3b2104206361d828804a1d7e4ba64a8a29c1c3c",
+  "indexSHA256": "08b40b99f60f3de58c1109ce16cdb77f8060862e8dc18ad0cc6bfead2362cb3a"
+}

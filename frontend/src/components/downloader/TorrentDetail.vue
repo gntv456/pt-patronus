@@ -11,6 +11,7 @@ import { copyText } from '@/utils/clipboard'
 import FilesDialog from './FilesDialog.vue'
 import TrackersDialog from './TrackersDialog.vue'
 import { dlCaps } from './caps'
+import { useTorrentList } from './useTorrentList'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -19,27 +20,16 @@ const props = defineProps<{ downloaderId: number; type: string; torrent: Torrent
 const emit = defineEmits<{ 'update:visible': [v: boolean] }>()
 
 const tab = ref('overview')
-const peers = ref<Peer[]>([])
-const peersLoading = ref(false)
-
-async function loadPeers() {
-  peersLoading.value = true
-  try {
-    const r = await downloaderApi.peers(props.downloaderId, props.torrent.hash)
-    peers.value = r.peers ?? []
-  } catch (e: unknown) {
-    // 从前这条 catch 完全静默：peer 列表读不出来时和「这个种子一个连接都没有」同形，
-    // 而这正是排障时最要看区别的一处。
-    peers.value = []
-    ElMessage.warning((e as Error).message || t('common.loadFailed'))
-  } finally {
-    peersLoading.value = false
-  }
-}
+const {
+  rows: peers, loading: peersLoading, error: peersError, load: loadPeers,
+} = useTorrentList<Peer>(async () => {
+  const r = await downloaderApi.peers(props.downloaderId, props.torrent.hash)
+  return { ...r, data: r.peers }
+})
 
 // 切到 Peers tab 时加载；打开抽屉时若已在 peers tab 也加载一次
 watch(
-  () => [tab.value, props.visible] as const,
+  [tab, () => props.visible, () => props.downloaderId, () => props.torrent.hash],
   ([t, v]) => {
     if (v && t === 'peers') loadPeers()
   },
@@ -51,7 +41,14 @@ watch(
   },
 )
 
-const magnet = computed(() => `magnet:?xt=urn:btih:${props.torrent.hash}&dn=${encodeURIComponent(props.torrent.name)}`)
+const magnet = computed(() => magnetOf(props.torrent))
+const infoHash = computed(() => props.torrent.info_hash || props.torrent.hash)
+
+function togglePause() {
+  const fn = isPaused.value ? downloaderApi.resume : downloaderApi.pause
+  const msg = isPaused.value ? t('tt.msg.resumed') : t('tt.msg.paused')
+  op(() => fn(props.downloaderId, [props.torrent.hash]), msg)
+}
 
 async function copy(text: string, label: string) {
   await copyText(text, t('tt.copied', { label }), t('tt.copyFailed'))
@@ -68,7 +65,7 @@ async function op(fn: () => Promise<DownloaderResult>, ok: string) {
 }
 
 // 状态归类复用 torrentTableFilters.stateGroup（全站统一口径，含 stalledUP 等 UP 后缀做种族）。
-import { stateGroup } from './torrentTableFilters'
+import { magnetOf, stateGroup } from './torrentTableFilters'
 const isPaused = computed(() => stateGroup(props.torrent.state) === 'paused')
 const caps = computed(() => dlCaps(props.type))
 const stateText = computed(() => {
@@ -112,7 +109,7 @@ const stateText = computed(() => {
       <el-button-group>
         <el-button
           size="small"
-          @click="op(() => downloaderApi.pause(downloaderId, [torrent.hash]), t('tt.msg.paused'))"
+          @click="togglePause"
         >
           {{ isPaused ? t('tt.resume') : t('tt.pause') }}
         </el-button>
@@ -128,7 +125,7 @@ const stateText = computed(() => {
         </el-button>
       </el-button-group>
       <el-button size="small" @click="copy(magnet, t('tt.magnet'))">{{ t('tt.act.copyMagnet') }}</el-button>
-      <el-button size="small" @click="copy(torrent.hash, t('tt.hash'))">{{ t('tt.act.copyHash') }}</el-button>
+      <el-button size="small" @click="copy(infoHash, t('tt.hash'))">{{ t('tt.act.copyHash') }}</el-button>
     </div>
 
     <el-tabs v-model="tab">
@@ -229,9 +226,12 @@ const stateText = computed(() => {
             <template #default="{ row }">{{ fmtSpeed(row.up_rate) }}</template>
           </el-table-column>
           <el-table-column prop="flags" :label="t('td.flags')" width="90" show-overflow-tooltip />
-          <template #empty
-            ><div class="empty text-muted">{{ t('td.noPeers') }}</div></template
-          >
+          <template #empty>
+            <div v-if="peersError" role="alert">{{ peersError }}</div>
+            <div v-else-if="!peersLoading" class="empty text-muted">
+              {{ t('td.noPeers') }}
+            </div>
+          </template>
         </el-table>
         <el-button size="small" text @click="loadPeers" style="margin-top: 8px">{{ t('common.refresh') }}</el-button>
       </el-tab-pane>

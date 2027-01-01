@@ -18,7 +18,7 @@ const props = defineProps<{
   data: {
     type: string
     name: string
-    params?: Record<string, any>
+    params?: Record<string, unknown>
     info?: NodeInfo
     branch?: boolean // 条件节点：两个输出桩
   }

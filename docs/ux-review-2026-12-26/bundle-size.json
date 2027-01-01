@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-12-26T02:10:45.724Z",
+  "source": "scripts/collect-perf.mjs",
+  "url": "http://127.0.0.1:8088",
+  "scenarios": [
+    "cold-start",
+    "torrent-scroll",
+    "ws-burst"
+  ],
+  "smoke": null,
+  "skipped": false,
+  "metrics": {
+    "first_js_gzip_kb": 156.6,
+    "main_chunk_gzip_kb": 65,
+    "total_js_gzip_kb": 1074.8
+  }
+}

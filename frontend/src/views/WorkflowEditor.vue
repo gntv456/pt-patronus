@@ -143,7 +143,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 async function confirmDeleteSelected() {
   const node = selected.value
   if (!node) return
-  const label = (node.data as any)?.name || node.id
+  const label = node.data?.name || node.id
   const ok = await feedback.confirm({ title: t('common.confirm'), detail: t('wfe.deleteNode') + '：' + label, danger: true })
   if (!ok) return
   const snapshot = JSON.parse(JSON.stringify(node))
@@ -161,7 +161,7 @@ function addNodeFromPalette(a: NodeInfo) {
     id,
     type: 'wf',
     position: { x: 80 + Math.round(Math.random() * 120), y: 80 + Math.round(Math.random() * 120) },
-    data: { type: a.type, name: a.name, params: { ...((a as any).default_params || {}) }, info: a, branch: a.type === 'condition' },
+    data: { type: a.type, name: a.name, params: { ...(a.default_params || {}) }, info: a, branch: a.type === 'condition' },
   }])
   dirty.value = true
 }
@@ -226,6 +226,7 @@ onBeforeRouteLeave(async (_to, _from, next) => {
               role="button"
               :aria-label="t('common.add') + ' ' + a.name"
               @dragstart="onDragStart($event, a)"
+              @click="addNodeFromPalette(a)"
               @keydown.enter="addNodeFromPalette(a)"
               @keydown.space.prevent="addNodeFromPalette(a)"
               :title="a.description"
@@ -294,12 +295,12 @@ onBeforeRouteLeave(async (_to, _from, next) => {
           <div class="p-title">{{ t('wfe.nodeCfg') }}</div>
           <div class="field">
             <label for="wfe-node-name">{{ t('wfe.nodeName') }}</label>
-            <el-input id="wfe-node-name" v-model="(selected.data as any).name" size="small" />
+            <el-input id="wfe-node-name" v-model="selected.data.name" size="small" />
           </div>
           <NodeParamForm
-            v-if="(selected.data as any).info"
-            :schema="(selected.data as any).info.param_schema"
-            v-model:params="(selected.data as any).params"
+            v-if="selected.data.info"
+            :schema="selected.data.info.param_schema"
+            v-model:params="selected.data.params"
           />
           <el-button size="small" type="danger" plain style="margin-top: 12px" @click="confirmDeleteSelected">{{
             t('wfe.deleteNode')

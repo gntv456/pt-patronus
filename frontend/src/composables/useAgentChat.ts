@@ -97,7 +97,7 @@ export function useAgentChat(getScroller: () => HTMLElement | null) {
   }
 
   // —— 渲染分组：把 user/assistant/tool 还原成展示单元 ——
-  function safeParse(s: string) {
+  function safeParse(s: string): ToolStep['calls'] {
     try {
       return JSON.parse(s)
     } catch {
@@ -119,7 +119,7 @@ export function useAgentChat(getScroller: () => HTMLElement | null) {
         } else if (tcs.length) {
           const step: ToolStep = {
             kind: 'tool',
-            calls: tcs.map((t: any) => ({ name: t.name, arguments: t.arguments })),
+            calls: tcs.map((t) => ({ name: t.name, arguments: t.arguments })),
             reasoning: m.reasoning,
           }
           out.push({ id: 't' + m.id, data: step })

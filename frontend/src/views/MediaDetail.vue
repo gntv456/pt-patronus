@@ -7,7 +7,6 @@
 // 媒体详情页：点搜索结果卡片进入，展示海报/背景/简介/演职/推荐，
 // 并提供「搜索资源」一键跨到种子搜索（按标题在站点找片）。route: /media-detail?source=&id=
 import { computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import type { MediaInfo } from '@/api/media'
 import MediaPoster from '@/components/MediaPoster.vue'
@@ -23,6 +22,7 @@ const {
   detail,
   loading,
   error,
+  missingLink,
   subscribing,
   moreKind,
   CAST_PREVIEW_LIMIT,
@@ -41,6 +41,11 @@ const {
   openMore,
   openCelebrity,
 } = useMediaDetail()
+
+function goBack() {
+  if (window.history.state?.back) router.back()
+  else void router.replace({ name: 'search', query: { mode: 'media' } })
+}
 
 const TYPE_LABELS = computed<Record<string, string>>(() => ({
   movie: t('search.catMovie'),
@@ -85,10 +90,22 @@ function factText(m: MediaInfo) {
 <template>
   <div class="page">
     <div class="back-row">
-      <el-button size="small" @click="router.back()">← {{ t('mediadetail.back') }}</el-button>
+      <el-button @click="goBack">
+        <SptIcon name="arrow-left" :size="16" aria-hidden="true" /> {{ t('mediadetail.back') }}
+      </el-button>
     </div>
 
-    <div v-if="error" class="empty solid-card error-state">
+    <div v-if="missingLink" class="empty solid-card error-state">
+      <h1 class="t-title">{{ t('mediadetail.incomplete') }}</h1>
+      <p>{{ t('mediadetail.findAgain') }}</p>
+      <el-button
+        type="primary"
+        @click="router.push({ name: 'search', query: { mode: 'media' } })"
+      >
+        {{ t('cpa.mediaAction') }}
+      </el-button>
+    </div>
+    <div v-else-if="error" class="empty solid-card error-state">
       <div class="err-text" role="alert"><SptIcon name="alert-triangle" :size="16" aria-hidden="true" /> {{ error }}</div>
       <el-button size="small" @click="load">{{ t('common.retry') }}</el-button>
     </div>

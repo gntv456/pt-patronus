@@ -101,12 +101,15 @@ class _WideTable<T> extends StatelessWidget {
     Widget panel = GlassCard(
       padding: EdgeInsets.zero,
       child: minTableWidth != null
-          ? SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minWidth: minTableWidth!),
-                child: table,
-              ),
+          ? LayoutBuilder(
+              builder: (context, constraints) {
+                // 横向滚动区不提供最大宽度，Expanded 列必须先取得有限的表宽。
+                if (constraints.maxWidth >= minTableWidth!) return table;
+                return SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: SizedBox(width: minTableWidth!, child: table),
+                );
+              },
             )
           : table,
     );

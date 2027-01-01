@@ -16,11 +16,15 @@ import {
 } from '@/utils/savept'
 import SptIcon from '@/components/SptIcon.vue'
 import type { SaveptSiteCard as SiteCard } from '@/api/savept'
+import { useSaveptIcon } from './useSaveptIcon'
 
 const { t } = useI18n()
 // 服务端 open/close_time 缺失时下发的占位值（savept.ts 同款），判断时须比对原始值而非本地化文案
 const sscUnknownSentinel = '\u672a\u77e5' // 未知：服务端占位值，须比对原始值而非本地化文案
 const props = defineProps<{ card: SiteCard; year: string }>()
+const {
+  slot: iconSlot, src: iconSrc, failed: iconFailed, onError: onIconError,
+} = useSaveptIcon(() => props.card.icon)
 const emit = defineEmits<{
   (e: 'celebrationRef', key: string, el: Element | null): void
   (e: 'detail', card: SiteCard): void
@@ -75,7 +79,25 @@ function mpMeta(card: SiteCard) {
       </div>
 
       <div class="spt-card__main">
-        <img v-if="card.icon" class="spt-card__icon" :src="card.icon" :alt="card.name" loading="lazy" />
+        <span
+          :key="card.icon"
+          ref="iconSlot"
+          class="spt-card__icon"
+          aria-hidden="true"
+        >
+          <img
+            v-if="iconSrc && iconSrc === card.icon"
+            :src="iconSrc"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+            @error="onIconError"
+          />
+          <template v-else-if="iconFailed || !card.icon">
+            {{ card.name.trim()[0]?.toUpperCase() || '?' }}
+          </template>
+        </span>
         <div class="spt-card__info">
           <div class="spt-card__name-row">
             <span class="spt-card__name-dot" :style="{ backgroundColor: statusMeta(card).color }" />

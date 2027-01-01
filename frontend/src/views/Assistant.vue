@@ -162,16 +162,12 @@ function onToggleAllowAll(v: boolean) {
 }
 function emptyCfg(): AgentConfig {
   return {
-    enabled: false,
-    provider: 'openai',
+    enabled: false, provider: 'openai',
     base_url: 'https://api.openai.com/v1',
     model: 'gpt-4o-mini',
-    temperature: 0.3,
-    max_tokens: 2048,
-    enable_thinking: true,
-    max_iterations: 12,
-    system_prompt: '',
-    enabled_tools: [],
+    temperature: 0.3, max_tokens: 2048,
+    enable_thinking: true, max_iterations: 12,
+    system_prompt: '', enabled_tools: [],
     api_key_configured: false,
   }
 }
@@ -208,9 +204,14 @@ async function openConfig() {
   showConfig.value = true
 }
 async function saveConfig() {
+  if (!toolAllowAll.value && enabledSet.value.size === 0) {
+    cfgTab.value = 'tools'
+    ElMessage.warning(t('assistant.chooseTools'))
+    return
+  }
   savingCfg.value = true
   try {
-    const payload: any = { ...cfg.value, enabled_tools: toolAllowAll.value ? [] : [...enabledSet.value] }
+    const payload: AgentConfig & { api_key?: string } = { ...cfg.value, enabled_tools: toolAllowAll.value ? [] : [...enabledSet.value] }
     if (apiKeyInput.value.trim()) payload.api_key = apiKeyInput.value.trim()
     await agentApi.setConfig(payload)
     ElMessage.success(t('assistant.configSaved'))
@@ -239,7 +240,6 @@ onMounted(async () => {
       :description="t('assistant.adminOnlyDesc')"
     />
     <div v-else class="layout">
-      <!-- 会话侧栏 -->
       <aside class="solid-card sidebar">
         <div class="side-head">
           <span>{{ t('assistant.conversations') }}</span>
@@ -281,18 +281,15 @@ onMounted(async () => {
         </div>
       </aside>
 
-      <!-- 对话区 -->
       <section class="solid-card chat">
         <div ref="scroller" class="msg-list">
           <template v-if="!units.length && !pending">
             <EmptyState :title="t('assistant.chatTitle')" :description="t('assistant.chatSub')" />
           </template>
           <template v-for="u in units" :key="u.id">
-            <!-- 用户 -->
             <div v-if="u.data.kind === 'user'" class="row user">
               <div class="bubble user-bubble">{{ u.data.content }}</div>
             </div>
-            <!-- 助手 -->
             <div v-else-if="u.data.kind === 'assistant'" class="row assistant">
               <div class="bubble assistant-bubble">
                 <details v-if="u.data.reasoning" class="reasoning">
@@ -316,7 +313,6 @@ onMounted(async () => {
               </div>
             </div>
           </template>
-          <!-- 实时 -->
           <div v-if="pending" class="row assistant">
             <div class="bubble assistant-bubble">
               <details v-if="(pending.data as any).reasoning" class="reasoning">
@@ -344,8 +340,7 @@ onMounted(async () => {
       </section>
     </div>
 
-    <!-- 配置 -->
-    <el-dialog v-model="showConfig" :title="t('assistant.configTitle')" width="min(560px, 92vw)">
+    <el-dialog class="stacked-fields" v-model="showConfig" :title="t('assistant.configTitle')" width="min(560px, 92vw)">
       <el-form :model="cfg" label-width="120px" size="small">
         <el-tabs v-model="cfgTab">
           <el-tab-pane :label="t('assistant.configTitle')" name="settings">
@@ -392,6 +387,7 @@ onMounted(async () => {
             <el-form-item :label="t('assistant.toolPerms')">
           <div class="tool-perms">
             <el-switch
+              :aria-label="t('assistant.allToolsHint')"
               :model-value="toolAllowAll"
               :disabled="allowAllToggleBlocked(toolsError)"
               @update:model-value="(v: any) => onToggleAllowAll(v as boolean)"
@@ -399,6 +395,9 @@ onMounted(async () => {
             <span class="hint" :class="{ 'hint-warn': !!toolsError }">{{
               toolsReadFailText(toolsError, t('assistant.allToolsHint'))
             }}</span>
+            <p v-if="!toolAllowAll && !enabledSet.size" role="alert">
+              {{ t('assistant.chooseTools') }}
+            </p>
             <div v-if="!toolAllowAll" class="tool-groups">
               <div v-for="(sec, i) in toolSections" :key="i" class="tool-group">
                 <div class="tool-group-title" :class="sec.cls">{{ sec.title }}</div>

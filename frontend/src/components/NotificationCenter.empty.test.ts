@@ -5,6 +5,7 @@
 // 铃铛下拉的空态：读失败与真没有消息必须是两种说法。
 // useNotices.load() 从前 `catch { /* 静默 */ }`，列表空着也不报错，
 // 于是下拉只显示「暂无通知」——用户以为今天没消息，其实是后端没答话。
+import { createTestRouter } from '@/test-setup/router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createApp, nextTick } from 'vue'
 import { createI18n } from 'vue-i18n'
@@ -34,11 +35,6 @@ vi.mock('@/composables/useWs', () => ({
   useWs: () => ({ notices: { value: [] } }),
 }))
 
-vi.mock('vue-router', () => ({
-  useRouter: () => ({ push: vi.fn() }),
-  useRoute: () => ({ path: '/' }),
-}))
-
 import NotificationCenter from '@/components/NotificationCenter.vue'
 
 const mounted: Array<{ app: ReturnType<typeof createApp>; el: HTMLElement }> = []
@@ -51,6 +47,7 @@ async function openBell(): Promise<HTMLElement> {
   app.use(i18n)
   app.use(ElementPlus)
   app.directive('a11y-button', {})
+  app.use(createTestRouter())
   app.mount(el)
   mounted.push({ app, el })
   await nextTick()

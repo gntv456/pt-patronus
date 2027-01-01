@@ -4,6 +4,7 @@
 -->
 
 <script setup lang="ts">
+import { requestError } from '@/utils/requestError'
 import { ref, onMounted } from 'vue'
 import MediaServerDialogs from '@/components/mediaserver/MediaServerDialogs.vue'
 import MediaServerReportDialog from '@/components/mediaserver/MediaServerReportDialog.vue'
@@ -33,8 +34,9 @@ async function load() {
   loading.value = true
   try {
     servers.value = await mediaServerApi.list()
-  } catch (e: any) {
-    ElMessage.error(e?.message || t('common.loadFailed'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.message || t('common.loadFailed'))
   } finally {
     loading.value = false
   }
@@ -53,8 +55,9 @@ async function runHealth() {
   try {
     healthReport.value = await mediaServerApi.health(healthSubtitles.value, healthUpgradeable.value)
     showHealth.value = true
-  } catch (e: any) {
-    ElMessage.error(e?.message || t('mediaserver.healthFailed'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.message || t('mediaserver.healthFailed'))
   } finally {
     healthLoading.value = false
   }
@@ -68,8 +71,9 @@ async function fixSubtitles() {
     const o = subtitleFixOutcome(r?.queued ?? 0, healthReport.value.missing_subtitle ?? 0)
     // queued=0 时不会有后台任务、也不会有通知，必须当场出声（见 subtitleFixOutcome）。
     ElMessage[o.kind](t(o.key, o.params))
-  } catch (e: any) {
-    ElMessage.error(e?.message || t('mediaserver.subtitleFixFailed'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.message || t('mediaserver.subtitleFixFailed'))
   } finally {
     fixingSubtitles.value = false
   }
@@ -133,8 +137,9 @@ async function save() {
     }
     showForm.value = false
     await load()
-  } catch (e: any) {
-    ElMessage.error(e?.message || t('common.saveFailed'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.message || t('common.saveFailed'))
   }
 }
 
@@ -149,8 +154,9 @@ async function remove(s: MediaServer) {
     await mediaServerApi.remove(s.id)
     ElMessage.success(t('common.deleted'))
     await load()
-  } catch (e: any) {
-    ElMessage.error(e?.message || t('common.deleteFailed'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.message || t('common.deleteFailed'))
   }
 }
 
@@ -161,8 +167,9 @@ async function test(s: MediaServer) {
     r.ok
       ? ElMessage.success(`${s.name}：${r.info || t('mediaserver.connOk')}`)
       : ElMessage.warning(r.error || t('mediaserver.connFailed'))
-  } catch (e: any) {
-    ElMessage.error(e?.message || t('common.requestFailed'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.message || t('common.requestFailed'))
   } finally {
     testing.value = null
   }
@@ -171,9 +178,10 @@ async function test(s: MediaServer) {
 async function toggle(s: MediaServer, field: 'refresh_on_download' | 'notify_on_play', val: boolean) {
   try {
     await mediaServerApi.update(s.id, { [field]: val })
-    ;(s as any)[field] = val
-  } catch (e: any) {
-    ElMessage.error(e?.message || t('mediaserver.updateFailed'))
+    s[field] = val
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.message || t('mediaserver.updateFailed'))
   }
 }
 
@@ -301,7 +309,7 @@ onMounted(load)
     <el-dialog
       v-model="showLibs"
       :title="t('mediaserver.libsTitle', { name: libsServer?.name ?? '' })"
-      width="min(720px, calc(100% - 32px))"
+      width="720px"
       top="6vh"
     >
       <div class="libs-bar">
@@ -312,21 +320,15 @@ onMounted(load)
         >
       </div>
       <div v-loading="libsLoading">
-        <el-table :data="libs" size="small" :empty-text="t('mediaserver.noLibs')">
-          <el-table-column prop="name" :label="t('mediaserver.col.libName')" min-width="120" show-overflow-tooltip />
-          <el-table-column prop="type" :label="t('mediaserver.col.type')" width="100" />
-          <el-table-column :label="t('reseed.col.actions')" width="280">
-            <template #default="{ row }">
-              <el-button size="small" link @click="scanLib(row as MediaLibrary)">{{ t('mediaserver.scan') }}</el-button>
-              <el-button size="small" link @click="refreshLib(row as MediaLibrary)">{{
-                t('common.refresh')
-              }}</el-button>
-              <el-button size="small" link type="primary" @click="genCover(row as MediaLibrary)">{{
-                t('mediaserver.genCover')
-              }}</el-button>
-            </template>
-          </el-table-column>
-        </el-table>
+        <p v-if="!libsLoading && !libs.length" class="hint">{{ t('mediaserver.noLibs') }}</p>
+        <div v-for="lib in libs" :key="lib.id" class="library-line">
+          <span><strong>{{ lib.name }}</strong> · {{ lib.type }}</span>
+          <div class="media-actions">
+            <el-button link @click="scanLib(lib)">{{ t('mediaserver.scan') }}</el-button>
+            <el-button link @click="refreshLib(lib)">{{ t('common.refresh') }}</el-button>
+            <el-button link type="primary" @click="genCover(lib)">{{ t('mediaserver.genCover') }}</el-button>
+          </div>
+        </div>
       </div>
       <div v-if="coverLoading || coverURL" class="cover-preview" v-loading="coverLoading">
         <img v-if="coverURL" :src="coverURL" :alt="t('mediaserver.coverAlt')" />
@@ -346,7 +348,7 @@ onMounted(load)
     <el-dialog
       v-model="showDup"
       :title="t('mediaserver.dupTitle', { name: libsServer?.name ?? '' })"
-      width="min(820px, calc(100% - 32px))"
+      width="820px"
       top="6vh"
     >
       <div class="libs-bar">
@@ -361,18 +363,13 @@ onMounted(load)
         <div class="hint" style="margin-bottom: 8px">
           {{ t('mediaserver.dupDesc') }}{{ t('mediaserver.dupGroups', { n: dupGroups.length }) }}
         </div>
-        <el-table :data="dupGroups" size="small" :empty-text="t('mediaserver.noDup')">
-          <el-table-column prop="title" :label="t('rss.col.title')" min-width="140" show-overflow-tooltip />
-          <el-table-column prop="year" :label="t('mediaserver.col.year')" width="80" />
-          <el-table-column prop="count" :label="t('mediaserver.col.copies')" width="70" />
-          <el-table-column :label="t('mediaserver.col.items')" min-width="220">
-            <template #default="{ row }">
-              <div v-for="(it, i) in row.items" :key="i" class="dup-item">
-                {{ it.name }}<span v-if="it.path" class="muted"> · {{ it.path }}</span>
-              </div>
-            </template>
-          </el-table-column>
-        </el-table>
+        <p v-if="!dupLoading && !dupGroups.length" class="hint">{{ t('mediaserver.noDup') }}</p>
+        <div v-for="(group, index) in dupGroups" :key="index" class="library-line">
+          <strong>{{ group.title }} {{ group.year || '' }} · {{ t('mediaserver.col.copies') }} {{ group.count }}</strong>
+          <div v-for="(it, i) in group.items" :key="i" class="dup-item">
+            {{ it.name }}<span v-if="it.path" class="muted"> · {{ it.path }}</span>
+          </div>
+        </div>
       </div>
     </el-dialog>
   </div>

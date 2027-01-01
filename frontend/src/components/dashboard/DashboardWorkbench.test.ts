@@ -6,8 +6,9 @@
 // 背景：后端 Workbench 里那条每站最新统计的查询原先丢弃错误，读失败会被当成
 // 「所有站点都没采集数据」造出一堆待办并扣体检分（同 #42 的仪表盘）。现在后端改为
 // 跳过判定 + 逐块留痕，若前端不显示，用户依旧会把空值当成「一切正常」。
+import { createTestRouter } from '@/test-setup/router'
 import { describe, expect, it, vi } from 'vitest'
-import { createApp, nextTick } from 'vue'
+import { createApp } from 'vue'
 import { createI18n } from 'vue-i18n'
 import { createPinia } from 'pinia'
 import ElementPlus from 'element-plus'
@@ -22,10 +23,6 @@ vi.mock('@/api/dashboard', () => ({
     workbench: vi.fn(async () => state.payload),
   },
 }))
-vi.mock('vue-router', () => ({
-  useRouter: () => ({ push: vi.fn() }),
-}))
-
 import DashboardWorkbench from './DashboardWorkbench.vue'
 
 function baseWb(over: Record<string, unknown>) {
@@ -63,6 +60,7 @@ async function mountWb(payload: Record<string, unknown>): Promise<HTMLElement> {
   app.use(i18n)
   app.use(ElementPlus)
   app.use(createPinia())
+  app.use(createTestRouter())
   app.mount(el)
   await vi.waitFor(() => {
     if (!el.querySelector('.wb-top')) throw new Error('工作台未加载完成')

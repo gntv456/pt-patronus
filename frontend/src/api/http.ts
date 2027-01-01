@@ -27,7 +27,9 @@ export function expireSession() {
   sessionStorage.removeItem('ptp_cookie_session')
   if (!redirecting && location.pathname !== '/login') {
     redirecting = true
-    const redirect = encodeURIComponent(location.pathname + location.search)
+    const redirect = encodeURIComponent(
+      location.pathname + (location.search || '') + (location.hash || ''),
+    )
     location.href = `/login?redirect=${redirect}`
   }
 }
@@ -36,13 +38,6 @@ export function expireSession() {
 export const http = axios.create({
   baseURL: '/api/v1',
   timeout: 15000,
-})
-
-http.interceptors.request.use((config) => {
-  const token = localStorage.getItem('token')
-  if (token) config.headers.Authorization = `Bearer ${token}`
-  // 无 Bearer 时依赖 httpOnly cookie（withCredentials 同源默认携带）
-  return config
 })
 
 // ---- JWT 滑动续期（对接后端 /auth/refresh）----
@@ -110,7 +105,9 @@ export function startTokenRefresher() {
 // readErrorEnvelope 把错误响应体读成 {code,message,error} 信封；Blob 先取文本。
 // 非 JSON（反代返回的 HTML 错误页等）一律回 null，让调用方走状态码兜底，
 // 不把上游 HTML 塞进用户提示里。
-async function readErrorEnvelope(data: any): Promise<any | null> {
+async function readErrorEnvelope(data: unknown): Promise<{
+  specific?: boolean; code?: string; message?: string; error?: string
+} | null> {
   if (data instanceof Blob) {
     try {
       const parsed = JSON.parse(await blobText(data))
@@ -126,7 +123,7 @@ async function readErrorEnvelope(data: any): Promise<any | null> {
 // Blob.text() 在部分环境（老 WebKit、jsdom）不存在，退回 FileReader；
 // 两个真实 blob 端点的失败原因都要能读出来。
 function blobText(b: Blob): Promise<string> {
-  if (typeof (b as any).text === 'function') return (b as any).text()
+  if (typeof b.text === 'function') return b.text()
   return new Promise((resolve, reject) => {
     const r = new FileReader()
     r.onload = () => resolve(String(r.result ?? ''))
@@ -150,7 +147,13 @@ http.interceptors.response.use(
     if (typeof code === 'string' && code) err.code = code
     // 401 先尝试滑动续期再重放一次（原请求非 refresh 自身；token_version_mismatch 是
     // 真失效——登出/改绑，续期也会被拒，不重放直接走会话失效）。
-    if (status === 401 && !err.config?._isRetry && code !== 'token_version_mismatch' && !err.config?._skipAuth) {
+    // 登录被拒绝是一次表单错误，不应续期、重放密码或消耗第二次登录额度。
+    const loginAttempt = err.config?.url === '/auth/local/login'
+      || err.config?.url === '/auth/demo-login'
+    if (
+      status === 401 && !loginAttempt && !err.config?._isRetry &&
+      code !== 'token_version_mismatch' && !err.config?._skipAuth
+    ) {
       const ok = await tryRefresh()
       if (ok) {
         const cfg = err.config
@@ -162,7 +165,7 @@ http.interceptors.response.use(
       expireSession()
     }
     // 401（续期失败/token_version_mismatch）：token 无效/过期/已登出——统一会话失效处理
-    else if (status === 401) expireSession()
+    else if (status === 401 && !loginAttempt) expireSession()
     // 好学 VIP 准入闸门已退役，不再有 VIP 类 403 需要清会话；403 统一按权限错误处理。
     // 错误友好化：改写 err.message 为 i18n 文案，组件 catch 显示 err.message 时即友好。
     // 后端已给 error/message 时优先用，否则按状态码/错误类型兜底（英文界面不再混中文）。

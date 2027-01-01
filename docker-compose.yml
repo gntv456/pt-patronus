@@ -61,11 +61,18 @@ services:
     image: postgres:16-alpine
     profiles: ["pg"]
     restart: unless-stopped
+    # Compose 会提前展开未启用的 profile；只在 PostgreSQL 启动时强制检查密码。
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        : "$${POSTGRES_PASSWORD:?请在环境变量设置 POSTGRES_PASSWORD（openssl rand -base64 24），不要使用弱密码}"
+        exec docker-entrypoint.sh "$$@"
+      - --
+    command: ["postgres"]
     environment:
       POSTGRES_USER: ptpatronus
-      # 收权加固：去掉默认弱密码 changeme——未设 POSTGRES_PASSWORD 时启动即失败并提示，
-      # 避免带默认口令的 PG 实例悄悄跑起来（且 5432 还映射到了宿主）。
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请在环境变量设置 POSTGRES_PASSWORD（openssl rand -base64 24），不要使用弱密码}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
       POSTGRES_DB: ptpatronus
     volumes:
       - pgdata:/var/lib/postgresql/data

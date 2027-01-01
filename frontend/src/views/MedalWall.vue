@@ -8,14 +8,16 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { medalWallApi, type Medal } from '@/api/medal-wall'
-import EmptyState from '@/components/EmptyState.vue'
+import SiteResultsEmpty from '@/components/SiteResultsEmpty.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 import SiteFilterDialog from '@/components/SiteFilterDialog.vue'
 import SptIcon from '@/components/SptIcon.vue'
 import { friendlySiteError } from '@/utils/siteError'
 
 const { t } = useI18n()
 const medals = ref<Medal[]>([])
-const loading = ref(false)
+const loading = ref(true)
+const loadFailed = ref(false)
 const filter = ref<string>('all') // all/owned/available/out_of_stock/wearing
 const detail = ref<Medal | null>(null)
 const drawer = ref(false)
@@ -27,6 +29,7 @@ async function load(refresh = false) {
   const ctrl = new AbortController()
   abortCtrl = ctrl
   loading.value = true
+  loadFailed.value = false
   medals.value = []
   try {
     await medalWallApi.allStream(
@@ -37,7 +40,9 @@ async function load(refresh = false) {
       ctrl.signal,
     )
   } catch (e: unknown) {
-    if ((e as Error).name !== 'AbortError') ElMessage.error((e as Error).message || t('medalwall.loadFailed'))
+    if (!ctrl.signal.aborted && (e as Error).name !== 'AbortError') {
+      loadFailed.value = true
+    }
   } finally {
     if (abortCtrl === ctrl) {
       loading.value = false
@@ -151,14 +156,15 @@ onUnmounted(() => abortCtrl?.abort())
 </script>
 
 <template>
-  <div class="page">
+  <div class="page site-results">
     <div class="head">
       <h2 class="title">{{ t('medalwall.title') }}</h2>
       <el-button :loading="loading" @click="load(true)">{{ t('common.refresh') }}</el-button>
     </div>
 
-    <div class="filter-bar solid-card">
-      <SiteFilterDialog v-model="selectedSiteIds" :sites="sites" :title="t('medalwall.siteFilterTitle')" />
+    <div v-if="sites.length" class="filter-bar solid-card">
+      <SiteFilterDialog v-if="sites.length || selectedSiteIds.length"
+          v-model="selectedSiteIds" :sites="sites" :title="t('medalwall.siteFilterTitle')" />
       <button class="filter-chip" :class="{ on: filter === 'all' }" :aria-pressed="filter === 'all'" @click="filter = 'all'">
         {{ t('assessment.filter.all') }} ({{ counts.total }})
       </button>
@@ -248,10 +254,14 @@ onUnmounted(() => abortCtrl?.abort())
         <div v-if="m.error" class="m-err">{{ friendlySiteError(m.error) }}</div>
       </div>
     </div>
-    <EmptyState
-      v-if="!medals.some((m) => !m.error) && !loading && !siteIssues.length"
+    <LoadFailure v-if="loadFailed"
+      :title="t('medalwall.loadFailed')"
+      @retry="load(true)" />
+    <SiteResultsEmpty
+      v-else-if="!loading && !filtered.length && !siteIssues.length"
       :title="t('medalwall.emptyTitle')"
-      :description="t('medalwall.emptyDesc')"
+      :filtered="!!selectedSiteIds.length || filter !== 'all'"
+      @reset="selectedSiteIds = []; filter = 'all'"
     />
 
     <el-drawer v-model="drawer" :title="detail?.name || t('medalwall.detailTitle')" size="min(380px, 92vw)" direction="rtl">

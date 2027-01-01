@@ -13,6 +13,10 @@ import (
 // ENTERTAINMENT_ENABLED=false（默认）时整组不注册——游戏自动化可能违反站规，
 // 用户显式开启才暴露（风险自担，见 config.example.yaml 告知）。
 func registerEntertainmentRoutes(api, guarded *gin.RouterGroup, d *Deps) {
+	// 页面先读取功能开关，避免把主动关闭显示成临时故障。操作接口仍独立执行门禁。
+	guarded.GET("/system/features", func(c *gin.Context) {
+		c.JSON(200, gin.H{"entertainment": d.Cfg.EntertainmentEnabled})
+	})
 	if !d.Cfg.EntertainmentEnabled {
 		// 整组不注册时，前端菜单/页面照样会往 /entertainment 打请求，只会拿到通用
 		// 404「请求的资源不存在」——那是「路径不存在」的意思，不是「功能被关掉」。

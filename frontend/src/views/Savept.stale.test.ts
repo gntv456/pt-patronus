@@ -64,6 +64,15 @@ async function mountView(): Promise<string> {
 }
 
 describe('Savept 降级快照说明', () => {
+  it('首次离线：目录不冒充实时监护或空公告', async () => {
+    state.result = resultOf({ catalog_only: true, fetched_at: undefined })
+    const text = await mountView()
+    expect(text).toContain('本地站点目录')
+    expect(text).toContain('健康状态未知')
+    expect(text).not.toContain('监护中')
+    expect(text).not.toContain('暂无公告')
+  })
+
   it('stale + notice：说明画在页面上，不把旧快照当新鲜数据', async () => {
     state.result = resultOf({ stale: true, cached: true, notice: NOTICE })
     const text = await mountView()

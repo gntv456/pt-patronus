@@ -87,7 +87,7 @@
   padding: 10px 14px;
   border-radius: var(--spt-radius-sm);
   background: var(--pt-warn-bg);
-  color: var(--spt-color-anniv);
+  color: var(--pt-warn-fg);
   border: 1px solid var(--pt-warn-bg);
   font-size: var(--fs-sm);
 }
@@ -211,81 +211,6 @@
   }
 }
 @media (max-width: 768px) {
-  .spt-header__top {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: 'brand actions' 'vitals actions';
-    align-items: center;
-    gap: var(--sp-3) var(--sp-3);
-  }
-  .spt-header__brand {
-    grid-area: brand;
-    min-width: 0;
-  }
-  .spt-header__title,
-  .spt-header__desc {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .spt-vitals {
-    grid-area: vitals;
-    width: 100%;
-    overflow-x: hidden;
-    justify-content: space-between;
-  }
-  .spt-vital {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: 0 8px;
-  }
-  .spt-vital__value {
-    font-size: 1rem;
-  }
-  .spt-vital__label {
-    font-size: var(--fs-xs);
-  }
-  .spt-vital__divider {
-    height: 22px;
-  }
-  .spt-header__actions {
-    grid-area: actions;
-    display: grid;
-    grid-auto-rows: min-content;
-    justify-items: end;
-    align-content: space-between;
-    gap: var(--sp-2);
-    align-self: stretch;
-    min-width: max-content;
-  }
-  .spt-header__filters {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-  }
-  .spt-filters__divider,
-  .spt-filters__spacer {
-    display: none;
-  }
-  .spt-filters__search {
-    width: 100%;
-    min-width: 0;
-    grid-column: 1 / -1;
-  }
-  .spt-filters__group {
-    min-width: 0;
-  }
-  .spt-filters__input,
-  .spt-filters__select-btn {
-    width: 100%;
-  }
-  .spt-filters__pills,
-  .spt-filters__meta {
-    grid-column: 1 / -1;
-  }
-  .spt-filters__pills {
-    flex-wrap: wrap;
-  }
   .spt-notices {
     grid-template-columns: 1fr;
   }
@@ -313,19 +238,5 @@
     height: 18px;
     min-width: 18px;
     opacity: 0.82;
-  }
-}
-@media (max-width: 480px) {
-  .spt-vital {
-    padding: 0 5px;
-  }
-  .spt-vital__value {
-    font-size: var(--fs-md);
-  }
-  .spt-vital__label {
-    font-size: var(--fs-xs);
-  }
-  .spt-vital__divider {
-    height: 18px;
   }
 }

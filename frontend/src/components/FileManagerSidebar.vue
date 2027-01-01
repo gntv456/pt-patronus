@@ -9,6 +9,7 @@
 import { Refresh, Plus } from '@element-plus/icons-vue'
 import { useI18n } from 'vue-i18n'
 import EmptyState from '@/components/EmptyState.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 import type { StorageItem } from '@/composables/useFileManager'
 
 const { t } = useI18n()
@@ -50,57 +51,251 @@ const emit = defineEmits<{
         @click="emit('refresh')"
       />
     </div>
-    <div v-loading="loading" class="sb-list">
+    <div v-if="list.length || loading" v-loading="loading" class="sb-list">
       <div
-        v-a11y-button
         v-for="it in list"
         :key="itemKey(it)"
         class="sb-item"
         :class="{ active: current && itemKey(current) === itemKey(it) }"
-        @click="emit('select', it)"
       >
-        <span class="sb-icon">{{ itemIcon(it) }}</span>
-        <div class="sb-main">
-          <div class="sb-name">{{ it.kind === 'fs' ? it.fs.name : it.drive.name }}</div>
-          <div class="sb-type">
-            {{ itemLabel(it) }}<span v-if="it.kind === 'cloud'" class="ro">·{{ t('filemanager.readonly') }}</span>
-          </div>
-        </div>
-        <span
-          class="dot"
-          :class="statusOf(it)"
-          :title="
-            statusOf(it) === 'fail'
-              ? t('mediaserver.connFailed')
-              : statusOf(it) === 'ok'
+        <button
+          type="button"
+          class="sb-select"
+          :aria-pressed="!!current && itemKey(current) === itemKey(it)"
+          @click="emit('select', it)"
+        >
+          <SptIcon :name="itemIcon(it)" :size="22" aria-hidden="true" />
+          <span class="sb-main">
+            <span class="sb-name">{{
+              it.kind === 'fs' ? it.fs.name : it.drive.name
+            }}</span>
+            <span class="sb-type">
+              {{ itemLabel(it)
+              }}<span v-if="it.kind === 'cloud'" class="ro"
+                >·{{ t('filemanager.readonly') }}</span
+              >
+            </span>
+          </span>
+          <span
+            class="dot"
+            :class="statusOf(it)"
+            :title="
+              statusOf(it) === 'fail'
+                ? t('mediaserver.connFailed')
+                : statusOf(it) === 'ok'
+                  ? t('mediaserver.connOk')
+                  : t('filemanager.checking')
+            "
+            role="img"
+            :aria-label="
+              statusOf(it) === 'ok'
                 ? t('mediaserver.connOk')
-                : t('filemanager.checking')
-          "
-          @click.stop="emit('test', it)"
-        ></span>
-        <el-dropdown trigger="click" placement="bottom-end" @command="(c: string) => emit('menu', c, it)">
-          <span class="sb-more" @click.stop>⋯</span>
+                : statusOf(it) === 'fail'
+                  ? t('mediaserver.connFailed')
+                  : t('filemanager.checking')
+            "
+            ><SptIcon
+              :name="
+                statusOf(it) === 'ok'
+                  ? 'check'
+                  : statusOf(it) === 'fail'
+                    ? 'alert-triangle'
+                    : 'clock'
+              "
+              :size="16"
+              aria-hidden="true"
+          /></span>
+        </button>
+        <el-dropdown
+          trigger="click"
+          placement="bottom-end"
+          @command="(c: string) => emit('menu', c, it)"
+        >
+          <button
+            type="button"
+            class="sb-more"
+            :aria-label="`${t('filemanager.more')} · ${it.kind === 'fs' ? it.fs.name : it.drive.name}`"
+          >
+            ⋯
+          </button>
           <template #dropdown>
             <el-dropdown-menu>
-              <el-dropdown-item command="test">{{ t('mediaserver.testConn') }}</el-dropdown-item>
+              <el-dropdown-item command="test">{{
+                t('mediaserver.testConn')
+              }}</el-dropdown-item>
               <template v-if="it.kind === 'fs'">
-                <el-dropdown-item command="edit">{{ t('common.edit') }}</el-dropdown-item>
-                <el-dropdown-item command="delete" divided>{{ t('filemanager.deleteStorage') }}</el-dropdown-item>
+                <el-dropdown-item command="edit">{{
+                  t('common.edit')
+                }}</el-dropdown-item>
+                <el-dropdown-item command="delete" divided>{{
+                  t('filemanager.deleteStorage')
+                }}</el-dropdown-item>
               </template>
-              <el-dropdown-item v-else disabled>{{ t('filemanager.manageInCloudPage') }}</el-dropdown-item>
+              <el-dropdown-item v-else disabled>{{
+                t('filemanager.manageInCloudPage')
+              }}</el-dropdown-item>
             </el-dropdown-menu>
           </template>
         </el-dropdown>
       </div>
-      <div v-if="fsForbidden" class="sb-fail">{{ t('filemanager.storagesAdminOnly') }}</div>
+      <div v-if="fsForbidden" class="sb-fail">
+        {{ t('filemanager.storagesAdminOnly') }}
+      </div>
       <div v-else-if="fsFailed" class="sb-fail">{{ t('common.loadFailed') }}</div>
       <div v-if="drivesFailed" class="sb-fail">{{ t('common.loadFailed') }}</div>
-      <div v-if="!list.length && !loading && !drivesFailed && !fsFailed && !fsForbidden" class="sb-empty">
-        <EmptyState :title="t('filemanager.noStorageTitle')" :description="t('filemanager.noStorageDesc')" />
-      </div>
     </div>
-    <div class="sb-actions">
-      <el-button :icon="Plus" @click="emit('create')">{{ t('filemanager.addStorage') }}</el-button>
+    <LoadFailure v-else-if="drivesFailed || fsFailed"
+      :title="t('common.loadFailed')" @retry="emit('refresh')" />
+    <EmptyState v-else-if="fsForbidden" class="solid-card"
+      :title="t('filemanager.storagesAdminOnly')" />
+    <EmptyState v-else class="solid-card"
+      :title="t('filemanager.noStorageTitle')"
+      :description="t('filemanager.noStorageDesc')">
+      <el-button type="primary" :icon="Plus" @click="emit('create')">
+        {{ t('filemanager.addStorage') }}
+      </el-button>
+    </EmptyState>
+    <div v-if="list.length && !fsForbidden" class="sb-actions">
+      <el-button :icon="Plus" @click="emit('create')">{{
+        t('filemanager.addStorage')
+      }}</el-button>
     </div>
   </aside>
 </template>
+
+<style scoped>
+.fm-sidebar {
+  flex: 0 0 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 0 4px;
+}
+.sb-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+}
+.sb-item {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 2px 4px;
+  border-radius: 8px;
+
+  transition: background var(--dur-fast) var(--ease-out-smooth);
+}
+.sb-item:hover {
+  background: var(--color-primary-soft);
+}
+.sb-item.active {
+  background: var(--color-primary-soft);
+  color: var(--pt-info-fg);
+}
+.sb-icon {
+  font-size: 20px;
+}
+.sb-main {
+  flex: 1;
+  min-width: 0;
+}
+.sb-name {
+  font-weight: 600;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sb-type {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+.sb-type .ro {
+  color: var(--pt-warn-fg);
+  text-transform: none;
+  margin-left: 3px;
+}
+.sb-fail {
+  font-size: 12px;
+  color: var(--pt-warn-fg);
+  padding: 6px 8px 0;
+}
+.sb-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sb-actions .el-button {
+  width: 100%;
+}
+
+.sb-select,
+.sb-more {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-control);
+  min-height: 44px;
+}
+.sb-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: start;
+  flex: 1;
+  min-width: 0;
+}
+.sb-select svg {
+  flex: none;
+}
+.sb-main {
+  display: grid;
+}
+.sb-more {
+  min-width: 44px;
+  font-size: 20px;
+}
+.sb-more:hover {
+  background: var(--color-primary-soft);
+}
+.dot {
+  font-weight: bold;
+  color: var(--color-text-muted);
+}
+.dot.ok {
+  color: var(--pt-success-fg);
+}
+.dot.fail {
+  color: var(--pt-danger-fg);
+}
+@media (max-width: 760px) {
+  .fm-sidebar {
+    flex: none;
+    gap: 6px;
+  }
+  .sb-list {
+    max-height: 160px;
+  }
+  .sb-head .el-button,
+  .sb-actions .el-button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+</style>

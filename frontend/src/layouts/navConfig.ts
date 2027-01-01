@@ -23,11 +23,12 @@ export const navGroups: NavGroup[] = [
     title: '概览',
     items: [
       { name: 'dashboard', label: '仪表盘', icon: 'dashboard' },
-      { name: 'search', label: '搜索', icon: 'search' },
-      { name: 'recommend', label: '推荐', icon: 'recommend' },
-      { name: 'subscriptions', label: '订阅', icon: 'subscribe' },
       { name: 'sites', label: '站点', icon: 'sites' },
+      { name: 'search', label: '搜索', icon: 'search' },
+      { name: 'subscriptions', label: '订阅', icon: 'subscribe' },
+      { name: 'downloaders', label: '下载器', icon: 'downloaders' },
       { name: 'transfer', label: '整理', icon: 'organize' },
+      { name: 'recommend', label: '推荐', icon: 'recommend' },
     ],
   },
   {
@@ -52,7 +53,37 @@ export const navGroups: NavGroup[] = [
       { name: 'savept', label: '监护室', icon: 'savept' },
       { name: 'adapter-health', label: '适配器健康', icon: 'adapter' },
       { name: 'contract', label: '保种契约', icon: 'contract' },
-      { name: 'filter-rules', label: '过滤规则', icon: 'settings' },
+      { name: 'filter-rules', label: '过滤规则', icon: 'filter' },
+    ],
+  },
+  {
+    key: 'content',
+    title: '媒体与文件',
+    items: [
+      { name: 'mediaserver', label: '媒体服务器', icon: 'mediaserver' },
+      { name: 'files', label: '文件', icon: 'files' },
+      { name: 'cloud', label: '云盘·STRM', icon: 'cloud' },
+      { name: 'subtitle', label: '字幕', icon: 'subtitle' },
+      { name: 'trakt', label: 'Trakt', icon: 'trakt' },
+      { name: 'mediaquality', label: '媒体质量', icon: 'mediaquality' },
+    ],
+  },
+  {
+    key: 'automation',
+    title: '自动化',
+    items: [
+      { name: 'workflow', label: '工作流', icon: 'workflow' },
+      { name: 'plugins', label: '插件', icon: 'plugin' },
+    ],
+  },
+  {
+    key: 'infra',
+    title: '基础设施',
+    items: [
+      { name: 'nas-server', label: 'NAS', icon: 'server' },
+      { name: 'ops-center', label: '运维', icon: 'ops' },
+      { name: 'backup', label: '备份', icon: 'backup' },
+      { name: 'doctor', label: '诊断', icon: 'stethoscope' },
     ],
   },
   {
@@ -62,31 +93,6 @@ export const navGroups: NavGroup[] = [
       { name: 'entertainment', label: '娱乐', icon: 'entertainment' },
       { name: 'medal-wall', label: '勋章墙', icon: 'medalwall' },
       { name: 'harem', label: '后宫', icon: 'harem' },
-    ],
-  },
-  {
-    key: 'infra',
-    title: '基础设施',
-    items: [
-      { name: 'downloaders', label: '下载器', icon: 'downloaders' },
-      { name: 'mediaserver', label: '媒体服务器', icon: 'mediaserver' },
-      { name: 'files', label: '文件', icon: 'files' },
-      { name: 'nas-server', label: 'NAS', icon: 'server' },
-      { name: 'ops-center', label: '运维', icon: 'ops' },
-      { name: 'cloud', label: '云盘·STRM', icon: 'cloud' },
-      { name: 'subtitle', label: '字幕', icon: 'subtitle' },
-      { name: 'trakt', label: 'Trakt', icon: 'trakt' },
-      { name: 'mediaquality', label: '媒体质量', icon: 'mediaquality' },
-      { name: 'backup', label: '备份', icon: 'backup' },
-      { name: 'doctor', label: '诊断', icon: 'stethoscope' },
-    ],
-  },
-  {
-    key: 'automation',
-    title: '自动化',
-    items: [
-      { name: 'workflow', label: '工作流', icon: 'workflow' },
-      { name: 'plugins', label: '插件', icon: 'plugin' },
     ],
   },
 ]

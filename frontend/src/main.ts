@@ -7,7 +7,9 @@ import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
 import { i18n, i18nBoot } from './i18n'
-import { showErrorOverlay } from './utils/errorOverlay'
+import {
+  isChunkError, showChunkError, showErrorOverlay,
+} from './utils/errorOverlay'
 import { installScrollbarFade } from './utils/scrollbarFade'
 import { startTokenRefresher } from './api/http'
 import { useUiPrefs } from './composables/useUiPrefs'
@@ -18,6 +20,8 @@ import './styles/tokens.css'
 import './styles/glass.css'
 import './styles/dialog.css'
 import './styles/modern.css'
+import './styles/panels.css'
+import './styles/site-results.css'
 
 // 服务式组件 ElMessageBox 的样式在 unplugin AutoImport + ElementPlusResolver 下注入不可靠
 // （JS 调用的服务式组件 CSS 常被漏掉 → 弹窗跑到左上角、半透明）。手动确保加载。
@@ -60,6 +64,12 @@ window.addEventListener('error', (e) => {
   if (e.error) showErrorOverlay(e.error, '脚本运行时错误')
 })
 window.addEventListener('unhandledrejection', (e) => {
+  // 并行加载布局和子路由时，子页面的失败可能比 router.onError 先到。
+  if (isChunkError(e.reason)) {
+    e.preventDefault()
+    showChunkError(e.reason)
+    return
+  }
   showErrorOverlay(e.reason, '未处理的 Promise 错误')
 })
 

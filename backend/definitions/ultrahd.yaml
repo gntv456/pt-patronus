@@ -66,7 +66,7 @@ level_requirements:
       ratio: 5.5
       seeding_bonus: 1000000
     - downloaded: 6TB
-      id: 7
+      id: 8
       interval: P35W
       is_kept: true
       name: Ultimate User
@@ -74,7 +74,7 @@ level_requirements:
       ratio: 6
       seeding_bonus: 1200000
     - downloaded: 8TB
-      id: 8
+      id: 9
       interval: P40W
       is_kept: true
       name: Nexus Master

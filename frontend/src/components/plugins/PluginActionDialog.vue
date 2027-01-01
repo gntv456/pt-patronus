@@ -5,7 +5,6 @@
 
 <script setup lang="ts">
 // 表单对象经 props 传入并双向编辑(宿主 ref 直改深层字段),整文件豁免。
-/* eslint-disable vue/no-mutating-props */
 import { useI18n } from 'vue-i18n'
 import { VideoPlay } from '@element-plus/icons-vue'
 import PluginSchemaField from '@/components/PluginSchemaField.vue'
@@ -18,7 +17,7 @@ const visible = defineModel<boolean>('visible', { required: true })
 const inputText = defineModel<string>('inputText', { default: '{}' })
 // inputForm 用 defineModel 双向绑定：v-model="inputForm[f.key]" 合法修改本地 model，
 // 经 update:inputForm 事件回传父级（父组件已监听），消除 prop 直接突变。
-const inputForm = defineModel<Record<string, any>>('inputForm', { required: true })
+const inputForm = defineModel<Record<string, unknown>>('inputForm', { required: true })
 
 defineProps<{
   spec: PluginActionSpec | null

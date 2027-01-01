@@ -24,17 +24,23 @@ export function useTransferHistoryOps(opts: {
   const redoing = ref<number | null>(null)
   const selectedRows = ref<TransferHistory[]>([])
 
+  const listFailed = ref(false)
+  let latest = 0
   async function load() {
+    const request = ++latest
+    listFailed.value = false
     loading.value = true
     try {
       if (opts.viewMode.value === 'pending') {
         const sum = await transferApi.summary(true, 100)
+        if (request !== latest) return
         pendingItems.value = sum.pending_items || []
         pendingTotal.value = sum.pending || 0
         pendingEnabled.value = sum.enabled
         list.value = []
       } else {
         const page = await transferApi.historyPage(opts.statusFilter.value, 200)
+        if (request !== latest) return
         list.value = page.history
         // 单页封顶 500、默认 200：被截断时说出来，否则更早的整理记录（含失败那些）
         // 在界面上不存在，「已经处理完了」这类结论也跟着失真。
@@ -46,10 +52,10 @@ export function useTransferHistoryOps(opts: {
           )
         }
       }
-    } catch (e: unknown) {
-      ElMessage.error((e as Error).message || t('common.loadFailed'))
+    } catch {
+      if (request === latest) listFailed.value = true
     } finally {
-      loading.value = false
+      if (request === latest) loading.value = false
     }
   }
 
@@ -162,6 +168,7 @@ export function useTransferHistoryOps(opts: {
   return {
     list,
     loading,
+    listFailed,
     pendingItems,
     pendingTotal,
     pendingEnabled,

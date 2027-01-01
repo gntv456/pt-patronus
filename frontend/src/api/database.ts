@@ -22,10 +22,13 @@ export interface DBColumn {
 
 export interface DBQueryResult {
   columns: string[]
-  rows: any[][]
+  rows: unknown[][]
   limit?: number
   is_write: boolean
 }
+
+type TableError =
+  import('axios').AxiosError<{ tables?: DBTable[]; error?: string }>
 
 export const databaseApi = {
   // #397 行数读不出来时后端回 503 **并把表清单一起带在响应体里**（tables 字段）。
@@ -37,7 +40,7 @@ export const databaseApi = {
     http
       .get<{ tables?: DBTable[]; count_failed?: string[] }>('/ops/database/tables')
       .then((r) => ({ tables: r.data.tables || [], error: '' as string }))
-      .catch((e: any) => ({
+      .catch((e: TableError) => ({
         tables: (e?.response?.data?.tables || []) as DBTable[],
         error: (e?.response?.data?.error || e?.message || '') as string,
       })),

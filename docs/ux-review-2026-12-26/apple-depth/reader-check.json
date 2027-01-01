@@ -1,0 +1,28 @@
+[
+  {
+    "width": 360,
+    "figures": 9,
+    "groups": {
+      "Web 页面": 75,
+      "Flutter": 65,
+      "全部控件": 207,
+      "本轮补测": 104,
+      "扩展与插件": 18
+    },
+    "errors": [],
+    "measurements": 300
+  },
+  {
+    "width": 1280,
+    "figures": 9,
+    "groups": {
+      "Web 页面": 75,
+      "Flutter": 65,
+      "全部控件": 207,
+      "本轮补测": 104,
+      "扩展与插件": 18
+    },
+    "errors": [],
+    "measurements": 300
+  }
+]

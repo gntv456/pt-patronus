@@ -6,6 +6,8 @@
 // 1) 站点详情「考核·契约」等 tab 在列表接口挂掉时，原先 catch 后渲染成「暂无考核数据/未配置契约」。
 // 2) 总览 tab 的 dashboardApi.overview / siteApi.statuses 挂掉时，原先渲染成 0 B/'—'/连接 pill 消失。
 // 现在失败位驱动「加载失败」提示，这里挂真组件验证接线。
+import SptIcon from '@/components/SptIcon.vue'
+import SiteFavicon from '@/components/SiteFavicon.vue'
 import { describe, expect, it, vi } from 'vitest'
 import { createApp } from 'vue'
 import { createI18n } from 'vue-i18n'
@@ -74,6 +76,8 @@ async function mountDetail(): Promise<HTMLElement> {
   const app = createApp(SiteDetail, { id: '1' })
   app.use(i18n)
   app.use(ElementPlus)
+  app.component('SptIcon', SptIcon)
+  app.component('SiteFavicon', SiteFavicon)
   app.mount(el)
   await vi.waitFor(() => {
     const txt = el.textContent ?? ''

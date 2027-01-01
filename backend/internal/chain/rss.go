@@ -108,6 +108,11 @@ func noteRssDownloadErr(res *RssCheckResult, reason string) {
 
 // Check 检查单个订阅：抓取→解析→过滤→去重→(可选)下载→通知。返回本轮账面。
 func (c *RssChain) Check(ctx context.Context, sub *models.RssSubscription) (*RssCheckResult, error) {
+	defer func() {
+		if e := c.op.MarkChecked(sub.ID); e != nil {
+			slog.Warn("rss MarkChecked failed", "sub", sub.ID, "err", e)
+		}
+	}()
 	cookie := ""
 	if sub.SiteID != 0 {
 		if s, err := c.siteOp.Get(sub.SiteID); err == nil && s != nil {
@@ -119,18 +124,15 @@ func (c *RssChain) Check(ctx context.Context, sub *models.RssSubscription) (*Rss
 	// ssrf=true：RSS feed 应为公网地址，走 SSRF 防护拒私网/元数据，避免借 cron 持久探测内网。
 	resp, err := c.hc.Get(ctx, sub.URL, cookie, true)
 	if err != nil {
-		slog.Warn("rss fetch failed", "sub", sub.ID, "url", sub.URL, "err", err)
-		if e := c.op.MarkChecked(sub.ID); e != nil {
-			slog.Warn("rss MarkChecked failed", "sub", sub.ID, "err", e)
-		}
+		slog.Warn("rss fetch failed", "sub", sub.ID, "err", err)
 		return nil, fmt.Errorf("抓取 RSS 失败: %w", err)
+	}
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return nil, fmt.Errorf("抓取 RSS 失败：HTTP %d", resp.StatusCode)
 	}
 	feed, err := c.fp.ParseString(string(resp.Body))
 	if err != nil {
 		slog.Warn("rss parse failed", "sub", sub.ID, "err", err)
-		if e := c.op.MarkChecked(sub.ID); e != nil {
-			slog.Warn("rss MarkChecked failed", "sub", sub.ID, "err", e)
-		}
 		return nil, fmt.Errorf("解析 RSS 失败: %w", err)
 	}
 
@@ -165,30 +167,45 @@ func (c *RssChain) Check(ctx context.Context, sub *models.RssSubscription) (*Rss
 	}
 	fromEnd := rssFeedAscending(feed.Items)
 	cands := make([]rssCandidate, 0, res.Scanned)
+	var legacyKey string
 	for i := 0; i < res.Scanned; i++ {
 		idx := i
 		if fromEnd {
 			idx = len(feed.Items) - 1 - i
 		}
 		item := feed.Items[idx]
+		torrURL, size := rssItemDownload(item)
+		if torrURL == "" {
+			continue // 无可下载链接，跳过
+		}
 		guid := item.GUID
 		if guid == "" {
 			guid = item.Link
 		}
-		key := rssItemKey(guid)
-		torrURL, size := rssItemDownload(item)
-		title := item.Title
-		if torrURL == "" {
-			continue // 无可下载链接，跳过
+		if guid == "" {
+			// 旧版仅有 enclosure 的条目共用空键，最多留下第一条。
+			// 每轮只读一次旧记录，按归一化链接避免升级后重复下载。
+			if legacyKey == "" {
+				old, err := c.itemOp.TorrentURLForKey(sub.ID, rssItemKey(""))
+				if err != nil {
+					return nil, fmt.Errorf("读取 RSS 历史条目失败：%w", err)
+				}
+				legacyKey = rssItemKey(old)
+			}
+			guid = torrURL
+			if rssItemKey(guid) == legacyKey {
+				continue
+			}
 		}
+		key := rssItemKey(guid)
+		title := item.Title
 		if !rssMatchAny(title, sub.TitleInclude) || !rssMatchNone(title, sub.TitleExclude) {
 			continue
 		}
 		if sub.Resolution != "" && !matchResolution(title, sub.Resolution) {
 			continue
 		}
-		// 上下限共用一个判据：旧写法是两条独立比较，「没给出体积」在下限下被筛掉、
-		// 在上限下被放行（方向相反，且设上限的用户恰恰是最不想拿到未知大小区间的那批）。
+		// 未标体积的磁力链接 size=0；指定下限时才排除此类条目。
 		if sub.MinSize > 0 && size < sub.MinSize {
 			continue
 		}
@@ -198,37 +215,29 @@ func (c *RssChain) Check(ctx context.Context, sub *models.RssSubscription) (*Rss
 		cands = append(cands, rssCandidate{item: item, key: key, torrURL: torrURL, title: title, size: size, pub: rssItemPubDate(item)})
 	}
 	// 规则引擎：订阅 FilterGroups 优先，否则用全局 SubscribeFilterRuleGroups；空=不排序（按 feed 序）。
-	if c.filterEng != nil {
-		groups := parsePipeList(sub.FilterGroups)
-		if len(groups) == 0 {
-			if gnames, _ := c.filterEng.Store().GetBindings(filter.KeySubscribeFilterRuleGroups); len(gnames) > 0 {
-				groups = gnames
+	groups, err := resolveFilterGroups(c.filterEng, sub.FilterGroups, false)
+	if err != nil {
+		return nil, fmt.Errorf("读取 RSS 过滤规则失败：%w", err)
+	}
+	if len(groups) > 0 && len(cands) > 0 {
+		torrents := make([]site.Torrent, 0, len(cands))
+		byURL := make(map[string]rssCandidate, len(cands))
+		for _, cd := range cands {
+			var pub time.Time
+			if cd.pub != nil {
+				pub = *cd.pub
 			}
+			torrents = append(torrents, site.Torrent{Title: cd.title, DownloadURL: cd.torrURL, Size: bfFormatBytes(cd.size), PubDate: pub})
+			byURL[cd.torrURL] = cd
 		}
-		if len(groups) > 0 && len(cands) > 0 {
-			torrents := make([]site.Torrent, 0, len(cands))
-			for _, cd := range cands {
-				var pub time.Time
-				if cd.pub != nil {
-					pub = *cd.pub
-				}
-				torrents = append(torrents, site.Torrent{Title: cd.title, DownloadURL: cd.torrURL, Size: bfFormatBytes(cd.size), PubDate: pub})
-			}
-			ranked, err := c.filterEng.Filter(ctx, groups, torrents, nil)
-			if err == nil {
-				byURL := make(map[string]rssCandidate, len(cands))
-				for _, cd := range cands {
-					byURL[cd.torrURL] = cd
-				}
-				filtered := make([]rssCandidate, 0, len(ranked))
-				for _, mt := range ranked {
-					if cd, ok := byURL[mt.Torrent.DownloadURL]; ok {
-						filtered = append(filtered, cd)
-					}
-				}
-				cands = filtered
-			} else {
-				slog.Warn("rss filter engine failed, keep feed order", "sub", sub.ID, "err", err)
+		ranked, err := filterForDownload(ctx, c.filterEng, groups, torrents, nil)
+		if err != nil {
+			return nil, fmt.Errorf("RSS 过滤失败，本轮未下载：%w", err)
+		}
+		cands = cands[:0]
+		for _, mt := range ranked {
+			if cd, ok := byURL[mt.Torrent.DownloadURL]; ok {
+				cands = append(cands, cd)
 			}
 		}
 	}
@@ -279,9 +288,6 @@ func (c *RssChain) Check(ctx context.Context, sub *models.RssSubscription) (*Rss
 		}
 	}
 
-	if e := c.op.MarkChecked(sub.ID); e != nil {
-		slog.Warn("rss MarkChecked failed", "sub", sub.ID, "err", e)
-	}
 	res.New = newCount
 	if newCount > 0 {
 		slog.Info("rss new items", "sub", sub.Name, "count", newCount)

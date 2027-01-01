@@ -8,6 +8,7 @@ import 'package:ptpatronus/core/config.dart';
 import 'package:ptpatronus/core/log.dart';
 import 'package:ptpatronus/main.dart';
 import 'package:ptpatronus/theme/glass.dart';
+import 'package:ptpatronus/widgets/pt_logo.dart';
 
 /// 服务器配置页：填后端地址 → 测试连接 → 保存。
 /// 分发场景必需——每个用户/部署的后端地址不同，不能靠编译期 --dart-define=API_BASE_URL。
@@ -192,23 +193,7 @@ class _ServerConfigPageState extends State<ServerConfigPage> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.shield_outlined,
-                          size: 30,
-                          color: PTColors.primary,
-                        ),
-                        SizedBox(width: 10),
-                        Text(
-                          'PTPatronus',
-                          style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ],
-                    ),
+                    const PTBrandHeading(),
                     const SizedBox(height: 4),
                     Text(
                       '配置后端服务器地址',

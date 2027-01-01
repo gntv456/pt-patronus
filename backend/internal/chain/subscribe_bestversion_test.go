@@ -22,6 +22,13 @@ func TestLoadSaveEpisodePriority(t *testing.T) {
 	if len(loadEpisodePriority("not json")) != 0 {
 		t.Error("dirty data should yield empty map")
 	}
+	if loadEpisodePriority("null") == nil {
+		t.Error("null progress must yield a writable map")
+	}
+	legacy := loadEpisodePriority(`{"E05":95,"S01E05":80,"E06":70,"S01E06":90}`)
+	if len(legacy) != 2 || legacy["S01E05"] != 95 || legacy["S01E06"] != 90 {
+		t.Errorf("legacy bare episodes should retain the best priority: %v", legacy)
+	}
 }
 
 func TestEpisodeKeys(t *testing.T) {
@@ -41,49 +48,62 @@ func TestEpisodeKeys(t *testing.T) {
 
 func TestInterestedEpisode(t *testing.T) {
 	ep := map[string]int{"S01E01": 70, "S01E02": 90}
+	second := torrentCover{season: 1, eps: []int{2}}
+	third := torrentCover{season: 1, eps: []int{3}}
+	pack := torrentCover{season: 1, pack: true}
 	// 单集：未更优 → 不感兴趣
-	if interestedEpisode(ep, []string{"S01E02"}, false, 70) {
+	if second.improves(ep, 70) {
 		t.Error("equal/lower pri should not be interested")
 	}
 	// 单集：更优 → 感兴趣
-	if !interestedEpisode(ep, []string{"S01E02"}, false, 95) {
+	if !second.improves(ep, 95) {
 		t.Error("higher pri should be interested")
 	}
 	// 单集：新集（首次）→ 感兴趣
-	if !interestedEpisode(ep, []string{"S01E03"}, false, 60) {
+	if !third.improves(ep, 60) {
 		t.Error("first-time ep should be interested")
 	}
 	// 整季包：pri 高于最弱集 → 感兴趣
-	if !interestedEpisode(ep, nil, true, 80) {
+	if !pack.improves(ep, 80) {
 		t.Error("season pack above weakest should be interested")
 	}
 	// 整季包：pri 不高于任何 → 不感兴趣
-	if interestedEpisode(ep, nil, true, 70) {
+	if pack.improves(ep, 70) {
 		t.Error("season pack at/below all should not be interested")
 	}
 	// 空 map + 整季包 → 感兴趣（首次建立基线）
-	if !interestedEpisode(map[string]int{}, nil, true, 50) {
+	if !pack.improves(map[string]int{}, 50) {
 		t.Error("first season pack should be interested")
+	}
+	// 整季基线 60，一集单独升到 100 后，80 的新包仍可升级其余集。
+	if !pack.improves(map[string]int{"S01": 60, "S01E01": 100}, 80) {
+		t.Error("one higher-quality episode must not block an upgrade for the rest of the season")
 	}
 }
 
 func TestUpdateEpisodePriority(t *testing.T) {
 	ep := map[string]int{"S01E01": 70}
+	first := torrentCover{season: 1, eps: []int{1}}
 	// 单集更优 → 更新
-	updateEpisodePriority(ep, []string{"S01E01"}, false, 90)
+	first.recordPriority(ep, 90)
 	if ep["S01E01"] != 90 {
 		t.Fatalf("should update to 90, got %d", ep["S01E01"])
 	}
 	// 单集未更优 → 保持（单调不降）
-	updateEpisodePriority(ep, []string{"S01E01"}, false, 50)
+	first.recordPriority(ep, 50)
 	if ep["S01E01"] != 90 {
 		t.Fatalf("should not downgrade, got %d", ep["S01E01"])
 	}
 	// 整季包：提升所有已见集
-	ep = map[string]int{"S01E01": 70, "S01E02": 80}
-	updateEpisodePriority(ep, nil, true, 95)
-	if ep["S01E01"] != 95 || ep["S01E02"] != 95 {
-		t.Fatalf("season pack should bump all seen eps, got %v", ep)
+	ep = map[string]int{"S01E01": 70, "S01E02": 80, "S02E03": 70}
+	pack := torrentCover{season: 1, pack: true}
+	pack.recordPriority(ep, 95)
+	if ep["S01E01"] != 95 || ep["S01E02"] != 95 || ep["S02E03"] != 70 {
+		t.Fatalf("season pack should only bump its own season, got %v", ep)
+	}
+	newEp := torrentCover{season: 1, eps: []int{3}}
+	if newEp.improves(ep, 95) || !newEp.improves(ep, 100) {
+		t.Fatalf("a season pack should permit only better single episodes, got %v", ep)
 	}
 }
 

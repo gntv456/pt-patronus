@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 The PTPatronus Authors
-// 校验四处版本号一致：后端单一真源 / 前端 / 移动端 / 更新清单。
+// 校验各端版本号和新部署、在线更新使用的 Docker 镜像。
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +15,7 @@ const pkg = JSON.parse(read('frontend/package.json'));
 const pubspec = read('mobile/pubspec.yaml');
 const manifest = JSON.parse(read('update-manifest.json'));
 const extManifest = JSON.parse(read('extension/manifest.json'));
+const compose = read('docker-compose.example.yml');
 
 const goVer = (go.match(/var\s+Version\s*=\s*"([^"]+)"/) || [])[1];
 const pubVer = (pubspec.match(/^\s*version:\s*([0-9]+\.[0-9]+\.[0-9]+)/m) || [])[1];
@@ -29,6 +30,12 @@ const versions = {
   extension: extManifest.version,
 };
 let bad = 0;
+const image = compose.match(/^\s*image:\s*(\S+)/m)?.[1];
+if (!image || image !== manifest.targets?.docker?.image) {
+  console.error('[version-sync] docker-compose.example.yml 镜像与更新清单不一致:',
+    image, manifest.targets?.docker?.image);
+  bad++;
+}
 for (const [k, v] of Object.entries(versions)) {
   if (!v) { console.error(`[version-sync] ${k}: 未找到版本号`); bad++; }
 }

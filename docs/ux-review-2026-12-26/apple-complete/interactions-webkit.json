@@ -1,0 +1,3938 @@
+[
+  {
+    "key": "1360-en-US-dark-1",
+    "height": 900,
+    "touch": false,
+    "checks": {
+      "focus": true,
+      "label": true,
+      "textSize": true,
+      "oneSearch": true,
+      "jumpOnly": true,
+      "movement": true,
+      "visible": true,
+      "emptyFit": true,
+      "clear": true,
+      "reverseTab": true,
+      "forwardTab": true,
+      "noEarlySearch": true,
+      "ime": true,
+      "close": true,
+      "return": true,
+      "escape": true,
+      "searchAction": true,
+      "query": true,
+      "wordPreserved": true,
+      "mediaSearch": true,
+      "siteFit": true,
+      "siteLanguage": true,
+      "siteScale": true,
+      "siteHover": true,
+      "siteActions": true,
+      "siteFirst": true,
+      "siteFields": true,
+      "guide": true,
+      "validation": true,
+      "siteExclusive": true,
+      "siteDismiss": true,
+      "downloaderFit": true,
+      "downloaderLanguage": true,
+      "downloaderScale": true,
+      "downloaderHover": true,
+      "downloaderActions": true,
+      "downloaderFirst": true,
+      "downloaderFields": true,
+      "types": true,
+      "chooseType": true,
+      "downloaderError": true,
+      "downloaderExclusive": true,
+      "downloaderDismiss": true,
+      "passwordFit": true,
+      "passwordLanguage": true,
+      "passwordScale": true,
+      "passwordHover": true,
+      "passwordActions": true,
+      "passwordFirst": true,
+      "passwordFields": true,
+      "invalidFocus": true,
+      "passwordExclusive": true,
+      "passwordDismiss": true,
+      "logoutFit": true,
+      "logoutLanguage": true,
+      "logoutScale": true,
+      "logoutHover": true,
+      "logoutActions": true,
+      "specificAction": true,
+      "cancelLocale": true,
+      "logoutExclusive": true,
+      "logoutDismiss": true
+    },
+    "errors": [],
+    "labelSize": 16,
+    "searchResults": [
+      "Search Workspace",
+      "Subtitles",
+      "Cross-seed"
+    ],
+    "traversal": [
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 432.0625,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 432.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 1,
+        "id": "cp-option-1",
+        "topGap": 64.1875,
+        "bottomGap": 368.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 2,
+        "id": "cp-option-2",
+        "topGap": 128.375,
+        "bottomGap": 303.9375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 3,
+        "id": "cp-option-3",
+        "topGap": 192.5625,
+        "bottomGap": 239.75,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 4,
+        "id": "cp-option-4",
+        "topGap": 256.75,
+        "bottomGap": 175.5625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 5,
+        "id": "cp-option-5",
+        "topGap": 320.9375,
+        "bottomGap": 111.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 6,
+        "id": "cp-option-6",
+        "topGap": 385.125,
+        "bottomGap": 47.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 7,
+        "id": "cp-option-7",
+        "topGap": 448.3125,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 8,
+        "id": "cp-option-8",
+        "topGap": 448.3125,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 9,
+        "id": "cp-option-9",
+        "topGap": 432.3125,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 10,
+        "id": "cp-option-10",
+        "topGap": 432.5,
+        "bottomGap": -0.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 11,
+        "id": "cp-option-11",
+        "topGap": 432.6875,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 12,
+        "id": "cp-option-12",
+        "topGap": 431.875,
+        "bottomGap": 0.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 13,
+        "id": "cp-option-13",
+        "topGap": 432.0625,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 14,
+        "id": "cp-option-14",
+        "topGap": 432.25,
+        "bottomGap": 0.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 15,
+        "id": "cp-option-15",
+        "topGap": 432.4375,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 16,
+        "id": "cp-option-16",
+        "topGap": 432.625,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 17,
+        "id": "cp-option-17",
+        "topGap": 431.8125,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 18,
+        "id": "cp-option-18",
+        "topGap": 432,
+        "bottomGap": 0.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 19,
+        "id": "cp-option-19",
+        "topGap": 432.1875,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 20,
+        "id": "cp-option-20",
+        "topGap": 432.375,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 21,
+        "id": "cp-option-21",
+        "topGap": 432.5625,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 22,
+        "id": "cp-option-22",
+        "topGap": 432.75,
+        "bottomGap": -0.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 23,
+        "id": "cp-option-23",
+        "topGap": 431.9375,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 24,
+        "id": "cp-option-24",
+        "topGap": 432.125,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 25,
+        "id": "cp-option-25",
+        "topGap": 432.3125,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 26,
+        "id": "cp-option-26",
+        "topGap": 432.5,
+        "bottomGap": -0.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 27,
+        "id": "cp-option-27",
+        "topGap": 432.6875,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 28,
+        "id": "cp-option-28",
+        "topGap": 431.875,
+        "bottomGap": 0.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 432.0625,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 432.3125,
+        "correct": true,
+        "visible": true
+      }
+    ],
+    "excess": 0,
+    "imeRequests": 0,
+    "site": {
+      "title": "Add site",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 579.890625,
+      "top": 12,
+      "remaining": 442,
+      "content": 442,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          74,
+          38
+        ],
+        [
+          "Add",
+          58,
+          38
+        ]
+      ],
+      "fields": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "helpHeight": 44,
+    "downloader": {
+      "title": "Add downloader",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 569.890625,
+      "top": 12,
+      "remaining": 432,
+      "content": 432,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          74,
+          38
+        ],
+        [
+          "Add downloader",
+          138,
+          38
+        ]
+      ],
+      "fields": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "options": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "password": {
+      "title": "Change password",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 406.890625,
+      "top": 12,
+      "remaining": 269,
+      "content": 269,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          74,
+          38
+        ],
+        [
+          "Save",
+          61,
+          38
+        ]
+      ],
+      "fields": [
+        32,
+        32,
+        32
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "logout": {
+      "title": "Log out",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(255, 123, 114)"
+      ],
+      "contrast": 7.508243395541617,
+      "firstVisible": false,
+      "fieldsFit": true,
+      "bottom": 516.9375,
+      "top": 383.046875,
+      "remaining": 24,
+      "content": 24,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          74,
+          38
+        ],
+        [
+          "Log out",
+          81,
+          38
+        ]
+      ],
+      "fields": [
+        0
+      ],
+      "close": 40,
+      "footerVisible": true
+    },
+    "failed": []
+  },
+  {
+    "key": "1360-zh-CN-light-1",
+    "height": 900,
+    "touch": false,
+    "checks": {
+      "focus": true,
+      "label": true,
+      "textSize": true,
+      "oneSearch": true,
+      "jumpOnly": true,
+      "movement": true,
+      "visible": true,
+      "emptyFit": true,
+      "clear": true,
+      "reverseTab": true,
+      "forwardTab": true,
+      "noEarlySearch": true,
+      "ime": true,
+      "close": true,
+      "return": true,
+      "escape": true,
+      "searchAction": true,
+      "query": true,
+      "wordPreserved": true,
+      "mediaSearch": true,
+      "siteFit": true,
+      "siteLanguage": true,
+      "siteScale": true,
+      "siteHover": true,
+      "siteActions": true,
+      "siteFirst": true,
+      "siteFields": true,
+      "guide": true,
+      "validation": true,
+      "siteExclusive": true,
+      "siteDismiss": true,
+      "downloaderFit": true,
+      "downloaderLanguage": true,
+      "downloaderScale": true,
+      "downloaderHover": true,
+      "downloaderActions": true,
+      "downloaderFirst": true,
+      "downloaderFields": true,
+      "types": true,
+      "chooseType": true,
+      "downloaderError": true,
+      "downloaderExclusive": true,
+      "downloaderDismiss": true,
+      "passwordFit": true,
+      "passwordLanguage": true,
+      "passwordScale": true,
+      "passwordHover": true,
+      "passwordActions": true,
+      "passwordFirst": true,
+      "passwordFields": true,
+      "invalidFocus": true,
+      "passwordExclusive": true,
+      "passwordDismiss": true,
+      "logoutFit": true,
+      "logoutLanguage": true,
+      "logoutScale": true,
+      "logoutHover": true,
+      "logoutActions": true,
+      "specificAction": true,
+      "cancelLocale": true,
+      "logoutExclusive": true,
+      "logoutDismiss": true
+    },
+    "errors": [],
+    "labelSize": 16,
+    "searchResults": [
+      "搜索工作台"
+    ],
+    "traversal": [
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 432.0625,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 432.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 1,
+        "id": "cp-option-1",
+        "topGap": 64.1875,
+        "bottomGap": 368.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 2,
+        "id": "cp-option-2",
+        "topGap": 128.375,
+        "bottomGap": 303.9375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 3,
+        "id": "cp-option-3",
+        "topGap": 192.5625,
+        "bottomGap": 239.75,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 4,
+        "id": "cp-option-4",
+        "topGap": 256.75,
+        "bottomGap": 175.5625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 5,
+        "id": "cp-option-5",
+        "topGap": 320.9375,
+        "bottomGap": 111.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 6,
+        "id": "cp-option-6",
+        "topGap": 385.125,
+        "bottomGap": 47.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 7,
+        "id": "cp-option-7",
+        "topGap": 448.3125,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 8,
+        "id": "cp-option-8",
+        "topGap": 448.3125,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 9,
+        "id": "cp-option-9",
+        "topGap": 432.3125,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 10,
+        "id": "cp-option-10",
+        "topGap": 432.5,
+        "bottomGap": -0.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 11,
+        "id": "cp-option-11",
+        "topGap": 432.6875,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 12,
+        "id": "cp-option-12",
+        "topGap": 431.875,
+        "bottomGap": 0.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 13,
+        "id": "cp-option-13",
+        "topGap": 432.0625,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 14,
+        "id": "cp-option-14",
+        "topGap": 432.25,
+        "bottomGap": 0.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 15,
+        "id": "cp-option-15",
+        "topGap": 432.4375,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 16,
+        "id": "cp-option-16",
+        "topGap": 432.625,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 17,
+        "id": "cp-option-17",
+        "topGap": 431.8125,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 18,
+        "id": "cp-option-18",
+        "topGap": 432,
+        "bottomGap": 0.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 19,
+        "id": "cp-option-19",
+        "topGap": 432.1875,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 20,
+        "id": "cp-option-20",
+        "topGap": 432.375,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 21,
+        "id": "cp-option-21",
+        "topGap": 432.5625,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 22,
+        "id": "cp-option-22",
+        "topGap": 432.75,
+        "bottomGap": -0.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 23,
+        "id": "cp-option-23",
+        "topGap": 431.9375,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 24,
+        "id": "cp-option-24",
+        "topGap": 432.125,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 25,
+        "id": "cp-option-25",
+        "topGap": 432.3125,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 26,
+        "id": "cp-option-26",
+        "topGap": 432.5,
+        "bottomGap": -0.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 27,
+        "id": "cp-option-27",
+        "topGap": 432.6875,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 28,
+        "id": "cp-option-28",
+        "topGap": 431.875,
+        "bottomGap": 0.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 432.0625,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 432.3125,
+        "correct": true,
+        "visible": true
+      }
+    ],
+    "excess": 0,
+    "imeRequests": 0,
+    "site": {
+      "title": "添加站点",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 579.890625,
+      "top": 12,
+      "remaining": 442,
+      "content": 442,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          38
+        ],
+        [
+          "添加",
+          60,
+          38
+        ]
+      ],
+      "fields": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "helpHeight": 44,
+    "downloader": {
+      "title": "添加下载器",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 569.890625,
+      "top": 12,
+      "remaining": 432,
+      "content": 432,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          38
+        ],
+        [
+          "添加下载器",
+          102,
+          38
+        ]
+      ],
+      "fields": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "options": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "password": {
+      "title": "修改密码",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 406.890625,
+      "top": 12,
+      "remaining": 269,
+      "content": 269,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          38
+        ],
+        [
+          "保存",
+          60,
+          38
+        ]
+      ],
+      "fields": [
+        32,
+        32,
+        32
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "logout": {
+      "title": "退出登录",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(185, 28, 28)"
+      ],
+      "contrast": 6.4700447145121895,
+      "firstVisible": false,
+      "fieldsFit": true,
+      "bottom": 516.9375,
+      "top": 383.046875,
+      "remaining": 24,
+      "content": 24,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          38
+        ],
+        [
+          "退出登录",
+          88,
+          38
+        ]
+      ],
+      "fields": [
+        0
+      ],
+      "close": 40,
+      "footerVisible": true
+    },
+    "failed": []
+  },
+  {
+    "key": "320-en-US-light-2",
+    "height": 640,
+    "touch": true,
+    "checks": {
+      "focus": true,
+      "label": true,
+      "textSize": true,
+      "oneSearch": true,
+      "jumpOnly": true,
+      "movement": true,
+      "visible": true,
+      "emptyFit": true,
+      "clear": true,
+      "reverseTab": true,
+      "forwardTab": true,
+      "noEarlySearch": true,
+      "ime": true,
+      "close": true,
+      "return": true,
+      "escape": true,
+      "searchAction": true,
+      "query": true,
+      "wordPreserved": true,
+      "mediaSearch": true,
+      "siteFit": true,
+      "siteLanguage": true,
+      "siteScale": true,
+      "siteHover": true,
+      "siteActions": true,
+      "siteFirst": true,
+      "siteFields": true,
+      "guide": true,
+      "validation": true,
+      "siteExclusive": true,
+      "siteDismiss": true,
+      "downloaderFit": true,
+      "downloaderLanguage": true,
+      "downloaderScale": true,
+      "downloaderHover": true,
+      "downloaderActions": true,
+      "downloaderFirst": true,
+      "downloaderFields": true,
+      "types": true,
+      "chooseType": true,
+      "downloaderError": true,
+      "downloaderExclusive": true,
+      "downloaderDismiss": true,
+      "passwordFit": true,
+      "passwordLanguage": true,
+      "passwordScale": true,
+      "passwordHover": true,
+      "passwordActions": true,
+      "passwordFirst": true,
+      "passwordFields": true,
+      "invalidFocus": true,
+      "passwordExclusive": true,
+      "passwordDismiss": true,
+      "logoutFit": true,
+      "logoutLanguage": true,
+      "logoutScale": true,
+      "logoutHover": true,
+      "logoutActions": true,
+      "specificAction": true,
+      "cancelLocale": true,
+      "logoutExclusive": true,
+      "logoutDismiss": true
+    },
+    "errors": [],
+    "labelSize": 32,
+    "searchResults": [
+      "Search Workspace",
+      "Subtitles",
+      "Cross-seed"
+    ],
+    "traversal": [
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 314.1875,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 349.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 1,
+        "id": "cp-option-1",
+        "topGap": 187.75,
+        "bottomGap": 126.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 2,
+        "id": "cp-option-2",
+        "topGap": 353.6875,
+        "bottomGap": -0.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 3,
+        "id": "cp-option-3",
+        "topGap": 388.4375,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 4,
+        "id": "cp-option-4",
+        "topGap": 314,
+        "bottomGap": 0.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 5,
+        "id": "cp-option-5",
+        "topGap": 391.9375,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 6,
+        "id": "cp-option-6",
+        "topGap": 392.5,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 7,
+        "id": "cp-option-7",
+        "topGap": 474.0625,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 8,
+        "id": "cp-option-8",
+        "topGap": 430.25,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 9,
+        "id": "cp-option-9",
+        "topGap": 353.625,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 10,
+        "id": "cp-option-10",
+        "topGap": 353.375,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 11,
+        "id": "cp-option-11",
+        "topGap": 275.125,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 12,
+        "id": "cp-option-12",
+        "topGap": 314.25,
+        "bottomGap": -0.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 13,
+        "id": "cp-option-13",
+        "topGap": 392.1875,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 14,
+        "id": "cp-option-14",
+        "topGap": 392.75,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 15,
+        "id": "cp-option-15",
+        "topGap": 353.3125,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 16,
+        "id": "cp-option-16",
+        "topGap": 392.0625,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 17,
+        "id": "cp-option-17",
+        "topGap": 349.625,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 18,
+        "id": "cp-option-18",
+        "topGap": 431.375,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 19,
+        "id": "cp-option-19",
+        "topGap": 352.75,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 20,
+        "id": "cp-option-20",
+        "topGap": 274.5,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 21,
+        "id": "cp-option-21",
+        "topGap": 313.625,
+        "bottomGap": 0.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 22,
+        "id": "cp-option-22",
+        "topGap": 313.5625,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 23,
+        "id": "cp-option-23",
+        "topGap": 310.5,
+        "bottomGap": -0.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 24,
+        "id": "cp-option-24",
+        "topGap": 392.4375,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 25,
+        "id": "cp-option-25",
+        "topGap": 353,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 26,
+        "id": "cp-option-26",
+        "topGap": 270.75,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 27,
+        "id": "cp-option-27",
+        "topGap": 352.875,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 28,
+        "id": "cp-option-28",
+        "topGap": 388.625,
+        "bottomGap": -0.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 314.1875,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 349.25,
+        "correct": true,
+        "visible": true
+      }
+    ],
+    "excess": 0,
+    "imeRequests": 0,
+    "site": {
+      "title": "Add site",
+      "titleSize": 36,
+      "actionSize": 28,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 628,
+      "top": 12,
+      "remaining": 448,
+      "content": 961,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          116,
+          56
+        ],
+        [
+          "Add",
+          85,
+          56
+        ]
+      ],
+      "fields": [
+        45,
+        53,
+        45,
+        45,
+        45,
+        45
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "helpHeight": 44,
+    "downloader": {
+      "title": "Add downloader",
+      "titleSize": 36,
+      "actionSize": 28,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 628,
+      "top": 12,
+      "remaining": 335,
+      "content": 1201,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          116,
+          56
+        ],
+        [
+          "Add downloader",
+          244,
+          56
+        ]
+      ],
+      "fields": [
+        45,
+        45,
+        45,
+        45
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "options": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "password": {
+      "title": "Change password",
+      "titleSize": 36,
+      "actionSize": 28,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 628,
+      "top": 12,
+      "remaining": 399,
+      "content": 436,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          116,
+          56
+        ],
+        [
+          "Save",
+          91,
+          56
+        ]
+      ],
+      "fields": [
+        45,
+        45,
+        45
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "logout": {
+      "title": "Log out",
+      "titleSize": 36,
+      "actionSize": 28,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(185, 28, 28)"
+      ],
+      "contrast": 6.4700447145121895,
+      "firstVisible": false,
+      "fieldsFit": true,
+      "bottom": 507.859375,
+      "top": 132.140625,
+      "remaining": 157,
+      "content": 157,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          116,
+          57
+        ],
+        [
+          "Log out",
+          130,
+          57
+        ]
+      ],
+      "fields": [
+        0
+      ],
+      "close": 44,
+      "footerVisible": true
+    },
+    "failed": []
+  },
+  {
+    "key": "320-zh-CN-dark-1",
+    "height": 568,
+    "touch": true,
+    "checks": {
+      "focus": true,
+      "label": true,
+      "textSize": true,
+      "oneSearch": true,
+      "jumpOnly": true,
+      "movement": true,
+      "visible": true,
+      "emptyFit": true,
+      "clear": true,
+      "reverseTab": true,
+      "forwardTab": true,
+      "noEarlySearch": true,
+      "ime": true,
+      "close": true,
+      "return": true,
+      "escape": true,
+      "searchAction": true,
+      "query": true,
+      "wordPreserved": true,
+      "mediaSearch": true,
+      "siteFit": true,
+      "siteLanguage": true,
+      "siteScale": true,
+      "siteHover": true,
+      "siteActions": true,
+      "siteFirst": true,
+      "siteFields": true,
+      "guide": true,
+      "validation": true,
+      "siteExclusive": true,
+      "siteDismiss": true,
+      "downloaderFit": true,
+      "downloaderLanguage": true,
+      "downloaderScale": true,
+      "downloaderHover": true,
+      "downloaderActions": true,
+      "downloaderFirst": true,
+      "downloaderFields": true,
+      "types": true,
+      "chooseType": true,
+      "downloaderError": true,
+      "downloaderExclusive": true,
+      "downloaderDismiss": true,
+      "passwordFit": true,
+      "passwordLanguage": true,
+      "passwordScale": true,
+      "passwordHover": true,
+      "passwordActions": true,
+      "passwordFirst": true,
+      "passwordFields": true,
+      "invalidFocus": true,
+      "passwordExclusive": true,
+      "passwordDismiss": true,
+      "logoutFit": true,
+      "logoutLanguage": true,
+      "logoutScale": true,
+      "logoutHover": true,
+      "logoutActions": true,
+      "specificAction": true,
+      "cancelLocale": true,
+      "logoutExclusive": true,
+      "logoutDismiss": true
+    },
+    "errors": [],
+    "labelSize": 16,
+    "searchResults": [
+      "搜索工作台"
+    ],
+    "traversal": [
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 413.03125,
+        "bottomGap": -0.21875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 412.8125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 1,
+        "id": "cp-option-1",
+        "topGap": 64.1875,
+        "bottomGap": 348.625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 2,
+        "id": "cp-option-2",
+        "topGap": 128.375,
+        "bottomGap": 284.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 3,
+        "id": "cp-option-3",
+        "topGap": 192.5625,
+        "bottomGap": 220.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 4,
+        "id": "cp-option-4",
+        "topGap": 256.75,
+        "bottomGap": 156.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 5,
+        "id": "cp-option-5",
+        "topGap": 320.9375,
+        "bottomGap": 91.875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 6,
+        "id": "cp-option-6",
+        "topGap": 385.125,
+        "bottomGap": 27.6875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 7,
+        "id": "cp-option-7",
+        "topGap": 429.3125,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 8,
+        "id": "cp-option-8",
+        "topGap": 429.3125,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 9,
+        "id": "cp-option-9",
+        "topGap": 412.3125,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 10,
+        "id": "cp-option-10",
+        "topGap": 412.5,
+        "bottomGap": 0.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 11,
+        "id": "cp-option-11",
+        "topGap": 412.6875,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 12,
+        "id": "cp-option-12",
+        "topGap": 412.875,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 13,
+        "id": "cp-option-13",
+        "topGap": 413.0625,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 14,
+        "id": "cp-option-14",
+        "topGap": 413.25,
+        "bottomGap": -0.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 15,
+        "id": "cp-option-15",
+        "topGap": 412.4375,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 16,
+        "id": "cp-option-16",
+        "topGap": 412.625,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 17,
+        "id": "cp-option-17",
+        "topGap": 412.8125,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 18,
+        "id": "cp-option-18",
+        "topGap": 393,
+        "bottomGap": 0.21875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 19,
+        "id": "cp-option-19",
+        "topGap": 392.78125,
+        "bottomGap": 0.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 20,
+        "id": "cp-option-20",
+        "topGap": 412.5625,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 21,
+        "id": "cp-option-21",
+        "topGap": 412.75,
+        "bottomGap": 0.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 22,
+        "id": "cp-option-22",
+        "topGap": 412.9375,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 23,
+        "id": "cp-option-23",
+        "topGap": 393.125,
+        "bottomGap": 0.09375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 24,
+        "id": "cp-option-24",
+        "topGap": 392.90625,
+        "bottomGap": 0.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 25,
+        "id": "cp-option-25",
+        "topGap": 412.6875,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 26,
+        "id": "cp-option-26",
+        "topGap": 392.875,
+        "bottomGap": 0.34375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 27,
+        "id": "cp-option-27",
+        "topGap": 412.65625,
+        "bottomGap": 0.15625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 28,
+        "id": "cp-option-28",
+        "topGap": 412.84375,
+        "bottomGap": -0.03125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 413.03125,
+        "bottomGap": -0.21875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 412.8125,
+        "correct": true,
+        "visible": true
+      }
+    ],
+    "excess": 0,
+    "imeRequests": 0,
+    "site": {
+      "title": "添加站点",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 556,
+      "top": 12,
+      "remaining": 412,
+      "content": 736,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "添加",
+          60,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "helpHeight": 44,
+    "downloader": {
+      "title": "添加下载器",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 556,
+      "top": 12,
+      "remaining": 412,
+      "content": 777,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "添加下载器",
+          102,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "options": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "password": {
+      "title": "修改密码",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 449.296875,
+      "top": 12,
+      "remaining": 305,
+      "content": 305,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "保存",
+          60,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "logout": {
+      "title": "退出登录",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(255, 123, 114)"
+      ],
+      "contrast": 7.508243395541617,
+      "firstVisible": false,
+      "fieldsFit": true,
+      "bottom": 361.734375,
+      "top": 206.25,
+      "remaining": 39,
+      "content": 39,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "退出登录",
+          88,
+          44
+        ]
+      ],
+      "fields": [
+        0
+      ],
+      "close": 44,
+      "footerVisible": true
+    },
+    "failed": []
+  },
+  {
+    "key": "360-zh-CN-light-1",
+    "height": 800,
+    "touch": true,
+    "checks": {
+      "focus": true,
+      "label": true,
+      "textSize": true,
+      "oneSearch": true,
+      "jumpOnly": true,
+      "movement": true,
+      "visible": true,
+      "emptyFit": true,
+      "clear": true,
+      "reverseTab": true,
+      "forwardTab": true,
+      "noEarlySearch": true,
+      "ime": true,
+      "close": true,
+      "return": true,
+      "escape": true,
+      "searchAction": true,
+      "query": true,
+      "wordPreserved": true,
+      "mediaSearch": true,
+      "siteFit": true,
+      "siteLanguage": true,
+      "siteScale": true,
+      "siteHover": true,
+      "siteActions": true,
+      "siteFirst": true,
+      "siteFields": true,
+      "guide": true,
+      "validation": true,
+      "siteExclusive": true,
+      "siteDismiss": true,
+      "downloaderFit": true,
+      "downloaderLanguage": true,
+      "downloaderScale": true,
+      "downloaderHover": true,
+      "downloaderActions": true,
+      "downloaderFirst": true,
+      "downloaderFields": true,
+      "types": true,
+      "chooseType": true,
+      "downloaderError": true,
+      "downloaderExclusive": true,
+      "downloaderDismiss": true,
+      "passwordFit": true,
+      "passwordLanguage": true,
+      "passwordScale": true,
+      "passwordHover": true,
+      "passwordActions": true,
+      "passwordFirst": true,
+      "passwordFields": true,
+      "invalidFocus": true,
+      "passwordExclusive": true,
+      "passwordDismiss": true,
+      "logoutFit": true,
+      "logoutLanguage": true,
+      "logoutScale": true,
+      "logoutHover": true,
+      "logoutActions": true,
+      "specificAction": true,
+      "cancelLocale": true,
+      "logoutExclusive": true,
+      "logoutDismiss": true
+    },
+    "errors": [],
+    "labelSize": 16,
+    "searchResults": [
+      "搜索工作台"
+    ],
+    "traversal": [
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 472.84375,
+        "bottomGap": -0.03125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 472.8125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 1,
+        "id": "cp-option-1",
+        "topGap": 64.1875,
+        "bottomGap": 408.625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 2,
+        "id": "cp-option-2",
+        "topGap": 128.375,
+        "bottomGap": 344.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 3,
+        "id": "cp-option-3",
+        "topGap": 192.5625,
+        "bottomGap": 280.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 4,
+        "id": "cp-option-4",
+        "topGap": 256.75,
+        "bottomGap": 216.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 5,
+        "id": "cp-option-5",
+        "topGap": 320.9375,
+        "bottomGap": 151.875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 6,
+        "id": "cp-option-6",
+        "topGap": 385.125,
+        "bottomGap": 87.6875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 7,
+        "id": "cp-option-7",
+        "topGap": 449.3125,
+        "bottomGap": 39.6875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 8,
+        "id": "cp-option-8",
+        "topGap": 489.3125,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 9,
+        "id": "cp-option-9",
+        "topGap": 472.3125,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 10,
+        "id": "cp-option-10",
+        "topGap": 472.5,
+        "bottomGap": 0.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 11,
+        "id": "cp-option-11",
+        "topGap": 472.6875,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 12,
+        "id": "cp-option-12",
+        "topGap": 472.875,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 13,
+        "id": "cp-option-13",
+        "topGap": 473.0625,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 14,
+        "id": "cp-option-14",
+        "topGap": 473.25,
+        "bottomGap": -0.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 15,
+        "id": "cp-option-15",
+        "topGap": 472.4375,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 16,
+        "id": "cp-option-16",
+        "topGap": 472.625,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 17,
+        "id": "cp-option-17",
+        "topGap": 472.8125,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 18,
+        "id": "cp-option-18",
+        "topGap": 453,
+        "bottomGap": 0.21875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 19,
+        "id": "cp-option-19",
+        "topGap": 452.78125,
+        "bottomGap": 0.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 20,
+        "id": "cp-option-20",
+        "topGap": 472.5625,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 21,
+        "id": "cp-option-21",
+        "topGap": 472.75,
+        "bottomGap": 0.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 22,
+        "id": "cp-option-22",
+        "topGap": 472.9375,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 23,
+        "id": "cp-option-23",
+        "topGap": 453.125,
+        "bottomGap": 0.09375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 24,
+        "id": "cp-option-24",
+        "topGap": 472.90625,
+        "bottomGap": -0.09375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 25,
+        "id": "cp-option-25",
+        "topGap": 473.09375,
+        "bottomGap": -0.28125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 26,
+        "id": "cp-option-26",
+        "topGap": 473.28125,
+        "bottomGap": -0.46875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 27,
+        "id": "cp-option-27",
+        "topGap": 472.46875,
+        "bottomGap": 0.34375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 28,
+        "id": "cp-option-28",
+        "topGap": 472.65625,
+        "bottomGap": 0.15625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 472.84375,
+        "bottomGap": -0.03125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 472.8125,
+        "correct": true,
+        "visible": true
+      }
+    ],
+    "excess": 0,
+    "imeRequests": 0,
+    "site": {
+      "title": "添加站点",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 788,
+      "top": 12,
+      "remaining": 644,
+      "content": 736,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "添加",
+          60,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "helpHeight": 44,
+    "downloader": {
+      "title": "添加下载器",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 788,
+      "top": 12,
+      "remaining": 644,
+      "content": 777,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "添加下载器",
+          102,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "options": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "password": {
+      "title": "修改密码",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 449.296875,
+      "top": 12,
+      "remaining": 305,
+      "content": 305,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "保存",
+          60,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "logout": {
+      "title": "退出登录",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(185, 28, 28)"
+      ],
+      "contrast": 6.4700447145121895,
+      "firstVisible": false,
+      "fieldsFit": true,
+      "bottom": 470.140625,
+      "top": 329.84375,
+      "remaining": 24,
+      "content": 24,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "退出登录",
+          88,
+          44
+        ]
+      ],
+      "fields": [
+        0
+      ],
+      "close": 44,
+      "footerVisible": true
+    },
+    "failed": []
+  },
+  {
+    "key": "390-en-US-dark-1",
+    "height": 844,
+    "touch": true,
+    "checks": {
+      "focus": true,
+      "label": true,
+      "textSize": true,
+      "oneSearch": true,
+      "jumpOnly": true,
+      "movement": true,
+      "visible": true,
+      "emptyFit": true,
+      "clear": true,
+      "reverseTab": true,
+      "forwardTab": true,
+      "noEarlySearch": true,
+      "ime": true,
+      "close": true,
+      "return": true,
+      "escape": true,
+      "searchAction": true,
+      "query": true,
+      "wordPreserved": true,
+      "mediaSearch": true,
+      "siteFit": true,
+      "siteLanguage": true,
+      "siteScale": true,
+      "siteHover": true,
+      "siteActions": true,
+      "siteFirst": true,
+      "siteFields": true,
+      "guide": true,
+      "validation": true,
+      "siteExclusive": true,
+      "siteDismiss": true,
+      "downloaderFit": true,
+      "downloaderLanguage": true,
+      "downloaderScale": true,
+      "downloaderHover": true,
+      "downloaderActions": true,
+      "downloaderFirst": true,
+      "downloaderFields": true,
+      "types": true,
+      "chooseType": true,
+      "downloaderError": true,
+      "downloaderExclusive": true,
+      "downloaderDismiss": true,
+      "passwordFit": true,
+      "passwordLanguage": true,
+      "passwordScale": true,
+      "passwordHover": true,
+      "passwordActions": true,
+      "passwordFirst": true,
+      "passwordFields": true,
+      "invalidFocus": true,
+      "passwordExclusive": true,
+      "passwordDismiss": true,
+      "logoutFit": true,
+      "logoutLanguage": true,
+      "logoutScale": true,
+      "logoutHover": true,
+      "logoutActions": true,
+      "specificAction": true,
+      "cancelLocale": true,
+      "logoutExclusive": true,
+      "logoutDismiss": true
+    },
+    "errors": [],
+    "labelSize": 16,
+    "searchResults": [
+      "Search Workspace",
+      "Subtitles",
+      "Cross-seed"
+    ],
+    "traversal": [
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 453.625,
+        "bottomGap": -0.40625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 472.8125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 1,
+        "id": "cp-option-1",
+        "topGap": 64.1875,
+        "bottomGap": 408.625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 2,
+        "id": "cp-option-2",
+        "topGap": 128.375,
+        "bottomGap": 344.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 3,
+        "id": "cp-option-3",
+        "topGap": 192.5625,
+        "bottomGap": 280.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 4,
+        "id": "cp-option-4",
+        "topGap": 256.75,
+        "bottomGap": 196.46875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 5,
+        "id": "cp-option-5",
+        "topGap": 340.53125,
+        "bottomGap": 132.28125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 6,
+        "id": "cp-option-6",
+        "topGap": 404.71875,
+        "bottomGap": 68.09375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 7,
+        "id": "cp-option-7",
+        "topGap": 468.90625,
+        "bottomGap": 20.09375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 8,
+        "id": "cp-option-8",
+        "topGap": 488.90625,
+        "bottomGap": 0.09375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 9,
+        "id": "cp-option-9",
+        "topGap": 472.90625,
+        "bottomGap": -0.09375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 10,
+        "id": "cp-option-10",
+        "topGap": 473.09375,
+        "bottomGap": -0.28125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 11,
+        "id": "cp-option-11",
+        "topGap": 453.28125,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 12,
+        "id": "cp-option-12",
+        "topGap": 453.0625,
+        "bottomGap": 0.15625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 13,
+        "id": "cp-option-13",
+        "topGap": 472.84375,
+        "bottomGap": -0.03125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 14,
+        "id": "cp-option-14",
+        "topGap": 473.03125,
+        "bottomGap": -0.21875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 15,
+        "id": "cp-option-15",
+        "topGap": 473.21875,
+        "bottomGap": -0.40625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 16,
+        "id": "cp-option-16",
+        "topGap": 472.40625,
+        "bottomGap": 0.40625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 17,
+        "id": "cp-option-17",
+        "topGap": 472.59375,
+        "bottomGap": 0.21875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 18,
+        "id": "cp-option-18",
+        "topGap": 472.78125,
+        "bottomGap": 0.03125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 19,
+        "id": "cp-option-19",
+        "topGap": 472.96875,
+        "bottomGap": -0.15625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 20,
+        "id": "cp-option-20",
+        "topGap": 453.15625,
+        "bottomGap": 0.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 21,
+        "id": "cp-option-21",
+        "topGap": 452.9375,
+        "bottomGap": 0.28125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 22,
+        "id": "cp-option-22",
+        "topGap": 472.71875,
+        "bottomGap": 0.09375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 23,
+        "id": "cp-option-23",
+        "topGap": 472.90625,
+        "bottomGap": -0.09375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 24,
+        "id": "cp-option-24",
+        "topGap": 473.09375,
+        "bottomGap": -0.28125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 25,
+        "id": "cp-option-25",
+        "topGap": 473.28125,
+        "bottomGap": -0.46875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 26,
+        "id": "cp-option-26",
+        "topGap": 453.46875,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 27,
+        "id": "cp-option-27",
+        "topGap": 473.25,
+        "bottomGap": -0.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 28,
+        "id": "cp-option-28",
+        "topGap": 472.4375,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 453.625,
+        "bottomGap": -0.40625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 472.8125,
+        "correct": true,
+        "visible": true
+      }
+    ],
+    "excess": 0,
+    "imeRequests": 0,
+    "site": {
+      "title": "Add site",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 831.984375,
+      "top": 12,
+      "remaining": 688,
+      "content": 757,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          74,
+          44
+        ],
+        [
+          "Add",
+          58,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "helpHeight": 44,
+    "downloader": {
+      "title": "Add downloader",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 831.984375,
+      "top": 12,
+      "remaining": 688,
+      "content": 756,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          74,
+          44
+        ],
+        [
+          "Add downloader",
+          138,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "options": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "password": {
+      "title": "Change password",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 470.296875,
+      "top": 12,
+      "remaining": 326,
+      "content": 326,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          74,
+          44
+        ],
+        [
+          "Save",
+          61,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "logout": {
+      "title": "Log out",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(255, 123, 114)"
+      ],
+      "contrast": 7.508243395541617,
+      "firstVisible": false,
+      "fieldsFit": true,
+      "bottom": 499.734375,
+      "top": 344.25,
+      "remaining": 39,
+      "content": 39,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          74,
+          44
+        ],
+        [
+          "Log out",
+          81,
+          44
+        ]
+      ],
+      "fields": [
+        0
+      ],
+      "close": 44,
+      "footerVisible": true
+    },
+    "failed": []
+  },
+  {
+    "key": "667-zh-CN-light-1",
+    "height": 320,
+    "touch": true,
+    "checks": {
+      "focus": true,
+      "label": true,
+      "textSize": true,
+      "oneSearch": true,
+      "jumpOnly": true,
+      "movement": true,
+      "visible": true,
+      "emptyFit": true,
+      "clear": true,
+      "reverseTab": true,
+      "forwardTab": true,
+      "noEarlySearch": true,
+      "ime": true,
+      "close": true,
+      "return": true,
+      "escape": true,
+      "searchAction": true,
+      "query": true,
+      "wordPreserved": true,
+      "mediaSearch": true,
+      "siteFit": true,
+      "siteLanguage": true,
+      "siteScale": true,
+      "siteHover": true,
+      "siteActions": true,
+      "siteFirst": true,
+      "siteFields": true,
+      "guide": true,
+      "validation": true,
+      "siteExclusive": true,
+      "siteDismiss": true,
+      "downloaderFit": true,
+      "downloaderLanguage": true,
+      "downloaderScale": true,
+      "downloaderHover": true,
+      "downloaderActions": true,
+      "downloaderFirst": true,
+      "downloaderFields": true,
+      "types": true,
+      "chooseType": true,
+      "downloaderError": true,
+      "downloaderExclusive": true,
+      "downloaderDismiss": true,
+      "passwordFit": true,
+      "passwordLanguage": true,
+      "passwordScale": true,
+      "passwordHover": true,
+      "passwordActions": true,
+      "passwordFirst": true,
+      "passwordFields": true,
+      "invalidFocus": true,
+      "passwordExclusive": true,
+      "passwordDismiss": true,
+      "logoutFit": true,
+      "logoutLanguage": true,
+      "logoutScale": true,
+      "logoutHover": true,
+      "logoutActions": true,
+      "specificAction": true,
+      "cancelLocale": true,
+      "logoutExclusive": true,
+      "logoutDismiss": true
+    },
+    "errors": [],
+    "labelSize": 16,
+    "searchResults": [
+      "搜索工作台"
+    ],
+    "traversal": [
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 165.0625,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 164.8125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 1,
+        "id": "cp-option-1",
+        "topGap": 64.1875,
+        "bottomGap": 100.625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 2,
+        "id": "cp-option-2",
+        "topGap": 128.375,
+        "bottomGap": 36.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 3,
+        "id": "cp-option-3",
+        "topGap": 164.5625,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 4,
+        "id": "cp-option-4",
+        "topGap": 164.75,
+        "bottomGap": 0.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 5,
+        "id": "cp-option-5",
+        "topGap": 164.9375,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 6,
+        "id": "cp-option-6",
+        "topGap": 165.125,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 7,
+        "id": "cp-option-7",
+        "topGap": 181.3125,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 8,
+        "id": "cp-option-8",
+        "topGap": 181.3125,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 9,
+        "id": "cp-option-9",
+        "topGap": 164.3125,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 10,
+        "id": "cp-option-10",
+        "topGap": 164.5,
+        "bottomGap": 0.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 11,
+        "id": "cp-option-11",
+        "topGap": 164.6875,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 12,
+        "id": "cp-option-12",
+        "topGap": 164.875,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 13,
+        "id": "cp-option-13",
+        "topGap": 165.0625,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 14,
+        "id": "cp-option-14",
+        "topGap": 165.25,
+        "bottomGap": -0.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 15,
+        "id": "cp-option-15",
+        "topGap": 164.4375,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 16,
+        "id": "cp-option-16",
+        "topGap": 164.625,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 17,
+        "id": "cp-option-17",
+        "topGap": 164.8125,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 18,
+        "id": "cp-option-18",
+        "topGap": 165,
+        "bottomGap": -0.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 19,
+        "id": "cp-option-19",
+        "topGap": 165.1875,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 20,
+        "id": "cp-option-20",
+        "topGap": 164.375,
+        "bottomGap": 0.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 21,
+        "id": "cp-option-21",
+        "topGap": 164.5625,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 22,
+        "id": "cp-option-22",
+        "topGap": 164.75,
+        "bottomGap": 0.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 23,
+        "id": "cp-option-23",
+        "topGap": 164.9375,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 24,
+        "id": "cp-option-24",
+        "topGap": 165.125,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 25,
+        "id": "cp-option-25",
+        "topGap": 164.3125,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 26,
+        "id": "cp-option-26",
+        "topGap": 164.5,
+        "bottomGap": 0.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 27,
+        "id": "cp-option-27",
+        "topGap": 164.6875,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 28,
+        "id": "cp-option-28",
+        "topGap": 164.875,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 165.0625,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 164.8125,
+        "correct": true,
+        "visible": true
+      }
+    ],
+    "excess": 0,
+    "imeRequests": 0,
+    "site": {
+      "title": "添加站点",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 298.296875,
+      "top": 12,
+      "remaining": 170,
+      "content": 526,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "添加",
+          60,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "helpHeight": 44,
+    "downloader": {
+      "title": "添加下载器",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 298.296875,
+      "top": 12,
+      "remaining": 170,
+      "content": 648,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "添加下载器",
+          102,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "options": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "password": {
+      "title": "修改密码",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 298.296875,
+      "top": 12,
+      "remaining": 170,
+      "content": 305,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "保存",
+          60,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "logout": {
+      "title": "退出登录",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(185, 28, 28)"
+      ],
+      "contrast": 6.4700447145121895,
+      "firstVisible": false,
+      "fieldsFit": true,
+      "bottom": 230.140625,
+      "top": 89.84375,
+      "remaining": 24,
+      "content": 24,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "退出登录",
+          88,
+          44
+        ]
+      ],
+      "fields": [
+        0
+      ],
+      "close": 44,
+      "footerVisible": true
+    },
+    "failed": []
+  },
+  {
+    "key": "768-en-US-dark-2",
+    "height": 680,
+    "touch": true,
+    "checks": {
+      "focus": true,
+      "label": true,
+      "textSize": true,
+      "oneSearch": true,
+      "jumpOnly": true,
+      "movement": true,
+      "visible": true,
+      "emptyFit": true,
+      "clear": true,
+      "reverseTab": true,
+      "forwardTab": true,
+      "noEarlySearch": true,
+      "ime": true,
+      "close": true,
+      "return": true,
+      "escape": true,
+      "searchAction": true,
+      "query": true,
+      "wordPreserved": true,
+      "mediaSearch": true,
+      "siteFit": true,
+      "siteLanguage": true,
+      "siteScale": true,
+      "siteHover": true,
+      "siteActions": true,
+      "siteFirst": true,
+      "siteFields": true,
+      "guide": true,
+      "validation": true,
+      "siteExclusive": true,
+      "siteDismiss": true,
+      "downloaderFit": true,
+      "downloaderLanguage": true,
+      "downloaderScale": true,
+      "downloaderHover": true,
+      "downloaderActions": true,
+      "downloaderFirst": true,
+      "downloaderFields": true,
+      "types": true,
+      "chooseType": true,
+      "downloaderError": true,
+      "downloaderExclusive": true,
+      "downloaderDismiss": true,
+      "passwordFit": true,
+      "passwordLanguage": true,
+      "passwordScale": true,
+      "passwordHover": true,
+      "passwordActions": true,
+      "passwordFirst": true,
+      "passwordFields": true,
+      "invalidFocus": true,
+      "passwordExclusive": true,
+      "passwordDismiss": true,
+      "logoutFit": true,
+      "logoutLanguage": true,
+      "logoutScale": true,
+      "logoutHover": true,
+      "logoutActions": true,
+      "specificAction": true,
+      "cancelLocale": true,
+      "logoutExclusive": true,
+      "logoutDismiss": true
+    },
+    "errors": [],
+    "labelSize": 32,
+    "searchResults": [
+      "Search Workspace",
+      "Subtitles",
+      "Cross-seed"
+    ],
+    "traversal": [
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 432.8125,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 471.625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 1,
+        "id": "cp-option-1",
+        "topGap": 105.375,
+        "bottomGap": 327.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 2,
+        "id": "cp-option-2",
+        "topGap": 249.9375,
+        "bottomGap": 221.6875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 3,
+        "id": "cp-option-3",
+        "topGap": 355.3125,
+        "bottomGap": 116.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 4,
+        "id": "cp-option-4",
+        "topGap": 432.6875,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 5,
+        "id": "cp-option-5",
+        "topGap": 471.25,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 6,
+        "id": "cp-option-6",
+        "topGap": 471.625,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 7,
+        "id": "cp-option-7",
+        "topGap": 514,
+        "bottomGap": -0.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 8,
+        "id": "cp-option-8",
+        "topGap": 514.1875,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 9,
+        "id": "cp-option-9",
+        "topGap": 471.375,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 10,
+        "id": "cp-option-10",
+        "topGap": 471.75,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 11,
+        "id": "cp-option-11",
+        "topGap": 432.125,
+        "bottomGap": 0.3125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 12,
+        "id": "cp-option-12",
+        "topGap": 432.6875,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 13,
+        "id": "cp-option-13",
+        "topGap": 471.25,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 14,
+        "id": "cp-option-14",
+        "topGap": 471.625,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 15,
+        "id": "cp-option-15",
+        "topGap": 472,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 16,
+        "id": "cp-option-16",
+        "topGap": 471.375,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 17,
+        "id": "cp-option-17",
+        "topGap": 471.75,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 18,
+        "id": "cp-option-18",
+        "topGap": 471.125,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 19,
+        "id": "cp-option-19",
+        "topGap": 471.5,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 20,
+        "id": "cp-option-20",
+        "topGap": 432.875,
+        "bottomGap": -0.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 21,
+        "id": "cp-option-21",
+        "topGap": 432.4375,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 22,
+        "id": "cp-option-22",
+        "topGap": 472,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 23,
+        "id": "cp-option-23",
+        "topGap": 471.375,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 24,
+        "id": "cp-option-24",
+        "topGap": 471.75,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 25,
+        "id": "cp-option-25",
+        "topGap": 471.125,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 26,
+        "id": "cp-option-26",
+        "topGap": 432.5,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 27,
+        "id": "cp-option-27",
+        "topGap": 472.0625,
+        "bottomGap": -0.4375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 28,
+        "id": "cp-option-28",
+        "topGap": 471.4375,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 432.8125,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 471.625,
+        "correct": true,
+        "visible": true
+      }
+    ],
+    "excess": 0,
+    "imeRequests": 0,
+    "site": {
+      "title": "Add site",
+      "titleSize": 36,
+      "actionSize": 28,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 668,
+      "top": 12,
+      "remaining": 488,
+      "content": 709,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          116,
+          56
+        ],
+        [
+          "Add",
+          85,
+          56
+        ]
+      ],
+      "fields": [
+        45,
+        53,
+        45,
+        45,
+        45,
+        45
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "helpHeight": 44,
+    "downloader": {
+      "title": "Add downloader",
+      "titleSize": 36,
+      "actionSize": 28,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 668,
+      "top": 12,
+      "remaining": 488,
+      "content": 661,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          116,
+          56
+        ],
+        [
+          "Add downloader",
+          244,
+          56
+        ]
+      ],
+      "fields": [
+        45,
+        45,
+        45,
+        45
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "options": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "password": {
+      "title": "Change password",
+      "titleSize": 36,
+      "actionSize": 28,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 593.953125,
+      "top": 12,
+      "remaining": 414,
+      "content": 414,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          116,
+          56
+        ],
+        [
+          "Save",
+          91,
+          56
+        ]
+      ],
+      "fields": [
+        45,
+        45,
+        45
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "logout": {
+      "title": "Log out",
+      "titleSize": 36,
+      "actionSize": 28,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(255, 123, 114)"
+      ],
+      "contrast": 7.508243395541617,
+      "firstVisible": false,
+      "fieldsFit": true,
+      "bottom": 456.078125,
+      "top": 223.921875,
+      "remaining": 78,
+      "content": 78,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          116,
+          57
+        ],
+        [
+          "Log out",
+          130,
+          57
+        ]
+      ],
+      "fields": [
+        0
+      ],
+      "close": 44,
+      "footerVisible": true
+    },
+    "failed": []
+  }
+]

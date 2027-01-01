@@ -1,5 +1,7 @@
+# 站点已关停，标 dead：保留信息供展示，不参与抓取。
 # schema: nexusphp。selectors/user_info 若未列出则由 EnsureDefaults 自填校准默认。
 
+dead: true
 id: ptlao
 level_requirements:
     - id: 1

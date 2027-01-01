@@ -1,0 +1,47 @@
+{
+  "initial": "sha256:384fea5a5ed88d0a5ef6ef7e2e2ca83e6ec6a99e1dacdc2251e69f0ba3c4d4ad",
+  "timeouts": [
+    {
+      "width": 360,
+      "path": "/settings?section=connect&tab=cloud&cloudTab=rules",
+      "errors": [
+        "TimeoutError"
+      ]
+    },
+    {
+      "width": 1360,
+      "path": "/settings?section=connect&tab=cloud&cloudTab=rules",
+      "errors": [
+        "TimeoutError"
+      ]
+    },
+    {
+      "width": 360,
+      "path": "/settings#about",
+      "errors": [
+        "TimeoutError"
+      ]
+    },
+    {
+      "width": 360,
+      "path": "/transfer?view=pending",
+      "errors": [
+        "TimeoutError"
+      ]
+    },
+    {
+      "width": 1360,
+      "path": "/transfer?view=pending",
+      "errors": [
+        "TimeoutError"
+      ]
+    }
+  ],
+  "sidebar": [
+    "FAIL  src/components/FileManagerSidebar.test.ts > FileManagerSidebar：云盘列表读失败要说「加载失败」 > drivesFailed 时显示加载失败，而不是「还没有存储」",
+    "FAIL  src/components/FileManagerSidebar.test.ts > FileManagerSidebar：云盘列表读失败要说「加载失败」 > 正控：没有失败位且列表为空时仍显示「还没有存储」",
+    "FAIL  src/components/FileManagerSidebar.test.ts > FileManagerSidebar：云盘列表读失败要说「加载失败」 > fsForbidden 时说「仅管理员可见」，不是「还没有存储」",
+    "FAIL  src/components/FileManagerSidebar.test.ts > FileManagerSidebar：云盘列表读失败要说「加载失败」 > fsFailed（非 403）时说「加载失败」，也不是空态"
+  ],
+  "fixed": "sha256:78496d589ea98514f6ec95fb2c2006729776814582e083b53d4051ff74daa9f7"
+}

@@ -128,12 +128,20 @@ func TestFilterAndSort_RespectPreferPromo(t *testing.T) {
 	in[0].DownloadURL, in[1].DownloadURL = "u1", "u2"
 
 	ctx := context.Background()
-	off := names(c.filterAndSort(ctx, in, &models.BrushFlowTask{}))
+	unranked, err := c.filterAndSort(ctx, in, &models.BrushFlowTask{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	off := names(unranked)
 	if join(off) != "normal-few,free-many" {
 		t.Errorf("开关关闭: got %v", off)
 	}
 	on := &models.BrushFlowTask{PreferPromo: true}
-	got := names(c.filterAndSort(ctx, in, on))
+	ranked, err := c.filterAndSort(ctx, in, on)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := names(ranked)
 	if join(got) != "free-many,normal-few" {
 		t.Errorf("开关打开: got %v", got)
 	}

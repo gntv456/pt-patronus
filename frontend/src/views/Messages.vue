@@ -9,13 +9,15 @@ import { useI18n } from 'vue-i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { messageApi, type MessageResult, type Message, type Mailbox } from '@/api/message'
 import { friendlySiteError } from '@/utils/siteError'
-import EmptyState from '@/components/EmptyState.vue'
+import SiteResultsEmpty from '@/components/SiteResultsEmpty.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 import SiteFilterDialog from '@/components/SiteFilterDialog.vue'
 
 const { t } = useI18n()
 const mailbox = ref<Mailbox>('inbox')
 const results = ref<MessageResult[]>([])
-const loading = ref(false)
+const loading = ref(true)
+const loadFailed = ref(false)
 const detail = ref<Message | null>(null)
 const detailContent = ref('')
 const detailLoading = ref(false)
@@ -54,6 +56,7 @@ async function load(refresh = false) {
   const ctrl = new AbortController()
   abortCtrl = ctrl
   loading.value = true
+  loadFailed.value = false
   results.value = []
   try {
     await messageApi.streamAll(
@@ -68,7 +71,7 @@ async function load(refresh = false) {
       ctrl.signal,
     )
   } catch (e: unknown) {
-    if ((e as Error).name !== 'AbortError') ElMessage.error((e as Error).message || t('messages.loadFailed'))
+    if (!ctrl.signal.aborted && (e as Error).name !== 'AbortError') loadFailed.value = true
   } finally {
     if (abortCtrl === ctrl) {
       loading.value = false
@@ -159,11 +162,12 @@ onUnmounted(() => abortCtrl?.abort())
 </script>
 
 <template>
-  <div class="page" v-loading="loading && !filtered.length">
+  <div class="page site-results" v-loading="loading && !filtered.length">
     <div class="head">
       <h2 class="title">{{ t('messages.title') }}</h2>
       <div class="head-tools">
-        <SiteFilterDialog v-model="selectedSiteIds" :sites="sites" :title="t('messages.siteFilterTitle')" />
+        <SiteFilterDialog v-if="sites.length || selectedSiteIds.length"
+          v-model="selectedSiteIds" :sites="sites" :title="t('messages.siteFilterTitle')" />
         <el-button :loading="loading" @click="load(true)">{{ t('common.refresh') }}</el-button>
       </div>
     </div>
@@ -212,11 +216,11 @@ onUnmounted(() => abortCtrl?.abort())
         </div>
       </div>
     </div>
-    <EmptyState
-      v-if="!filtered.length && !loading"
-      
-      :title="selectedSiteIds.length === 0 ? t('messages.emptyTitle') : t('messages.emptySiteTitle')"
-      :description="selectedSiteIds.length === 0 ? t('messages.emptyDesc') : t('messages.emptySiteDesc')"
+    <LoadFailure v-if="loadFailed" :title="t('messages.loadFailed')"
+      @retry="load(true)" />
+    <SiteResultsEmpty v-else-if="!loading && !filtered.length"
+      :title="t('messages.emptyTitle')"
+      :filtered="!!selectedSiteIds.length" @reset="selectedSiteIds = []"
     />
 
     <el-drawer

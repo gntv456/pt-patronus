@@ -247,16 +247,6 @@
 }
 
 /* 响应式 */
-@media (max-width: 600px) {
-  .app-store-sidebar {
-    width: 140px;
-  }
-  .store-app-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ===== 应用商店：模式切换 + Compose 卡片 ===== */
 .store-mode-switch {
   display: flex;
   gap: var(--sp-1);
@@ -313,4 +303,29 @@
 }
 .app-install-btn--compose:hover {
   background: var(--color-success);
+}
+
+.compact-category { display: none; }
+@media (max-width: 680px) {
+  .app-store-layout { height: auto; max-height: none; flex-direction: column; }
+  .app-store-sidebar { width: 100%; border: none; padding: 4px; }
+  .cat-item { display: none; }
+  .compact-category {
+    display: block;
+    min-height: 44px;
+    width: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-text);
+    padding-inline: 10px;
+    font: inherit;
+  }
+  .app-store-main, .store-app-grid { flex: auto; overflow: visible; }
+  .store-app-grid { grid-template-columns: minmax(0, 1fr); padding: 8px 2px; }
+  .mode-tab, .app-install-btn, .store-search-input :deep(.el-input__wrapper) { min-height: 44px; }
+  .store-search-bar { padding: 8px 4px; flex-wrap: wrap; gap: 6px; }
+  .store-search-input { flex-basis: 100%; }
+  .app-card-meta { flex-wrap: wrap; gap: 4px; }
+  .app-name { overflow-wrap: anywhere; }
 }

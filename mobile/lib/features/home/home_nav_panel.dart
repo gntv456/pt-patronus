@@ -314,13 +314,7 @@ class NavBrandHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(18, 10, 8, 8),
       child: Row(
         children: [
-          const PTLogo(size: 34),
-          const SizedBox(width: 10),
-          const Text(
-            'PTPatronus',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-          ),
-          const Spacer(),
+          const Expanded(child: PTBrandHeading()),
           ?trailing,
         ],
       ),

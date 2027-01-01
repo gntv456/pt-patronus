@@ -13,12 +13,15 @@ import { useI18n } from 'vue-i18n'
  *    不含音乐。
  * 本文件仅做编排：搜索状态/请求 + 生命周期 + 顶部搜索栏，具体 UI 拆到子组件。
  */
-import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
+import { ref, computed, onUnmounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { searchApi, type SiteSearchResult } from '@/api/search'
 import { seedbrowseApi, type TorrentDetail } from '@/api/seedbrowse'
 import type { MediaInfo } from '@/api/media'
-import { siteApi, type Site } from '@/api/site'
+import { useSearchScope } from '@/composables/useSearchScope'
+import { useLatestRequest } from '@/composables/useLatestRequest'
+import LoadFailure from '@/components/LoadFailure.vue'
+import EmptyState from '@/components/EmptyState.vue'
 import { enrichTorrent } from '@/utils/torrentMeta'
 import { useSearchFilter } from '@/composables/useSearchFilter'
 import { useSearchPush } from '@/composables/useSearchPush'
@@ -39,7 +42,6 @@ const mode = ref<SearchMode>('torrent')
 const keyword = ref('')
 const category = ref<'' | 'movie' | 'tv' | 'music'>('')
 const results = ref<SiteSearchResult[]>([])
-const sites = ref<Site[]>([])
 const loading = ref(false)
 const error = ref('')
 const searched = ref(false)
@@ -53,26 +55,24 @@ const enrichedRows = computed(() => rows.value.map((r) => enrichTorrent(r)))
 const filter = useSearchFilter(enrichedRows)
 
 // 站点筛选：空=搜全部启用站；非空=仅搜选中站点。UI/逻辑内聚在 SiteFilterDialog 组件。
-const selectedSiteIds = ref<number[]>([])
-const activeSites = computed(() => sites.value.filter((s) => s.is_active))
-const scopeSiteCount = computed(() =>
-  selectedSiteIds.value.length ? selectedSiteIds.value.length : activeSites.value.length,
-)
+const {
+  hasSites, selectedSiteIds, activeSites, scopeSiteCount,
+  scopePending, scopeError, loadScope,
+} = useSearchScope()
 
 // 种子跨站 SSE 流：切换关键词/重复搜索时中断上一流，避免乱序覆盖。
 let torrentAbort: AbortController | null = null
+
+function submitKeyword(e: Event & Partial<KeyboardEvent>) {
+  if (e.isComposing || e.keyCode === 229 || e.repeat) return
+  e.preventDefault()
+  void search()
+}
 
 async function search() {
   const kw = keyword.value.trim()
   if (!kw) {
     ElMessage.warning(t('search.emptyKeyword'))
-    return
-  }
-  if (scopeSiteCount.value === 0) {
-    // 真机实测的形状：一个启用站点都没有，点「搜索」照常开一条 SSE 流，
-    // 流立刻结束、表格空、页面一动不动——界面上只剩角标那句「将搜索 0 个站点」，
-    // 用户既不知道是没站点以为搜索坏了，也会反复点。这里直接说明下一步该去哪。
-    ElMessage.warning(t('search.noSitesInScope'))
     return
   }
   if (mode.value === 'torrent') {
@@ -82,9 +82,11 @@ async function search() {
     loading.value = true
     error.value = ''
     results.value = []
-    searched.value = true
-    resultsTable.value?.resetShowAll()
     try {
+      await loadScope()
+      if (torrentAbort !== ctrl || !scopeSiteCount.value) return
+      searched.value = true
+      resultsTable.value?.resetShowAll()
       await searchApi.allStream(
         kw,
         category.value,
@@ -96,7 +98,7 @@ async function search() {
         ctrl.signal,
       )
     } catch (e: unknown) {
-      if ((e as Error).name !== 'AbortError') {
+      if (torrentAbort === ctrl && (e as Error).name !== 'AbortError') {
         error.value = (e as Error).message || t('search.searchFailed')
       }
     } finally {
@@ -123,18 +125,25 @@ const {
   showAdvanced,
   paused,
   loading: pushLoading,
+  listFailed,
+  loadDownloaders,
   pushedDlName,
   start: startPush,
   confirm: confirmPush,
   gotoDownloaderTasks,
-  gotoDownloaderConfig,
   close: closePush,
 } = useSearchPush()
 
 // —— 种子详情抽屉：抓取并解析单条种子详情页 ——
 const detail = ref<TorrentDetail | null>(null)
-const detailLoading = ref(false)
+const {
+  running: detailLoading, run: readDetail, invalidate: invalidateDetail,
+} = useLatestRequest()
 const detailVisible = ref(false)
+watch(detailVisible, (open) => {
+  if (!open) invalidateDetail()
+}, { flush: 'sync' })
+onUnmounted(invalidateDetail)
 
 const resultsTable = ref<InstanceType<typeof TorrentResultsTable> | null>(null)
 
@@ -145,15 +154,15 @@ async function openTorrentDetail(row: { site_id: number; detail_url?: string }) 
   }
   detailVisible.value = true
   detail.value = null
-  detailLoading.value = true
+  const url = row.detail_url
   try {
-    const r = await seedbrowseApi.detail(row.site_id, row.detail_url)
-    detail.value = r.detail ?? null
+    const r = await readDetail(() => seedbrowseApi.detail(row.site_id, url))
+    if (!r) return
+    if (!r.detail) throw new Error(t('search.loadDetailFailed'))
+    detail.value = r.detail
   } catch (e: unknown) {
     ElMessage.error((e as Error).message || t('search.loadDetailFailed'))
     detailVisible.value = false
-  } finally {
-    detailLoading.value = false
   }
 }
 
@@ -173,44 +182,36 @@ function openMediaDetail(m: MediaInfo) {
   router.push({ path: '/media-detail', query: { source: m.source, id: m.source_id } })
 }
 
-// 接受跨页跳转带来的 keyword / mode（如详情页「搜索资源」按钮回跳）。
-onMounted(() => {
-  siteApi
-    .list()
-    .then((l) => {
-      sites.value = l
-    })
-    .catch(() => {})
-  // 兼容详情页 keyword 与命令面板 q
-  const q = route.query.keyword ?? route.query.q
-  if (typeof q === 'string' && q) {
-    keyword.value = q
-  }
-  const md = route.query.mode
-  if (md === 'torrent' || md === 'media') {
-    mode.value = md
-  }
-  if (keyword.value) search()
-})
-
-// 已在搜索页时命令面板再次带 q/keyword 跳入
-watch(
-  () => [route.query.keyword, route.query.q, route.query.mode] as const,
-  ([kw, q, md]) => {
-    const next = typeof kw === 'string' && kw ? kw : typeof q === 'string' ? q : ''
-    if (next && next !== keyword.value) {
-      keyword.value = next
-      search()
-    }
-    if (md === 'torrent' || md === 'media') mode.value = md
-  },
-)
-
-onUnmounted(() => {
+function cancelSearch() {
   torrentAbort?.abort()
   torrentAbort = null
   mediaSearch.dispose()
-})
+}
+onUnmounted(cancelSearch)
+
+// 两种检索共用 loading/error。切换时先取消旧请求，避免旧响应写入新模式。
+watch(mode, (next) => {
+  cancelSearch()
+  loading.value = searched.value = false
+  error.value = ''
+  results.value = []
+  mediaResults.value = []
+  if (next === 'torrent') void loadScope()
+}, { flush: 'sync' })
+
+// 首次进入和同页跳转走同一条路径，先选模式，再提交关键词。
+watch(
+  () => [route.query.keyword, route.query.q, route.query.mode] as const,
+  ([kw, q, md]) => {
+    mode.value = md === 'media' ? 'media' : 'torrent'
+    const next = typeof kw === 'string' && kw ? kw : typeof q === 'string' ? q : ''
+    if (next.trim()) {
+      keyword.value = next
+      void search()
+    } else if (mode.value === 'torrent') void loadScope()
+  },
+  { immediate: true },
+)
 </script>
 
 <template>
@@ -235,15 +236,19 @@ onUnmounted(() => {
       <div class="search-main">
         <el-input
           v-model="keyword"
-:placeholder="mode === 'torrent' ? t('search.torrentPlaceholder') : t('search.mediaPlaceholder')"
+          :placeholder="mode === 'torrent' ? t('search.torrentPlaceholder') : t('search.mediaPlaceholder')"
           :aria-label="mode === 'torrent' ? t('search.torrentPlaceholder') : t('search.mediaPlaceholder')"
           clearable
           size="large"
-          @keyup.enter="search"
+          @keydown.enter="submitKeyword"
         />
         <div v-if="mode === 'torrent'" class="scope-line">
-          <span>{{ t('search.scope', { n: scopeSiteCount }) }}</span>
-          <SiteFilterDialog v-model="selectedSiteIds" :sites="activeSites" :title="t('search.siteFilterTitle')" />
+          <span v-if="scopePending" role="status">{{ t('common.loading') }}</span>
+          <template v-else-if="scopeSiteCount">
+            <span>{{ t('search.scope', { n: scopeSiteCount }) }}</span>
+            <SiteFilterDialog v-model="selectedSiteIds" :sites="activeSites"
+              :title="t('search.siteFilterTitle')" />
+          </template>
         </div>
       </div>
       <el-input-number
@@ -264,14 +269,23 @@ onUnmounted(() => {
       <el-button type="primary" size="large" :loading="loading" @click="search">{{ t('search.submit') }}</el-button>
     </div>
 
-    <!-- 顶层请求失败 -->
-    <div v-if="error" class="empty solid-card error-state">
-      <div class="err-text" role="alert"><SptIcon name="alert-triangle" :size="16" aria-hidden="true" /> {{ error }}</div>
-      <el-button size="small" @click="search">{{ t('search.retry') }}</el-button>
-    </div>
-
+    <LoadFailure v-if="mode === 'torrent' && scopeError"
+      :title="t('dashboard.loadSitesFailed')" :detail="scopeError"
+      @retry="keyword.trim() ? search() : loadScope()" />
+    <LoadFailure v-else-if="error" :title="t('search.searchFailed')"
+      :detail="error" @retry="search" />
+    <EmptyState
+      v-if="mode === 'torrent' && !scopeError && !scopePending && !scopeSiteCount"
+      class="solid-card" :title="t(hasSites ? 'search.sitesDisabled' : 'search.noSitesInScope')"
+    >
+      <router-link v-if="hasSites" to="/sites">{{ t('search.manageSites') }}</router-link>
+      <router-link v-else to="/sites?create=1">{{ t('dashboard.addSite') }}</router-link>
+    </EmptyState>
     <TorrentResultsTable
-      v-else-if="mode === 'torrent'"
+      v-else-if="
+        mode === 'torrent' && !scopeError && !scopePending &&
+        (!error || rows.length)
+      "
       ref="resultsTable"
       :filter="filter"
       :enriched-rows="enrichedRows"
@@ -281,10 +295,13 @@ onUnmounted(() => {
       :scope-site-count="scopeSiteCount"
       @start-push="startPush"
       @open-detail="openTorrentDetail"
+      @retry="search"
     />
 
     <!-- 影视模式：海报卡片 -->
-    <MediaResultsGrid v-else :results="mediaResults" :loading="loading" @open="openMediaDetail" />
+    <MediaResultsGrid v-else-if="mode === 'media' && !error"
+      :results="mediaResults" :loading="loading"
+      :searched="searched" @open="openMediaDetail" />
 
     <SearchPushDialog
       v-model="pushVisible"
@@ -298,10 +315,11 @@ onUnmounted(() => {
       :downloaders="pushDownloaders"
       :categories="pushCategories"
       :loading="pushLoading"
+    :list-failed="listFailed"
+    @retry="loadDownloaders"
       :pushed-dl-name="pushedDlName"
       @confirm="confirmPush"
       @goto-downloader-tasks="gotoDownloaderTasks"
-      @goto-downloader-config="gotoDownloaderConfig"
       @close="closePush"
     />
 
@@ -364,20 +382,6 @@ onUnmounted(() => {
 }
 .scope-line a:hover {
   text-decoration: underline;
-}
-.empty {
-  padding: 40px;
-  text-align: center;
-}
-.error-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--sp-3);
-}
-.err-text {
-  color: var(--pt-danger);
-  font-size: var(--fs-md);
 }
 @media (max-width: 720px) {
   .head,

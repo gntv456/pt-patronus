@@ -34,6 +34,8 @@ class _PTWideDialog extends StatelessWidget {
                     Expanded(
                       child: Text(
                         title!,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: PTFs.xl,
                           fontWeight: FontWeight.w700,
@@ -55,7 +57,10 @@ class _PTWideDialog extends StatelessWidget {
       ),
     );
     return Center(
-      child: Padding(padding: const EdgeInsets.all(24), child: panel),
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Material(type: MaterialType.transparency, child: panel),
+      ),
     );
   }
 }

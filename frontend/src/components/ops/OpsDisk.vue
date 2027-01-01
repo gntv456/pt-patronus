@@ -4,16 +4,16 @@
 -->
 
 <script setup lang="ts">
+import { requestError } from '@/utils/requestError'
 import { useI18n } from 'vue-i18n'
-import { ref, computed, onMounted } from 'vue'
+import { ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { diskApi, type DiskEntry } from '@/api/disk'
-import { monitorApi, type MonitorTarget } from '@/api/monitor'
+import { useOpsHosts } from './useOpsHosts'
+import OpsHostState from './OpsHostState.vue'
 import GlassIcon from '@/components/GlassIcon.vue'
 
 const { t } = useI18n()
-const targets = ref<MonitorTarget[]>([])
-const selectedTarget = ref<number>(0)
 const disks = ref<DiskEntry[]>([])
 const loading = ref(false)
 const actionLoading = ref(false)
@@ -29,18 +29,7 @@ const mountDialog = ref(false)
 const mountDevice = ref('')
 const mountForm = ref({ mountpoint: '', auto_mount: true, nofail: true })
 
-const sshTargets = computed(() => targets.value.filter((t) => t.type === 'host'))
 
-async function loadTargets() {
-  try {
-    targets.value = await monitorApi.list()
-    if (sshTargets.value.length && !selectedTarget.value) {
-      selectedTarget.value = sshTargets.value[0].id
-    }
-  } catch (e: any) {
-    error.value = e.message
-  }
-}
 
 async function refresh() {
   if (!selectedTarget.value) return
@@ -49,7 +38,8 @@ async function refresh() {
   try {
     const resp = await diskApi.list(selectedTarget.value)
     disks.value = resp.disks || []
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     error.value = e.message
     disks.value = []
   } finally {
@@ -123,8 +113,9 @@ async function doPartition() {
     } else {
       ElMessage.error(res.error || t('opsdisk.partFailed'))
     }
-  } catch (e: any) {
-    if (e !== 'cancel') ElMessage.error(e.message || String(e))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    if (reason !== 'cancel') ElMessage.error(e.message || String(reason))
   } finally {
     actionLoading.value = false
   }
@@ -156,7 +147,8 @@ async function doMount() {
     } else {
       ElMessage.error(res.error || t('opsdisk.mountFailed'))
     }
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     ElMessage.error(e.message)
   } finally {
     actionLoading.value = false
@@ -176,26 +168,25 @@ async function doUmount(mountpoint: string) {
     } else {
       ElMessage.error(res.error || t('opsdisk.umountFailed'))
     }
-  } catch (e: any) {
-    if (e !== 'cancel') ElMessage.error(e.message)
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    if (reason !== 'cancel') ElMessage.error(e.message)
   } finally {
     actionLoading.value = false
   }
 }
 
-onMounted(async () => {
-  await loadTargets()
-  if (selectedTarget.value) refresh()
-})
+const { selectedTarget, sshTargets, hostState, loadTargets } = useOpsHosts(refresh)
 </script>
 <template>
   <div class="ops-disk">
     <!-- 工具栏 -->
-    <div class="disk-toolbar solid-card">
+    <OpsHostState :state="hostState" @retry="loadTargets" />
+    <div v-if="sshTargets.length" class="disk-toolbar solid-card">
       <div class="toolbar-left">
         <label class="target-label">{{ t('opsproc.targetHost') }}</label>
         <el-select
-          v-model="selectedTarget"
+          v-model="selectedTarget" :aria-label="t('opsproc.targetHost')"
           :placeholder="t('opsproc.selectHost')"
           style="width: 220px"
           @change="refresh"
@@ -209,9 +200,6 @@ onMounted(async () => {
     </div>
 
     <div v-if="error" class="disk-error">{{ error }}</div>
-    <div v-if="!sshTargets.length" class="disk-empty solid-card">
-      {{ t('opsdisk.noHostHint') }}
-    </div>
 
     <div v-loading="loading" class="disk-grid">
       <div v-for="d in disks" :key="d.name" class="disk-card solid-card">

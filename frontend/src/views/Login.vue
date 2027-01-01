@@ -21,6 +21,7 @@ const bootLoading = ref(false)
 const systemInfo = ref<SystemInfo | null>(null)
 const authStatus = ref<AuthStatus | null>(null)
 const serviceErr = ref('')
+const bootStatusError = ref(false)
 
 // 登录表单与各登录方式抽出为 composable（useLoginAuth）。
 // 旧好学账号/Cookie 登录 Tab 已随站点改版（FluxTorrent）下线删除。
@@ -64,14 +65,20 @@ onMounted(async () => {
 })
 
 async function loadBootStatus() {
+  if (bootLoading.value) return
   bootLoading.value = true
   serviceErr.value = ''
+  bootStatusError.value = false
   try {
     const [info, status] = await Promise.all([systemApi.info(), authApi.status()])
     systemInfo.value = info
     authStatus.value = status
-  } catch {
-    serviceErr.value = t('login.boot.serviceErr')
+  } catch (e: unknown) {
+    const status = (e as { response?: { status: number } }).response?.status
+    bootStatusError.value = status === 401 || status === 429
+    if (status === 401) serviceErr.value = t('apiErr.sessionExpired')
+    else if (status === 429) serviceErr.value = t('apiErr.tooMany')
+    else serviceErr.value = t('login.boot.serviceErr')
   } finally {
     bootLoading.value = false
   }
@@ -101,13 +108,20 @@ function doDemoLogin() {
           <span>{{
             bootLoading
               ? t('login.boot.checking')
-              : serviceErr
-                ? t('login.boot.unreachable')
-                : t('login.boot.connected')
+              : bootStatusError
+                ? t('common.loadFailed')
+                : serviceErr
+                  ? t('login.boot.unreachable')
+                  : t('login.boot.connected')
           }}</span>
           <span class="boot-version">{{ systemInfo?.version || APP_VERSION }}</span>
         </div>
-        <p v-if="serviceErr" class="boot-desc">{{ serviceErr }}</p>
+        <p v-if="serviceErr" class="boot-desc" role="alert">
+          {{ serviceErr }}
+          <button class="link-btn" type="button" @click="loadBootStatus">
+            {{ t('common.retry') }}
+          </button>
+        </p>
         <p v-else class="boot-desc">{{ t('login.boot.localOn') }}</p>
       </div>
 

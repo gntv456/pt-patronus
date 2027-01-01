@@ -77,25 +77,33 @@
 
 .main {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-4);
 }
-@media (min-width: 640px) {
+@media (min-width: 1100px) {
   .main {
-    grid-template-columns: 1fr 240px;
+    grid-template-columns: minmax(0, 1fr) 240px;
   }
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
+  grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: var(--sp-1);
   padding: 12px;
   border-radius: var(--radius-md);
   background: var(--color-surface-2);
   border: 1px solid var(--color-border);
 }
+@media (max-width: 639px) {
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 6px;
+  }
+}
 .tile {
+  min-width: 0;
+  min-height: 44px;
   aspect-ratio: 1;
   border: 0;
   border-radius: var(--radius-xs);

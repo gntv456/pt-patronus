@@ -3,53 +3,25 @@
 
 // Plugins 页面主状态与操作 —— 从 Plugins.vue 抽出的核心状态簇。
 // 依赖: pluginApi + ElMessage/ElMessageBox + pluginsHelpers。
-import { computed, h, onMounted, ref, watch, type Ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { i18n } from '@/i18n'
 import { usePluginMarketOps } from './usePluginMarketOps'
 import { usePluginConfig } from './usePluginConfig'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessage } from 'element-plus'
 import {
   pluginApi,
   type PluginActionSpec,
   type PluginInfo,
-  type PluginInstallPermissionAccept,
   type PluginLog,
   type PluginMarketIndex,
-  type PluginMarketItem,
-  type PluginRelease,
-  type ChartRow,
-  type PluginInstance,
 } from '@/api/plugin'
 import {
-  shortSource,
-  permissionRisk,
-  permissionDescription,
-  normalizeHostCapabilities,
-  normalizeDependencyStatus,
-  normalizeInstallPlan,
-  dependencyStatusLabel,
-  optionalCapabilitySummary,
-  runtimeState,
-  runtimeType,
-  runtimeLabel,
-  compatibilityLabel,
-  compatibilitySummary,
-  installPlanActionLabel,
-  installPlanSummary,
-  installPlanPermissionAccepts,
-  canInstallMarketItem,
-  marketInstallLabel,
-  trustLabel,
-  confirmPermissions,
-  resourceAccessSection,
   normalizePlugin,
   normalizeMarket,
   schemaFields,
   defaultsFromSchema,
-  fmtTime,
 } from './pluginsHelpers'
 import { pluginLogsNotice } from './pluginLogsAccount'
-import { hostCapabilityLabel, hostCapabilityDescription } from './pluginsLabels'
 import { usePluginAudit } from './usePluginAudit'
 import { usePluginLifecycle } from './usePluginLifecycle'
 
@@ -84,7 +56,7 @@ export function usePlugins(options: UsePluginsOptions) {
   const actionVisible = ref(false)
   const actionTarget = ref<PluginInfo | null>(null)
   const actionSpec = ref<PluginActionSpec | null>(null)
-  const actionInputForm = ref<Record<string, any>>({})
+  const actionInputForm = ref<Record<string, unknown>>({})
   const actionInputText = ref('{}')
   const actionOutput = ref('')
   const actionRunning = ref(false)
@@ -170,21 +142,23 @@ export function usePlugins(options: UsePluginsOptions) {
 
   onMounted(load)
 
-  /** 市场读取失败的原因；空串表示没失败（读到了，或还没读）。
-   *  有了它，空态才能分清「读不出来」和「真的没有」——toast 几秒就没了，
-   *  页面上不能只剩一句「暂无市场数据」。 */
+  // 只在市场内展示错误和重试，离开后不再遮挡顶栏。
   const marketError = ref('')
+  let marketRequest = 0
   async function loadMarket() {
+    const request = ++marketRequest
     marketLoading.value = true
     try {
       // 不传 source → 后端聚合全部已配置市场源
-      market.value = normalizeMarket(await pluginApi.market())
+      const result = await pluginApi.market()
+      if (request !== marketRequest) return
+      market.value = normalizeMarket(result)
       marketError.value = ''
     } catch (e: unknown) {
+      if (request !== marketRequest) return
       marketError.value = (e as Error).message || t('opuseplugins.k3')
-      ElMessage.error(marketError.value)
     } finally {
-      marketLoading.value = false
+      if (request === marketRequest) marketLoading.value = false
     }
   }
 
@@ -241,7 +215,7 @@ export function usePlugins(options: UsePluginsOptions) {
 
   async function runAction() {
     if (!actionTarget.value || !actionSpec.value) return
-    let input: Record<string, any>
+    let input: Record<string, unknown>
     if (actionHasSchema.value) {
       input = { ...actionInputForm.value }
     } else {

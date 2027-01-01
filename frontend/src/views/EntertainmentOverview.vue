@@ -9,6 +9,7 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { entertainmentApi, type OverviewResp, type OverviewSite } from '@/api/entertainment'
 import SptIcon from '@/components/SptIcon.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 import { useQueryState } from '@/composables/useUrlState'
 
 // 娱乐中心总览页（批19）：全部站点 × 已适配游戏矩阵，统计卡 + 分类筛选 + 点击直达。
@@ -18,6 +19,7 @@ const router = useRouter()
 const data = ref<OverviewResp | null>(null)
 const loading = ref(false)
 const loadError = ref('')
+const enabled = ref<boolean>()
 // 分类筛选写回 URL query（?cat=），支持刷新 / 分享 / 后退恢复；空串表示「全部」。
 const filterCat = useQueryState('cat', '')
 
@@ -41,9 +43,11 @@ const visibleSites = computed(() =>
 
 async function load() {
   loading.value = true
+  loadError.value = ''
   try {
+    enabled.value = await entertainmentApi.enabled()
+    if (!enabled.value) return
     data.value = await entertainmentApi.overview()
-    loadError.value = ''
   } catch (e: unknown) {
     loadError.value = (e as Error).message || t('common.loadFailed')
   } finally {
@@ -70,12 +74,17 @@ onMounted(load)
   <div class="page eo">
     <div class="head">
       <h2 class="title">{{ t('eo.title') }}</h2>
-      <el-button type="primary" @click="router.push({ name: 'entertainment' })">
+      <el-button v-if="enabled" type="primary"
+        @click="router.push({ name: 'entertainment' })">
         <SptIcon name="gamepad" :size="16" aria-hidden="true" /> {{ t('eo.goPlay') }}
       </el-button>
     </div>
 
-    <div v-if="loadError" role="alert" class="eo-load-error">{{ loadError }}</div>
+    <EmptyState v-if="enabled === false" :title="t('entertainment.disabled')"
+      :description="t('entertainment.disabledHint')" />
+    <LoadFailure v-else-if="loadError"
+      :title="t('entertainment.loadSitesFailed')"
+      :detail="loadError" @retry="load" />
 
     <section v-if="data" class="stat-row">
       <div class="stat-card solid-card">
@@ -113,13 +122,13 @@ onMounted(load)
       </el-tag>
     </div>
 
-    <section class="matrix">
+    <section v-if="enabled !== false" class="matrix">
       <template v-if="loading">
         <div v-for="n in 6" :key="n" class="site-card solid-card">
           <el-skeleton :rows="3" animated />
         </div>
       </template>
-      <template v-else>
+      <template v-else-if="!loadError">
         <div v-for="site in visibleSites" :key="site.id" class="site-card solid-card">
           <button type="button" class="site-head" @click="goPlay(site)">
             <span class="site-name">{{ site.name }}</span>
@@ -256,12 +265,5 @@ onMounted(load)
 .idle-config:hover { border-color: var(--color-primary); background: var(--color-primary-soft); }
 @media (max-width: 640px) {
   .s-label, .game-chip, .idle-config { font-size: 16px; }
-}
-.eo-load-error {
-  padding: 10px 14px;
-  border-radius: var(--radius-control);
-  background: var(--pt-danger-bg);
-  color: var(--pt-danger-fg);
-  font-size: var(--fs-body);
 }
 </style>

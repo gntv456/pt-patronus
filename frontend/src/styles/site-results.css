@@ -1,0 +1,32 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* 站点聚合页：同一套操作区、长名称及窄屏触控规则。 */
+.site-results.page :is(.head, .head-tools, .site-head, .group-head, .card-top) {
+  flex-wrap: wrap;
+  row-gap: var(--sp-2);
+}
+.site-results.page .head-tools { margin-inline-start: auto; }
+.site-results.page :is(.site-name, .m-site, .m-name, .site-group, .site-card,
+  .assess-card, .medal-card, .group) {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+}
+.site-results.page > .empty-state {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+@media (max-width: 640px), (pointer: coarse) {
+  .site-results.page :is(.head, .site-head, .group-head) .el-button,
+  .site-results.page :is(.tab, .filter-chip, .expand) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .site-results.page .filter-chip { flex: 1 1 auto; }
+}
+@media (max-width: 480px) {
+  .site-results.page .cards:has(.site-card, .assess-card) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .site-results.page .site-name { flex: 1 1 45%; }
+}

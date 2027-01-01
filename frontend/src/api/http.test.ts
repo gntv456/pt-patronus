@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 The PTPatronus Authors
 
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { describe, it, expect, beforeEach } from 'vitest'
+import type {
+  InternalAxiosRequestConfig, AxiosResponse, AxiosError,
+} from 'axios'
 import { http } from './http'
 
 // http.ts 是前端契约层：注入 JWT、错误文案中文化、401/403-VIP 清 token 回登录。
@@ -15,17 +18,26 @@ function stubLocation(pathname: string) {
   })
 }
 
-function setAdapter(impl: (config: any) => any) {
+function setAdapter(
+  impl: (config: InternalAxiosRequestConfig) => AxiosResponse,
+) {
   // axios 适配器：返回 resolved 响应或 rejected 错误对象。
-  http.defaults.adapter = ((config: any) => Promise.resolve(impl(config))) as any
+  http.defaults.adapter = async (config) => impl(config)
 }
 
-function rejectWith(err: any) {
-  http.defaults.adapter = (() => Promise.reject(err)) as any
+async function rejection(req: Promise<unknown>): Promise<AxiosError> {
+  return req.then(
+    () => { throw new Error('expected rejection') },
+    (err: AxiosError) => err,
+  )
 }
 
-function axiosErr(opts: { status?: number; data?: any; code?: string; message?: string }) {
-  const e: any = new Error(opts.message || 'err')
+function rejectWith(err: unknown) {
+  http.defaults.adapter = () => Promise.reject(err)
+}
+
+function axiosErr(opts: { status?: number; data?: unknown; code?: string; message?: string }) {
+  const e: Error & { code?: string; response?: { status: number; data: unknown } } = new Error(opts.message || 'err')
   if (opts.code) e.code = opts.code
   if (opts.status !== undefined) {
     e.response = { status: opts.status, data: opts.data ?? {} }
@@ -41,23 +53,23 @@ beforeEach(() => {
 describe('请求拦截器：JWT 注入', () => {
   it('localStorage 有 token 时注入 Authorization: Bearer', async () => {
     localStorage.setItem('token', 'abc123')
-    let captured: any
+    let captured: InternalAxiosRequestConfig | undefined
     setAdapter((config) => {
       captured = config
       return { data: {}, status: 200, statusText: 'OK', headers: {}, config }
     })
     await http.get('/ping')
-    expect(captured.headers.Authorization).toBe('Bearer abc123')
+    expect(captured?.headers.Authorization).toBe('Bearer abc123')
   })
 
   it('无 token 不注入 Authorization', async () => {
-    let captured: any
+    let captured: InternalAxiosRequestConfig | undefined
     setAdapter((config) => {
       captured = config
       return { data: {}, status: 200, statusText: 'OK', headers: {}, config }
     })
     await http.get('/ping')
-    expect(captured.headers.Authorization).toBeUndefined()
+    expect(captured?.headers.Authorization).toBeUndefined()
   })
 })
 
@@ -190,14 +202,14 @@ describe('blob 端点的错误信封仍能翻成人话（#305）', () => {
   it('Blob 里的 code/message 被解出来，err.message 用后端那句', async () => {
     const env = { code: 'media_cover_no_image', error: COVER_FAIL_MSG, message: COVER_FAIL_MSG }
     rejectWith(axiosErr({ status: 502, data: blobOf(JSON.stringify(env), 'application/json') }))
-    const e: any = await http.get('/mediaserver/1/cover').then(() => null, (err: any) => err)
+    const e = await rejection(http.get('/mediaserver/1/cover'))
     expect(e.code).toBe('media_cover_no_image')
     expect(e.message).toBe(COVER_FAIL_MSG)
   })
 
   it('正控：非 JSON 的 Blob（反代 HTML 错误页）不塞进提示，仍走状态码兜底', async () => {
     rejectWith(axiosErr({ status: 502, data: blobOf('<html><body>502 Bad Gateway nginx</body></html>', 'text/html') }))
-    const e: any = await http.get('/mediaserver/1/cover').then(() => null, (err: any) => err)
+    const e = await rejection(http.get('/mediaserver/1/cover'))
     expect(e.code).toBeUndefined()
     expect(e.message).not.toContain('nginx')
     expect(e.message).toBe('服务暂时不可用，请稍后重试')
@@ -210,7 +222,7 @@ describe('blob 端点的错误信封仍能翻成人话（#305）', () => {
         data: { code: 'plugin_permissions_pending', message: '启用前需要先确认这个插件声明的权限' },
       }),
     )
-    const e: any = await http.post('/plugins/x/enable').then(() => null, (err: any) => err)
+    const e = await rejection(http.post('/plugins/x/enable'))
     expect(e.code).toBe('plugin_permissions_pending')
     expect(e.message).toBe('启用前需要先确认这个插件声明的权限')
   })

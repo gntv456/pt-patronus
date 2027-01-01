@@ -4,6 +4,7 @@
 -->
 
 <script setup lang="ts">
+import { requestError } from '@/utils/requestError'
 import { ref, watch, computed, onBeforeUnmount } from 'vue'
 import { ElMessage } from 'element-plus'
 import {
@@ -48,7 +49,8 @@ async function loadInspect() {
       props.mode === 'local'
         ? await dockerApi.localInspect(props.container)
         : await dockerApi.inspect(props.targetId, props.container)
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     ElMessage.error(e.message)
   } finally {
     loading.value = false
@@ -64,7 +66,8 @@ async function loadLogs() {
         ? await dockerApi.localLogs(props.container, logsTail.value)
         : await dockerApi.logs(props.targetId, props.container, logsTail.value)
     logs.value = res.logs || '(' + t('opsdocker.noLogs') + ')'
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     logs.value = t('opsdocker.logFailed') + ': ' + e.message
   } finally {
     logsLoading.value = false
@@ -101,7 +104,7 @@ function memPct(s?: DockerStatsRow): number {
 
 const networkList = computed(() => {
   if (!inspect.value?.NetworkSettings?.Networks) return []
-  return Object.entries(inspect.value.NetworkSettings.Networks).map(([name, net]: [string, any]) => ({
+  return Object.entries(inspect.value.NetworkSettings.Networks).map(([name, net]) => ({
     name,
     ip: net.IPAddress || '-',
     gateway: net.Gateway || '-',
@@ -110,7 +113,7 @@ const networkList = computed(() => {
 })
 const mountList = computed(() => {
   if (!inspect.value?.Mounts) return []
-  return inspect.value.Mounts.map((m: any) => ({
+  return inspect.value.Mounts.map((m) => ({
     type: m.Type || '-',
     source: m.Source || '-',
     dest: m.Destination || '-',
@@ -132,7 +135,8 @@ async function doAction(action: string, label: string) {
     ElMessage.success(t('opsdocker.actionOk', { label }))
     emit('refresh')
     await loadInspect()
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     ElMessage.error(e.message)
   }
 }

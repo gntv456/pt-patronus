@@ -247,6 +247,55 @@ func TestApplyFiltersUpstream(t *testing.T) {
 	if got := ApplyFilters(mamJSON, []Filter{{Name: "myanonamouse_uploads"}}); got != "11" {
 		t.Errorf("myanonamouse_uploads = %q, want 11", got)
 	}
+	// 上游新契约：聚合嵌在 snatch_summary 子对象下；mamJSON 是旧顶层形状回归。
+	mamSeeding := Filter{Name: "myanonamouse_seeding"}
+	mamSize := Filter{Name: "myanonamouse_seeding_size"}
+	mamUploads := Filter{Name: "myanonamouse_uploads"}
+	mamMessages := Filter{Name: "myanonamouse_messages"}
+	mamBytes := Filter{Name: "parse_size"}
+	mamNested := `{"snatch_summary":{"seedUnsat":{"count":2,"size":100},` +
+		`"seedHnr":{"count":3,"size":200},"sSat":{"count":4,"size":300},` +
+		`"upAct":{"count":5,"size":400},"upInact":{"count":6,"size":500}},` +
+		`"notifs":{"treat":"2","request":3}}`
+	if got := ApplyFilters(mamNested, []Filter{mamSeeding}); got != "14" {
+		t.Errorf("nested myanonamouse_seeding = %q, want 14", got)
+	}
+	if got := ApplyFilters(mamNested, []Filter{mamSize}); got != "1000" {
+		t.Errorf("nested myanonamouse_seeding_size = %q, want 1000", got)
+	}
+	if got := ApplyFilters(mamNested, []Filter{mamUploads}); got != "11" {
+		t.Errorf("nested myanonamouse_uploads = %q, want 11", got)
+	}
+	// snatch_summary 为 null/非对象时回退旧顶层解析（getSnatchSummary 判型）；
+	// count/size 允许数字字符串（上游 Number(value) 语义）。
+	mamNullSummary := `{"snatch_summary":null,` +
+		`"seedUnsat":{"count":2,"size":"100"},"upAct":{"count":5,"size":400}}`
+	if got := ApplyFilters(mamNullSummary, []Filter{mamSeeding}); got != "7" {
+		t.Errorf("null snatch_summary seeding = %q, want 7", got)
+	}
+	if got := ApplyFilters(mamNullSummary, []Filter{mamSize}); got != "500" {
+		t.Errorf("null snatch_summary seeding_size = %q, want 500", got)
+	}
+	// notifs 各键值求和：数字/数字字符串都收，布尔/嵌套对象/非数字文本跳过。
+	notifsJSON := `{"treat":"2","request":3,"flag":true,` +
+		`"nested":{"x":9},"bad":"zz"}`
+	if got := ApplyFilters(notifsJSON, []Filter{mamMessages}); got != "5" {
+		t.Errorf("myanonamouse_messages = %q, want 5", got)
+	}
+	// 坏 JSON / 非对象 → 0（上游 sumNotifs 非对象返回 0）。
+	if got := ApplyFilters(`not-json`, []Filter{mamMessages}); got != "0" {
+		t.Errorf("myanonamouse_messages bad json = %q, want 0", got)
+	}
+	if got := ApplyFilters(`3`, []Filter{mamMessages}); got != "0" {
+		t.Errorf("myanonamouse_messages 非对象 = %q, want 0", got)
+	}
+	if got := ApplyFilters(`not-json`, []Filter{mamSeeding}); got != "0" {
+		t.Errorf("myanonamouse_seeding bad json = %q, want 0", got)
+	}
+	// uploaded/downloaded 新契约值可能是纯数字字节：parse_size 须按原值收字节。
+	if got := ApplyFilters("12345", []Filter{mamBytes}); got != "12345" {
+		t.Errorf("parse_size 纯数字字节 = %q, want 12345", got)
+	}
 	rescueHTML := `<table>
 <tr><td><a href="userdetails.php?id=1">old</a></td><td>a</td><td>b</td><td>c</td><td>d</td><td>120</td></tr>
 <tr><td>ignored</td><td>a</td><td>b</td><td>c</td><td>d</td><td>999</td></tr>

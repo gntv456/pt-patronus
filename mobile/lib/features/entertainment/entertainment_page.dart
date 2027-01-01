@@ -42,11 +42,12 @@ class _EntertainmentPageState extends State<EntertainmentPage> {
   List<Game> _games = [];
   String? _gameId;
   bool _loadingGames = false;
+  int _gamesRequest = 0;
   // 加载失败状态：用「空态 + 重试」替代泛化 toast（对齐 dashboard_page.dart）。
   String? _sitesError;
   String? _gamesError;
   // 通用兜底玩法（无富 UI 的游戏）
-  final _playing = <String, bool>{};
+  final _playing = <(int, String)>{};
   final _results = <String, PlayResult>{};
 
   @override
@@ -70,7 +71,9 @@ class _EntertainmentPageState extends State<EntertainmentPage> {
   }
 
   Future<void> _loadGames() async {
-    if (_siteId == null) return;
+    final siteId = _siteId;
+    if (siteId == null) return;
+    final request = ++_gamesRequest;
     setState(() {
       _loadingGames = true;
       _games = [];
@@ -78,12 +81,16 @@ class _EntertainmentPageState extends State<EntertainmentPage> {
       _results.clear();
     });
     try {
-      _games = await _entApi.games(_siteId!);
+      final games = await _entApi.games(siteId);
+      if (!mounted || request != _gamesRequest) return;
+      _games = games;
       _gameId = _games.isNotEmpty ? _games.first.id : null;
     } catch (e) {
-      if (mounted) setState(() => _gamesError = '加载游戏失败：$e');
+      if (mounted && request == _gamesRequest) _gamesError = '加载游戏失败：$e';
     } finally {
-      if (mounted) setState(() => _loadingGames = false);
+      if (mounted && request == _gamesRequest) {
+        setState(() => _loadingGames = false);
+      }
     }
   }
 
@@ -110,7 +117,11 @@ class _EntertainmentPageState extends State<EntertainmentPage> {
               },
               options: _sites
                   .map(
-                    (s) => PTFilterOption<Object?>(value: s.id, label: s.name, count: s.gameCount),
+                    (s) => PTFilterOption<Object?>(
+                      value: s.id,
+                      label: s.name,
+                      count: s.gameCount,
+                    ),
                   )
                   .toList(),
             ),
@@ -123,21 +134,21 @@ class _EntertainmentPageState extends State<EntertainmentPage> {
               onRetry: _loadSites,
             )
           : _gamesError != null
-              ? PTEmptyState(
-                  icon: Icons.error_outline,
-                  text: '游戏列表加载失败',
-                  description: _gamesError,
-                  onRetry: _loadGames,
-                )
-              : _loadingGames && _games.isEmpty
-                  ? const PTLoadingView()
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (_loadingGames) const LinearProgressIndicator(minHeight: 2),
-                        Expanded(child: _bodyWrapped()),
-                      ],
-                    ),
+          ? PTEmptyState(
+              icon: Icons.error_outline,
+              text: '游戏列表加载失败',
+              description: _gamesError,
+              onRetry: _loadGames,
+            )
+          : _loadingGames && _games.isEmpty
+          ? const PTLoadingView()
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (_loadingGames) const LinearProgressIndicator(minHeight: 2),
+                Expanded(child: _bodyWrapped()),
+              ],
+            ),
     );
   }
 
@@ -262,7 +273,7 @@ class _EntertainmentPageState extends State<EntertainmentPage> {
 
   Widget _gameCard(Game g) {
     final r = _results[g.id];
-    final busy = _playing[g.id] ?? false;
+    final busy = _playing.contains((_siteId, g.id));
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: GlassCard(
@@ -272,11 +283,7 @@ class _EntertainmentPageState extends State<EntertainmentPage> {
           children: [
             Row(
               children: [
-                Icon(
-                  Icons.casino_outlined,
-                  color: PTColors.primary,
-                  size: 20,
-                ),
+                Icon(Icons.casino_outlined, color: PTColors.primary, size: 20),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -307,11 +314,12 @@ class _EntertainmentPageState extends State<EntertainmentPage> {
   }
 
   Future<void> _play(Game g) async {
-    if (_siteId == null) return;
-    setState(() => _playing[g.id] = true);
+    final siteId = _siteId;
+    if (siteId == null || _playing.contains((siteId, g.id))) return;
+    setState(() => _playing.add((siteId, g.id)));
     try {
-      final res = await _entApi.play(_siteId!, g.id);
-      if (!mounted) return;
+      final res = await _entApi.play(siteId, g.id);
+      if (!mounted || _siteId != siteId) return;
       setState(() => _results[g.id] = res);
       _toast(
         res.success
@@ -319,9 +327,9 @@ class _EntertainmentPageState extends State<EntertainmentPage> {
             : (res.message.isNotEmpty ? res.message : '失败'),
       );
     } catch (e) {
-      _toast('请求失败：$e');
+      if (_siteId == siteId) _toast('请求失败：$e');
     } finally {
-      if (mounted) setState(() => _playing[g.id] = false);
+      if (mounted) setState(() => _playing.remove((siteId, g.id)));
     }
   }
 

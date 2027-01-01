@@ -129,6 +129,32 @@ func (s *Service) Fetch(ctx context.Context, force bool) (*Result, error) {
 	// 本地匹配（每次实时，独立副本避免污染缓存）；siteOp 为 nil 时跳过（测试场景）
 	out := *base
 	out.Cards = append([]SaveptSiteCard(nil), base.Cards...)
+	s.matchLocal(&out)
+	out.Cached = fromCache || degraded
+	out.Stale = degraded
+	if degraded {
+		out.Notice = "实时监护数据暂不可用，以下为上次成功获取的快照，数据可能已过期"
+	}
+	return &out, nil
+}
+
+// Catalog 构建离线目录。既不探测远端站点，也不改写健康缓存或伪造抓取时间。
+func (s *Service) Catalog() *Result {
+	cards := extraCards(mergePtseekDetails(nil, ptseekOnce()))
+	// 离线时不让浏览器再逐站请求外部图标。
+	for i := range cards {
+		cards[i].Icon = ""
+		if cards[i].Detail != nil {
+			cards[i].Detail.Logo = ""
+		}
+	}
+	s.applyPlatformDetails(cards)
+	out := &Result{Cards: cards, Alerts: []SaveptAlert{}, CatalogOnly: true}
+	s.matchLocal(out)
+	return out
+}
+
+func (s *Service) matchLocal(out *Result) {
 	if s.siteOp != nil {
 		sites, err := s.siteOp.List()
 		if err != nil {
@@ -138,12 +164,6 @@ func (s *Service) Fetch(ctx context.Context, force bool) (*Result, error) {
 		}
 	}
 	out.Summary = summarize(out.Cards)
-	out.Cached = fromCache || degraded
-	out.Stale = degraded
-	if degraded {
-		out.Notice = "savept.icu 抓取失败（可能被 Cloudflare 拦截），以下为缓存快照，数据可能已过期"
-	}
-	return &out, nil
 }
 
 // cached 返回未过期的缓存副本（force 时返回 nil 触发重抓）。
@@ -172,6 +192,9 @@ func (s *Service) fetchPage(ctx context.Context) ([]byte, error) {
 	}
 	if resp.IsCloudflare() {
 		return nil, errBlocked
+	}
+	if resp.StatusCode != 200 {
+		return nil, errors.New("savept upstream returned non-200 status")
 	}
 	return resp.Body, nil
 }

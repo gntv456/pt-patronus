@@ -42,7 +42,8 @@ export default defineConfig({
       // 目标可用 VITE_DEV_PROXY_TARGET 覆盖（8088 被宿主其他服务占用时本地起 8098 验证）。
       '/api': {
         target: process.env.VITE_DEV_PROXY_TARGET || 'http://localhost:8088',
-        changeOrigin: true,
+        // 保留浏览器访问的 Host，后端用它校验 WebSocket 握手的 Origin。
+        changeOrigin: false,
         ws: true,
         timeout: 120_000,
         proxyTimeout: 120_000,

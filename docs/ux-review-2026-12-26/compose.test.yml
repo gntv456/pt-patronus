@@ -1,0 +1,40 @@
+# Local acceptance only. Use an empty, unique Compose project.
+services:
+  ptpatronus:
+    image: ${UX_IMAGE:-ptp-ux-local:1226c}
+    restart: "no"
+    ports:
+      - "127.0.0.1:18489:8088"            # 主机端口:容器端口（改左边的 8088 换访问端口）
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      APP_ENV: release
+      LOGIN_RATE_PER_MIN: ${UX_LOGIN_RATE:-1000}
+      GLOBAL_RATE_PER_SEC: 1000
+      ENTERTAINMENT_ENABLED: ${UX_ENT:-false}
+      HTTP_PROXY: http://127.0.0.1:1
+      HTTPS_PROXY: http://127.0.0.1:1
+      NO_PROXY: localhost,127.0.0.1,host.docker.internal
+      UPDATE_MANIFEST_URL: https://raw.githubusercontent.com/gntv456/pt-patronus/main/update-manifest.json
+      COMPOSE_SCAN_DIR: /host/compose
+      COMPOSE_ROOT: /opt
+      AGENT_LATEST_VERSION: 0.3.2
+      AGENT_DOWNLOAD_URL: https://github.com/gntv456/pt-patronus/releases/latest/download/ptpatronus-agent-linux-{arch}
+      AGENT_CHECKSUM: ""
+    volumes:
+      - uxdata:/app/data       # 数据库 + 自动生成的密钥（务必持久化，否则重启换密钥用户被踢）
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8088/api/v1/system/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+  mockqb:
+    image: node:22-alpine
+    network_mode: service:ptpatronus
+    depends_on:
+      ptpatronus:
+        condition: service_healthy
+    volumes:
+      - ../../frontend/e2e/mock-qb.mjs:/mock-qb.mjs:ro
+    command: ["node", "/mock-qb.mjs"]
+volumes:
+  uxdata:

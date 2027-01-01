@@ -4,19 +4,21 @@
 -->
 
 <script setup lang="ts">
-import { useRoute } from 'vue-router'
+import { useSiteScope } from '@/composables/useSiteScope'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { assessmentApi, type AssessmentCard } from '@/api/assessment'
-import EmptyState from '@/components/EmptyState.vue'
+import SiteResultsEmpty from '@/components/SiteResultsEmpty.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 import SiteFilterDialog from '@/components/SiteFilterDialog.vue'
 import SptIcon from '@/components/SptIcon.vue'
 import { friendlySiteError } from '@/utils/siteError'
 
 const { t } = useI18n()
 const cards = ref<AssessmentCard[]>([])
-const loading = ref(false)
+const loading = ref(true)
+const loadFailed = ref(false)
 const filter = ref<string>('all')
 
 let abortCtrl: AbortController | null = null
@@ -25,6 +27,7 @@ async function load(refresh = false) {
   const ctrl = new AbortController()
   abortCtrl = ctrl
   loading.value = true
+  loadFailed.value = false
   cards.value = []
   try {
     await assessmentApi.allStream(
@@ -36,12 +39,12 @@ async function load(refresh = false) {
       (sum) => {
         // done 帧的账面：整轮没跑成（站点列表读不出）或少推了站，都要说出来，
         // 否则界面只剩「暂无考核数据」的空状态，看起来像「没有站点要考核」。
-        if (sum?.list_error) ElMessage.warning(t('assessment.streamListFailed', { error: sum.list_error }))
+        if (sum?.list_error) loadFailed.value = true
         else if (sum?.shortage > 0) ElMessage.warning(t('assessment.streamShortage', { n: sum.shortage }))
       },
     )
   } catch (e: unknown) {
-    if ((e as Error).name !== 'AbortError') ElMessage.error((e as Error).message || t('assessment.loadFailed'))
+    if (!ctrl.signal.aborted && (e as Error).name !== 'AbortError') loadFailed.value = true
   } finally {
     if (abortCtrl === ctrl) {
       loading.value = false
@@ -51,20 +54,14 @@ async function load(refresh = false) {
 }
 
 // 站点筛选：空=全部，非空=仅选中站点（多选，纯前端筛选）。
-const route = useRoute()
-function parseSiteIdsFromQuery(): number[] {
-  const raw = route.query.site_id
-  const parts = Array.isArray(raw) ? raw : raw != null && raw !== '' ? [raw] : []
-  return parts.map((x) => Number(x)).filter((n) => Number.isFinite(n) && n > 0)
-}
-const selectedSiteIds = ref<number[]>(parseSiteIdsFromQuery())
+const { route, selectedSiteIds } = useSiteScope()
 const focusFromQuery = computed(() => selectedSiteIds.value.length === 1)
 const focusLabel = computed(() => {
   if (!focusFromQuery.value) return ''
   const id = selectedSiteIds.value[0]
   const fromCard = cards.value.find((c) => c.site_id === id)?.site_name
   const q = route.query.site_name
-  return fromCard || (typeof q === 'string' ? q : '') || `site_id=${id}`
+  return fromCard || (typeof q === 'string' ? q : '') || t('nextStep.siteNumber', { id })
 })
 const sites = computed(() => {
   const m = new Map<number, string>()
@@ -82,7 +79,7 @@ const counts = computed(() => {
   const c = { safe: 0, progress: 0, danger: 0, exempt: 0 }
   for (const card of cards.value) {
     const s = card.status.toLowerCase()
-    if (s in c) (c as any)[s]++
+    if (Object.hasOwn(c, s)) c[s as keyof typeof c]++
   }
   return c
 })
@@ -122,16 +119,17 @@ onUnmounted(() => abortCtrl?.abort())
 </script>
 
 <template>
-  <div class="page">
+  <div class="page site-results">
     <div class="head">
       <h2 class="title">{{ t('assessment.title') }}</h2>
       <div class="head-tools">
-        <SiteFilterDialog v-model="selectedSiteIds" :sites="sites" :title="t('assessment.siteFilterTitle')" />
+        <SiteFilterDialog v-if="sites.length || selectedSiteIds.length"
+          v-model="selectedSiteIds" :sites="sites" :title="t('assessment.siteFilterTitle')" />
         <el-button :loading="loading" @click="load(true)">{{ t('common.refresh') }}</el-button>
       </div>
     </div>
 
-    <div class="filter-bar solid-card">
+    <div v-if="sites.length" class="filter-bar solid-card">
       <button class="filter-chip" :class="{ on: filter === 'all' }" :aria-pressed="filter === 'all'" @click="filter = 'all'">
         {{ t('assessment.filter.all') }} ({{ cards.length }})
       </button>
@@ -214,15 +212,12 @@ onUnmounted(() => abortCtrl?.abort())
         </template>
       </div>
     </div>
-    <EmptyState
-      v-if="!cards.length && !loading"
+    <LoadFailure v-if="loadFailed" :title="t('assessment.loadFailed')"
+      @retry="load(true)" />
+    <SiteResultsEmpty v-else-if="!loading && !filtered.length"
       :title="t('assessment.emptyTitle')"
-      :description="t('assessment.emptyDesc')"
-    />
-    <EmptyState
-      v-else-if="!filtered.length && !loading"
-      :title="t('assessment.emptyFilterTitle')"
-      :description="t('assessment.emptyFilterDesc')"
+      :filtered="!!selectedSiteIds.length || filter !== 'all'"
+      @reset="selectedSiteIds = []; filter = 'all'"
     />
   </div>
 </template>

@@ -5,40 +5,48 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { ref, watch, computed } from 'vue'
+import { watch, computed } from 'vue'
 import { downloaderApi, type TorrentFile } from '@/api/downloader'
 import { fmtBytes } from '@/utils/format'
 import { dlCaps } from './caps'
+import { useTorrentList } from './useTorrentList'
 
 const { t } = useI18n()
-const props = defineProps<{ downloaderId: number; hash: string; type: string }>()
-const files = ref<TorrentFile[]>([])
-const loading = ref(false)
+const props = defineProps<{
+  downloaderId: number
+  hash: string
+  type: string
+}>()
+const {
+  rows: files,
+  loading,
+  error,
+  load,
+} = useTorrentList<TorrentFile>(async () => {
+  const r = await downloaderApi.files(props.downloaderId, props.hash)
+  return { ...r, data: r.files }
+})
 
 // 文件优先级取值按下载器类型（见 caps.ts）：qb {0/2/1/7}、tr {-1/0/1}、ut/dl {0/1/2/3}
 const prioOptions = computed(() => dlCaps(props.type).filePrio)
 
-async function load() {
-  loading.value = true
-  try {
-    const r = await downloaderApi.files(props.downloaderId, props.hash)
-    files.value = r.files ?? []
-  } catch (e: unknown) {
-    // 后端这句（下载器离线 / 哈希不存在 / 权限）是用户唯一线索；只报「加载失败」会让人以为这个种子没有文件
-    ElMessage.warning((e as Error).message || t('common.loadFailed'))
-  } finally {
-    loading.value = false
-  }
-}
-watch(() => props.hash, load, { immediate: true })
+watch([() => props.downloaderId, () => props.hash], load, { immediate: true })
 
 async function changePrio(f: TorrentFile, prio: number) {
-  const r = await downloaderApi.setFilePriority(props.downloaderId, props.hash, [f.index], prio)
-  if (r.ok) {
-    f.priority = prio
+  try {
+    const r = await downloaderApi.setFilePriority(
+      props.downloaderId,
+      props.hash,
+      [f.index],
+      prio,
+    )
+    if (!r.ok) return ElMessage.warning(r.error || t('common.failed'))
+    files.value = files.value.map((row) =>
+      row === f ? { ...row, priority: prio } : row,
+    )
     ElMessage.success(t('common.updated'))
-  } else {
-    ElMessage.warning(r.error || t('common.failed'))
+  } catch (e) {
+    ElMessage.error((e as Error).message || t('common.requestFailed'))
   }
 }
 </script>
@@ -57,10 +65,21 @@ async function changePrio(f: TorrentFile, prio: number) {
         class="prio"
         @update:model-value="(v: number | string) => changePrio(f, Number(v))"
       >
-        <el-option v-for="o in prioOptions" :key="o.value" :label="o.label" :value="o.value" />
+        <el-option
+          v-for="o in prioOptions"
+          :key="o.value"
+          :label="o.label"
+          :value="o.value"
+        />
       </el-select>
     </div>
-    <div v-if="!files.length && !loading" class="empty text-muted">{{ t('common.noFiles') }}</div>
+    <div v-if="error" class="empty" role="alert">
+      {{ error }}
+      <el-button text @click="load">{{ t('common.refresh') }}</el-button>
+    </div>
+    <div v-else-if="!files.length && !loading" class="empty text-muted">
+      {{ t('common.noFiles') }}
+    </div>
   </div>
 </template>
 

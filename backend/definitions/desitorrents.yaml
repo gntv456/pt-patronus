@@ -1,0 +1,55 @@
+# desitorrents - DesiTorrents：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+# 该站启用了 Unit3D API 插件，列表走 JSON 接口；本项目按网页版抓取，未实测。
+
+aka:
+    - Desitorrents
+    - DT
+description: DesiTorrents is an INDIAN Private Torrent Tracker for MOVIES / TV
+id: desitorrents
+level_requirements:
+    - id: 1
+      name: User
+    - id: 2
+      interval: P1M
+      name: PowerUser
+      privilege: Power User Special Forum Access
+      uploaded: 1TiB
+    - id: 3
+      interval: P2M
+      name: Superuser
+      privilege: Automatic torrent approvals; Super User Special Forum Access
+      uploaded: 5TiB
+    - id: 4
+      interval: P3M
+      name: ExtremeUser
+      privilege: Automatic torrent approvals; Invite forums
+      uploaded: 20TiB
+    - id: 5
+      interval: P6M
+      name: InsaneUser
+      privilege: Automatic torrent approvals; Invite forums
+      uploaded: 50TiB
+    - id: 6
+      interval: P1Y
+      name: Veteran
+      privilege: Automatic torrent approvals; Invite forums
+      uploaded: 100TiB
+    - id: 7
+      interval: P1M
+      name: Seeder
+      privilege: Automatic torrent approvals; Invite forums; Immunity to automated HnR warnings
+    - id: 8
+      interval: P6M
+      name: Archivist
+      privilege: Automatic torrent approvals; Invite forums; Immunity to automated HnR warnings; Global Freeleech; Global Double Upload
+name: DesiTorrents
+schema: unit3d
+tags:
+    - 影视
+    - 综合
+    - 印度
+timezone_offset: "+0530"
+urls:
+    - https://torrent.desi/
+    - https://desitorrents.tv/
+    - https://desitorrents.rocks/

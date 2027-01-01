@@ -16,14 +16,16 @@ import (
 // 数据目录被清），残留的脏 cookie 会抢在登录之前判 401「登录态已更新，请重新登录」——
 // 那句话出现在用户**正在点登录**的时刻，等于把人锁在门外且界面里没有自救入口。
 //
-// 刻意不列 /auth/refresh（它的作用就是拿旧 token 换新的）与 /auth/status
-// （它该报「没登录」，而不是替用户断言会话不合法）。
+// /auth/refresh 必须验旧 token；/auth/status 和 /system/info 则要识别有效会话，
+// 仅在 cookie 已失效时返回匿名信息。OIDC 另有 state 和 verifier，仍由回调校验。
 var loginEntryPaths = []string{
 	"/api/v1/auth/setup",
 	"/api/v1/auth/login",
 	"/api/v1/auth/local/login",
 	"/api/v1/auth/demo-login",
 	"/api/v1/auth/activate",
+	"/api/v1/auth/oidc/start",
+	"/api/v1/auth/oidc/callback",
 }
 
 // registerPublicRoutes 注册无需登录的公开路由（系统健康、鉴权登录、WebSocket、流媒体、MCP 等）。

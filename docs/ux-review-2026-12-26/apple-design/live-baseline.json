@@ -1,0 +1,132 @@
+[
+  {
+    "width": 320,
+    "lang": "en-US",
+    "errors": [
+      "live progress",
+      "panel targets"
+    ],
+    "headerOverflow": 134,
+    "bounds": {
+      "x": 16.03125,
+      "w": 288,
+      "overflow": 0,
+      "fit": true,
+      "minHit": 24
+    }
+  },
+  {
+    "width": 320,
+    "lang": "zh-CN",
+    "errors": [
+      "live progress",
+      "panel targets"
+    ],
+    "headerOverflow": 134,
+    "bounds": {
+      "x": 16.03125,
+      "w": 288,
+      "overflow": 0,
+      "fit": true,
+      "minHit": 21.65625
+    }
+  },
+  {
+    "width": 360,
+    "lang": "en-US",
+    "errors": [
+      "live progress",
+      "panel fit",
+      "panel targets"
+    ],
+    "headerOverflow": 94,
+    "bounds": {
+      "x": -19.96875,
+      "w": 324,
+      "overflow": 0,
+      "fit": false,
+      "minHit": 24
+    }
+  },
+  {
+    "width": 360,
+    "lang": "zh-CN",
+    "errors": [
+      "live progress",
+      "panel fit",
+      "panel targets"
+    ],
+    "headerOverflow": 94,
+    "bounds": {
+      "x": -19.96875,
+      "w": 324,
+      "overflow": 0,
+      "fit": false,
+      "minHit": 24
+    }
+  },
+  {
+    "width": 390,
+    "lang": "zh-CN",
+    "errors": [
+      "live progress",
+      "panel fit",
+      "panel targets"
+    ],
+    "headerOverflow": 64,
+    "bounds": {
+      "x": -35.96875,
+      "w": 340,
+      "overflow": 0,
+      "fit": false,
+      "minHit": 24
+    }
+  },
+  {
+    "width": 390,
+    "lang": "en-US",
+    "errors": [
+      "live progress",
+      "panel fit",
+      "panel targets"
+    ],
+    "headerOverflow": 64,
+    "bounds": {
+      "x": -35.96875,
+      "w": 340,
+      "overflow": 0,
+      "fit": false,
+      "minHit": 24
+    }
+  },
+  {
+    "width": 1360,
+    "lang": "en-US",
+    "errors": [
+      "panel targets"
+    ],
+    "headerOverflow": 0,
+    "bounds": {
+      "x": 823.75,
+      "w": 340,
+      "overflow": 0,
+      "fit": true,
+      "minHit": 24
+    }
+  },
+  {
+    "width": 1360,
+    "lang": "zh-CN",
+    "errors": [
+      "panel targets"
+    ],
+    "headerOverflow": 0,
+    "bounds": {
+      "x": 823.75,
+      "w": 340,
+      "overflow": 0,
+      "fit": true,
+      "minHit": 24
+    }
+  }
+]

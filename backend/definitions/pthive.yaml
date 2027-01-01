@@ -1,0 +1,50 @@
+# pthive - PT Hive：NexusPHP 站，新增定义，走 NexusPHP 通用适配器，未做登录态实测。
+# 站点自带的 searchEntry/detail/userInfo 配置未迁移，抓取有偏差时按站校准。
+
+categories:
+    - id: "410"
+      name: 音乐·专辑
+    - id: "411"
+      name: 音乐·EP
+    - id: "412"
+      name: 音乐·单曲
+    - id: "413"
+      name: 音乐·原声带
+    - id: "414"
+      name: 音乐·合集
+    - id: "415"
+      name: 音乐·现场
+    - id: "416"
+      name: 音乐·混音
+    - id: "417"
+      name: 音乐·其他
+    - id: "420"
+      name: 视频·MV
+    - id: "421"
+      name: 视频·现场 Live
+    - id: "422"
+      name: 视频·音乐会
+    - id: "423"
+      name: 视频·音乐节
+    - id: "424"
+      name: 视频·纪录片
+    - id: "425"
+      name: 视频·音乐剧
+    - id: "426"
+      name: 视频·其他视频
+    - id: "427"
+      name: 视频·演唱会
+description: PT Hive 是一个以音乐（专辑 / EP / 单曲 / 现场 / 原声带）与音乐演出视频为主的私有 PT 站（NexusPHP）。
+id: pthive
+name: PT Hive
+schema: nexusphp
+selectors:
+    rows:
+        selectors:
+            - div.tc-glist div.tc-ver
+tags:
+    - 音乐
+    - 影视
+timezone_offset: "+0800"
+urls:
+    - https://pthive.site/

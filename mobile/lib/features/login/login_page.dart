@@ -64,19 +64,7 @@ class _LoginPageState extends State<LoginPage> with LoginOpsMixin {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Row(
-                      children: [
-                        PTLogo(size: 30),
-                        SizedBox(width: 10),
-                        Text(
-                          'PTPatronus',
-                          style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ],
-                    ),
+                    const PTBrandHeading(),
                     const SizedBox(height: 4),
                     Text(
                       'PT 守护神 · 自托管 PT 管理面板',

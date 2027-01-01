@@ -1,0 +1,34 @@
+[
+  {
+    "width": 360,
+    "errors": [],
+    "queries": [
+      "星海"
+    ],
+    "target": "/sites?create=1",
+    "link": {
+      "x": 152,
+      "y": 479,
+      "width": 56,
+      "height": 44
+    },
+    "beforeCommit": 0,
+    "passed": true
+  },
+  {
+    "width": 1360,
+    "errors": [],
+    "queries": [
+      "星海"
+    ],
+    "target": "/sites?create=1",
+    "link": {
+      "x": 780,
+      "y": 360.9375,
+      "width": 56,
+      "height": 44
+    },
+    "beforeCommit": 0,
+    "passed": true
+  }
+]

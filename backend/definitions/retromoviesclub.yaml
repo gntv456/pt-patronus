@@ -1,0 +1,59 @@
+# retromoviesclub - RetroMoviesClub：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+# 该站启用了 Unit3D API 插件，列表走 JSON 接口；本项目按网页版抓取，未实测。
+# 站点自带的 userInfo 配置未迁移，抓取有偏差时按站校准。
+
+aka:
+    - RMC
+description: RetroMoviesClub（RMC）是一个专注 2000 年及以前经典电影的私有 PT 站，仅接受 2000 年前上映的电影资源
+id: retromoviesclub
+level_requirements:
+    - id: 1
+      name: Actor
+      privilege: 无限下载槽；发布种子；发送邀请
+    - id: 2
+      interval: P1M
+      name: Film Buff
+      privilege: 无限下载槽；发布种子；发送邀请
+      ratio: 0.4
+      uploaded: 1TiB
+    - id: 3
+      interval: P2M
+      name: Supporting Actor
+      privilege: 无限下载槽；发布种子；发送邀请
+      ratio: 0.4
+      uploaded: 5TiB
+    - id: 4
+      interval: P3M
+      name: Leading Actor
+      privilege: 无限下载槽；发布种子；发送邀请；种子免审核
+      ratio: 0.4
+      uploaded: 20TiB
+    - id: 5
+      interval: P6M
+      name: Movie Star
+      privilege: 无限下载槽；发布种子；发送邀请；种子免审核
+      ratio: 0.4
+      uploaded: 50TiB
+    - id: 6
+      interval: P1Y
+      name: Screen Legend
+      privilege: 无限下载槽；发布种子；发送邀请；免费下载（Freeleech）；种子免审核
+      ratio: 0.4
+      uploaded: 100TiB
+    - id: 7
+      interval: P1M
+      name: Superstar
+      privilege: 无限下载槽；发布种子；发送邀请；免疫自动 H&R 警告；种子免审核
+      ratio: 0.4
+    - id: 8
+      interval: P3M
+      name: Preservationist
+      privilege: 无限下载槽；发布种子；发送邀请；免费下载（Freeleech）；免疫自动 H&R 警告；种子免审核
+      ratio: 0.4
+name: RetroMoviesClub
+schema: unit3d
+tags:
+    - 影视
+    - 电影
+urls:
+    - https://retro-movies.club/

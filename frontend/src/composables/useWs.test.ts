@@ -1,9 +1,52 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 The PTPatronus Authors
 
-import { describe, it, expect } from 'vitest'
-import { applyDiff, type TorrentSnapshot, type TorrentDiff } from '@/composables/useWs'
+import { describe, it, expect, vi } from 'vitest'
+import { authApi } from '@/api/auth'
+import {
+  applyDiff, useWs, type TorrentSnapshot, type TorrentDiff,
+} from '@/composables/useWs'
 import type { Torrent } from '@/api/downloader'
+
+it('握手连续失败时逐次退避，握手成功后恢复首次重试间隔', async () => {
+  const sockets: MockSocket[] = []
+  class MockSocket {
+    onopen?: () => void
+    onclose?: () => void
+    constructor() { sockets.push(this) }
+    close() { this.onclose?.() }
+  }
+  vi.useFakeTimers()
+  vi.stubGlobal('WebSocket', MockSocket)
+  const ticket = vi.spyOn(authApi, 'wsTicket').mockResolvedValue({
+    ticket: 'test-ticket', expires_in: 60,
+  })
+  const client = useWs()
+  try {
+    await client.connect()
+    expect(sockets).toHaveLength(1)
+    const closeAndWait = async (delay: number) => {
+      const attempts = sockets.length
+      sockets[attempts - 1].close()
+      expect(client.connected.value).toBe(false)
+      await vi.advanceTimersByTimeAsync(delay - 1)
+      expect(ticket).toHaveBeenCalledTimes(attempts)
+      await vi.advanceTimersByTimeAsync(1)
+      expect(sockets).toHaveLength(attempts + 1)
+    }
+    await closeAndWait(2000)
+    await closeAndWait(4000)
+    await closeAndWait(6000)
+    sockets[sockets.length - 1].onopen?.()
+    expect(client.connected.value).toBe(true)
+    await closeAndWait(2000)
+  } finally {
+    client.disconnect()
+    ticket.mockRestore()
+    vi.unstubAllGlobals()
+    vi.useRealTimers()
+  }
+})
 
 function makeTorrent(hash: string, name = hash): Torrent {
   return {

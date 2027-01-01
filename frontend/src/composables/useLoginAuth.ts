@@ -19,7 +19,8 @@ export function useLoginAuth() {
 
   // 本地密码登录（好学站点关闭后的主路径，#<issue>）。
   async function localLogin(onSuccess: () => void) {
-    if (!acc.value.username || !acc.value.password) {
+    if (loading.value) return
+    if (!acc.value.username.trim() || !acc.value.password) {
       err.value = t('login.err.fillLocal')
       return
     }
@@ -36,6 +37,7 @@ export function useLoginAuth() {
   }
 
   async function demoLogin(onSuccess: () => void) {
+    if (loading.value) return
     loading.value = true
     err.value = ''
     try {
@@ -54,8 +56,12 @@ export function useLoginAuth() {
   }
 
   function msg(e: unknown): string {
-    const r = (e as { response?: { data?: { message?: string; error?: string } } })?.response?.data
-    return r?.message || r?.error || ''
+    const r = (e as { response?: {
+      status: number
+      data?: { message?: string; error?: string }
+    } }).response
+    if (r?.status === 429) return t('apiErr.tooMany')
+    return r?.data?.message || r?.data?.error || ''
   }
 
   return {

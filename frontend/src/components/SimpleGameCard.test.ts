@@ -5,6 +5,7 @@
 // 渲染层回归：通用游戏卡的 stats/prizes/history 三个请求原先一律 `.catch(() => [])`／
 // `.catch(() => null)` 吞掉，站点抓取失败时卡片显示「0 次、暂无记录」，
 // 与「真的一次没玩」完全同形，操作者不会知道是没读到还是没玩。
+import SptIcon from '@/components/SptIcon.vue'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createApp } from 'vue'
 import { createI18n } from 'vue-i18n'
@@ -41,6 +42,7 @@ async function mountCard(): Promise<HTMLElement> {
   const app = createApp(SimpleGameCard, { siteId: 1, game: 'test_game', name: '测试游戏' })
   app.use(i18n)
   app.use(ElementPlus)
+  app.component('SptIcon', SptIcon)
   app.mount(el)
   // loadInfo 是 onMounted 里的异步尾巴：等到「请求已发起且 loading 已撤」，
   // 否则正控会在还没加载完时就通过，测不出东西。

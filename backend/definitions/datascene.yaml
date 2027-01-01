@@ -1,0 +1,22 @@
+# datascene - DataScene：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+
+aka:
+    - DS
+description: DataScene（DS）是一个罗马尼亚私有站点，提供电影/剧集/综合资源。支持 Unit3D 官方 JSON API（api/torrents/filter）。
+id: datascene
+legacy_urls:
+    - https://datascene.net/
+name: DataScene
+schema: unit3d
+selectors:
+    rows:
+        selectors:
+            - table.data-table > tbody > tr
+            - div.torrent-search--list__results > table > tbody > tr
+            - div.table-responsive table > tbody > tr
+tags:
+    - 影视
+    - 综合
+timezone_offset: "+0200"
+urls:
+    - https://datascene.xyz/

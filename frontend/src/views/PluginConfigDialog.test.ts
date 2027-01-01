@@ -152,7 +152,7 @@ describe('PluginConfigDialog', () => {
   })
 
   it('调用方不提供脏状态 → 没有提示条，也不拦关闭', async () => {
-    const { isOpen, unmount } = await mount(undefined)
+    const { unmount } = await mount(undefined)
     expect(q('.config-dirty')).toBeNull()
     buttonByText('取消', FOOTER).click()
     await FLUSH()
@@ -216,7 +216,7 @@ describe('PluginConfigDialog', () => {
   })
 
   it('没有改动时按 ESC → 直接关', async () => {
-    const { events, unmount } = await mount([])
+    const { unmount } = await mount([])
     const guard = closeGuard()
     let doneCalled = false
     await guard(() => {

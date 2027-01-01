@@ -174,7 +174,12 @@ extension on _SitesPageState {
 
   Widget _rowActions(BuildContext context, Site s) {
     final isNexus = s.platform == 'nexusphp';
-    final isApiKeySite = s.platform == 'mteam' || s.platform == 'yemapt';
+    final isApiKeySite =
+        s.platform == 'mteam' ||
+        s.platform == 'yemapt' ||
+        s.platform == 'cbg' ||
+        s.platform == 'bitporn' ||
+        s.platform == 'stageabove';
     return Wrap(
       spacing: 4,
       runSpacing: 4,

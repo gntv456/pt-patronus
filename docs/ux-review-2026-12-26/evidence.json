@@ -1,0 +1,170 @@
+{
+  "before": {
+    "observed": {
+      "redirect": null,
+      "rows": [
+        {
+          "name": "torrent",
+          "hits": [],
+          "failures": 0,
+          "workbench": 0,
+          "retry": 0,
+          "text": "搜索 种子 影视 将搜索 1 个站点 筛选站点 分类 搜索 跨站搜索种子 输入关键词，聚合所有已登录站点的资源"
+        },
+        {
+          "name": "media",
+          "hits": [],
+          "failures": 0,
+          "workbench": 0,
+          "retry": 0,
+          "text": "搜索 种子 影视 媒体源设置 搜索 搜索影视 输入关键字查找影视元数据、海报与评分"
+        },
+        {
+          "name": "dashboard",
+          "hits": [],
+          "failures": 1,
+          "workbench": 1,
+          "retry": 0,
+          "text": "仪表盘 站点运行与账号增长 尚未同步 7天 30天 90天 导出图片 刷新数据 12月26日星期六，ux-review 今天暂无动态，去订阅一部新片吧 今日上传 0 B 今日下载 0 B 80 体检分 今日流转 单击筛选摘要 · 双击前往 站点 0 订阅 0 下载 0 整理 0 媒体库 0 观影 0 下一最佳行动 添加第一个 PT 站点，开始聚合你的数据 去配置 今日待办 暂无待办事项 今日动态 今天还没有事件记录 今日摘要 站点 0 启用站点 0 无数据站点 0 "
+        },
+        {
+          "name": "sites",
+          "hits": [],
+          "failures": 0,
+          "workbench": 0,
+          "retry": 0,
+          "text": "站点 签到记录 一键签到 刷新状态 一键访问超30天站点 + 添加站点 站点运营矩阵 当前 0 / 0 个匹配站点 · 共 0 个站点 全部 异常 已联通 已停用 刷新统计 批量删除 站点 / 状态 用户 / 等级 上传 / 下载 分享率 做种 / 体积 发布 / 加入 魔力 / 时魔 访问 / 更新 操作 暂无站点 添加 PT 站点并配置 Cookie 或 API Key 后即可查看运营统计。 添加站点"
+        },
+        {
+          "name": "subscriptions",
+          "hits": [],
+          "failures": 1,
+          "workbench": 0,
+          "retry": 0,
+          "text": "订阅 cron 自动跨站搜索，命中即推送到默认下载器并通知。点此 搜索 → 影视详情页订阅。 全局订阅设置 追剧订阅 RSS 暂无订阅 去「搜索」切到「影视」，点结果进详情页即可订阅；cron 会自动跨站搜索并推送 去搜索影视"
+        },
+        {
+          "name": "load-sites",
+          "hits": [],
+          "failures": 1,
+          "workbench": 0,
+          "retry": 0,
+          "text": "搜索 种子 影视 将搜索 0 个站点 筛选站点 分类 搜索 跨站搜索种子 输入关键词，聚合所有已登录站点的资源"
+        },
+        {
+          "name": "onboarding",
+          "hits": [],
+          "failures": 0,
+          "workbench": 1,
+          "retry": 0,
+          "text": "仪表盘 站点运行与账号增长 尚未同步 7天 30天 90天 导出图片 刷新数据 欢迎使用 PTPatronus 完成以下 3 步，即可开始自动追剧、辅种、刷流等全功能体验 1 添加 PT 站点 填入站点地址与 Cookie，系统会自动获取用户数据 添加站点 2 配置下载器 支持 qBittorrent / Transmission / Deluge / Aria2 添加下载器 3 刷新统计数据 添加完成后点击右上角「刷新数据」，仪表盘将汇总站点信息 立即刷新"
+        },
+        {
+          "name": "empty",
+          "hits": [],
+          "failures": 0,
+          "workbench": 0,
+          "retry": 0,
+          "text": "订阅 cron 自动跨站搜索，命中即推送到默认下载器并通知。点此 搜索 → 影视详情页订阅。 全局订阅设置 追剧订阅 RSS 暂无订阅 去「搜索」切到「影视」，点结果进详情页即可订阅；cron 会自动跨站搜索并推送 去搜索影视"
+        }
+      ],
+      "events": []
+    },
+    "return-sites": {
+      "requests": 0,
+      "siteShown": false
+    },
+    "health": {
+      "strip": "站点健康\n0 / 2 联通\n异常\n0\n已停用\n0\n下载器配置\n1\n待处理\n0",
+      "actions": "待处理事项\n\n当前运行正常\n\n0\n暂无待处理事项\n\n站点连接、Cookie 和 H&R 状态正常\n\n前往站点管理",
+      "ring": "站点健康\n\n联通状态分布\n\n1\n在线\n在线\n1\n50%\n未联通\n1\n50%\n已停用\n0\n0%\n未读通知\n0",
+      "events": []
+    }
+  },
+  "after": {
+    "observed": {
+      "redirect": "/search?mode=media&keyword=Orion",
+      "rows": [
+        {
+          "name": "torrent",
+          "hits": [
+            "search/stream"
+          ],
+          "failures": 0,
+          "workbench": 0,
+          "retry": 0,
+          "text": "搜索 种子 影视 将搜索 1 个站点 筛选站点 分类 搜索 没有找到相关种子 试试更换关键词，或切换上方的分类筛选"
+        },
+        {
+          "name": "media",
+          "hits": [
+            "media/search"
+          ],
+          "failures": 0,
+          "workbench": 0,
+          "retry": 0,
+          "text": "搜索 种子 影视 媒体源设置 搜索 TMDB Orion 电影 2026"
+        },
+        {
+          "name": "dashboard",
+          "hits": [],
+          "failures": 1,
+          "workbench": 0,
+          "retry": 1,
+          "text": "仪表盘 站点运行与账号增长 仪表盘加载失败 服务暂时不可用，请稍后重试 重试"
+        },
+        {
+          "name": "sites",
+          "hits": [],
+          "failures": 1,
+          "workbench": 0,
+          "retry": 1,
+          "text": "站点 签到记录 一键签到 刷新状态 一键访问超30天站点 + 添加站点 站点列表加载失败 服务暂时不可用，请稍后重试 重试"
+        },
+        {
+          "name": "subscriptions",
+          "hits": [],
+          "failures": 1,
+          "workbench": 0,
+          "retry": 1,
+          "text": "订阅 系统会定时跨站搜索，将匹配的资源推送到默认下载器并通知你。 搜索影视 全局订阅设置 追剧订阅 RSS 订阅列表加载失败 服务暂时不可用，请稍后重试 重试"
+        },
+        {
+          "name": "load-sites",
+          "hits": [],
+          "failures": 1,
+          "workbench": 0,
+          "retry": 1,
+          "text": "搜索 种子 影视 分类 搜索 站点列表加载失败 服务暂时不可用，请稍后重试 重试"
+        },
+        {
+          "name": "onboarding",
+          "hits": [],
+          "failures": 0,
+          "workbench": 0,
+          "retry": 0,
+          "text": "仪表盘 站点运行与账号增长 欢迎使用 PTPatronus 添加站点就能查看统计。想自动追剧，再接入下载器并订阅影视。 1 添加 PT 站点 选择站点并填写凭据，保存后自动同步统计。 添加站点 2 配置下载器 支持 qBittorrent / Transmission / Deluge / Aria2 添加下载器 3 订阅影视 搜索电影或剧集，在详情页订阅。匹配的资源会自动推送。 去搜索影视"
+        },
+        {
+          "name": "empty",
+          "hits": [],
+          "failures": 0,
+          "workbench": 0,
+          "retry": 0,
+          "text": "订阅 系统会定时跨站搜索，将匹配的资源推送到默认下载器并通知你。 搜索影视 全局订阅设置 追剧订阅 RSS 暂无订阅 搜索电影或剧集，打开详情页即可订阅。 去搜索影视"
+        }
+      ],
+      "events": []
+    },
+    "return-sites": {
+      "requests": 1,
+      "siteShown": true
+    },
+    "health": {
+      "strip": "站点健康\n1 / 2 联通\n异常\n1\n已停用\n0\n下载器配置\n1\n待处理\n1",
+      "actions": "待处理事项\n\n1 项需要关注\n\n1\n星\n星河测试站\n站点未联通\n连接超时\n前往站点管理",
+      "ring": "站点健康\n\n联通状态分布\n\n1\n在线\n在线\n1\n50%\n未联通\n1\n50%\n已停用\n0\n0%\n未读通知\n0",
+      "events": []
+    }
+  }
+}

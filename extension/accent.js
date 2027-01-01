@@ -37,6 +37,7 @@ export const ACCENT_GROUPS = [
 ]
 
 const STORAGE_KEY = 'accent'
+const UI_PREFS = '/api/v1/auth/preferences/ui'
 
 export async function loadAccent() {
   try {
@@ -65,7 +66,7 @@ export async function saveAccent(key) {
  */
 export async function fetchServerAccent(apiGet) {
   try {
-    const r = await apiGet('/auth/preferences/ui')
+    const r = await apiGet(UI_PREFS)
     const raw = r && r.value
     if (!raw) return null
     const ui = JSON.parse(raw)
@@ -83,17 +84,12 @@ export async function fetchServerAccent(apiGet) {
  */
 export async function pushServerAccent(apiCall, apiGet, key) {
   try {
-    let ui = {}
-    try {
-      const r = await apiGet('/auth/preferences/ui')
-      const raw = r && r.value
-      if (raw) {
-        const decoded = JSON.parse(raw)
-        if (decoded && typeof decoded === 'object') ui = decoded
-      }
-    } catch { /* 无现成域：从空开始 */ }
+    // PUT 是整域覆盖。读取失败时不能拿一个空对象覆盖其他端的偏好。
+    const r = await apiGet(UI_PREFS)
+    const ui = JSON.parse(r.value)
+    if (!ui || typeof ui !== 'object' || Array.isArray(ui)) return
     ui.accent = key
-    await apiCall('/auth/preferences/ui', { method: 'PUT', body: JSON.stringify(ui) })
+    await apiCall(UI_PREFS, { method: 'PUT', body: JSON.stringify({ value: JSON.stringify(ui) }) })
   } catch {
     /* 离线：本地已生效，联网后收敛 */
   }

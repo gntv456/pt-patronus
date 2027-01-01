@@ -347,7 +347,24 @@ const { t } = useI18n()
         </div>
       </div>
 
-  <OpsDockerContainerList v-if="viewMode === 'list'" :filtered-containers="filteredContainers" :mode="mode" :stat-for="statFor" :selected-ids="selectedIds" :view-mode="viewMode" :batch-mode="batchMode"
+  <OpsDockerContainerList
+    v-if="viewMode === 'list'"
+    :filtered-containers="filteredContainers"
+    :mode="mode"
+    :stat-for="statFor"
+    :selected-ids="selectedIds"
+    :view-mode="viewMode"
+    :batch-mode="batchMode"
     :search-text="searchText"
-    :state-filter="stateFilter" :is-all-selected="isAllSelected" :action-loading="actionLoading" @toggle-select="emit('toggleSelect', $event)" @do-action="(c: any, a: string, l: string) => emit('doAction', c, a, l)" @open-logs="(c: any) => emit('showLogs', c)" @show-detail="(c: any) => emit('showDetail', c)" @open-exec="(c: any) => emit('openExec', c)" @remove="(c: any) => emit('removeContainer', c)" />
+    :state-filter="stateFilter"
+    :is-all-selected="isAllSelected"
+    :action-loading="actionLoading"
+    @toggle-select="emit('toggleSelect', $event)"
+    @do-action="(c: any, a: string, l: string) => emit('doAction', c, a, l)"
+    @select-all-visible="emit('selectAllVisible', $event)"
+    @show-logs="(c: any) => emit('showLogs', c)"
+    @show-detail="(c: any) => emit('showDetail', c)"
+    @open-exec="(c: any) => emit('openExec', c)"
+    @remove-container="(c: any) => emit('removeContainer', c)"
+  />
 </template>

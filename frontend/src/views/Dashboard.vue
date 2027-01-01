@@ -5,13 +5,13 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { ref, computed, onMounted, onUnmounted, defineAsyncComponent, watch } from 'vue'
+import { ref, computed, onBeforeMount, onUnmounted, defineAsyncComponent, watch } from 'vue'
 import { siteApi } from '@/api/site'
 import { useAuthStore } from '@/stores/auth'
 import type { DashboardShareData } from '@/utils/dashboardImage'
 import { useDashboardData, type TrendMode } from '@/composables/useDashboardData'
 import { useDashboardSync } from '@/composables/useDashboardSync'
-import { useDashboardActions } from '@/composables/useDashboardActions'
+import { provideDashboardActions } from '@/composables/useDashboardActions'
 import { useMobileViewport } from '@/composables/useMobileViewport'
 // 导出对话框含 661 行 canvas 绘制逻辑，仅在用户点「导出图片」时需要 → 异步加载，不进首屏 chunk。
 const DashboardExportDialog = defineAsyncComponent(() => import('@/components/dashboard/DashboardExportDialog.vue'))
@@ -28,6 +28,7 @@ import DashboardHealthStrip from '@/components/dashboard/DashboardHealthStrip.vu
 import DashboardWorkbench from '@/components/dashboard/DashboardWorkbench.vue'
 import DashboardWidgets from '@/components/dashboard/DashboardWidgets.vue'
 import EmptyState from '@/components/EmptyState.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 import SptIcon from '@/components/SptIcon.vue'
 import { useQueryStates } from '@/composables/useUrlState'
 
@@ -45,14 +46,17 @@ const syncProgressText = computed(() => {
     total: syncTotal.value,
   })
 })
-const { refreshing, loadCached, refreshConnectivity, connectedCount, disabledCount, healthSegments, unreadCount } =
-  useDashboardActions()
+const {
+  loadCached, refreshConnectivity, connectedCount, healthSegments, unreadCount,
+} = provideDashboardActions()
 
 // 空库首屏：无站点且无下载器时只保留新手向导。原顺序把向导排在工作台/部件区
 // 之后——新用户第一眼看到的是一排零值指标，引导卡被挤到折叠线以下。
-const emptyHome = computed(
-  () => !loading.value && !!overview.value && overview.value.site_count === 0 && overview.value.downloader_count === 0,
+const ready = computed(() => !loading.value && !loadError.value && !!overview.value)
+const emptyHome = computed(() =>
+  ready.value && !overview.value?.site_count && !overview.value?.downloader_count,
 )
+const showDashboard = computed(() => ready.value && !emptyHome.value)
 
 // 区③④⑥ 组件 ref：syncStats 完成后触发刷新自动化/AI/时间线数据。
 const autoCard = ref<{ refresh: () => Promise<void> } | null>(null)
@@ -154,10 +158,14 @@ const exportData = computed<DashboardShareData | null>(() => {
 })
 
 const { t } = useI18n()
-onMounted(() => {
-  load()
-  void loadCached().then(() => refreshConnectivity())
-})
+async function loadDashboard() {
+  await load()
+  if (showDashboard.value && overview.value?.site_count) {
+    void loadCached().then(() => refreshConnectivity())
+  }
+}
+// 概览在页面之间共享，渲染前进入加载态，避免回到首页时挂载两次工作台。
+onBeforeMount(loadDashboard)
 // 离开仪表盘时中止逐站同步循环（下一站前退出，避免后台空转刷统计）。
 onUnmounted(() => abortSync())
 </script>
@@ -168,7 +176,7 @@ onUnmounted(() => abortSync())
          桌面页头 4 行工具在手机上占近半屏（UX 实测），周期段属趋势区就近呈现。 -->
     <div v-if="isMobile" class="page-head is-mobile-bar">
       <h2 class="page-title">{{ t('dashboard.title') }}</h2>
-      <div class="head-actions">
+      <div v-if="showDashboard" class="head-actions">
         <el-dropdown trigger="click">
           <el-button text :aria-label="t('tt.moreActions')">⋯</el-button>
           <template #dropdown>
@@ -201,7 +209,7 @@ onUnmounted(() => abortSync())
             :loading="syncing"
             :aria-label="t('dashboard.refresh')"
             class="mob-refresh-btn"
-            @click="() => syncStats()"
+            @click="handleSync"
           >
             <SptIcon
               v-if="!syncing"
@@ -219,7 +227,7 @@ onUnmounted(() => abortSync())
         <h2 class="page-title">{{ t('dashboard.title') }}</h2>
         <span class="page-subtitle">{{ t('dashboard.subtitle') }}</span>
       </div>
-      <div class="head-actions">
+      <div v-if="showDashboard" class="head-actions">
         <span class="updated-at">{{ latestUpdatedText }}</span>
         <div class="period-control" role="group" :aria-label="t('dashboard.trendPeriod')">
           <button
@@ -238,7 +246,7 @@ onUnmounted(() => abortSync())
           <SptIcon name="download" :size="16" class="btn-ico" aria-hidden="true" />
           <span>{{ t('dashboard.exportImage') }}</span>
         </el-button>
-        <el-button type="primary" :loading="syncing" @click="() => syncStats()">
+        <el-button type="primary" :loading="syncing" @click="handleSync">
           <SptIcon name="refresh" :size="16" class="btn-ico" aria-hidden="true" />
           <span>{{ syncProgressText }}</span>
         </el-button>
@@ -251,46 +259,39 @@ onUnmounted(() => abortSync())
         <h2>{{ t('dashboard.welcome.title') }}</h2>
         <p>{{ t('dashboard.welcome.subtitle') }}</p>
       </div>
-      <div class="ob-steps">
-        <div class="ob-step">
-          <div class="ob-num">1</div>
+      <ol class="ob-steps" role="list">
+        <li class="ob-step">
+          <div class="ob-num" aria-hidden="true">1</div>
           <div class="ob-body">
-            <h4>{{ t('dashboard.welcome.step1Title') }}</h4>
+            <h3>{{ t('dashboard.welcome.step1Title') }}</h3>
             <p>{{ t('dashboard.welcome.step1Desc') }}</p>
-            <router-link to="/sites"
-              ><el-button size="small">{{ t('dashboard.addSite') }}</el-button></router-link
-            >
+            <router-link to="/sites?create=1" class="el-button el-button--primary">
+              {{ t('dashboard.addSite') }}
+            </router-link>
           </div>
-        </div>
-        <div class="ob-step">
-          <div class="ob-num">2</div>
+        </li>
+        <li class="ob-step">
+          <div class="ob-num" aria-hidden="true">2</div>
           <div class="ob-body">
-            <h4>{{ t('dashboard.welcome.step2Title') }}</h4>
+            <h3>{{ t('dashboard.welcome.step2Title') }}</h3>
             <p>{{ t('dashboard.welcome.step2Desc') }}</p>
-            <router-link to="/downloaders"
-              ><el-button size="small">{{ t('dashboard.addDownloader') }}</el-button></router-link
-            >
+            <router-link to="/downloaders?create=1" class="el-button">
+              {{ t('dashboard.addDownloader') }}
+            </router-link>
           </div>
-        </div>
-        <div class="ob-step">
-          <div class="ob-num">3</div>
+        </li>
+        <li class="ob-step">
+          <div class="ob-num" aria-hidden="true">3</div>
           <div class="ob-body">
-            <h4>{{ t('dashboard.welcome.step3Title') }}</h4>
+            <h3>{{ t('dashboard.welcome.step3Title') }}</h3>
             <p>{{ t('dashboard.welcome.step3Desc') }}</p>
-            <el-button size="small" :loading="syncing" @click="() => syncStats()">{{
-              t('dashboard.welcome.refreshNow')
-            }}</el-button>
+            <router-link to="/search?mode=media" class="el-button">
+              {{ t('subscriptions.goSearch') }}
+            </router-link>
           </div>
-        </div>
-      </div>
+        </li>
+      </ol>
     </div>
-
-    <!-- 工作台（天序工作台）：问候/体检分/今日流转/待办/动态/摘要/媒体库态势；
-         空库首屏隐藏（零值指标对新用户是噪音，向导优先） -->
-    <DashboardWorkbench v-if="!emptyHome" />
-
-    <!-- 自定义部件区：快捷工具等，可增删/拖拽排序/尺寸预设 -->
-    <DashboardWidgets v-if="!emptyHome" />
 
     <!-- 首屏骨架（W3）：overview 未就绪时用指标骨架占位（替代整页空白/转圈）。
          结构对应工作台问候条 + 三列实时卡，避免布局跳动。 -->
@@ -305,16 +306,16 @@ onUnmounted(() => abortSync())
       </div>
     </div>
 
-    <template v-if="!loading && overview && (overview.site_count > 0 || overview.downloader_count > 0)">
+    <LoadFailure v-else-if="loadError" :title="t('dashboard.loadFailed')"
+      :detail="loadError" @retry="loadDashboard" />
+    <template v-else-if="showDashboard">
+      <DashboardWorkbench
+        :site-count="overview?.site_count"
+        :downloader-count="overview?.downloader_count"
+      />
+      <DashboardWidgets />
       <DashboardHealthStrip />
       <DashboardSyncCard />
-
-      <!-- 加载失败：overview 为空且出错时显示带重试的错误条 -->
-      <div v-if="loadError && !overview && !loading" class="ops-surface load-error" role="alert">
-        <span class="le-msg">{{ t('dashboard.loadFailed', { err: loadError }) }}</span>
-        <el-button size="small" @click="load">{{ t('dashboard.retry') }}</el-button>
-      </div>
-
       <DashboardTrendSection />
 
       <!-- 区② 实时运维：站点健康分布 · 下载器实时速率 · 系统资源 -->
@@ -358,7 +359,7 @@ onUnmounted(() => abortSync())
           <DashboardActivityTimeline ref="timelineCard" /></section>
       </div>
 
-      <div v-if="!loading && overview && !overview.sites?.length" class="setup-card ops-surface">
+      <div v-if="!overview?.site_count" class="setup-card ops-surface">
         <EmptyState :title="t('dashboard.emptyTitle')" :description="t('dashboard.emptyDesc')">
           <router-link to="/sites"
             ><el-button>{{ t('dashboard.addSite') }}</el-button></router-link
@@ -369,11 +370,11 @@ onUnmounted(() => abortSync())
         </EmptyState>
       </div>
 
-      <!-- 导出图片配置弹窗 -->
     </template>
 
     <!-- 导出图片配置弹窗 -->
-    <DashboardExportDialog v-model="exportVisible" :data="exportData" />
+    <DashboardExportDialog v-if="exportVisible"
+      v-model="exportVisible" :data="exportData" />
   </div>
 </template>
 

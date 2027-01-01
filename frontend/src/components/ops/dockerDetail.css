@@ -5,6 +5,7 @@
   height: 100%;
 }
 .detail-actions-bar {
+  flex-wrap: wrap;
   display: flex;
   gap: var(--sp-2);
   padding-bottom: var(--sp-2);
@@ -193,4 +194,11 @@
   overflow: auto;
   max-height: 600px;
   margin: 0;
+}
+
+@media (max-width: 768px) {
+  .detail-actions-bar .el-button {
+    min-height: 44px;
+    margin-left: 0;
+  }
 }

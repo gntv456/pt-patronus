@@ -45,7 +45,7 @@ level_requirements:
     - id: 8
       interval: P90D
       name: FilmArchivist
-      privilege: 1000下载槽 访问邀请区 发送邀请 免疫HR 双倍上传 可以访问FilmArchivist论坛
+      privilege: 100下载槽 访问邀请区 发送邀请 免疫自动HnR警告 双倍上传 可以访问FilmArchivist论坛
       ratio: 1
 name: Cinematik
 schema: unit3d

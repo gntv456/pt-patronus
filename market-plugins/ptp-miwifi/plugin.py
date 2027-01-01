@@ -205,6 +205,13 @@ def all_routers(cfg: dict) -> List[dict]:
 
 
 def pick_router(cfg: dict, inp: dict) -> dict:
+    # 面板按地址选择已配置路由器。name 同时可能是规则名称，不能用于定位卡片；
+    # 卡片过期或配置被删除时绝不能退回主路由执行写操作。
+    if inp and "router_url" in inp:
+        for router in all_routers(cfg):
+            if router["base_url"] == inp["router_url"]:
+                return router
+        raise ValueError("目标路由器已不在配置中，请刷新面板后重试")
     name = (inp or {}).get("name")
     if name:
         for r in all_routers(cfg):

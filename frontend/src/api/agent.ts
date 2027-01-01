@@ -116,7 +116,11 @@ export const agentApi = {
   // 危险工具二次确认决断：convId 走 URL，tool_call_id（= confirm_request.data.id）走 body。
   confirmDecision: (convId: number, toolCallId: string, approved: boolean) =>
     http.post(`/agent/conversations/${convId}/confirm`, { tool_call_id: toolCallId, approved }).then((r) => r.data),
-  getConfig: () => http.get<AgentConfig>('/agent/config').then((r) => r.data),
+  getConfig: async (): Promise<AgentConfig> => {
+    const { data } = await http.get<AgentConfig>('/agent/config')
+    // A nil Go slice is encoded as null on a fresh installation.
+    return { ...data, enabled_tools: data.enabled_tools ?? [] }
+  },
   setConfig: (cfg: Partial<AgentConfig> & { api_key?: string }) => http.put('/agent/config', cfg).then((r) => r.data),
 }
 

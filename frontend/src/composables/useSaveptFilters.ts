@@ -36,12 +36,6 @@ export function useSaveptFilters(sites: Ref<SiteCardData[]>) {
   function isUnknownYear(year: string) {
     return formatYearLabel(year) === '未知'
   }
-  function statusMeta(card: SiteCardData) {
-    return getStatusMeta(card.status)
-  }
-  function mpMeta(card: SiteCardData) {
-    return getMpStatusMeta(card.match_type)
-  }
   function formatFetchedAt(s: string) {
     if (!s) return ''
     const d = new Date(s)
@@ -75,8 +69,9 @@ export function useSaveptFilters(sites: Ref<SiteCardData[]>) {
     const groups = new Map<string, SiteCardData[]>()
     for (const card of filteredSites.value) {
       const key = formatYearLabel(card.year)
-      if (!groups.has(key)) groups.set(key, [])
-      groups.get(key)!.push(card)
+      const group = groups.get(key)
+      if (group) group.push(card)
+      else groups.set(key, [card])
     }
     return Array.from(groups.entries()).map(([year, items]) => ({ year, items }))
   })

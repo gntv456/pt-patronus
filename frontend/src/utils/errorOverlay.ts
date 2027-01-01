@@ -15,6 +15,21 @@
 let overlayEl: HTMLDivElement | null = null
 let lastSignature = ''
 
+export function isChunkError(error: unknown): error is Error {
+  if (!(error instanceof Error)) return false
+  return [
+    /Loading (CSS )?chunk/i,
+    /Failed to fetch dynamically imported module/i,
+    /Importing a module script failed/i,
+    /Unable to preload CSS/i,
+  ].some(pattern => pattern.test(error.message))
+}
+
+export function showChunkError(error: Error) {
+  showErrorOverlay(error, '页面资源加载失败，请检查网络后刷新页面。')
+  document.querySelector<HTMLButtonElement>('.pt-err-reload')?.focus()
+}
+
 function describe(err: unknown): { name: string; message: string; stack: string } {
   if (err instanceof Error) return { name: err.name, message: err.message, stack: err.stack || '' }
   if (err && typeof err === 'object') {
@@ -72,11 +87,11 @@ function ensureOverlay(): HTMLDivElement {
   document.body.appendChild(el)
   overlayEl = el
 
-  el.querySelector<HTMLButtonElement>('.pt-err-reload')!.addEventListener('click', () => location.reload())
-  el.querySelector<HTMLButtonElement>('.pt-err-home')!.addEventListener('click', () => {
+  el.querySelector<HTMLButtonElement>('.pt-err-reload')?.addEventListener('click', () => location.reload())
+  el.querySelector<HTMLButtonElement>('.pt-err-home')?.addEventListener('click', () => {
     location.href = '/'
   })
-  el.querySelector<HTMLButtonElement>('.pt-err-close')!.addEventListener('click', () => {
+  el.querySelector<HTMLButtonElement>('.pt-err-close')?.addEventListener('click', () => {
     el.remove()
     overlayEl = null
     lastSignature = ''

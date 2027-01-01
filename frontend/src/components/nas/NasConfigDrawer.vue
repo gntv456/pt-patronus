@@ -108,9 +108,9 @@ const valuePlaceholder = computed(() => (form.value.format === 'text' ? t('ncf.a
       </el-form-item>
       <el-form-item :label="t('ncf.format')">
         <el-radio-group v-model="form.format">
-          <el-radio-button label="kv">KV</el-radio-button>
-          <el-radio-button label="text">{{ t('ncf.fmtText') }}</el-radio-button>
-          <el-radio-button label="json">JSON</el-radio-button>
+          <el-radio-button value="kv">KV</el-radio-button>
+          <el-radio-button value="text">{{ t('ncf.fmtText') }}</el-radio-button>
+          <el-radio-button value="json">JSON</el-radio-button>
         </el-radio-group>
       </el-form-item>
       <el-form-item :label="t('ncf.content')" required>

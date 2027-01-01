@@ -192,6 +192,26 @@ func TestFetchCacheAndStale(t *testing.T) {
 	}
 }
 
+func TestOfflineCatalogDoesNotMasqueradeAsHealth(t *testing.T) {
+	s := NewService(nil, nil, nil)
+	res := s.Catalog()
+	if !res.CatalogOnly || res.Cached || res.Stale || !res.FetchedAt.IsZero() {
+		t.Fatal("offline directory must not claim an upstream sample")
+	}
+	if len(res.Cards) == 0 || res.Summary.Unknown != len(res.Cards) || s.staleSnapshot() != nil {
+		t.Fatal("offline cards must have unknown health and never seed the live cache")
+	}
+	for _, card := range res.Cards {
+		if card.Icon != "" || (card.Detail != nil && card.Detail.Logo != "") {
+			t.Fatal("offline directory must not load external images")
+		}
+	}
+	res.Cards[0].Status = HealthHealthy
+	if s.Catalog().Cards[0].Status != HealthUnknown {
+		t.Fatal("catalog data leaked between requests")
+	}
+}
+
 func TestFetchErrorWithoutCache(t *testing.T) {
 	hc := newTestHTTPClient(t)
 	s := NewService(hc, nil, nil)

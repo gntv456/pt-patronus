@@ -4,6 +4,7 @@
 -->
 
 <script setup lang="ts">
+import { requestError } from '@/utils/requestError'
 import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
@@ -35,8 +36,9 @@ async function load() {
     const c = await mediaQualityApi.getConfig()
     cfg.value = { ...cfg.value, ...c }
     if (!c.sources || c.sources.length === 0) cfg.value.sources = ['tmdb', 'douban', 'imdb', 'bangumi']
-  } catch (e: any) {
-    ElMessage.error(e?.message || t('common.loadFailed'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.message || t('common.loadFailed'))
   } finally {
     loading.value = false
   }
@@ -47,8 +49,9 @@ async function save() {
   try {
     await mediaQualityApi.setConfig(cfg.value)
     ElMessage.success(t('common.saved'))
-  } catch (e: any) {
-    ElMessage.error(e?.message || t('common.saveFailed'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.message || t('common.saveFailed'))
   } finally {
     saving.value = false
   }
@@ -70,8 +73,9 @@ async function preview() {
   summary.value = null
   try {
     summary.value = await mediaQualityApi.rating(qTitle.value.trim(), qYear.value ?? 0, qType.value)
-  } catch (e: any) {
-    ElMessage.error(e?.message || t('mediaquality.queryFailed'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.message || t('mediaquality.queryFailed'))
   } finally {
     previewing.value = false
   }

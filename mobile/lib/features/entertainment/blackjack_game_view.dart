@@ -20,12 +20,6 @@ class _BlackjackGameViewState extends State<BlackjackGameView> {
   BlackjackResult? _state;
   bool _acting = false;
 
-  @override
-  void initState() {
-    super.initState();
-    _act('new');
-  }
-
   Future<void> _act(String action) async {
     if (_acting) return;
     setState(() => _acting = true);
@@ -47,7 +41,7 @@ class _BlackjackGameViewState extends State<BlackjackGameView> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
   }
 
-  bool get _finished => _state?.stage == 'finished';
+  bool get _canStart => _state == null || _state?.stage == 'finished';
 
   String get _resultText {
     switch (_state?.result) {
@@ -125,10 +119,10 @@ class _BlackjackGameViewState extends State<BlackjackGameView> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            _btn('新一局', const Color(0xFF6366F1), () => _act('new'), disabled: !_finished),
-            _btn('要牌', const Color(0xFF2563EB), () => _act('hit'), disabled: _finished),
-            _btn('停牌', const Color(0xFFDC2626), () => _act('stand'), disabled: _finished),
-            _btn('加倍', const Color(0xFFF59E0B), () => _act('double'), disabled: _finished),
+            _btn('新一局', const Color(0xFF6366F1), () => _act('new'), disabled: !_canStart),
+            _btn('要牌', const Color(0xFF2563EB), () => _act('hit'), disabled: _canStart),
+            _btn('停牌', const Color(0xFFDC2626), () => _act('stand'), disabled: _canStart),
+            _btn('加倍', const Color(0xFFF59E0B), () => _act('double'), disabled: _canStart),
           ],
         ),
       );

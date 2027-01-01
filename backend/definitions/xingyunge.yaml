@@ -93,6 +93,7 @@ tags:
     - 国漫
 urls:
     - https://pt.xingyungept.org/
+    - https://pt.xingyungept.cn/
 user_info:
     path: index.php
     user_torrent_list_api: "/getusertorrentlistajax.php?userid={id}&type={type}"

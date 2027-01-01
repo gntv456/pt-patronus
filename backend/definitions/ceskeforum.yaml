@@ -1,0 +1,41 @@
+# ceskeforum - CeskeForum：NexusPHP 站，新增定义，走 NexusPHP 通用适配器，未做登录态实测。
+
+categories:
+    - id: "401"
+      name: Filmy (Movies)
+    - id: "403"
+      name: TV pořady (TV Shows)
+    - id: "404"
+      name: TV dokumenty (Documentaries)
+    - id: "408"
+      name: TV seriály - kompletní série
+    - id: "402"
+      name: TV seriály - jednotlivé díly
+    - id: "407"
+      name: Sport
+    - id: "411"
+      name: Knihy (Books)
+    - id: "413"
+      name: Knihy ve zvukové podobě (AudioBooks)
+    - id: "406"
+      name: Hudba (Music)
+    - id: "410"
+      name: Software
+    - id: "412"
+      name: Software - Hry (Games)
+    - id: "409"
+      name: Nezařazené (Misc)
+description: CeskeForum 是一个捷克私有站点，提供电影/剧集/音乐/软件/游戏/书籍资源。
+id: ceskeforum
+name: CeskeForum
+schema: nexusphp
+selectors:
+    rows:
+        selectors:
+            - table.torrents > tbody > tr:has(table.torrentname)
+tags:
+    - 影视
+    - 音乐
+    - 综合
+urls:
+    - https://t.ceskeforum.com/

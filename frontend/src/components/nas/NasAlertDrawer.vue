@@ -32,20 +32,15 @@ const emit = defineEmits<{
     :model-value="visible"
     :title="t('nas.alertHistory')"
     size="420px"
-    :with-header="false"
     :body-style="{ padding: '0', display: 'flex', flexDirection: 'column' }"
     @update:model-value="emit('update:visible', $event)"
   >
     <div class="alert-drawer">
-      <div class="alert-drawer-head">
-        <span
-          id="alert-drawer-title"
-          class="alert-drawer-title">{{ t('nas.alertHistory') }}</span>
+      <div v-if="alerts.length" class="alert-drawer-head">
         <el-button
           size="small"
           type="danger"
           plain
-          :disabled="!alerts.length"
           @click="emit('clear')">{{
           t('nas.clearHistory')
         }}</el-button>
@@ -62,3 +57,23 @@ const emit = defineEmits<{
     </div>
   </el-drawer>
 </template>
+
+<style scoped>
+.alert-drawer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.alert-drawer-head {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 20px 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+.alert-drawer-body {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 20px;
+  overflow-y: auto;
+}
+</style>

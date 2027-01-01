@@ -44,7 +44,9 @@ async function refresh() {
     state.value = await entertainmentApi.city13WheelState(props.siteId, props.game)
   } catch (e: unknown) {
     const msg = (e as { response?: { data?: { error?: string } } })?.response?.data?.error
-    ElMessage.error(msg || '状态获取失败')
+    ElMessage.error({
+      message: msg || t('common.loadFailed'), grouping: true,
+    })
   }
 }
 
@@ -136,7 +138,18 @@ onMounted(refresh)
 .slice-label { position: absolute; left: 50%; top: 8px; transform-origin: 0 118px; font-size: 12px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.5); white-space: nowrap; }
 .hub { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; border-radius: 50%; background: var(--color-surface); color: var(--color-primary); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-card); z-index: 2; }
 .pointer { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); font-size: 24px; color: var(--color-danger); z-index: 3; }
-.ops { display: flex; gap: 12px; align-items: center; }
+.ops {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
+  gap: 12px;
+  align-items: center;
+}
+@media (max-width: 400px) {
+  .wheel-zone { padding-inline: 8px; }
+  .ops .el-button { min-height: 44px; }
+}
 .multi { display: flex; gap: 6px; align-items: center; }
 .recent { display: flex; flex-wrap: wrap; gap: 6px; }
 .result { display: flex; gap: 10px; padding: 12px 16px; border-radius: var(--radius-md); align-items: flex-start; }

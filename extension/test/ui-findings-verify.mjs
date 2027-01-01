@@ -3,12 +3,15 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
+import { verifyPtFlows } from './ui-pt-flows.mjs'
 
 const require = createRequire(import.meta.url)
 const { chromium } = require('../../frontend/node_modules/playwright')
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8')
 const results = []
+const out = path.resolve(process.argv[2] || path.join(ROOT, 'test'))
+fs.mkdirSync(out, { recursive: true })
 function check(name, cond, detail) {
   const ok = !!cond
   results.push({ name, ok, detail: detail || '' })
@@ -111,7 +114,7 @@ const geom = await page.evaluate(() => {
 })
 check('H1-e 运行态 max-width 生效且不超宽', geom.maxWidth === '378px' && geom.width <= 378, JSON.stringify(geom))
 check('H1-f 基准字号 12.5px 由 0.78125rem 解析', Math.abs(geom.bodyFont - 12.5) < 0.6, 'bodyFont=' + geom.bodyFont)
-await page.screenshot({ path: path.join(ROOT, 'test/popup-100pct.png'), fullPage: true })
+await page.screenshot({ path: path.join(out, 'popup-100pct.png'), fullPage: true })
 
 const siteRows = await page.evaluate(() => [].slice.call(document.querySelectorAll('#siteList .siteitem')).map((el) => {
   const up = el.querySelector('.up, .bad')
@@ -136,7 +139,7 @@ check('H1-g 200% 根字号生效、正文字号同步翻倍', zoom.rootFont >= 3
   JSON.stringify({ rootFont: zoom.rootFont, bodyFont: zoom.bodyFont }))
 check('H1-h 200% 无横向溢出、无按钮文字裁切', zoom.scrollW <= zoom.innerW + 1 && zoom.clipped.length === 0,
   JSON.stringify({ scrollW: zoom.scrollW, innerW: zoom.innerW, clipped: zoom.clipped }))
-await page.screenshot({ path: path.join(ROOT, 'test/popup-200pct.png'), fullPage: true })
+await page.screenshot({ path: path.join(out, 'popup-200pct.png'), fullPage: true })
 
 // ---- options：C1 可访问名 + M2 显示切换 ----
 const op = await ctx.newPage()
@@ -171,8 +174,37 @@ const reveal = await op.evaluate(() => {
 check('M2 运行态 DOM：点击切换 password/text 并更新 aria-pressed',
   reveal.ok && reveal.before === 'password' && reveal.after === 'text' && reveal.restored === 'password' &&
   reveal.pressed === 'true' && !!reveal.label && reveal.txt === '隐藏', JSON.stringify(reveal))
-await op.screenshot({ path: path.join(ROOT, 'test/options-reveal.png'), fullPage: false })
+await op.screenshot({ path: path.join(out, 'options-reveal.png'), fullPage: false })
 
+// Click each actual destination in both layouts. Use only the offline stub.
+const sections = []
+for (const width of [360, 1024]) {
+  for (const [view, target, selector] of [
+    ['popup', page, '.tabbar button'], ['options', op, '#sideNav [data-page]'],
+  ]) {
+    await target.setViewportSize({ width, height: 760 })
+    await target.reload({ waitUntil: 'networkidle' })
+    const links = target.locator(selector)
+    check(`${view}-${width} 入口数量`, await links.count() === (view === 'popup' ? 4 : 11))
+    for (const link of await links.all()) {
+      const key = await link.evaluate(e => e.dataset.page || e.id.slice(3).toLowerCase())
+      if (width === 1024) await link.press('Enter')
+      else await link.click()
+      const panel = (view === 'popup' ? '#panel-' : '#page-') + key
+      const selected = await link.getAttribute('aria-current') === 'page'
+      const visible = await target.locator(panel).isVisible()
+      const overflow = await target.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+      sections.push({ view, width, key, selected, visible, overflow })
+      check(`${view}-${width} ${key}`, selected && visible && overflow <= 1, `overflow=${overflow}`)
+    }
+  }
+}
+fs.writeFileSync(path.join(out, 'sections.json'), JSON.stringify(sections, null, 2))
+try {
+  await verifyPtFlows(page, op, check)
+} catch (e) {
+  check('扩展 PT 流程', false, String(e))
+}
 check('无运行时 JS 异常', pageErrors.length === 0, pageErrors.join(' | '))
 await browser.close()
 server.close()

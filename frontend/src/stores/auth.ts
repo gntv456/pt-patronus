@@ -103,8 +103,15 @@ export const useAuthStore = defineStore('auth', {
     // 主布局挂载时也会强制拉一次（user 已缓存时 guard 不会调，但升级引导仍要判定）。
     // 同时回填 cookie 会话标记（Bearer 过期但 cookie 仍有效的旧会话在此续上）。
     async restoreUser() {
+      const token = this.token
       try {
         const s = await authApi.status()
+        // 状态接口可匿名访问。旧请求在退出或重新登录后不能恢复之前的用户。
+        if (!this.authenticated || this.token !== token) return
+        if (s.authenticated === false) {
+          this.onSessionExpired()
+          return
+        }
         this.cookieSession = true
         sessionStorage.setItem('ptp_cookie_session', '1')
         if (s.user) {

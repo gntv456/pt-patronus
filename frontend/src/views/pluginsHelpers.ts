@@ -16,13 +16,11 @@ import { ElMessageBox } from 'element-plus'
 import type {
   PluginConfigField,
   PluginInfo,
-  PluginInstallPermissionAccept,
-  PluginInstallPlanStep,
   PluginMarketIndex,
 } from '@/api/plugin'
 
 export type MarketItem = PluginMarketIndex['plugins'][number]
-export type MarketItemLike = Partial<MarketItem> & Record<string, any>
+export type MarketItemLike = Partial<MarketItem>
 // 把归一化后的源 URL 收敛成简短展示名：raw.githubusercontent.com/o/r/... → o/r，否则取 host。
 
 const t = (k: string) => i18n.global.t(k)
@@ -127,12 +125,12 @@ export function canInstallMarketItem(item: MarketItemLike) {
   return !(item.installed && !item.update_available)
 }
 
-export function marketInstallLabel(item: MarketItemLike) {
-  if (!item.compatible) return '不兼容'
-  if (item.installable === false) return '缺少前置'
-  if (item.installed && !item.update_available && hasInstallPlanChanges(item)) return '修复'
-  if (!item.installed) return '安装'
-  return item.update_available ? '升级' : '已安装'
+export function marketInstallLabelKey(item: MarketItemLike) {
+  if (!item.compatible) return 'plu.mk.incompatible'
+  if (item.installable === false) return 'plu.mk.prereq'
+  if (item.installed && !item.update_available && hasInstallPlanChanges(item)) return 'plu.mk.repair'
+  if (!item.installed) return 'plu.mk.install'
+  return item.update_available ? 'plu.mk.upgrade' : 'plu.mk.installed'
 }
 
 export function trustType(level?: string) {
@@ -279,12 +277,12 @@ export function configGroups(schema?: PluginConfigField[] | null): { name: strin
       map.set(g, [])
       order.push(g)
     }
-    map.get(g)!.push(f)
+    map.get(g)?.push(f)
   }
-  return order.map((name) => ({ name, fields: map.get(name)! }))
+  return order.map((name) => ({ name, fields: map.get(name) ?? [] }))
 }
 export function defaultsFromSchema(schema?: PluginConfigField[] | null) {
-  const out: Record<string, any> = {}
+  const out: Record<string, unknown> = {}
   for (const f of schemaFields(schema)) {
     if (f.default !== undefined) out[f.key] = f.default
     else if (f.type === 'switch') out[f.key] = false
@@ -303,7 +301,7 @@ export function fmtTime(t?: string) {
   if (d.getFullYear() < 1971) return '-'
   return d.toLocaleString('zh-CN', { hour12: false }).replace(/\//g, '-')
 }
-export function jsonText(v?: Record<string, any>) {
+export function jsonText(v?: Record<string, unknown>) {
   if (!v || !Object.keys(v).length) return ''
   return JSON.stringify(v)
 }

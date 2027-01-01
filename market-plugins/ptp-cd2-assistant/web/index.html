@@ -8,23 +8,30 @@
       :root { color-scheme: light dark; font-family: Inter, system-ui, sans-serif; }
       body { margin: 0; padding: 16px; background: #0f172a; color: #e2e8f0; }
       h2 { margin: 0 0 12px; font-size: 18px; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-      .card { background: rgba(30,41,59,.9); border: 1px solid rgba(148,163,184,.2); border-radius: 10px; padding: 14px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px; }
+      .card { min-width: 0; overflow-wrap: anywhere; background: rgba(30,41,59,.9); border: 1px solid rgba(148,163,184,.2); border-radius: 10px; padding: 14px; }
       .name { font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; }
-      .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; }
+      .badge { flex: none; align-self: flex-start; font-size: 11px; padding: 2px 8px; border-radius: 999px; }
       .ok { background: #064e3b; color: #6ee7b7; }
       .degraded { background: #7c2d12; color: #fdba74; }
       .row { display: flex; justify-content: space-between; font-size: 13px; color: #cbd5e1; margin: 3px 0; }
       .err { color: #fca5a5; font-size: 12px; margin-top: 6px; }
-      .muted { color: #64748b; font-size: 12px; }
+      .muted { color: #94a3b8; font-size: 12px; overflow-wrap: anywhere; }
+      button { color: inherit; background: #1e293b; padding: 6px 10px; border: 1px solid #475569; border-radius: 8px; cursor: pointer; }
     </style>
   </head>
   <body>
-    <h2>CloudDrive2 助手 <span class="muted" id="ts"></span></h2>
+    <h2>CloudDrive2 助手 <span class="muted" id="ts"></span> <button id="refresh" type="button">刷新</button></h2>
     <div id="root" class="muted">连接宿主中…</div>
     <script>
-      function fmt(v) { return v == null || v === '' ? '-' : String(v); }
+      function fmt(v) {
+        if (v == null || v === '') return '-';
+        return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+      var refresh = document.getElementById('refresh');
       async function tick() {
+        if (refresh.disabled) return;
+        refresh.disabled = true;
         var root = document.getElementById('root');
         var ts = document.getElementById('ts');
         ts.textContent = new Date().toLocaleTimeString();
@@ -33,31 +40,39 @@
             root.textContent = '宿主桥接不可用（需 PTPatronus.action 支持）'; return;
           }
           var res = await window.PTPatronus.action('info');
+          if (res && res.ok === false) throw new Error(res.error || '无法获取实例信息');
           var out = res && res.output ? res.output : res;
-          var insts = (out && out.instances) || [];
-          if (!insts.length) { root.textContent = '未配置实例（在插件设置里填写 name#url#user#pass）'; return; }
+          if (!Array.isArray(out && out.instances)) throw new Error('未返回实例清单');
+          var insts = out.instances;
+          if (!insts.length) { root.className = 'muted'; root.textContent = '未配置实例（在插件设置里填写 name#url#user#pass）'; return; }
           root.className = 'grid';
           root.innerHTML = insts.map(function (it) {
             var r = it.running || {}, t = it.tasks || {}, s = it.space || {};
-            var statusClass = it.status === 'ok' ? 'ok' : 'degraded';
-            var statusText = it.status === 'ok' ? '正常' : '降级';
+            var errors = [r.error, t.error, s.error].filter(Boolean);
+            var healthy = it.status === 'ok' && !it.error && !errors.length;
+            var statusClass = healthy ? 'ok' : 'degraded';
+            var statusText = healthy ? '正常' : (it.error ? '连接失败' : '降级');
             var body = it.error
-              ? '<div class="err">' + it.error + '</div>'
+              ? '<div class="err">' + fmt(it.error) + '</div>'
               : '<div class="row"><span>CPU</span><span>' + fmt(r.cpu) + '</span></div>' +
                 '<div class="row"><span>内存</span><span>' + fmt(r.mem) + '</span></div>' +
                 '<div class="row"><span>运行时长</span><span>' + fmt(r.uptime) + '</span></div>' +
                 '<div class="row"><span>上传/下载任务</span><span>' + fmt(t.upload_tasks) + ' / ' + fmt(t.download_tasks) + '</span></div>' +
-                '<div class="row"><span>容量 已用/总</span><span>' + fmt(s.used) + ' / ' + fmt(s.total) + '</span></div>';
-            return '<div class="card"><div class="name"><span>' + it.name + '</span>' +
+                '<div class="row"><span>容量 已用/总</span><span>' + fmt(s.used) + ' / ' + fmt(s.total) + '</span></div>' +
+                errors.map(function(err) { return '<div class="err">' + fmt(err) + '</div>'; }).join('');
+            return '<div class="card"><div class="name"><span>' + fmt(it.name) + '</span>' +
               '<span class="badge ' + statusClass + '">' + statusText + '</span></div>' + body + '</div>';
           }).join('');
         } catch (e) {
           root.className = 'muted';
           root.textContent = '加载失败：' + (e && e.message ? e.message : e);
+        } finally {
+          refresh.disabled = false;
         }
       }
+      refresh.onclick = tick;
       tick();
-      setInterval(tick, 10000);
+      setInterval(function() { if (!document.hidden) tick(); }, 10000);
     </script>
   </body>
 </html>

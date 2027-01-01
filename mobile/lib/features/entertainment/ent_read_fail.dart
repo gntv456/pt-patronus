@@ -44,15 +44,24 @@ String entReadNoticeText(Map<String, String> failures) {
 }
 
 /// 记下一项没读到的数据；合并窗口内多项只汇出一条提示。
-/// 同步取 messenger，避免跨 async  gap 用 BuildContext。
+/// 合并期间离开当前页面时，不要向下一页发送过期的失败提示。
 void entReadFailed(BuildContext context, String label, Object err) {
+  if (!context.mounted) return;
   final messenger = ScaffoldMessenger.maybeOf(context);
   if (messenger == null) return;
   final reason = _reasonOf(err);
   // 已记过原因的项不许被后来的空原因覆盖
   if (reason.isNotEmpty || !_failures.containsKey(label)) _failures[label] = reason;
   _timer?.cancel();
-  _timer = Timer(_mergeWindow, () => _flush(messenger));
+  _timer = Timer(_mergeWindow, () {
+    if (!context.mounted || !messenger.mounted ||
+        Scaffold.maybeOf(context) == null ||
+        ModalRoute.of(context)?.isCurrent == false) {
+      resetEntReadFails();
+      return;
+    }
+    _flush(messenger);
+  });
 }
 
 void _flush(ScaffoldMessengerState messenger) {

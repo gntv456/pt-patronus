@@ -42,7 +42,9 @@ export function useSitesForm(
   // 编辑态：null=新建，否则持有正在编辑的站点 id
   const editingId = ref<number | null>(null)
   const isEdit = computed(() => editingId.value !== null)
-  const dialogTitle = computed(() => (isEdit.value ? '编辑站点' : '添加站点'))
+  const dialogTitle = computed(() =>
+    t(isEdit.value ? 'sites.edit' : 'sites.create'),
+  )
   // 提交防双击：请求在途时忽略重复提交。
   const submitting = ref(false)
   const form = ref<SiteForm>({
@@ -63,16 +65,35 @@ export function useSitesForm(
     () =>
       currentDef.value?.schema === 'mteam' ||
       currentDef.value?.schema === 'yemapt' ||
-      currentDef.value?.schema === 'fluxtorrent',
+      currentDef.value?.schema === 'fluxtorrent' ||
+      currentDef.value?.schema === 'stageabove' ||
+      currentDef.value?.schema === 'cbg',
+  )
+  // 显示与必填校验分离：BitPorn 的 API Token 选填（Cookie 兜底），字段仍要展示
+  const showsApiKey = computed(
+    () => needsApiKey.value || currentDef.value?.schema === 'bitporn',
   )
   // FluxTorrent 的 passkey 可自动发现（首次用户信息抓取回写），手填仅作兜底
   const needsPasskey = computed(() => currentDef.value?.schema === 'fluxtorrent')
   const apiKeyPlaceholder = computed(() => {
-    if (isEdit.value) return '留空则不修改'
+    if (isEdit.value) return t('sites.keepIfEdit')
     if (currentDef.value?.schema === 'mteam') return 'M-Team x-api-key（控制台 → 实验室 → 存储令牌）'
     if (currentDef.value?.schema === 'yemapt') return 'YemaPT API Auth Key（个人面板 → 详情 → 安全设定）'
     if (currentDef.value?.schema === 'fluxtorrent') return 'FluxTorrent API Token（fxo_ 开头，网页端 我的 → API Token 签发）'
+    if (currentDef.value?.schema === 'stageabove')
+      return 'StageAbove API Token（sta_ 开头，站点 个人资料 → API Token 签发）'
+    if (currentDef.value?.schema === 'cbg')
+      return '藏宝阁 API Token（个人主页 → 安全设置 → API Token 创建）'
+    if (currentDef.value?.schema === 'bitporn')
+      return 'BitPorn API Token（选填，Settings → API token 生成；留空用 Cookie）'
     return 'API Key'
+  })
+  // Cookie 占位：MyAnonamouse 按 MAM 规则 1.7 只认 mam_id 会话（普通浏览器登录态对 API 无效）
+  const cookiePlaceholder = computed(() => {
+    if (isEdit.value) return t('sites.keepIfEdit')
+    if (currentDef.value?.id === 'myanonamouse')
+      return 'MAM mam_id 会话值（Preferences → Security 生成，可粘整段 Cookie）'
+    return t('sites.cookiePlaceholder')
   })
   const baseUrlPlaceholder = computed(() => defUrl(currentDef.value))
   const baseUrlOptions = computed(() => defUrls(currentDef.value))
@@ -113,16 +134,21 @@ export function useSitesForm(
     }
   }
 
-  async function openCreate() {
+  async function loadDefinitions() {
     try {
       defs.value = await siteApi.definitions()
     } catch {
       if (!defs.value.length) {
         ElMessage.error(t('opusesitesform.k1'))
-        return
+        return false
       }
       ElMessage.warning(t('opusesitesform.k2'))
     }
+    return true
+  }
+
+  async function openCreate() {
+    if (!(await loadDefinitions())) return
     editingId.value = null
     definitionQuery.value = ''
     form.value = {
@@ -139,7 +165,8 @@ export function useSitesForm(
     dialogVisible.value = true
   }
 
-  function openEdit(s: Site) {
+  async function openEdit(s: Site) {
+    if (!(await loadDefinitions())) return
     editingId.value = s.id
     definitionQuery.value = ''
     form.value = {
@@ -171,8 +198,8 @@ export function useSitesForm(
     const def = defs.value.find((d) => d.id === form.value.definition)
     submitting.value = true
     try {
-      if (isEdit.value) {
-        await siteApi.update(editingId.value!, {
+      if (editingId.value !== null) {
+        await siteApi.update(editingId.value, {
           name: form.value.name,
           definition: form.value.definition,
           platform: def?.schema || 'nexusphp',
@@ -186,7 +213,7 @@ export function useSitesForm(
         })
         ElMessage.success(t('common.updated'))
       } else {
-        await siteApi.create({
+        const created = await siteApi.create({
           name: form.value.name,
           definition: form.value.definition,
           platform: def?.schema || 'nexusphp',
@@ -199,11 +226,13 @@ export function useSitesForm(
           is_active: form.value.is_active,
         })
         ElMessage.success(t('common.added'))
-        // 新建站点：立即抓取统计，避免切到仪表盘看到全 0。
-        dashboardApi
-          .sync()
-          .then(() => operationsMatrixReload())
-          .catch(() => {})
+        // 只抓取本次新增的启用站点，避免每加一站都触发全量同步。
+        if (created.is_active) {
+          void dashboardApi
+            .syncOne(created.id)
+            .then(() => operationsMatrixReload())
+            .catch(() => {})
+        }
       }
       dialogVisible.value = false
       await reload()
@@ -225,8 +254,10 @@ export function useSitesForm(
     form,
     currentDef,
     needsApiKey,
+    showsApiKey,
     needsPasskey,
     apiKeyPlaceholder,
+    cookiePlaceholder,
     baseUrlPlaceholder,
     baseUrlOptions,
     sortedDefs,

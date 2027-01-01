@@ -4,6 +4,7 @@
 -->
 
 <script setup lang="ts">
+import { requestError } from '@/utils/requestError'
 import { ref, computed, watch, nextTick } from 'vue'
 import { ElMessage } from 'element-plus'
 import { dockerApi } from '@/api/docker'
@@ -23,7 +24,6 @@ const emit = defineEmits<{ 'update:visible': [val: boolean]; created: [] }>()
 
 const activeStep = ref(0)
 const loading = ref(false)
-const showTemplates = ref(true)
 const selectedTemplate = ref<string>('')
 
 interface PortRow {
@@ -74,7 +74,6 @@ const restartOptions = computed(() => [
 
 function resetForm() {
   activeStep.value = 0
-  showTemplates.value = true
   selectedTemplate.value = ''
   form.value = {
     image: '',
@@ -98,9 +97,10 @@ watch(
     if (v) {
       resetForm()
       // 如果从应用商店传入模板，自动应用
-      if (props.initialTemplate) {
+      const template = props.initialTemplate
+      if (template) {
         nextTick(() => {
-          applyTemplate(props.initialTemplate!)
+          applyTemplate(template)
         })
       }
     }
@@ -109,7 +109,6 @@ watch(
 
 function applyTemplate(tpl: DockerTemplate) {
   selectedTemplate.value = tpl.id
-  showTemplates.value = false
   form.value.image = tpl.image
   form.value.name = tpl.id
   form.value.cpuLimit = tpl.cpuLimit
@@ -117,8 +116,16 @@ function applyTemplate(tpl: DockerTemplate) {
   form.value.privileged = tpl.privileged
   form.value.networkMode = tpl.networkMode
   form.value.restartPolicy = tpl.restartPolicy
-  form.value.ports = tpl.ports.map((p) => ({ host: p.host, container: p.container, protocol: p.protocol }))
-  form.value.volumes = tpl.volumes.map((v) => ({ host: v.host, container: v.container, mode: v.mode }))
+  form.value.ports = tpl.ports.map((p) => ({
+    host: p.host,
+    container: p.container,
+    protocol: p.protocol,
+  }))
+  form.value.volumes = tpl.volumes.map((v) => ({
+    host: v.host,
+    container: v.container,
+    mode: v.mode,
+  }))
   form.value.env = tpl.env.map((e) => ({ key: e.key, value: e.value }))
   activeStep.value = 1
 }
@@ -155,7 +162,9 @@ async function submit() {
     const binds = form.value.volumes
       .filter((v) => v.host.trim() && v.container.trim())
       .map((v) => `${v.host}:${v.container}:${v.mode}`)
-    const cmd = form.value.cmd.trim() ? form.value.cmd.trim().split(/\s+/) : undefined
+    const cmd = form.value.cmd.trim()
+      ? form.value.cmd.trim().split(/\s+/)
+      : undefined
     const res = await dockerApi.localCreate({
       image: form.value.image.trim(),
       name: form.value.name.trim() || undefined,
@@ -168,7 +177,8 @@ async function submit() {
       cpu_limit: form.value.cpuLimit || undefined,
       memory_limit_mb: form.value.memoryLimitMB || undefined,
       privileged: form.value.privileged || undefined,
-      network_mode: form.value.networkMode !== 'bridge' ? form.value.networkMode : undefined,
+      network_mode:
+        form.value.networkMode !== 'bridge' ? form.value.networkMode : undefined,
     })
     const n = createNotice(res, t)
     if (n.kind === 'warning') ElMessage.warning(n.msg)
@@ -178,7 +188,8 @@ async function submit() {
       emit('update:visible', false)
       emit('created')
     }
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     ElMessage.error(e.message)
   } finally {
     loading.value = false
@@ -196,16 +207,23 @@ async function submit() {
     class="create-wizard-dialog"
   >
     <!-- 步骤指示器 -->
-    <el-steps :active="activeStep" finish-status="success" align-center class="wizard-steps">
+    <el-steps
+      :active="activeStep"
+      finish-status="success"
+      align-center
+      class="wizard-steps"
+    >
       <el-step v-for="(s, i) in steps" :key="i" :title="s" />
     </el-steps>
+    <div class="wizard-current" role="status">
+      {{ activeStep + 1 }} / {{ steps.length }} · {{ steps[activeStep] }}
+    </div>
 
     <DockerWizardSteps
       :active-step="activeStep"
       :form="form"
       :images="images"
       :selected-template="selectedTemplate"
-      :show-templates="showTemplates"
       @apply-template="applyTemplate"
     />
 
@@ -222,11 +240,15 @@ async function submit() {
         </div>
         <div class="confirm-row">
           <span class="ck">CPU</span
-          ><span>{{ form.cpuLimit ? t('dw.cores', { n: form.cpuLimit }) : t('dw.unlimited') }}</span>
+          ><span>{{
+            form.cpuLimit ? t('dw.cores', { n: form.cpuLimit }) : t('dw.unlimited')
+          }}</span>
         </div>
         <div class="confirm-row">
           <span class="ck">{{ t('opsdocker.mem') }}</span
-          ><span>{{ form.memoryLimitMB ? form.memoryLimitMB + ' MB' : t('dw.unlimited') }}</span>
+          ><span>{{
+            form.memoryLimitMB ? form.memoryLimitMB + ' MB' : t('dw.unlimited')
+          }}</span>
         </div>
         <div class="confirm-row">
           <span class="ck">{{ t('opsdocker.networks') }}</span
@@ -234,11 +256,21 @@ async function submit() {
         </div>
         <div class="confirm-row">
           <span class="ck">{{ t('dw.restartPolicy') }}</span
-          ><span>{{ restartOptions.find((o) => o.value === form.restartPolicy)?.label }}</span>
+          ><span>{{
+            restartOptions.find((o) => o.value === form.restartPolicy)?.label
+          }}</span>
         </div>
         <div class="confirm-row">
           <span class="ck">{{ t('dw.privileged') }}</span
-          ><span><SptIcon v-if="form.privileged" name="alert-triangle" :size="14" aria-hidden="true" /> {{ form.privileged ? t('common.yes') : t('common.no') }}</span>
+          ><span
+            ><SptIcon
+              v-if="form.privileged"
+              name="alert-triangle"
+              :size="14"
+              aria-hidden="true"
+            />
+            {{ form.privileged ? t('common.yes') : t('common.no') }}</span
+          >
         </div>
         <div v-if="form.cmd" class="confirm-row">
           <span class="ck">{{ t('dw.cmd') }}</span
@@ -258,13 +290,17 @@ async function submit() {
         </div>
         <div v-if="form.env.length" class="confirm-row">
           <span class="ck">{{ t('dw.envVars') }}</span>
-          <span v-for="(e, i) in form.env" :key="i" class="confirm-chip">{{ e.key }}={{ e.value }}</span>
+          <span v-for="(e, i) in form.env" :key="i" class="confirm-chip"
+            >{{ e.key }}={{ e.value }}</span
+          >
         </div>
       </div>
     </div>
 
     <template #footer>
-      <el-button @click="emit('update:visible', false)">{{ t('common.cancel') }}</el-button>
+      <el-button @click="emit('update:visible', false)">{{
+        t('common.cancel')
+      }}</el-button>
       <el-button v-if="activeStep > 0" @click="prev">{{ t('dw.prev') }}</el-button>
       <el-button
         v-if="activeStep < steps.length - 1"
@@ -273,9 +309,13 @@ async function submit() {
         @click="next"
         >{{ t('dw.next') }}</el-button
       >
-      <el-button v-if="activeStep === steps.length - 1" type="primary" :loading="loading" @click="submit">{{
-        t('dw.createGo')
-      }}</el-button>
+      <el-button
+        v-if="activeStep === steps.length - 1"
+        type="primary"
+        :loading="loading"
+        @click="submit"
+        >{{ t('dw.createGo') }}</el-button
+      >
     </template>
   </el-dialog>
 </template>

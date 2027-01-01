@@ -3,6 +3,29 @@
 
 import 'package:flutter/material.dart';
 
+/// 登录、服务端设置和账号页共用。仅品牌字标按剩余宽度适配，正文仍跟随系统字号。
+class PTBrandHeading extends StatelessWidget {
+  const PTBrandHeading({super.key});
+
+  @override
+  Widget build(BuildContext context) => const Row(
+    children: [
+      ExcludeSemantics(child: PTLogo(size: 30)),
+      SizedBox(width: 10),
+      Flexible(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            'PTPatronus',
+            style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
 /// PTPatronus 品牌吉祥物 —— 忠实复刻 Web [frontend/public/logo-mark.svg]（1024² 坐标系）。
 ///
 /// 用 `CustomPainter` 而非 flutter_svg：SVG 用了 `feTurbulence`/`feDisplacementMap`/

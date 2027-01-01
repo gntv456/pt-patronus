@@ -95,13 +95,20 @@ func newSiteInfra(hc *httpclient.Client, cfgDataDir string) (
 	// Flarum 论坛社区（invites.fun / pting.club 等 PT 论坛，JSON:API + cookie + 签到）
 	flarum := schemas.NewFlarum(hc)
 	registry.RegisterAdapter(flarum)
-	// Generic JSON（命名 JSON schema）
+	// Generic JSON（命名 JSON schema；stageabove = 个人 API Token 的 REST 站）
 	genericJSONs := make([]*schemas.GenericJSON, 0, 5)
-	for _, sc := range []string{"tnode", "yemapt", "f3nix", "tbdev", "fsm"} {
+	for _, sc := range []string{"tnode", "yemapt", "f3nix", "tbdev", "fsm",
+		"stageabove"} {
 		gj := schemas.NewGenericJSON(hc, sc)
 		registry.RegisterAdapter(gj)
 		genericJSONs = append(genericJSONs, gj)
 	}
+	// BitPorn（bitporn.eu 自研 API：可选 API Token + Cookie 双通道，见 schemas/bitporn.go）
+	bitporn := schemas.NewBitPorn(hc)
+	registry.RegisterAdapter(bitporn)
+	// 藏宝阁（cangbao.ge 自研 mTorrent 契约：api 子域名 + x-api-key，见 schemas/cbg.go）
+	cbg := schemas.NewCbg(hc)
+	registry.RegisterAdapter(cbg)
 
 	mm := module.New()
 	mm.Register(nexus)
@@ -117,6 +124,8 @@ func newSiteInfra(hc *httpclient.Client, cfgDataDir string) (
 	mm.Register(rousi)
 	mm.Register(fluxtorrent)
 	mm.Register(flarum)
+	mm.Register(bitporn)
+	mm.Register(cbg)
 	for _, gj := range genericJSONs {
 		mm.Register(gj)
 	}

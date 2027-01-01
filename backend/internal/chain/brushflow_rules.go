@@ -18,6 +18,10 @@ import (
 	"github.com/hxpt/ptpatronus/internal/site"
 )
 
+// bfMatchRule 返回非空原因=应删；空=不删。
+// 优先级：DeleteRuleExpr（布尔表达式）> DeleteLogic 组合基础条件。
+// DeleteLogic=or（默认）任一已配置条件命中即删；=and 则全部已配置条件都命中才删。
+// 全 0 / 空表达式 = 永不因规则删（体积淘汰仍可删）。
 func bfMatchRule(task *models.BrushFlowTask, tr *downloader.Torrent, now time.Time) string {
 	if expr := strings.TrimSpace(task.DeleteRuleExpr); expr != "" {
 		ok, reason, err := bfEvalExpr(expr, tr, now)
@@ -240,23 +244,21 @@ func bfShareLimits(task *models.BrushFlowTask) downloader.ShareLimits {
 	return lim
 }
 
-// filterAndSort 选种过滤排序：任务配了 FilterGroups 则用规则引擎过滤（剔除不匹配的种子），
-// 再按 seeders 升序排（刷流本质：少做种优先快涨分享率；引擎 pri 优先级排序不适用刷流）；
-// 未配 FilterGroups 则回退 bfFilterAndSort（体积/做种/Free 硬过滤）。
-func (c *BrushFlowChain) filterAndSort(ctx context.Context, results []site.Torrent, task *models.BrushFlowTask) []site.Torrent {
+// 规则组是附加要求，不能绕过同一任务的仅免费、体积、做种人数限制。
+func (c *BrushFlowChain) filterAndSort(ctx context.Context, results []site.Torrent, task *models.BrushFlowTask) ([]site.Torrent, error) {
 	groups := parsePipeList(task.FilterGroups)
-	if c.filterEng != nil && len(groups) > 0 {
-		media := &filter.MediaInfo{Category: task.Category}
-		ranked, err := c.filterEng.Filter(ctx, groups, results, media)
-		if err == nil {
-			out := make([]site.Torrent, 0, len(ranked))
-			for _, mt := range ranked {
-				out = append(out, mt.Torrent)
-			}
-			return bfSortForTask(out, task)
+	if len(groups) > 0 {
+		media := &filter.MediaInfo{Type: task.Category, Category: task.Category}
+		ranked, err := filterForDownload(ctx, c.filterEng, groups, results, media)
+		if err != nil {
+			return nil, err
+		}
+		results = make([]site.Torrent, 0, len(ranked))
+		for _, mt := range ranked {
+			results = append(results, mt.Torrent)
 		}
 	}
-	return bfFilterAndSort(results, task)
+	return bfFilterAndSort(results, task), nil
 }
 
 // bfFilterAndSort 按选种规则过滤并按 seeders 升序排（seeders 少的优先快速涨分享率）。
@@ -266,7 +268,7 @@ func bfFilterAndSort(results []site.Torrent, task *models.BrushFlowTask) []site.
 		if t.DownloadURL == "" {
 			continue
 		}
-		if task.FreeOnly && !t.Free {
+		if task.FreeOnly && !filter.IsFree(t) {
 			continue
 		}
 		if task.MaxSeeders > 0 && t.Seeders > task.MaxSeeders {

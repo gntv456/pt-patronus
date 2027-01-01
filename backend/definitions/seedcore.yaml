@@ -1,0 +1,17 @@
+# seedcore - SeedCore：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+# 该站启用了 Unit3D API 插件，列表走 JSON 接口；本项目按网页版抓取，未实测。
+
+aka:
+    - ROT
+    - Rotorrent
+description: SeedCore (SC) is a ROMANIAN Private Torrent Tracker for MOVIES / TV / GENERAL
+id: seedcore
+legacy_urls:
+    - https://rotorrent.info/
+name: SeedCore
+schema: unit3d
+tags:
+    - 影视
+    - 综合
+urls:
+    - https://seedcore.net/

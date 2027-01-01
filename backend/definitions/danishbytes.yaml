@@ -1,0 +1,24 @@
+# danishbytes - DanishBytes：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+
+aka:
+    - DBy
+description: DanishBytes（DBy）是一个丹麦私有站点，提供电影/剧集/音乐/软件/书籍/播客资源。
+id: danishbytes
+legacy_urls:
+    - https://danishbytes2.org/
+name: DanishBytes
+schema: unit3d
+selectors:
+    rows:
+        selectors:
+            - table.table tbody#torrents_results tr
+            - table.data-table tbody tr
+            - table.table tbody tr
+            - div.torrent-search--list__results > table > tbody > tr
+            - div.table-responsive table > tbody > tr
+tags:
+    - 影视
+    - 音乐
+    - 综合
+urls:
+    - https://danishbytes.club/

@@ -17,10 +17,10 @@ export default {
         '支持 RTSP 的摄像机（海康、大华、部分群晖、刷了第三方固件的小米/yi 设备）直接填地址即可，填完点「探活」验证。',
       xiaomiLead:
         '小米 / 米家摄像机官方不开放 RTSP 与 ONVIF（码流走 P2P 加密），需先用官方 Miloco 拉流、再用 Micam + go2rtc 转成 RTSP：',
-      xiaomiStep1: '部署 Miloco，浏览器打开 https://<miloco 地址>:8000（自签证书需手动信任）',
+      xiaomiStep1: '部署 Miloco，用浏览器打开服务地址，例如 https://miloco.example:8000（请替换为实际主机名）',
       xiaomiStep2: '登录后绑定小米账号，确认 Miloco 页面能看到该摄像机画面',
       xiaomiStep3:
-        '按 micam 的 docker-compose 起 Micam + go2rtc，取 rtsp://<go2rtc 地址>:8554/<stream> 填入上方「RTSP 地址」',
+        '用 micam 的 Docker Compose 启动 Micam 和 go2rtc。将流地址填入上方「RTSP 地址」，例如 rtsp://go2rtc.example:8554/camera1，请替换主机名和流名称。',
       codecNote: '小米经 Micam 默认输出 H.265，本系统 H.264/H.265 都支持，无需额外转码。',
       yiHackNote:
         '老款小米 Yi 系列（Hi3518 芯片）也可直接刷 yi-hack v4/v5 固件，自带 RTSP + ONVIF，之后改用「ONVIF」只填 IP 与账号密码即可。',
@@ -39,10 +39,14 @@ export default {
         'Cameras that speak RTSP (Hikvision, Dahua, some Synology, Xiaomi/yi with third-party firmware) work by filling in the address, then hit “Probe”.',
       xiaomiLead:
         'Xiaomi / Mi Home cameras expose neither RTSP nor ONVIF (streams are P2P-encrypted). Pull the stream with the official Miloco, then republish it as RTSP with Micam + go2rtc:',
-      xiaomiStep1: 'Deploy Miloco and open https://<miloco address>:8000 (trust the self-signed certificate)',
+      xiaomiStep1:
+        'Deploy Miloco and open its address in a browser, ' +
+        'e.g. https://miloco.example:8000 (use your actual hostname).',
       xiaomiStep2: 'Sign in, bind your Xiaomi account, and confirm Miloco shows video from the camera',
       xiaomiStep3:
-        'Start Micam + go2rtc via the micam docker-compose, then paste rtsp://<go2rtc address>:8554/<stream> into “RTSP 地址” above',
+        'Start Micam and go2rtc using the micam Docker Compose file. ' +
+        'Enter the RTSP URL above, e.g. rtsp://go2rtc.example:8554/camera1, ' +
+        'replacing the hostname and stream name.',
       codecNote:
         'Xiaomi via Micam outputs H.265 by default; this system handles both H.264 and H.265, so no transcoding is needed.',
       yiHackNote:

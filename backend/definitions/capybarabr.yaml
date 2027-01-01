@@ -6,53 +6,56 @@ level_requirements:
       name: Lesma
       privilege: 0下载槽 上传种子
     - id: 2
+      name: Morcego
+      privilege: 不免疫不活跃清理；不能发送邀请
+    - id: 3
       name: Capivarinha
       privilege: 5下载槽 上传种子
       ratio: 1
-    - id: 3
+    - id: 4
       interval: P1M
       name: Arara
       privilege: 25下载槽 上传种子 发送邀请
       ratio: 1
       uploaded: 1TiB
-    - id: 4
+    - id: 5
       interval: P3M
-      name: Mico-Leao
+      name: Mico-Leão
       privilege: 25下载槽 上传种子 发送邀请
       ratio: 1
       uploaded: 5TiB
-    - id: 5
+    - id: 6
       interval: P6M
       name: Onça
       privilege: 25下载槽 上传种子 发送邀请
       ratio: 1
       uploaded: 25TiB
-    - id: 6
+    - id: 7
       interval: P9M
       name: Tatu
       privilege: 25下载槽 上传种子 发送邀请
       ratio: 1
       uploaded: 50TiB
-    - id: 7
+    - id: 8
       interval: P12M
       name: Caramelo
       privilege: 30下载槽 上传种子 发送邀请
       ratio: 1
       uploaded: 70TiB
-    - id: 8
-      interval: P1Y5M
+    - id: 9
+      interval: P1Y6M
       name: Lobo-Guara
       privilege: 30下载槽 上传种子 发送邀请 双倍计算上传量
       ratio: 1
       uploaded: 100TiB
-    - id: 9
-      interval: P1Y11M
-      name: Capivara-Master
+    - id: 10
+      interval: P2Y
+      name: Capivara Master
       privilege: 50下载槽 上传种子 发送邀请 双倍计算上传量
       ratio: 1
       uploaded: 200TiB
     - group_type: user
-      id: 10
+      id: 11
       interval: P3M
       name: Tartaruga
       privilege: 不限下载槽 上传种子 发送邀请 不计算下载量 双倍计算上传量

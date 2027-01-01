@@ -15,8 +15,11 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Download, Setting, Star, StarFilled } from '@element-plus/icons-vue'
 import type { PluginMarketItem } from '@/api/plugin'
-import { marketInstallLabel, shortSource } from './pluginsHelpers'
-import { canInstallMarketItem } from './pluginsHelpers'
+import {
+  canInstallMarketItem,
+  marketInstallLabelKey,
+  shortSource,
+} from './pluginsHelpers'
 import { marketCardStatus, trustKey } from './pluginMarketStatus'
 
 const props = defineProps<{
@@ -37,7 +40,7 @@ const status = computed(() => marketCardStatus(props.item, t))
 const install = computed(() => ({
   disabled: !canInstallMarketItem(props.item),
   loading: props.installing === props.item.id,
-  label: marketInstallLabel(props.item),
+  label: t(marketInstallLabelKey(props.item)),
 }))
 
 const favKey = computed(() => (props.item.favorited ? 'pms.unfav' : 'pms.fav'))

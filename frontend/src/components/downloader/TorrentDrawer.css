@@ -96,3 +96,13 @@
     flex: 1;
   }
 }
+
+@media (max-width: 760px), (any-pointer: coarse) {
+  .workspace-actions { flex-wrap: wrap; }
+  .workspace-actions :deep(.el-button),
+  .table-wrap :deep(.toolbar .el-button),
+  .table-wrap :deep(.toolbar .el-input__wrapper),
+  .table-wrap :deep(.toolbar .el-select__wrapper) {
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "before": {
+    "rss": {
+      "text": "RSS 订阅\n订阅 RSS/Atom 源 → 按关键词/大小/分辨率过滤 → 自动下载 + 通知。cron 按 interval ",
+      "retry": 0,
+      "panels": []
+    },
+    "workflow": {
+      "text": "工作流\n可视化节点编排：触发 → 搜索/RSS → 过滤 → 下载 → 通知，支持条件分支。\n+ 新建工作流\nWebhook 入口",
+      "retry": 0,
+      "panels": []
+    },
+    "brushflow": {
+      "text": "刷流\n+ 新建任务\n\n按规则自动选种做种，达到删除规则（分享率 / 保种时长 / 上传量）后自动删种，循环刷上传量与分享率。\n\n暂",
+      "retry": 0,
+      "panels": []
+    },
+    "adapter-health": {
+      "text": "适配器健康来自最近一次站点连通性检测；连续失败通常意味着 Cookie 失效或站点改版。\n\n0\n已配置站点\n0\n连接正常\n0\n连接",
+      "retry": 0,
+      "panels": []
+    },
+    "settings?tab=ocr": {
+      "text": "设置\n通用\n连接\n媒体\n自动化\n通知\n维护\n外观\n跟随系统，或手动锁定明暗\n跟随系统\n浅色\n深色\n主题配色\n主色 / 渐变 / 强",
+      "retry": 0,
+      "panels": [
+        "tab-general"
+      ]
+    },
+    "settings?section=about": {
+      "text": "设置\n通用\n连接\n媒体\n自动化\n通知\n维护",
+      "retry": 0,
+      "panels": []
+    },
+    "settings?section=media&tab=logs": {
+      "text": "设置\n通用\n连接\n媒体\n自动化\n通知\n维护\n媒体质量\n字幕源\n媒体设置\n过滤规则",
+      "retry": 0,
+      "panels": [
+        "tab-media"
+      ]
+    }
+  },
+  "after": {
+    "rss": {
+      "text": "RSS 订阅\n订阅 RSS/Atom 源 → 按关键词/大小/分辨率过滤 → 自动下载 + 通知。cron 按 interval ",
+      "retry": 1,
+      "panels": []
+    },
+    "workflow": {
+      "text": "工作流\n可视化节点编排：触发 → 搜索/RSS → 过滤 → 下载 → 通知，支持条件分支。\n+ 新建工作流\nWebhook 入口",
+      "retry": 1,
+      "panels": []
+    },
+    "brushflow": {
+      "text": "刷流\n+ 新建任务\n\n按规则自动选种做种，达到删除规则（分享率 / 保种时长 / 上传量）后自动删种，循环刷上传量与分享率。\n\n加",
+      "retry": 1,
+      "panels": []
+    },
+    "adapter-health": {
+      "text": "加载失败\n验收：暂时无法读取\n重试\n\n适配器健康来自最近一次站点连通性检测；连续失败通常意味着 Cookie 失效或站点改版。\n\n",
+      "retry": 1,
+      "panels": []
+    },
+    "settings?tab=ocr": {
+      "text": "设置\n通用\n连接\n媒体\n自动化\n通知\n维护\n云盘\nTrakt\n文件 · STRM\nOIDC / SSO\nAI 网关\nCookieC",
+      "retry": 0,
+      "panels": [
+        "tab-connect",
+        "tab-ocr"
+      ]
+    },
+    "settings?section=about": {
+      "text": "设置\n通用\n连接\n媒体\n自动化\n通知\n维护\n外观\n跟随系统，或手动锁定明暗\n跟随系统\n浅色\n深色\n主题配色\n主色 / 渐变 / 强",
+      "retry": 0,
+      "panels": [
+        "tab-general"
+      ]
+    },
+    "settings?section=media&tab=logs": {
+      "text": "设置\n通用\n连接\n媒体\n自动化\n通知\n维护\n媒体质量\n字幕源\n媒体设置\n过滤规则\n媒体质量\n保存配置\n质量闸门\n启用订阅闸门\n开启",
+      "retry": 0,
+      "panels": [
+        "tab-media",
+        "tab-mediaquality"
+      ]
+    }
+  }
+}

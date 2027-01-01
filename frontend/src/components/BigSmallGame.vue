@@ -104,8 +104,6 @@ async function load(silent = false) {
 const { chat, chatInput, sending, refreshChat, sendChat, initChatFromState } = useBigSmallChat(
   siteIdRef,
   gameRef,
-  load,
-  state,
 )
 const { doTask, useRefund, useProp, claimRed, rpAmount, rpCount, rpGreeting, rpSending, sendRed } = useBigSmallItems(
   siteIdRef,

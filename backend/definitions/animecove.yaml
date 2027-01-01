@@ -1,0 +1,77 @@
+# animecove - AnimeCove：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+# 该站启用了 Unit3D API 插件，列表走 JSON 接口；本项目按网页版抓取，未实测。
+# 站点自带的 userInfo 配置未迁移，抓取有偏差时按站校准。
+
+aka:
+    - AC
+description: AnimeCove (AC) is a Private Torrent Tracker for ANIME
+id: animecove
+level_requirements:
+    - id: 0
+      name: Leech
+      privilege: 分享率低于 0.6 的限制状态：下载槽 0
+    - id: 1
+      name: User
+      privilege: 下载槽 5；可上传种子
+      ratio: 0.6
+    - id: 2
+      interval: P1M
+      name: PowerUser
+      privilege: 下载槽 8；可上传种子
+      ratio: 0.6
+      uploaded: 1TiB
+      uploads: 5
+    - id: 3
+      interval: P2M
+      name: SuperUser
+      privilege: 下载槽 15；可上传种子
+      ratio: 0.8
+      uploaded: 5TiB
+      uploads: 15
+    - id: 4
+      interval: P3M
+      name: ExtremeUser
+      privilege: 下载槽 25；可上传种子；可发送邀请；可绕过种子审核
+      ratio: 0.8
+      uploaded: 20TiB
+      uploads: 30
+    - id: 5
+      interval: P6M
+      name: InsaneUser
+      privilege: 下载槽 50；可上传种子；可发送邀请；免费下载（Freeleech）；可绕过种子审核
+      ratio: 1
+      uploaded: 50TiB
+      uploads: 60
+    - id: 6
+      interval: P1Y
+      name: Veteran
+      privilege: 下载槽无限；可上传种子；可发送邀请；免费下载（Freeleech）；免疫自动 H&R 警告；可绕过种子审核
+      ratio: 1
+      uploaded: 100TiB
+      uploads: 100
+    - group_type: manager
+      id: 200
+      name: Parked
+      privilege: 主动暂停账号（长期离开时使用）：下载槽 0；免疫自动 H&R 警告
+    - group_type: manager
+      id: 201
+      name: Junior Uploader
+      privilege: 下载槽 25；可上传种子；可发送邀请；免费下载（Freeleech）；可绕过种子审核
+    - group_type: manager
+      id: 202
+      name: Uploader
+      privilege: 下载槽 50；可上传种子；可发送邀请；免费下载（Freeleech）；免疫自动 H&R 警告；可绕过种子审核
+    - group_type: manager
+      id: 203
+      name: Trustee
+      privilege: 下载槽 50；可上传种子；可发送邀请；免费下载（Freeleech）；免疫自动 H&R 警告；可绕过种子审核
+    - group_type: manager
+      id: 204
+      name: Internal
+      privilege: 下载槽无限；可上传种子；可发送邀请；免费下载（Freeleech）；免疫自动 H&R 警告；可绕过种子审核
+name: AnimeCove
+schema: unit3d
+tags:
+    - 动漫
+urls:
+    - https://animecove.moe/

@@ -25,7 +25,9 @@ async function refresh() {
     state.value = await entertainmentApi.city13DiceState(props.siteId, props.game)
   } catch (e: unknown) {
     const msg = (e as { response?: { data?: { error?: string } } })?.response?.data?.error
-    ElMessage.error(msg || '状态获取失败')
+    ElMessage.error({
+      message: msg || t('common.loadFailed'), grouping: true,
+    })
   }
 }
 

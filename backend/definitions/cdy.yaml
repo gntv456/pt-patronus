@@ -1,3 +1,4 @@
+# 2027-01-01 域名迁移：https://pt.cdy.skin/ → https://pt.cdy.pics/；旧地址保留在 legacy_urls。
 # schema: nexusphp。selectors/user_info 若未列出则由 EnsureDefaults 自填校准默认。
 
 dead: true
@@ -115,6 +116,8 @@ tags:
     - 综合
 timezone_offset: "+0800"
 urls:
+    - https://pt.cdy.pics/
+legacy_urls:
     - https://pt.cdy.skin/
 user_info:
     path: index.php

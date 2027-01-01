@@ -2,7 +2,6 @@
 // Copyright (C) 2026 The PTPatronus Authors
 
 import { http } from './http'
-import { terr } from './i18nErr'
 import { streamErr } from './sse'
 
 export interface AnnouncementItem {
@@ -33,8 +32,8 @@ export const announcementApi = {
     const token = localStorage.getItem('token')
     const url = `/api/v1/announcements/stream${refresh ? '?refresh=1' : ''}`
     return fetch(url, { headers: token ? { Authorization: `Bearer ${token}` } : {}, signal }).then(async (res) => {
-      if (!res.ok) throw new Error(await streamErr(res))
-      const reader = res.body!.getReader()
+      if (!res.ok || !res.body) throw new Error(await streamErr(res))
+      const reader = res.body.getReader()
       const dec = new TextDecoder()
       let buf = ''
       for (;;) {

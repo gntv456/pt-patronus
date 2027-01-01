@@ -4,6 +4,8 @@
 -->
 
 <script setup lang="ts">
+import LoadFailure from '@/components/LoadFailure.vue'
+import { requestError } from '@/utils/requestError'
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { safeUrl } from '@/utils/safeUrl'
@@ -18,6 +20,7 @@ const list = ref<RssSubscription[]>([])
 const sites = ref<Site[]>([])
 const downloaders = ref<Downloader[]>([])
 const filterGroups = ref<string[]>([])
+const loadError = ref('')
 const loading = ref(false)
 const checking = ref<number | null>(null)
 
@@ -25,8 +28,10 @@ async function load() {
   loading.value = true
   try {
     list.value = await rssApi.list()
-  } catch (e: unknown) {
-    ElMessage.error((e as Error).message || t('common.loadFailed'))
+    loadError.value = ''
+  } catch (reason: unknown) {
+    const err = requestError(reason)
+    loadError.value = err.userMessage || err.message || t('common.loadFailed')
   } finally {
     loading.value = false
   }
@@ -61,15 +66,11 @@ const editingId = ref(0)
 const form = ref<RssInput>(emptyForm())
 function emptyForm(): RssInput {
   return {
-    name: '',
-    url: '',
-    site_id: 0,
-    enabled: true,
+    name: '', url: '',
+    site_id: 0, enabled: true,
     interval_min: 30,
-    title_include: '',
-    title_exclude: '',
-    min_size: 0,
-    max_size: 0,
+    title_include: '', title_exclude: '',
+    min_size: 0, max_size: 0,
     resolution: '',
     auto_download: false,
     downloader_id: 0,
@@ -77,8 +78,7 @@ function emptyForm(): RssInput {
     // 二轮 P1-2 修复：默认分类对齐整理白名单（'rss' 不在 [subscribe,workflow]，
     // 自动下载的种子永不整理且待办不可见）
     category: 'subscribe',
-    tags: '',
-    filter_groups: '',
+    tags: '', filter_groups: '',
   }
 }
 function openCreate() {
@@ -89,21 +89,13 @@ function openCreate() {
 function openEdit(r: RssSubscription) {
   editingId.value = r.id
   form.value = {
-    name: r.name,
-    url: r.url,
-    site_id: r.site_id,
-    enabled: r.enabled,
-    interval_min: r.interval_min,
-    title_include: r.title_include,
-    title_exclude: r.title_exclude,
-    min_size: r.min_size,
-    max_size: r.max_size,
+    name: r.name, url: r.url, site_id: r.site_id, enabled: r.enabled,
+    interval_min: r.interval_min > 0 ? r.interval_min : 30,
+    title_include: r.title_include, title_exclude: r.title_exclude,
+    min_size: r.min_size, max_size: r.max_size,
     resolution: r.resolution,
-    auto_download: r.auto_download,
-    downloader_id: r.downloader_id,
-    save_path: r.save_path,
-    category: r.category,
-    tags: r.tags,
+    auto_download: r.auto_download, downloader_id: r.downloader_id,
+    save_path: r.save_path, category: r.category, tags: r.tags,
     filter_groups: r.filter_groups || '',
   }
   showForm.value = true
@@ -111,29 +103,35 @@ function openEdit(r: RssSubscription) {
 
 // 过滤规则组：表单以 | 分隔字符串提交，UI 用多选拆分回填。
 const filterGroupArray = computed<string[]>({
-  get: () =>
-    (form.value.filter_groups || '')
-      .split('|')
-      .map((s) => s.trim())
-      .filter(Boolean),
-  set: (v: string[]) => {
-    form.value.filter_groups = v.join('|')
-  },
+  get: () => (form.value.filter_groups || '').split('|')
+    .map((s) => s.trim()).filter(Boolean),
+  set: (v: string[]) => { form.value.filter_groups = v.join('|') },
 })
 
 // 提交防双击：请求在途时忽略重复点击。
 const saving = ref(false)
 async function save() {
   if (saving.value) return
+  saving.value = true
   try {
     await formRef.value?.validate()
   } catch {
+    saving.value = false
     return // 错误已由 el-form-item 就地展示，无需再弹通用 toast
   }
-  saving.value = true
   try {
-    if (editingId.value) await rssApi.update(editingId.value, form.value)
-    else await rssApi.create(form.value)
+    const f = form.value
+    const data = {
+      ...f, name: f.name.trim(), url: f.url.trim(),
+      interval_min: f.interval_min || 30,
+      min_size: f.min_size ?? 0, max_size: f.max_size ?? 0,
+    }
+    if (data.max_size > 0 && data.max_size < data.min_size) {
+      ElMessage.warning(t('rss.f.invalidSizeRange'))
+      return
+    }
+    if (editingId.value) await rssApi.update(editingId.value, data)
+    else await rssApi.create(data)
     showForm.value = false
     await load()
     ElMessage.success(t('common.saved'))
@@ -243,10 +241,13 @@ const formRules = computed(() => ({
         <h2 class="title">{{ t('rss.title') }}</h2>
         <span class="text-muted hint">{{ t('rss.subtitle') }}</span>
       </div>
-      <el-button type="primary" @click="openCreate">{{ t('rss.add') }}</el-button>
+      <el-button v-if="list.length" type="primary" @click="openCreate">{{ t('rss.add') }}</el-button>
     </div>
 
-    <div v-loading="loading" class="card solid-card">
+    <LoadFailure v-if="loadError && !loading"
+      :title="t('common.loadFailed')" :detail="loadError" @retry="load" />
+    <div v-if="loading || !loadError || list.length"
+      v-loading="loading" class="card solid-card">
       <div v-if="list.length" class="subs">
         <div v-for="r in list" :key="r.id" class="sub">
           <div class="info">
@@ -260,7 +261,7 @@ const formRules = computed(() => ({
             </div>
             <div class="text-muted small url">{{ r.url }}</div>
             <div class="text-muted small">
-              {{ t('rss.interval', { n: r.interval_min }) }} · {{ t('rss.lastChecked') }}
+              {{ t('rss.interval', { n: r.interval_min > 0 ? r.interval_min : 30 }) }} · {{ t('rss.lastChecked') }}
               {{ fmtTime(r.last_checked_at) }}
               <span v-if="r.title_include"> · {{ t('rss.includes') }} {{ r.title_include }}</span>
             </div>
@@ -276,18 +277,16 @@ const formRules = computed(() => ({
           </div>
         </div>
       </div>
-      <EmptyState v-else-if="!loading"  :title="t('rss.emptyTitle')" :description="t('rss.emptyDesc')">
+      <EmptyState v-else-if="!loading" :title="t('rss.emptyTitle')" :description="t('rss.emptyDesc')">
         <el-button type="primary" @click="openCreate">{{ t('rss.add') }}</el-button>
       </EmptyState>
     </div>
 
-    <!-- 表单 -->
     <el-dialog
-      v-model="showForm"
+      v-model="showForm" class="stacked-fields"
       :title="editingId ? t('rss.editTitle') : t('rss.addTitle')"
-      width="min(560px, calc(100% - 32px))"
-      append-to-body
-    >
+      width="560px"
+      append-to-body>
       <el-form ref="formRef" :model="form" :rules="formRules" label-width="100px" size="small">
         <el-form-item :label="t('rss.f.name')" prop="name"><el-input v-model="form.name" /></el-form-item>
         <el-form-item :label="t('rss.f.url')" prop="url"
@@ -300,7 +299,7 @@ const formRules = computed(() => ({
           </el-select>
         </el-form-item>
         <el-form-item :label="t('rss.f.interval')"
-          ><el-input-number v-model="form.interval_min" :min="5"
+          ><el-input-number v-model="form.interval_min" :min="5" :precision="0"
         /></el-form-item>
         <el-form-item :label="t('rss.f.titleInclude')"
           ><el-input v-model="form.title_include" :placeholder="t('rss.f.kwHint')"
@@ -321,7 +320,7 @@ const formRules = computed(() => ({
             multiple
             collapse-tags
             collapse-tags-tooltip
-            :placeholder="t('rss.f.filterGroupsHint')"
+            :placeholder="t('rss.f.subscriptionGroupsHint')"
             style="width: 100%"
           >
             <el-option v-for="g in filterGroups" :key="g" :label="g" :value="g" />
@@ -329,9 +328,11 @@ const formRules = computed(() => ({
         </el-form-item>
         <el-form-item :label="t('rss.f.sizeRange')">
           <div class="sz">
-            <el-input-number v-model="form.min_size" :step="1024 * 1024 * 1024" /> ~
-            <el-input-number v-model="form.max_size" :step="1024 * 1024 * 1024" />
-            <span class="text-muted small">{{ t('rss.f.bytes') }}</span>
+            <label v-for="side in ['min', 'max'] as const" :key="side">
+              <span>{{ t(`rss.f.${side}`) }} ({{ t('rss.f.bytes') }})</span>
+              <el-input-number v-model="form[`${side}_size`]" :min="0"
+                :aria-label="t(`rss.f.${side}`)" :precision="0" :step="1024 ** 3" />
+            </label>
           </div>
         </el-form-item>
         <el-form-item :label="t('rss.f.enabled')"><el-switch v-model="form.enabled" /></el-form-item>

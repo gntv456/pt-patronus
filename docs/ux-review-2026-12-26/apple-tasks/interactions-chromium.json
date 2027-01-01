@@ -1,0 +1,4731 @@
+[
+  {
+    "key": "1360-en-US-dark-1",
+    "height": 900,
+    "touch": false,
+    "checks": {
+      "focus": true,
+      "label": true,
+      "textSize": true,
+      "oneSearch": true,
+      "jumpOnly": true,
+      "movement": true,
+      "visible": true,
+      "emptyFit": true,
+      "clear": true,
+      "reverseTab": true,
+      "forwardTab": true,
+      "noEarlySearch": true,
+      "ime": true,
+      "close": true,
+      "return": true,
+      "escape": true,
+      "searchAction": true,
+      "query": true,
+      "wordPreserved": true,
+      "mediaSearch": true,
+      "siteFit": true,
+      "siteLanguage": true,
+      "siteScale": true,
+      "siteHover": true,
+      "siteActions": true,
+      "siteFirst": true,
+      "siteFields": true,
+      "guide": true,
+      "validation": true,
+      "siteExclusive": true,
+      "siteDismiss": true,
+      "downloaderFit": true,
+      "downloaderLanguage": true,
+      "downloaderScale": true,
+      "downloaderHover": true,
+      "downloaderActions": true,
+      "downloaderFirst": true,
+      "downloaderFields": true,
+      "types": true,
+      "chooseType": true,
+      "downloaderError": true,
+      "downloaderExclusive": true,
+      "downloaderDismiss": true,
+      "passwordFit": true,
+      "passwordLanguage": true,
+      "passwordScale": true,
+      "passwordHover": true,
+      "passwordActions": true,
+      "passwordFirst": true,
+      "passwordFields": true,
+      "invalidFocus": true,
+      "passwordExclusive": true,
+      "passwordDismiss": true,
+      "logoutFit": true,
+      "logoutLanguage": true,
+      "logoutScale": true,
+      "logoutHover": true,
+      "logoutActions": true,
+      "specificAction": true,
+      "cancelLocale": true,
+      "logoutExclusive": true,
+      "logoutDismiss": true
+    },
+    "errors": [],
+    "labelSize": 16,
+    "searchResults": [
+      "Search Workspace",
+      "Subtitles",
+      "Cross-seed"
+    ],
+    "traversal": [
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 379.0625,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 80,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 379.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 1,
+        "id": "cp-option-1",
+        "topGap": 64.1875,
+        "bottomGap": 315.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 2,
+        "id": "cp-option-2",
+        "topGap": 128.375,
+        "bottomGap": 250.9375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 3,
+        "id": "cp-option-3",
+        "topGap": 192.5625,
+        "bottomGap": 186.75,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 4,
+        "id": "cp-option-4",
+        "topGap": 256.75,
+        "bottomGap": 122.5625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 5,
+        "id": "cp-option-5",
+        "topGap": 320.9375,
+        "bottomGap": 58.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 6,
+        "id": "cp-option-6",
+        "topGap": 379.125,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 7,
+        "id": "cp-option-7",
+        "topGap": 379.3125,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true,
+        "paintMs": 9,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 8,
+        "id": "cp-option-8",
+        "topGap": 395.5,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 9,
+        "id": "cp-option-9",
+        "topGap": 395.5,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true,
+        "paintMs": 9,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 10,
+        "id": "cp-option-10",
+        "topGap": 379.5,
+        "bottomGap": -0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 11,
+        "id": "cp-option-11",
+        "topGap": 379.6875,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 12,
+        "id": "cp-option-12",
+        "topGap": 378.875,
+        "bottomGap": 0.4375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 13,
+        "id": "cp-option-13",
+        "topGap": 379.0625,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 14,
+        "id": "cp-option-14",
+        "topGap": 379.25,
+        "bottomGap": 0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 15,
+        "id": "cp-option-15",
+        "topGap": 379.4375,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 9,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 16,
+        "id": "cp-option-16",
+        "topGap": 379.625,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 17,
+        "id": "cp-option-17",
+        "topGap": 378.8125,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 18,
+        "id": "cp-option-18",
+        "topGap": 379,
+        "bottomGap": 0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 7,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 19,
+        "id": "cp-option-19",
+        "topGap": 379.1875,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 8,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 20,
+        "id": "cp-option-20",
+        "topGap": 379.375,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 21,
+        "id": "cp-option-21",
+        "topGap": 379.5625,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 22,
+        "id": "cp-option-22",
+        "topGap": 379.75,
+        "bottomGap": -0.4375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 8,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 23,
+        "id": "cp-option-23",
+        "topGap": 378.9375,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 24,
+        "id": "cp-option-24",
+        "topGap": 379.125,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 25,
+        "id": "cp-option-25",
+        "topGap": 379.3125,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true,
+        "paintMs": 9,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 26,
+        "id": "cp-option-26",
+        "topGap": 379.5,
+        "bottomGap": -0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 6,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 27,
+        "id": "cp-option-27",
+        "topGap": 379.6875,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 7,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 28,
+        "id": "cp-option-28",
+        "topGap": 378.875,
+        "bottomGap": 0.4375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 8,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 379.0625,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 379.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 7,
+        "focused": true,
+        "listHeight": 1909
+      }
+    ],
+    "excess": 0,
+    "imeRequests": 0,
+    "site": {
+      "title": "Add site",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 579.890625,
+      "top": 12,
+      "remaining": 442,
+      "content": 442,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          74,
+          38
+        ],
+        [
+          "Add",
+          58,
+          38
+        ]
+      ],
+      "fields": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "helpHeight": 44,
+    "downloader": {
+      "title": "Add downloader",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 569.890625,
+      "top": 12,
+      "remaining": 432,
+      "content": 432,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          74,
+          38
+        ],
+        [
+          "Add downloader",
+          138,
+          38
+        ]
+      ],
+      "fields": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "options": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "password": {
+      "title": "Change password",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 406.890625,
+      "top": 12,
+      "remaining": 269,
+      "content": 269,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          74,
+          38
+        ],
+        [
+          "Save",
+          61,
+          38
+        ]
+      ],
+      "fields": [
+        32,
+        32,
+        32
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "logout": {
+      "title": "Log out",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(255, 123, 114)"
+      ],
+      "contrast": 7.508243395541617,
+      "firstVisible": false,
+      "fieldsFit": true,
+      "bottom": 516.953125,
+      "top": 383.0625,
+      "remaining": 24,
+      "content": 24,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          74,
+          38
+        ],
+        [
+          "Log out",
+          81,
+          38
+        ]
+      ],
+      "fields": [
+        0
+      ],
+      "close": 40,
+      "footerVisible": true
+    },
+    "failed": []
+  },
+  {
+    "key": "1360-zh-CN-light-1",
+    "height": 900,
+    "touch": false,
+    "checks": {
+      "focus": true,
+      "label": true,
+      "textSize": true,
+      "oneSearch": true,
+      "jumpOnly": true,
+      "movement": true,
+      "visible": true,
+      "emptyFit": true,
+      "clear": true,
+      "reverseTab": true,
+      "forwardTab": true,
+      "noEarlySearch": true,
+      "ime": true,
+      "close": true,
+      "return": true,
+      "escape": true,
+      "searchAction": true,
+      "query": true,
+      "wordPreserved": true,
+      "mediaSearch": true,
+      "siteFit": true,
+      "siteLanguage": true,
+      "siteScale": true,
+      "siteHover": true,
+      "siteActions": true,
+      "siteFirst": true,
+      "siteFields": true,
+      "guide": true,
+      "validation": true,
+      "siteExclusive": true,
+      "siteDismiss": true,
+      "downloaderFit": true,
+      "downloaderLanguage": true,
+      "downloaderScale": true,
+      "downloaderHover": true,
+      "downloaderActions": true,
+      "downloaderFirst": true,
+      "downloaderFields": true,
+      "types": true,
+      "chooseType": true,
+      "downloaderError": true,
+      "downloaderExclusive": true,
+      "downloaderDismiss": true,
+      "passwordFit": true,
+      "passwordLanguage": true,
+      "passwordScale": true,
+      "passwordHover": true,
+      "passwordActions": true,
+      "passwordFirst": true,
+      "passwordFields": true,
+      "invalidFocus": true,
+      "passwordExclusive": true,
+      "passwordDismiss": true,
+      "logoutFit": true,
+      "logoutLanguage": true,
+      "logoutScale": true,
+      "logoutHover": true,
+      "logoutActions": true,
+      "specificAction": true,
+      "cancelLocale": true,
+      "logoutExclusive": true,
+      "logoutDismiss": true
+    },
+    "errors": [],
+    "labelSize": 16,
+    "searchResults": [
+      "搜索工作台"
+    ],
+    "traversal": [
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 379.0625,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 75,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 379.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 2,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 1,
+        "id": "cp-option-1",
+        "topGap": 64.1875,
+        "bottomGap": 315.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 2,
+        "id": "cp-option-2",
+        "topGap": 128.375,
+        "bottomGap": 250.9375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 9,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 3,
+        "id": "cp-option-3",
+        "topGap": 192.5625,
+        "bottomGap": 186.75,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 4,
+        "id": "cp-option-4",
+        "topGap": 256.75,
+        "bottomGap": 122.5625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 5,
+        "id": "cp-option-5",
+        "topGap": 320.9375,
+        "bottomGap": 58.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 6,
+        "id": "cp-option-6",
+        "topGap": 379.125,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 7,
+        "id": "cp-option-7",
+        "topGap": 379.3125,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 8,
+        "id": "cp-option-8",
+        "topGap": 395.5,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 9,
+        "id": "cp-option-9",
+        "topGap": 395.5,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true,
+        "paintMs": 7,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 10,
+        "id": "cp-option-10",
+        "topGap": 379.5,
+        "bottomGap": -0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 11,
+        "id": "cp-option-11",
+        "topGap": 379.6875,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 9,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 12,
+        "id": "cp-option-12",
+        "topGap": 378.875,
+        "bottomGap": 0.4375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 13,
+        "id": "cp-option-13",
+        "topGap": 379.0625,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 14,
+        "id": "cp-option-14",
+        "topGap": 379.25,
+        "bottomGap": 0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 8,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 15,
+        "id": "cp-option-15",
+        "topGap": 379.4375,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 16,
+        "id": "cp-option-16",
+        "topGap": 379.625,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 9,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 17,
+        "id": "cp-option-17",
+        "topGap": 378.8125,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 18,
+        "id": "cp-option-18",
+        "topGap": 379,
+        "bottomGap": 0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 19,
+        "id": "cp-option-19",
+        "topGap": 379.1875,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 9,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 20,
+        "id": "cp-option-20",
+        "topGap": 379.375,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 21,
+        "id": "cp-option-21",
+        "topGap": 379.5625,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 9,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 22,
+        "id": "cp-option-22",
+        "topGap": 379.75,
+        "bottomGap": -0.4375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 23,
+        "id": "cp-option-23",
+        "topGap": 378.9375,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 24,
+        "id": "cp-option-24",
+        "topGap": 379.125,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 25,
+        "id": "cp-option-25",
+        "topGap": 379.3125,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true,
+        "paintMs": 9,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 26,
+        "id": "cp-option-26",
+        "topGap": 379.5,
+        "bottomGap": -0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 27,
+        "id": "cp-option-27",
+        "topGap": 379.6875,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 8,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 28,
+        "id": "cp-option-28",
+        "topGap": 378.875,
+        "bottomGap": 0.4375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 9,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 379.0625,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 379.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 6,
+        "focused": true,
+        "listHeight": 1909
+      }
+    ],
+    "excess": 0,
+    "imeRequests": 0,
+    "site": {
+      "title": "添加站点",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 579.890625,
+      "top": 12,
+      "remaining": 442,
+      "content": 442,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          38
+        ],
+        [
+          "添加",
+          60,
+          38
+        ]
+      ],
+      "fields": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "helpHeight": 44,
+    "downloader": {
+      "title": "添加下载器",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 569.890625,
+      "top": 12,
+      "remaining": 432,
+      "content": 432,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          38
+        ],
+        [
+          "添加下载器",
+          102,
+          38
+        ]
+      ],
+      "fields": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "options": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "password": {
+      "title": "修改密码",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 406.890625,
+      "top": 12,
+      "remaining": 269,
+      "content": 269,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          38
+        ],
+        [
+          "保存",
+          60,
+          38
+        ]
+      ],
+      "fields": [
+        32,
+        32,
+        32
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "logout": {
+      "title": "退出登录",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(185, 28, 28)"
+      ],
+      "contrast": 6.4700447145121895,
+      "firstVisible": false,
+      "fieldsFit": true,
+      "bottom": 516.953125,
+      "top": 383.0625,
+      "remaining": 24,
+      "content": 24,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          38
+        ],
+        [
+          "退出登录",
+          88,
+          38
+        ]
+      ],
+      "fields": [
+        0
+      ],
+      "close": 40,
+      "footerVisible": true
+    },
+    "failed": []
+  },
+  {
+    "key": "320-en-US-light-2",
+    "height": 640,
+    "touch": true,
+    "checks": {
+      "focus": true,
+      "label": true,
+      "textSize": true,
+      "oneSearch": true,
+      "jumpOnly": true,
+      "movement": true,
+      "visible": true,
+      "emptyFit": true,
+      "clear": true,
+      "reverseTab": true,
+      "forwardTab": true,
+      "noEarlySearch": true,
+      "ime": true,
+      "close": true,
+      "return": true,
+      "escape": true,
+      "searchAction": true,
+      "query": true,
+      "wordPreserved": true,
+      "mediaSearch": true,
+      "siteFit": true,
+      "siteLanguage": true,
+      "siteScale": true,
+      "siteHover": true,
+      "siteActions": true,
+      "siteFirst": true,
+      "siteFields": true,
+      "guide": true,
+      "validation": true,
+      "siteExclusive": true,
+      "siteDismiss": true,
+      "downloaderFit": true,
+      "downloaderLanguage": true,
+      "downloaderScale": true,
+      "downloaderHover": true,
+      "downloaderActions": true,
+      "downloaderFirst": true,
+      "downloaderFields": true,
+      "types": true,
+      "chooseType": true,
+      "downloaderError": true,
+      "downloaderExclusive": true,
+      "downloaderDismiss": true,
+      "passwordFit": true,
+      "passwordLanguage": true,
+      "passwordScale": true,
+      "passwordHover": true,
+      "passwordActions": true,
+      "passwordFirst": true,
+      "passwordFields": true,
+      "invalidFocus": true,
+      "passwordExclusive": true,
+      "passwordDismiss": true,
+      "logoutFit": true,
+      "logoutLanguage": true,
+      "logoutScale": true,
+      "logoutHover": true,
+      "logoutActions": true,
+      "specificAction": true,
+      "cancelLocale": true,
+      "logoutExclusive": true,
+      "logoutDismiss": true
+    },
+    "errors": [],
+    "labelSize": 32,
+    "searchResults": [
+      "Search Workspace",
+      "Subtitles",
+      "Cross-seed"
+    ],
+    "traversal": [
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 329.25,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 59,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 290.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 1,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 1,
+        "id": "cp-option-1",
+        "topGap": 187.75,
+        "bottomGap": 67.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 2,
+        "id": "cp-option-2",
+        "topGap": 294.6875,
+        "bottomGap": -0.4375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 3,
+        "id": "cp-option-3",
+        "topGap": 329.4375,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 4,
+        "id": "cp-option-4",
+        "topGap": 255,
+        "bottomGap": 0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 7,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 5,
+        "id": "cp-option-5",
+        "topGap": 332.9375,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 6,
+        "id": "cp-option-6",
+        "topGap": 333.5,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 7,
+        "id": "cp-option-7",
+        "topGap": 247.0625,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 8,
+        "id": "cp-option-8",
+        "topGap": 415,
+        "bottomGap": -0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 9,
+        "id": "cp-option-9",
+        "topGap": 371.1875,
+        "bottomGap": 0.4375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 10,
+        "id": "cp-option-10",
+        "topGap": 294.5625,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 9,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 11,
+        "id": "cp-option-11",
+        "topGap": 294.3125,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 12,
+        "id": "cp-option-12",
+        "topGap": 216.0625,
+        "bottomGap": -0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 13,
+        "id": "cp-option-13",
+        "topGap": 255.1875,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 14,
+        "id": "cp-option-14",
+        "topGap": 333.125,
+        "bottomGap": 0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 15,
+        "id": "cp-option-15",
+        "topGap": 333.6875,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 16,
+        "id": "cp-option-16",
+        "topGap": 294.25,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 17,
+        "id": "cp-option-17",
+        "topGap": 333,
+        "bottomGap": 0.4375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 18,
+        "id": "cp-option-18",
+        "topGap": 290.5625,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 19,
+        "id": "cp-option-19",
+        "topGap": 372.3125,
+        "bottomGap": 0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 20,
+        "id": "cp-option-20",
+        "topGap": 372.6875,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 21,
+        "id": "cp-option-21",
+        "topGap": 294.0625,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 22,
+        "id": "cp-option-22",
+        "topGap": 215.8125,
+        "bottomGap": 0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 23,
+        "id": "cp-option-23",
+        "topGap": 254.9375,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 24,
+        "id": "cp-option-24",
+        "topGap": 254.875,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 25,
+        "id": "cp-option-25",
+        "topGap": 250.8125,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 26,
+        "id": "cp-option-26",
+        "topGap": 333.75,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 27,
+        "id": "cp-option-27",
+        "topGap": 372.3125,
+        "bottomGap": 0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 28,
+        "id": "cp-option-28",
+        "topGap": 329.6875,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 329.25,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 5206
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 290.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 5206
+      }
+    ],
+    "excess": 0,
+    "imeRequests": 0,
+    "site": {
+      "title": "Add site",
+      "titleSize": 36,
+      "actionSize": 28,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 628,
+      "top": 12,
+      "remaining": 448,
+      "content": 961,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          116,
+          56
+        ],
+        [
+          "Add",
+          85,
+          56
+        ]
+      ],
+      "fields": [
+        45,
+        53,
+        45,
+        45,
+        45,
+        45
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "helpHeight": 44,
+    "downloader": {
+      "title": "Add downloader",
+      "titleSize": 36,
+      "actionSize": 28,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 628,
+      "top": 12,
+      "remaining": 335,
+      "content": 1201,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          116,
+          56
+        ],
+        [
+          "Add downloader",
+          244,
+          56
+        ]
+      ],
+      "fields": [
+        45,
+        45,
+        45,
+        45
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "options": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "password": {
+      "title": "Change password",
+      "titleSize": 36,
+      "actionSize": 28,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 628,
+      "top": 12,
+      "remaining": 399,
+      "content": 436,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          116,
+          56
+        ],
+        [
+          "Save",
+          91,
+          56
+        ]
+      ],
+      "fields": [
+        45,
+        45,
+        45
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "logout": {
+      "title": "Log out",
+      "titleSize": 36,
+      "actionSize": 28,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(185, 28, 28)"
+      ],
+      "contrast": 6.4700447145121895,
+      "firstVisible": false,
+      "fieldsFit": true,
+      "bottom": 507.859375,
+      "top": 132.140625,
+      "remaining": 157,
+      "content": 157,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          116,
+          57
+        ],
+        [
+          "Log out",
+          130,
+          57
+        ]
+      ],
+      "fields": [
+        0
+      ],
+      "close": 44,
+      "footerVisible": true
+    },
+    "failed": []
+  },
+  {
+    "key": "320-zh-CN-dark-1",
+    "height": 568,
+    "touch": true,
+    "checks": {
+      "focus": true,
+      "label": true,
+      "textSize": true,
+      "oneSearch": true,
+      "jumpOnly": true,
+      "movement": true,
+      "visible": true,
+      "emptyFit": true,
+      "clear": true,
+      "reverseTab": true,
+      "forwardTab": true,
+      "noEarlySearch": true,
+      "ime": true,
+      "close": true,
+      "return": true,
+      "escape": true,
+      "searchAction": true,
+      "query": true,
+      "wordPreserved": true,
+      "mediaSearch": true,
+      "siteFit": true,
+      "siteLanguage": true,
+      "siteScale": true,
+      "siteHover": true,
+      "siteActions": true,
+      "siteFirst": true,
+      "siteFields": true,
+      "guide": true,
+      "validation": true,
+      "siteExclusive": true,
+      "siteDismiss": true,
+      "downloaderFit": true,
+      "downloaderLanguage": true,
+      "downloaderScale": true,
+      "downloaderHover": true,
+      "downloaderActions": true,
+      "downloaderFirst": true,
+      "downloaderFields": true,
+      "types": true,
+      "chooseType": true,
+      "downloaderError": true,
+      "downloaderExclusive": true,
+      "downloaderDismiss": true,
+      "passwordFit": true,
+      "passwordLanguage": true,
+      "passwordScale": true,
+      "passwordHover": true,
+      "passwordActions": true,
+      "passwordFirst": true,
+      "passwordFields": true,
+      "invalidFocus": true,
+      "passwordExclusive": true,
+      "passwordDismiss": true,
+      "logoutFit": true,
+      "logoutLanguage": true,
+      "logoutScale": true,
+      "logoutHover": true,
+      "logoutActions": true,
+      "specificAction": true,
+      "cancelLocale": true,
+      "logoutExclusive": true,
+      "logoutDismiss": true
+    },
+    "errors": [],
+    "labelSize": 16,
+    "searchResults": [
+      "搜索工作台"
+    ],
+    "traversal": [
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 339.84375,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 45,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 359.8125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 9,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 1,
+        "id": "cp-option-1",
+        "topGap": 64.1875,
+        "bottomGap": 295.625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 2,
+        "id": "cp-option-2",
+        "topGap": 128.375,
+        "bottomGap": 231.4375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 3,
+        "id": "cp-option-3",
+        "topGap": 192.5625,
+        "bottomGap": 167.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 4,
+        "id": "cp-option-4",
+        "topGap": 256.75,
+        "bottomGap": 103.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 5,
+        "id": "cp-option-5",
+        "topGap": 320.9375,
+        "bottomGap": 38.875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 9,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 6,
+        "id": "cp-option-6",
+        "topGap": 360.125,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 7,
+        "id": "cp-option-7",
+        "topGap": 359.3125,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 8,
+        "id": "cp-option-8",
+        "topGap": 375.5,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 9,
+        "id": "cp-option-9",
+        "topGap": 375.5,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 10,
+        "id": "cp-option-10",
+        "topGap": 359.5,
+        "bottomGap": 0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 11,
+        "id": "cp-option-11",
+        "topGap": 359.6875,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 12,
+        "id": "cp-option-12",
+        "topGap": 359.875,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 13,
+        "id": "cp-option-13",
+        "topGap": 360.0625,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 14,
+        "id": "cp-option-14",
+        "topGap": 360.25,
+        "bottomGap": -0.4375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 15,
+        "id": "cp-option-15",
+        "topGap": 359.4375,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 16,
+        "id": "cp-option-16",
+        "topGap": 359.625,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 17,
+        "id": "cp-option-17",
+        "topGap": 359.8125,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 18,
+        "id": "cp-option-18",
+        "topGap": 360,
+        "bottomGap": -0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 19,
+        "id": "cp-option-19",
+        "topGap": 360.1875,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 20,
+        "id": "cp-option-20",
+        "topGap": 340.375,
+        "bottomGap": -0.15625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 21,
+        "id": "cp-option-21",
+        "topGap": 340.15625,
+        "bottomGap": 0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 22,
+        "id": "cp-option-22",
+        "topGap": 359.9375,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 23,
+        "id": "cp-option-23",
+        "topGap": 360.125,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 24,
+        "id": "cp-option-24",
+        "topGap": 359.3125,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 25,
+        "id": "cp-option-25",
+        "topGap": 359.5,
+        "bottomGap": 0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 26,
+        "id": "cp-option-26",
+        "topGap": 359.6875,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 27,
+        "id": "cp-option-27",
+        "topGap": 359.875,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 28,
+        "id": "cp-option-28",
+        "topGap": 340.0625,
+        "bottomGap": 0.15625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 339.84375,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1988
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 359.8125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1988
+      }
+    ],
+    "excess": 0,
+    "imeRequests": 0,
+    "site": {
+      "title": "添加站点",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 556,
+      "top": 12,
+      "remaining": 412,
+      "content": 736,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "添加",
+          60,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "helpHeight": 44,
+    "downloader": {
+      "title": "添加下载器",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 556,
+      "top": 12,
+      "remaining": 412,
+      "content": 777,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "添加下载器",
+          102,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "options": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "password": {
+      "title": "修改密码",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 449.296875,
+      "top": 12,
+      "remaining": 305,
+      "content": 305,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "保存",
+          60,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "logout": {
+      "title": "退出登录",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(255, 123, 114)"
+      ],
+      "contrast": 7.508243395541617,
+      "firstVisible": false,
+      "fieldsFit": true,
+      "bottom": 361.75,
+      "top": 206.265625,
+      "remaining": 39,
+      "content": 39,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "退出登录",
+          88,
+          44
+        ]
+      ],
+      "fields": [
+        0
+      ],
+      "close": 44,
+      "footerVisible": true
+    },
+    "failed": []
+  },
+  {
+    "key": "360-zh-CN-light-1",
+    "height": 800,
+    "touch": true,
+    "checks": {
+      "focus": true,
+      "label": true,
+      "textSize": true,
+      "oneSearch": true,
+      "jumpOnly": true,
+      "movement": true,
+      "visible": true,
+      "emptyFit": true,
+      "clear": true,
+      "reverseTab": true,
+      "forwardTab": true,
+      "noEarlySearch": true,
+      "ime": true,
+      "close": true,
+      "return": true,
+      "escape": true,
+      "searchAction": true,
+      "query": true,
+      "wordPreserved": true,
+      "mediaSearch": true,
+      "siteFit": true,
+      "siteLanguage": true,
+      "siteScale": true,
+      "siteHover": true,
+      "siteActions": true,
+      "siteFirst": true,
+      "siteFields": true,
+      "guide": true,
+      "validation": true,
+      "siteExclusive": true,
+      "siteDismiss": true,
+      "downloaderFit": true,
+      "downloaderLanguage": true,
+      "downloaderScale": true,
+      "downloaderHover": true,
+      "downloaderActions": true,
+      "downloaderFirst": true,
+      "downloaderFields": true,
+      "types": true,
+      "chooseType": true,
+      "downloaderError": true,
+      "downloaderExclusive": true,
+      "downloaderDismiss": true,
+      "passwordFit": true,
+      "passwordLanguage": true,
+      "passwordScale": true,
+      "passwordHover": true,
+      "passwordActions": true,
+      "passwordFirst": true,
+      "passwordFields": true,
+      "invalidFocus": true,
+      "passwordExclusive": true,
+      "passwordDismiss": true,
+      "logoutFit": true,
+      "logoutLanguage": true,
+      "logoutScale": true,
+      "logoutHover": true,
+      "logoutActions": true,
+      "specificAction": true,
+      "cancelLocale": true,
+      "logoutExclusive": true,
+      "logoutDismiss": true
+    },
+    "errors": [],
+    "labelSize": 16,
+    "searchResults": [
+      "搜索工作台"
+    ],
+    "traversal": [
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 419.84375,
+        "bottomGap": -0.03125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 2,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 419.8125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 1,
+        "id": "cp-option-1",
+        "topGap": 64.1875,
+        "bottomGap": 355.625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 2,
+        "id": "cp-option-2",
+        "topGap": 128.375,
+        "bottomGap": 291.4375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 3,
+        "id": "cp-option-3",
+        "topGap": 192.5625,
+        "bottomGap": 227.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 4,
+        "id": "cp-option-4",
+        "topGap": 256.75,
+        "bottomGap": 163.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 5,
+        "id": "cp-option-5",
+        "topGap": 320.9375,
+        "bottomGap": 98.875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 0,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 6,
+        "id": "cp-option-6",
+        "topGap": 385.125,
+        "bottomGap": 34.6875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 7,
+        "id": "cp-option-7",
+        "topGap": 419.3125,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true,
+        "paintMs": 0,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 8,
+        "id": "cp-option-8",
+        "topGap": 435.5,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 9,
+        "id": "cp-option-9",
+        "topGap": 435.5,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true,
+        "paintMs": 0,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 10,
+        "id": "cp-option-10",
+        "topGap": 419.5,
+        "bottomGap": 0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 0,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 11,
+        "id": "cp-option-11",
+        "topGap": 419.6875,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 12,
+        "id": "cp-option-12",
+        "topGap": 419.875,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 0,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 13,
+        "id": "cp-option-13",
+        "topGap": 420.0625,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 14,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 14,
+        "id": "cp-option-14",
+        "topGap": 420.25,
+        "bottomGap": -0.4375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 0,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 15,
+        "id": "cp-option-15",
+        "topGap": 419.4375,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 16,
+        "id": "cp-option-16",
+        "topGap": 419.625,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 0,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 17,
+        "id": "cp-option-17",
+        "topGap": 419.8125,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 18,
+        "id": "cp-option-18",
+        "topGap": 420,
+        "bottomGap": -0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 0,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 19,
+        "id": "cp-option-19",
+        "topGap": 420.1875,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 20,
+        "id": "cp-option-20",
+        "topGap": 400.375,
+        "bottomGap": -0.15625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 0,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 21,
+        "id": "cp-option-21",
+        "topGap": 400.15625,
+        "bottomGap": 0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 22,
+        "id": "cp-option-22",
+        "topGap": 419.9375,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 1,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 23,
+        "id": "cp-option-23",
+        "topGap": 420.125,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 24,
+        "id": "cp-option-24",
+        "topGap": 419.3125,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true,
+        "paintMs": 0,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 25,
+        "id": "cp-option-25",
+        "topGap": 419.5,
+        "bottomGap": 0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 26,
+        "id": "cp-option-26",
+        "topGap": 419.6875,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 0,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 27,
+        "id": "cp-option-27",
+        "topGap": 419.875,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 28,
+        "id": "cp-option-28",
+        "topGap": 400.0625,
+        "bottomGap": 0.15625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 0,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 419.84375,
+        "bottomGap": -0.03125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1968
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 419.8125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 18,
+        "focused": true,
+        "listHeight": 1968
+      }
+    ],
+    "excess": 0,
+    "imeRequests": 0,
+    "site": {
+      "title": "添加站点",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 788,
+      "top": 12,
+      "remaining": 644,
+      "content": 736,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "添加",
+          60,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "helpHeight": 44,
+    "downloader": {
+      "title": "添加下载器",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 788,
+      "top": 12,
+      "remaining": 644,
+      "content": 777,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "添加下载器",
+          102,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "options": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "password": {
+      "title": "修改密码",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 449.296875,
+      "top": 12,
+      "remaining": 305,
+      "content": 305,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "保存",
+          60,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "logout": {
+      "title": "退出登录",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(185, 28, 28)"
+      ],
+      "contrast": 6.4700447145121895,
+      "firstVisible": false,
+      "fieldsFit": true,
+      "bottom": 470.15625,
+      "top": 329.859375,
+      "remaining": 24,
+      "content": 24,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "退出登录",
+          88,
+          44
+        ]
+      ],
+      "fields": [
+        0
+      ],
+      "close": 44,
+      "footerVisible": true
+    },
+    "failed": []
+  },
+  {
+    "key": "390-en-US-dark-1",
+    "height": 844,
+    "touch": true,
+    "checks": {
+      "focus": true,
+      "label": true,
+      "textSize": true,
+      "oneSearch": true,
+      "jumpOnly": true,
+      "movement": true,
+      "visible": true,
+      "emptyFit": true,
+      "clear": true,
+      "reverseTab": true,
+      "forwardTab": true,
+      "noEarlySearch": true,
+      "ime": true,
+      "close": true,
+      "return": true,
+      "escape": true,
+      "searchAction": true,
+      "query": true,
+      "wordPreserved": true,
+      "mediaSearch": true,
+      "siteFit": true,
+      "siteLanguage": true,
+      "siteScale": true,
+      "siteHover": true,
+      "siteActions": true,
+      "siteFirst": true,
+      "siteFields": true,
+      "guide": true,
+      "validation": true,
+      "siteExclusive": true,
+      "siteDismiss": true,
+      "downloaderFit": true,
+      "downloaderLanguage": true,
+      "downloaderScale": true,
+      "downloaderHover": true,
+      "downloaderActions": true,
+      "downloaderFirst": true,
+      "downloaderFields": true,
+      "types": true,
+      "chooseType": true,
+      "downloaderError": true,
+      "downloaderExclusive": true,
+      "downloaderDismiss": true,
+      "passwordFit": true,
+      "passwordLanguage": true,
+      "passwordScale": true,
+      "passwordHover": true,
+      "passwordActions": true,
+      "passwordFirst": true,
+      "passwordFields": true,
+      "invalidFocus": true,
+      "passwordExclusive": true,
+      "passwordDismiss": true,
+      "logoutFit": true,
+      "logoutLanguage": true,
+      "logoutScale": true,
+      "logoutHover": true,
+      "logoutActions": true,
+      "specificAction": true,
+      "cancelLocale": true,
+      "logoutExclusive": true,
+      "logoutDismiss": true
+    },
+    "errors": [],
+    "labelSize": 16,
+    "searchResults": [
+      "Search Workspace",
+      "Subtitles",
+      "Cross-seed"
+    ],
+    "traversal": [
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 420.03125,
+        "bottomGap": -0.21875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 59,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 419.8125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 1,
+        "id": "cp-option-1",
+        "topGap": 64.1875,
+        "bottomGap": 355.625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 2,
+        "id": "cp-option-2",
+        "topGap": 128.375,
+        "bottomGap": 291.4375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 3,
+        "id": "cp-option-3",
+        "topGap": 192.5625,
+        "bottomGap": 227.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 4,
+        "id": "cp-option-4",
+        "topGap": 256.75,
+        "bottomGap": 143.46875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 14,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 5,
+        "id": "cp-option-5",
+        "topGap": 340.53125,
+        "bottomGap": 79.28125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 6,
+        "id": "cp-option-6",
+        "topGap": 404.71875,
+        "bottomGap": 15.09375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 7,
+        "id": "cp-option-7",
+        "topGap": 419.90625,
+        "bottomGap": -0.09375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 14,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 8,
+        "id": "cp-option-8",
+        "topGap": 436.09375,
+        "bottomGap": -0.09375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 9,
+        "id": "cp-option-9",
+        "topGap": 436.09375,
+        "bottomGap": -0.09375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 10,
+        "id": "cp-option-10",
+        "topGap": 420.09375,
+        "bottomGap": -0.28125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 11,
+        "id": "cp-option-11",
+        "topGap": 420.28125,
+        "bottomGap": -0.46875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 12,
+        "id": "cp-option-12",
+        "topGap": 400.46875,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 13,
+        "id": "cp-option-13",
+        "topGap": 400.25,
+        "bottomGap": -0.03125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 14,
+        "id": "cp-option-14",
+        "topGap": 420.03125,
+        "bottomGap": -0.21875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 9,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 15,
+        "id": "cp-option-15",
+        "topGap": 420.21875,
+        "bottomGap": -0.40625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 16,
+        "id": "cp-option-16",
+        "topGap": 419.40625,
+        "bottomGap": 0.40625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 17,
+        "id": "cp-option-17",
+        "topGap": 419.59375,
+        "bottomGap": 0.21875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 18,
+        "id": "cp-option-18",
+        "topGap": 419.78125,
+        "bottomGap": 0.03125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 19,
+        "id": "cp-option-19",
+        "topGap": 419.96875,
+        "bottomGap": -0.15625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 20,
+        "id": "cp-option-20",
+        "topGap": 420.15625,
+        "bottomGap": -0.34375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 21,
+        "id": "cp-option-21",
+        "topGap": 419.34375,
+        "bottomGap": 0.46875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 22,
+        "id": "cp-option-22",
+        "topGap": 400.53125,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 23,
+        "id": "cp-option-23",
+        "topGap": 400.3125,
+        "bottomGap": -0.09375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 24,
+        "id": "cp-option-24",
+        "topGap": 420.09375,
+        "bottomGap": -0.28125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 25,
+        "id": "cp-option-25",
+        "topGap": 420.28125,
+        "bottomGap": -0.46875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 26,
+        "id": "cp-option-26",
+        "topGap": 419.46875,
+        "bottomGap": 0.34375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 27,
+        "id": "cp-option-27",
+        "topGap": 419.65625,
+        "bottomGap": 0.15625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 28,
+        "id": "cp-option-28",
+        "topGap": 419.84375,
+        "bottomGap": -0.03125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 420.03125,
+        "bottomGap": -0.21875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 2007
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 419.8125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 2007
+      }
+    ],
+    "excess": 0,
+    "imeRequests": 0,
+    "site": {
+      "title": "Add site",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 832,
+      "top": 12,
+      "remaining": 688,
+      "content": 757,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          74,
+          44
+        ],
+        [
+          "Add",
+          58,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "helpHeight": 44,
+    "downloader": {
+      "title": "Add downloader",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 832,
+      "top": 12,
+      "remaining": 688,
+      "content": 756,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          74,
+          44
+        ],
+        [
+          "Add downloader",
+          138,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "options": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "password": {
+      "title": "Change password",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 470.296875,
+      "top": 12,
+      "remaining": 326,
+      "content": 326,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          74,
+          44
+        ],
+        [
+          "Save",
+          61,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "logout": {
+      "title": "Log out",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(255, 123, 114)"
+      ],
+      "contrast": 7.508243395541617,
+      "firstVisible": false,
+      "fieldsFit": true,
+      "bottom": 499.75,
+      "top": 344.265625,
+      "remaining": 39,
+      "content": 39,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          74,
+          44
+        ],
+        [
+          "Log out",
+          81,
+          44
+        ]
+      ],
+      "fields": [
+        0
+      ],
+      "close": 44,
+      "footerVisible": true
+    },
+    "failed": []
+  },
+  {
+    "key": "667-zh-CN-light-1",
+    "height": 320,
+    "touch": true,
+    "checks": {
+      "focus": true,
+      "label": true,
+      "textSize": true,
+      "oneSearch": true,
+      "jumpOnly": true,
+      "movement": true,
+      "visible": true,
+      "emptyFit": true,
+      "clear": true,
+      "reverseTab": true,
+      "forwardTab": true,
+      "noEarlySearch": true,
+      "ime": true,
+      "close": true,
+      "return": true,
+      "escape": true,
+      "searchAction": true,
+      "query": true,
+      "wordPreserved": true,
+      "mediaSearch": true,
+      "siteFit": true,
+      "siteLanguage": true,
+      "siteScale": true,
+      "siteHover": true,
+      "siteActions": true,
+      "siteFirst": true,
+      "siteFields": true,
+      "guide": true,
+      "validation": true,
+      "siteExclusive": true,
+      "siteDismiss": true,
+      "downloaderFit": true,
+      "downloaderLanguage": true,
+      "downloaderScale": true,
+      "downloaderHover": true,
+      "downloaderActions": true,
+      "downloaderFirst": true,
+      "downloaderFields": true,
+      "types": true,
+      "chooseType": true,
+      "downloaderError": true,
+      "downloaderExclusive": true,
+      "downloaderDismiss": true,
+      "passwordFit": true,
+      "passwordLanguage": true,
+      "passwordScale": true,
+      "passwordHover": true,
+      "passwordActions": true,
+      "passwordFirst": true,
+      "passwordFields": true,
+      "invalidFocus": true,
+      "passwordExclusive": true,
+      "passwordDismiss": true,
+      "logoutFit": true,
+      "logoutLanguage": true,
+      "logoutScale": true,
+      "logoutHover": true,
+      "logoutActions": true,
+      "specificAction": true,
+      "cancelLocale": true,
+      "logoutExclusive": true,
+      "logoutDismiss": true
+    },
+    "errors": [],
+    "labelSize": 16,
+    "searchResults": [
+      "搜索工作台"
+    ],
+    "traversal": [
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 112.0625,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 52,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 111.8125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 9,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 1,
+        "id": "cp-option-1",
+        "topGap": 64.1875,
+        "bottomGap": 47.625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 2,
+        "id": "cp-option-2",
+        "topGap": 111.375,
+        "bottomGap": 0.4375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 3,
+        "id": "cp-option-3",
+        "topGap": 111.5625,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 4,
+        "id": "cp-option-4",
+        "topGap": 111.75,
+        "bottomGap": 0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 5,
+        "id": "cp-option-5",
+        "topGap": 111.9375,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 6,
+        "id": "cp-option-6",
+        "topGap": 112.125,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 7,
+        "id": "cp-option-7",
+        "topGap": 111.3125,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 8,
+        "id": "cp-option-8",
+        "topGap": 127.5,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 9,
+        "id": "cp-option-9",
+        "topGap": 127.5,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 10,
+        "id": "cp-option-10",
+        "topGap": 111.5,
+        "bottomGap": 0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 11,
+        "id": "cp-option-11",
+        "topGap": 111.6875,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 12,
+        "id": "cp-option-12",
+        "topGap": 111.875,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 13,
+        "id": "cp-option-13",
+        "topGap": 112.0625,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 14,
+        "id": "cp-option-14",
+        "topGap": 112.25,
+        "bottomGap": -0.4375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 15,
+        "id": "cp-option-15",
+        "topGap": 111.4375,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 5,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 16,
+        "id": "cp-option-16",
+        "topGap": 111.625,
+        "bottomGap": 0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 17,
+        "id": "cp-option-17",
+        "topGap": 111.8125,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 18,
+        "id": "cp-option-18",
+        "topGap": 112,
+        "bottomGap": -0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 19,
+        "id": "cp-option-19",
+        "topGap": 112.1875,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 20,
+        "id": "cp-option-20",
+        "topGap": 111.375,
+        "bottomGap": 0.4375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 21,
+        "id": "cp-option-21",
+        "topGap": 111.5625,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 22,
+        "id": "cp-option-22",
+        "topGap": 111.75,
+        "bottomGap": 0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 23,
+        "id": "cp-option-23",
+        "topGap": 111.9375,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 24,
+        "id": "cp-option-24",
+        "topGap": 112.125,
+        "bottomGap": -0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 25,
+        "id": "cp-option-25",
+        "topGap": 111.3125,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 26,
+        "id": "cp-option-26",
+        "topGap": 111.5,
+        "bottomGap": 0.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 27,
+        "id": "cp-option-27",
+        "topGap": 111.6875,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 28,
+        "id": "cp-option-28",
+        "topGap": 111.875,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 112.0625,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 111.8125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 7,
+        "focused": true,
+        "listHeight": 1909
+      }
+    ],
+    "excess": 0,
+    "imeRequests": 0,
+    "site": {
+      "title": "添加站点",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 298.296875,
+      "top": 12,
+      "remaining": 170,
+      "content": 526,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "添加",
+          60,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "helpHeight": 44,
+    "downloader": {
+      "title": "添加下载器",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 298.296875,
+      "top": 12,
+      "remaining": 170,
+      "content": 648,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "添加下载器",
+          102,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "options": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "password": {
+      "title": "修改密码",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(29, 78, 216)"
+      ],
+      "contrast": 6.701618401398807,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 298.296875,
+      "top": 12,
+      "remaining": 170,
+      "content": 305,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "保存",
+          60,
+          44
+        ]
+      ],
+      "fields": [
+        44,
+        44,
+        44
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "logout": {
+      "title": "退出登录",
+      "titleSize": 18,
+      "actionSize": 14,
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(185, 28, 28)"
+      ],
+      "contrast": 6.4700447145121895,
+      "firstVisible": false,
+      "fieldsFit": true,
+      "bottom": 230.15625,
+      "top": 89.859375,
+      "remaining": 24,
+      "content": 24,
+      "excess": 0,
+      "actions": [
+        [
+          "取消",
+          60,
+          44
+        ],
+        [
+          "退出登录",
+          88,
+          44
+        ]
+      ],
+      "fields": [
+        0
+      ],
+      "close": 44,
+      "footerVisible": true
+    },
+    "failed": []
+  },
+  {
+    "key": "768-en-US-dark-2",
+    "height": 680,
+    "touch": true,
+    "checks": {
+      "focus": true,
+      "label": true,
+      "textSize": true,
+      "oneSearch": true,
+      "jumpOnly": true,
+      "resizedSelection": true,
+      "movement": true,
+      "visible": true,
+      "emptyFit": true,
+      "clear": true,
+      "reverseTab": true,
+      "forwardTab": true,
+      "noEarlySearch": true,
+      "ime": true,
+      "close": true,
+      "return": true,
+      "escape": true,
+      "searchAction": true,
+      "query": true,
+      "wordPreserved": true,
+      "mediaSearch": true,
+      "siteFit": true,
+      "siteLanguage": true,
+      "siteScale": true,
+      "siteHover": true,
+      "siteActions": true,
+      "siteFirst": true,
+      "siteFields": true,
+      "guide": true,
+      "validation": true,
+      "siteExclusive": true,
+      "siteDismiss": true,
+      "downloaderFit": true,
+      "downloaderLanguage": true,
+      "downloaderScale": true,
+      "downloaderHover": true,
+      "downloaderActions": true,
+      "downloaderFirst": true,
+      "downloaderFields": true,
+      "types": true,
+      "chooseType": true,
+      "downloaderError": true,
+      "downloaderExclusive": true,
+      "downloaderDismiss": true,
+      "passwordFit": true,
+      "passwordLanguage": true,
+      "passwordScale": true,
+      "passwordHover": true,
+      "passwordActions": true,
+      "passwordFirst": true,
+      "passwordFields": true,
+      "invalidFocus": true,
+      "passwordExclusive": true,
+      "passwordDismiss": true,
+      "logoutFit": true,
+      "logoutLanguage": true,
+      "logoutScale": true,
+      "logoutHover": true,
+      "logoutActions": true,
+      "specificAction": true,
+      "cancelLocale": true,
+      "logoutExclusive": true,
+      "logoutDismiss": true
+    },
+    "errors": [],
+    "labelSize": 32,
+    "searchResults": [
+      "Search Workspace",
+      "Subtitles",
+      "Cross-seed"
+    ],
+    "traversal": [
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 412.625,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true,
+        "paintMs": 54,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 412.625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 6,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 1,
+        "id": "cp-option-1",
+        "topGap": 105.375,
+        "bottomGap": 268.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 2,
+        "id": "cp-option-2",
+        "topGap": 249.9375,
+        "bottomGap": 162.6875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 3,
+        "id": "cp-option-3",
+        "topGap": 355.3125,
+        "bottomGap": 57.3125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 4,
+        "id": "cp-option-4",
+        "topGap": 373.6875,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 5,
+        "id": "cp-option-5",
+        "topGap": 412.25,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 6,
+        "id": "cp-option-6",
+        "topGap": 412.625,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 7,
+        "id": "cp-option-7",
+        "topGap": 413,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 8,
+        "id": "cp-option-8",
+        "topGap": 454.375,
+        "bottomGap": 0.4375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 9,
+        "id": "cp-option-9",
+        "topGap": 454.5625,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 10,
+        "id": "cp-option-10",
+        "topGap": 412.75,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 11,
+        "id": "cp-option-11",
+        "topGap": 412.125,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 12,
+        "id": "cp-option-12",
+        "topGap": 373.5,
+        "bottomGap": -0.0625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 13,
+        "id": "cp-option-13",
+        "topGap": 373.0625,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 14,
+        "id": "cp-option-14",
+        "topGap": 412.625,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 15,
+        "id": "cp-option-15",
+        "topGap": 413,
+        "bottomGap": -0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 16,
+        "id": "cp-option-16",
+        "topGap": 412.375,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 17,
+        "id": "cp-option-17",
+        "topGap": 412.75,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 18,
+        "id": "cp-option-18",
+        "topGap": 412.125,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 19,
+        "id": "cp-option-19",
+        "topGap": 412.5,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 20,
+        "id": "cp-option-20",
+        "topGap": 412.875,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 21,
+        "id": "cp-option-21",
+        "topGap": 412.25,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 22,
+        "id": "cp-option-22",
+        "topGap": 373.625,
+        "bottomGap": -0.1875,
+        "correct": true,
+        "visible": true,
+        "paintMs": 10,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 23,
+        "id": "cp-option-23",
+        "topGap": 373.1875,
+        "bottomGap": 0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 24,
+        "id": "cp-option-24",
+        "topGap": 412.75,
+        "bottomGap": -0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 25,
+        "id": "cp-option-25",
+        "topGap": 412.125,
+        "bottomGap": 0.5,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 26,
+        "id": "cp-option-26",
+        "topGap": 412.5,
+        "bottomGap": 0.125,
+        "correct": true,
+        "visible": true,
+        "paintMs": 11,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 27,
+        "id": "cp-option-27",
+        "topGap": 412.875,
+        "bottomGap": -0.25,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 28,
+        "id": "cp-option-28",
+        "topGap": 412.25,
+        "bottomGap": 0.375,
+        "correct": true,
+        "visible": true,
+        "paintMs": 9,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 412.625,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true,
+        "paintMs": 13,
+        "focused": true,
+        "listHeight": 3328
+      },
+      {
+        "expected": 0,
+        "id": "cp-option-0",
+        "topGap": 0,
+        "bottomGap": 412.625,
+        "correct": true,
+        "visible": true,
+        "paintMs": 12,
+        "focused": true,
+        "listHeight": 3328
+      }
+    ],
+    "reflow": [
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 412.0625,
+        "bottomGap": 7.75,
+        "correct": true,
+        "visible": true,
+        "paintMs": 2,
+        "focused": true,
+        "listHeight": 1909
+      },
+      {
+        "expected": 29,
+        "id": "cp-option-29",
+        "topGap": 412.625,
+        "bottomGap": 0,
+        "correct": true,
+        "visible": true,
+        "paintMs": 2,
+        "focused": true,
+        "listHeight": 3328
+      }
+    ],
+    "excess": 0,
+    "imeRequests": 0,
+    "site": {
+      "title": "Add site",
+      "titleSize": 36,
+      "actionSize": 28,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 668,
+      "top": 12,
+      "remaining": 488,
+      "content": 709,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          116,
+          56
+        ],
+        [
+          "Add",
+          85,
+          56
+        ]
+      ],
+      "fields": [
+        45,
+        53,
+        45,
+        45,
+        45,
+        45
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "helpHeight": 44,
+    "downloader": {
+      "title": "Add downloader",
+      "titleSize": 36,
+      "actionSize": 28,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 668,
+      "top": 12,
+      "remaining": 488,
+      "content": 661,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          116,
+          56
+        ],
+        [
+          "Add downloader",
+          244,
+          56
+        ]
+      ],
+      "fields": [
+        45,
+        45,
+        45,
+        45
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "options": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "password": {
+      "title": "Change password",
+      "titleSize": 36,
+      "actionSize": 28,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(110, 161, 255)"
+      ],
+      "contrast": 7.3971567882493945,
+      "firstVisible": true,
+      "fieldsFit": true,
+      "bottom": 593.953125,
+      "top": 12,
+      "remaining": 414,
+      "content": 414,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          116,
+          56
+        ],
+        [
+          "Save",
+          91,
+          56
+        ]
+      ],
+      "fields": [
+        45,
+        45,
+        45
+      ],
+      "close": 48,
+      "footerVisible": true
+    },
+    "logout": {
+      "title": "Log out",
+      "titleSize": 36,
+      "actionSize": 28,
+      "colors": [
+        "rgb(11, 16, 32)",
+        "rgb(255, 123, 114)"
+      ],
+      "contrast": 7.508243395541617,
+      "firstVisible": false,
+      "fieldsFit": true,
+      "bottom": 456.078125,
+      "top": 223.921875,
+      "remaining": 78,
+      "content": 78,
+      "excess": 0,
+      "actions": [
+        [
+          "Cancel",
+          116,
+          57
+        ],
+        [
+          "Log out",
+          130,
+          57
+        ]
+      ],
+      "fields": [
+        0
+      ],
+      "close": 44,
+      "footerVisible": true
+    },
+    "failed": []
+  }
+]

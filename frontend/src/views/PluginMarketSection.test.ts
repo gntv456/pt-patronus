@@ -4,6 +4,8 @@
 // @vitest-environment jsdom
 // 聚合市场「少一个源」必须在界面上看得见：后端只在部分源失败时返回残缺清单（全失败才 502），
 // 从前 sources_failed 没人读，用户看到的与「仓库里就这些插件」完全同形。
+import SptIcon from '@/components/SptIcon.vue'
+import { createTestRouter } from '@/test-setup/router'
 import { describe, expect, it } from 'vitest'
 import { createApp, nextTick } from 'vue'
 import { createI18n } from 'vue-i18n'
@@ -44,6 +46,7 @@ describe('市场源账面', () => {
       const i18n = createI18n({ legacy: false, locale: 'zh-CN', messages: { 'zh-CN': zhCN } })
       const app = createApp(PluginMarketSection, {
         market: idx,
+        marketError: '',
         loading: false,
         installing: '',
         marketSources: ['https://gh.example/repo', 'https://other.example/repo'],
@@ -53,8 +56,6 @@ describe('市场源账面', () => {
         marketCategory: '',
         marketCategories: [],
         filteredMarketPlugins: idx.plugins,
-        avatarColor: () => '',
-        pluginInitial: (n: string) => n.slice(0, 1),
         marketView: 'all' as const,
         marketCharts: { disciples: [], newcomers: [] },
         favoritePlugins: [],
@@ -65,6 +66,8 @@ describe('市场源账面', () => {
       })
       app.use(i18n)
       app.use(ElementPlus)
+      app.component('SptIcon', SptIcon)
+      app.use(createTestRouter())
       app.mount(el)
       await nextTick()
       await Promise.resolve()
@@ -106,8 +109,6 @@ describe('榜单与收藏：读不出来 vs 真的没有（渲染层）', () => 
     marketCategories: [],
     filteredMarketPlugins: [],
     marketError: '',
-    avatarColor: () => '',
-    pluginInitial: (n: string) => n.slice(0, 1),
     marketView: 'charts' as const,
     marketCharts: { disciples: [], newcomers: [] } as { disciples: never[]; newcomers: never[] } | null,
     favoritePlugins: [] as never[],
@@ -126,6 +127,8 @@ describe('榜单与收藏：读不出来 vs 真的没有（渲染层）', () => 
     const app = createApp(PluginMarketSection, { ...base, ...over } as never)
     app.use(i18n)
     app.use(ElementPlus)
+    app.component('SptIcon', SptIcon)
+    app.use(createTestRouter())
     app.mount(el)
     await nextTick()
     await Promise.resolve()
@@ -166,7 +169,7 @@ describe('榜单与收藏：读不出来 vs 真的没有（渲染层）', () => 
       marketView: 'all',
       marketError: '市场源暂时取不到：请检查市场地址',
     })
-    expect(text).toContain('市场读不出来')
+    expect(text).toContain('暂时无法加载插件市场')
     expect(text).toContain('市场源暂时取不到')
     expect(text).not.toContain('暂无市场数据')
     expect(text).toContain('重试')
@@ -177,7 +180,7 @@ describe('榜单与收藏：读不出来 vs 真的没有（渲染层）', () => 
     const clean = await mountSection({ marketView: 'all', marketError: '' })
     const { text, app } = clean
     expect(text).toContain('暂无市场数据')
-    expect(text).not.toContain('市场读不出来')
+    expect(text).not.toContain('暂时无法加载插件市场')
     app.unmount()
   })
 })

@@ -41,8 +41,12 @@ class _PTPageAppBarState extends State<PTPageAppBar> {
   Widget build(BuildContext context) {
     final wide = isWideScreen(context);
     final h = widget.toolbarHeight;
+    // Navigator 推入的独立页面不在 HomeShellScope 内，交给 AppBar 自动提供返回键。
     final Widget? leading =
-        widget.leading ?? (wide ? null : const HomeMenuButton());
+        widget.leading ??
+        (!wide && HomeShellScope.maybeOf(context) != null
+            ? const HomeMenuButton()
+            : null);
     final showSearch = _searchOpen && widget.search != null;
 
     return Column(
@@ -50,6 +54,7 @@ class _PTPageAppBarState extends State<PTPageAppBar> {
       children: [
         AppBar(
           toolbarHeight: h,
+          titleSpacing: MediaQuery.widthOf(context) < kPtCompactMax ? 6 : null,
           backgroundColor: Colors.transparent,
           elevation: 0,
           scrolledUnderElevation: 0,
@@ -133,10 +138,27 @@ class _PTPageAppBarState extends State<PTPageAppBar> {
         .where((a) => !a.overflow)
         .toList();
     List<PTBarAction> menu = widget.actions.where((a) => a.overflow).toList();
-    if (!wide && inline.length > _kMaxInlineActionsNarrow) {
-      final pushed = inline.sublist(_kMaxInlineActionsNarrow);
-      inline = inline.sublist(0, _kMaxInlineActionsNarrow);
-      menu = [...pushed, ...menu];
+    final controller = HomeShellScope.maybeOf(context);
+    final ai = controller?.assistantIndex;
+    final showAi = ai != null && ai >= 0 && controller?.index != ai;
+    final compact = MediaQuery.widthOf(context) < kPtCompactMax;
+    if (!wide) {
+      // 站点、筛选、搜索、助手与菜单共享工具栏；窄屏优先给这些固定按钮留位。
+      final fixed =
+          (widget.siteFilter != null ? 1 : 0) +
+          (widget.filterDimensions.isNotEmpty ? 1 : 0) +
+          (widget.search != null ? 1 : 0) +
+          (showAi ? 1 : 0);
+      final slots = (MediaQuery.widthOf(context) - 120) ~/ 48 - fixed;
+      final reserveMenu = menu.isNotEmpty || inline.length > slots;
+      final limit = (slots - (reserveMenu ? 1 : 0)).clamp(
+        0,
+        _kMaxInlineActionsNarrow,
+      );
+      if (inline.length > limit) {
+        menu = [...inline.skip(limit), ...menu];
+        inline = inline.take(limit).toList();
+      }
     }
 
     final out = <Widget>[];
@@ -169,7 +191,18 @@ class _PTPageAppBarState extends State<PTPageAppBar> {
 
     // 5. 站点筛选按钮（单独按钮 + 紧凑弹窗，不与 filterDimensions 混）。
     if (widget.siteFilter != null) {
-      out.add(_siteButton(context, widget.siteFilter!));
+      final crowded =
+          out.length +
+          (widget.filterDimensions.isNotEmpty ? 1 : 0) +
+          (widget.search != null ? 1 : 0) +
+          (showAi ? 1 : 0);
+      out.add(
+        _siteButton(
+          context,
+          widget.siteFilter!,
+          compact && MediaQuery.widthOf(context) < 276 + crowded * 48,
+        ),
+      );
     }
 
     // 6. 通用筛选按钮（filterDimensions 非空才渲染）。
@@ -203,21 +236,17 @@ class _PTPageAppBarState extends State<PTPageAppBar> {
     //    Web MainLayout 顶栏 🤖）。当前已在 AI 页则不重复显示（该页工具栏自有新对话/设置）。
     //    通过 HomeShellScope（leaf，仅 import material）拿控制器，避免 widget 层反向导入
     //    home_nav_items 造成循环（nav_items → 各页面 → PTPageScaffold）。
-    final scope = context.dependOnInheritedWidgetOfExactType<HomeShellScope>();
-    if (scope != null) {
-      final ai = scope.controller.assistantIndex;
-      if (ai != null && ai >= 0 && scope.controller.index != ai) {
-        out.add(
-          IconButton(
-            tooltip: 'AI 助手',
-            icon: const Icon(Icons.smart_toy),
-            iconSize: 22,
-            padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-            onPressed: () => scope.controller.select(ai),
-          ),
-        );
-      }
+    if (showAi) {
+      out.add(
+        IconButton(
+          tooltip: 'AI 助手',
+          icon: const Icon(Icons.smart_toy),
+          iconSize: 22,
+          padding: EdgeInsets.zero,
+          constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+          onPressed: () => controller!.select(ai),
+        ),
+      );
     }
 
     return out;
@@ -235,12 +264,12 @@ class _PTPageAppBarState extends State<PTPageAppBar> {
         for (int i = 0; i < menu.length; i++)
           PopupMenuItem<int>(
             value: i,
-            enabled: menu[i].onPressed != null,
+            enabled: !menu[i].loading && menu[i].onPressed != null,
             child: Row(
               children: [
                 Icon(menu[i].icon, size: 18),
                 const SizedBox(width: 8),
-                Text(menu[i].label),
+                Flexible(child: Text(menu[i].label)),
               ],
             ),
           ),
@@ -248,24 +277,37 @@ class _PTPageAppBarState extends State<PTPageAppBar> {
     );
   }
 
-  Widget _siteButton(BuildContext context, PTSiteFilterConfig s) {
+  Widget _siteButton(BuildContext context, PTSiteFilterConfig s, bool compact) {
     final c = PTColors.primary;
     final on = s.active;
     final subtle = Theme.of(context).colorScheme.onSurfaceVariant;
     final dim = on ? c : subtle;
+    void openPicker() => showSitePickerSheet(
+      context,
+      title: s.label,
+      selected: s.selected,
+      options: s.options,
+      single: s.single,
+      onChanged: s.onChanged,
+    );
+    if (compact) {
+      return IconButton(
+        tooltip: '${s.label}：${s.selectedLabel}',
+        icon: Badge(
+          isLabelVisible: on,
+          label: Text('${s.selected.length}'),
+          child: Icon(s.icon, color: dim, size: 20),
+        ),
+        onPressed: openPicker,
+      );
+    }
     return Tooltip(
       message: '${s.label}：${s.selectedLabel}',
       child: Semantics(
         button: true,
         label: '${s.label}：${s.selectedLabel}',
         child: InkWell(
-          onTap: () => showSitePickerSheet(
-            context,
-            title: s.label,
-            selected: s.selected,
-            options: s.options,
-            onChanged: s.onChanged,
-          ),
+          onTap: openPicker,
           borderRadius: BorderRadius.circular(999),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),

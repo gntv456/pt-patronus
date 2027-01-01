@@ -6,6 +6,7 @@
 // 背景：页面原先对所有 notices 为空的站点都显示 t('freeleech.notEnabled')＝「该站点未开启站免检测」，
 // 而 228 个内置站点定义里约 75 个确实没开、其余（NexusPHP 系）是开了但当下没有活动——
 // 后者被说成「未开启检测」，用户会以为要去配置里打开什么。
+import { a11yButton } from '@/directives/a11yButton'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createApp, nextTick } from 'vue'
 import { createI18n } from 'vue-i18n'
@@ -49,6 +50,7 @@ async function mount(): Promise<HTMLElement> {
   app.use(i18n)
   app.use(router)
   app.use(ElementPlus)
+  app.directive('a11y-button', a11yButton)
   app.mount(el)
   await nextTick()
   await Promise.resolve()

@@ -1,0 +1,130 @@
+{
+  "frontend/src/main.ts": {
+    "before": "6708bb347940d77babcc6817f05ee54caab14868ecb5289d0ef4eb1f490b67bc",
+    "after": "ad8ac3f7bd706b3c296c8d39767c116cb6db3b9ac12bea598315b175dad1b997"
+  },
+  "frontend/src/components/FileManagerSidebar.vue": {
+    "before": "94e0b42e9f6afc3fcf7e24de1615dfbfec929dacf37f749c4e57c3bbdf6f374e",
+    "after": "a13e239b0aef4646da3c3ae77a7ee639f767a662c15ab8a77ce2f6f64e8f6b46"
+  },
+  "frontend/src/components/SiteFilterDialog.vue": {
+    "before": "2c9badb4699cbc73153dbedd5de2d2866392f489cb8a17b36c9c22742f25da07",
+    "after": "d837eb1b7d6ba58bae8a4f4e85e4ffa537b08f1926c4bb40c658960993117c7d"
+  },
+  "frontend/src/components/SiteResultsEmpty.vue": {
+    "before": null,
+    "after": "6abc80bd02141d3b6bf4b565f416338d1443bef3823cf780aaf7fd238a708e80"
+  },
+  "frontend/src/components/monitor/DeviceForm.vue": {
+    "before": "e392d662af70a9614bb4178b31db2424180bc40b08566324f8b455430acfe555",
+    "after": "67e7df339aaebcd2eaf0a8042a6b8ad937f01e7f467b5d561928bec17dddccb0"
+  },
+  "frontend/src/components/ops/OpsDisk.vue": {
+    "before": "c2dff1b80b001d61b9e68a5705c39e0dce88f212d8a3e71260154e4a16a17d79",
+    "after": "c867fb1f3a941b9c0d22887ec78c95f1d8b5aef6df6a180a137767c151bac484"
+  },
+  "frontend/src/components/ops/OpsHostState.vue": {
+    "before": null,
+    "after": "e0c14ec4401149cb9ad88c960787a80b6956dfd91032fcd102e3c42f54ada055"
+  },
+  "frontend/src/components/ops/OpsProcess.vue": {
+    "before": "bdc6dcdd3c8f0406230902bd0c5878d6c1c0f4baa7b08dd67b15d9fa55224e43",
+    "after": "040eacf0b7f929dbb037ec002c22ceeca4cdb6e5ba1d06e2083657fbdb318a17"
+  },
+  "frontend/src/components/ops/OpsSsh.vue": {
+    "before": "c170dea2d4dc3501ba6215ff57bdbd7b41f2d1619fae240e305ee4c5c1ccc223",
+    "after": "a22027d3184bff75903ac380568599e31155a9b9432dff235f37eb5e80d5a589"
+  },
+  "frontend/src/components/ops/OpsTerminal.vue": {
+    "before": "f919ddbdd90f8c6915cceea3a431fac0034f7eb30ceecdb0108eb1725b374df3",
+    "after": "9a5f9c8ea2dbd00f8aad09afac2ef69f806660c7dbb037e49a65c2899dd8fa67"
+  },
+  "frontend/src/i18n/index.ts": {
+    "before": "89656b2cefae88ccdcaee2b3d01db8c6ffb7a6b01ca683a8fd7cbf70d9789385",
+    "after": "d099f631b50f3303426a2cac8a42333de8bc48a4e9b81e752d70f51e67f79080"
+  },
+  "frontend/src/i18n/locales/en-US.ts": {
+    "before": "489bcc37f7a5e7d20ece12f9af89a74a10b4c6c0191f293646cc767511448de3",
+    "after": "f0d85899ee21747224228aab3587b57055ada221b9a4a12944e15cc4e45df4b1"
+  },
+  "frontend/src/i18n/locales/nextStep.ts": {
+    "before": null,
+    "after": "fbb0c9b84b5e26c06ee0da73b133f1856842350a77cc7061214b281b5f69ac55"
+  },
+  "frontend/src/i18n/locales/zh-CN.ts": {
+    "before": "65099dcfb84b9ef4f2896f57814aac88e3f29fdf598daca466771499f26b5671",
+    "after": "a13e5d5f4541b4a8af374a88c3403ce42d935cf1ae1e8263416e5792baa21fb8"
+  },
+  "frontend/src/views/Announcements.vue": {
+    "before": "23241029c56072817f8b54151cea280b24437f38adbc3717117206c869dc6d26",
+    "after": "b579c7a8ae0a9e9bceb00e1e10550d7f64e95d6c01cb058365f7f4bfa08a7ad0"
+  },
+  "frontend/src/views/Assessment.vue": {
+    "before": "d301706e36c75e71d42e6a34a4ac34cdcd4c1555191546200cd93d777f9d0920",
+    "after": "8d56c8b7c7df58474ff86aaaf02dee35baf4329c3f9a07f1bee04593906397d3"
+  },
+  "frontend/src/views/filemanager.css": {
+    "before": "aa987873afbd7da8d2f0ea7663d2eb70e6ecb38e9779ca6591147fb7b8afa9c8",
+    "after": "c7d702f1d0a5e3a9c31d0f03366bc823fe326d4259100f2dc1863efa083501a5"
+  },
+  "frontend/src/views/FileManager.vue": {
+    "before": "8d2e630296dd461dd342d57a547add06fdf6c432d8cf4812a729b2ca13728442",
+    "after": "d26b63b0bed5e96412fbd943f815532301087524fe8f4bb58e3d7b78cf5ec14d"
+  },
+  "frontend/src/views/Freeleech.vue": {
+    "before": "572e0bc45c55734eebb0a00f1a1c8eea1d093325fd0b8640bb02164c1949b46e",
+    "after": "7de268d9a243c99f08138fa0a75fddddc195fd94283c87721538b44203a13c13"
+  },
+  "frontend/src/views/Harem.vue": {
+    "before": "00b5b7868cc390987f6a3db701b0310118072734d99ab36ef97a9a95f8f322d0",
+    "after": "d91b5fd375dc2086dabe5b85d439d6e290b11a8ac3e71f563b291e7668b90b1a"
+  },
+  "frontend/src/views/MedalWall.vue": {
+    "before": "0ec0d74918c2df5675de171918089cd0806e750028324d5a435d842cf9856b65",
+    "after": "c0b5ae99817fe3b558abcd92e93ae7397aa59aa1837f25757a905724ecbf2bec"
+  },
+  "frontend/src/views/MediaDetail.vue": {
+    "before": "4701dcd89af1cafb14f5d292adb3dc948cb7dc543427be684cc57fa604d22d92",
+    "after": "9f32cff8ac0da13a3b76c868d6e3cea7dcd4b253670a0614038cce5b9e85f225"
+  },
+  "frontend/src/views/Messages.vue": {
+    "before": "b53b0ca12aee0cb86561d6c4de9beea2d296c97b8e0fa329cf172a177b15f20c",
+    "after": "923ee801e8e5423b46bec63d6a3d1fa968f8664ca4b6cfe9e4449c871ca7e228"
+  },
+  "frontend/src/views/NasServer.vue": {
+    "before": "a2c2a2b62b86c88bdacbf5321d342844f8482798b6f77d46b89b1fe59c650c03",
+    "after": "9bf27002d7a5593573abc42e9f4320d954c2cc01254f0f73a344e1d1536ed064"
+  },
+  "frontend/src/views/OpsCenter.vue": {
+    "before": "82a6a440aeb99cb094c8713d3928ae90421fc3ef9c09ebc04d5f2936a6a751fe",
+    "after": "bac3143288d2262acb0f130a211932c0c5ccc42e1f652fa5afeca8b3e1d0496a"
+  },
+  "frontend/src/views/SiteRequests.vue": {
+    "before": "4f9b30712d66b0b837e2eefe7b8ce9eb53867c11abc046453d64a70dc869cf00",
+    "after": "7c89a4cfda4583eed43bc455d7d4e469114f0a80846ccfb29ef712e338e62c60"
+  },
+  "frontend/src/views/Sites.vue": {
+    "before": "1dd527f7a3f44c56861184138e3b5695a31d1a4bbdaed440693486ccc6bbcaf0",
+    "after": "60ff8543e780a580f90972434046d78a31f59afe395ffb348088c6ad257d47e8"
+  },
+  "frontend/src/views/WorkflowEditor.css": {
+    "before": "556ed80cfc8dae786d0244bd0510a24a1e760810e208350e39a8a5da0f144ac3",
+    "after": "1d41c412096ebc6b2c461cd0854783f15e30729ff37ad0b850f2bdf86ed446db"
+  },
+  "frontend/src/components/ops/useOpsHosts.ts": {
+    "before": null,
+    "after": "79e5dda0962cea3707bf019a58fb2d9344eebba5f58cc1329bf55008af7128c8"
+  },
+  "frontend/src/composables/useSiteScope.ts": {
+    "before": null,
+    "after": "186b1e8b290a24286bb767d977f723136ab9d408dc09b9cbdf206e8969441cef"
+  },
+  "frontend/src/styles/site-results.css": {
+    "before": null,
+    "after": "faf0bad51c6e26a1985ce8a52afc4f3c9ceeee2ac397b0e14537a5642a96a305"
+  },
+  "frontend/e2e/audit-next-step.mjs": {
+    "before": null,
+    "after": "1d3d77a36dcd2a357507c29df50488c517ce67b00f6442796c631829c1e38e64"
+  }
+}

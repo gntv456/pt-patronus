@@ -61,7 +61,8 @@ export function useTorrentDialog(downloader: Ref<Downloader>, refresh: () => voi
   const tagOpts = ref<string[]>([])
 
   function openDialog(payload: { kind: DialogKind; hashes: string[] }) {
-    activeDialog.value = payload
+    if (!payload.hashes.length || dlgLoading.value) return
+    activeDialog.value = { ...payload, hashes: [...payload.hashes] }
     removeFiles.value = false
     dlgCategory.value = ''
     dlgTags.value = []
@@ -85,7 +86,7 @@ export function useTorrentDialog(downloader: Ref<Downloader>, refresh: () => voi
 
   async function submitDialog() {
     const d = activeDialog.value
-    if (!d) return
+    if (!d?.hashes.length || dlgLoading.value) return
     dlgLoading.value = true
     try {
       let r: DownloaderResult | null = null

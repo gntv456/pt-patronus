@@ -1,0 +1,59 @@
+# concertos - Concertos：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+# 该站启用了 Unit3D API 插件，列表走 JSON 接口；本项目按网页版抓取，未实测。
+# 站点自带的 userInfo 配置未迁移，抓取有偏差时按站校准。
+
+description: Concertos is a Private Torrent Tracker for Live Concerts with Strict Quality Control
+id: concertos
+level_requirements:
+    - id: 0
+      name: Leech
+      privilege: 无法下载新种子
+    - id: 1
+      name: User
+      ratio: 0.6
+    - id: 2
+      interval: P30D
+      name: PowerUser
+      ratio: 0.4
+      uploaded: 1TiB
+    - id: 3
+      interval: P60D
+      name: SuperUser
+      privilege: 每月 1 个免费令牌（需 31 天内访问过站点，最多累积 10 个）
+      ratio: 0.4
+      uploaded: 5TiB
+    - id: 4
+      interval: P90D
+      name: ExtremeUser
+      privilege: 发布免审核；每月 2 个免费令牌（需 31 天内访问过站点，最多累积 10 个）
+      ratio: 0.4
+      uploaded: 20TiB
+    - id: 5
+      interval: P180D
+      name: InsaneUser
+      privilege: 发布免审核；每月 3 个免费令牌（需 31 天内访问过站点，最多累积 10 个）
+      ratio: 0.4
+      uploaded: 50TiB
+    - id: 6
+      interval: P365D
+      name: Veteran
+      privilege: 发布免审核；全站免费下载
+      ratio: 0.4
+      uploaded: 100TiB
+    - id: 7
+      interval: P30D
+      name: Seeder
+      privilege: 发布免审核；免自动 H&R 警告；每月 2 个免费令牌（需 31 天内访问过站点，最多累积 10 个）
+      ratio: 0.4
+    - id: 8
+      interval: P90D
+      name: Archivist
+      privilege: 发布免审核；免自动 H&R 警告；全站免费下载
+      ratio: 0.4
+name: Concertos
+schema: unit3d
+tags:
+    - 音乐
+    - MV
+urls:
+    - https://concertos.live/

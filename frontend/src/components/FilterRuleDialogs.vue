@@ -24,7 +24,7 @@ const emit = defineEmits<{ (e: 'saveCustom'): void; (e: 'saveGroup'): void }>()
 <template>
   <!-- 自定义规则表单 -->
   <el-dialog
-    class="pt-dialog"
+    class="pt-dialog stacked-fields"
     append-to-body
     align-center
     v-model="showCustomForm"
@@ -62,7 +62,7 @@ const emit = defineEmits<{ (e: 'saveCustom'): void; (e: 'saveGroup'): void }>()
 
   <!-- 规则组表单 -->
   <el-dialog
-    class="pt-dialog"
+    class="pt-dialog stacked-fields"
     append-to-body
     align-center
     v-model="showGroupForm"

@@ -7,7 +7,7 @@
 // 跑法：node --test extension/test/send_message_guard.test.mjs
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
@@ -18,7 +18,7 @@ const lines = (f) =>
     .split('\n')
     .filter((l) => !l.trim().startsWith('//'))
 
-const FILES = ['popup.js', 'options.js', 'content_torrent.js', 'content_creds.js', 'content_ocr.js', 'content_totp.js', 'autosync.js']
+const FILES = readdirSync(join(here, '..')).filter(f => f.endsWith('.js'))
 
 // 命中 = 这一行在 await 一个 sendMessage；合格 = 往前 4 行内有 try {，或往后 6 行内有 .catch(。
 function unguarded(list) {

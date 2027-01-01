@@ -4,6 +4,8 @@
 -->
 
 <script setup lang="ts">
+import LoadFailure from '@/components/LoadFailure.vue'
+import { requestError } from '@/utils/requestError'
 import { ref, onMounted, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -36,6 +38,7 @@ const {
   whSave,
 } = useWorkflowWebhooks(t, feedback)
 const list = ref<Workflow[]>([])
+const loadError = ref('')
 const loading = ref(false)
 const running = ref<number | null>(null)
 const stats = ref<WorkflowStats | null>(null)
@@ -53,8 +56,10 @@ async function load() {
     list.value = l
     stats.value = s
     templates.value = t
-  } catch (e: unknown) {
-    ElMessage.error((e as Error).message || t('common.loadFailed'))
+    loadError.value = ''
+  } catch (reason: unknown) {
+    const err = requestError(reason)
+    loadError.value = err.userMessage || err.message || t('common.loadFailed')
   } finally {
     loading.value = false
   }
@@ -193,7 +198,9 @@ function fmtTime(t?: string) {
       </div>
     </div>
 
-    <div v-loading="loading" class="card solid-card">
+    <LoadFailure v-if="loadError && !loading" :title="t('common.loadFailed')" :detail="loadError" @retry="load" />
+    <div v-if="loading || !loadError || list.length"
+      v-loading="loading" class="card solid-card">
       <el-skeleton v-if="loading && !list.length" :rows="4" animated />
       <div v-else-if="list.length" class="grid">
         <div v-for="w in list" :key="w.id" class="wcard solid-card">

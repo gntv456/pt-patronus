@@ -138,3 +138,38 @@
 .error-msg {
   color: var(--el-color-danger);
 }
+
+.actions .el-button {
+  margin: 0;
+  min-height: 32px;
+  font-size: var(--fs-body);
+}
+.list-actions {
+  margin-bottom: var(--sp-3);
+}
+.status-filter {
+  width: 8rem;
+  max-width: 100%;
+}
+@media (max-width: 600px) {
+  .page {
+    padding: 4px;
+  }
+  .header .actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .header .actions .el-button {
+    width: 100%;
+    white-space: normal;
+    height: auto;
+    line-height: 1.3;
+  }
+  .actions .el-button {
+    min-height: 44px;
+  }
+  .status-filter {
+    flex: 1 1 5rem;
+  }
+}

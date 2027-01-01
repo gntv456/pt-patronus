@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 The PTPatronus Authors
 
+import { requestError } from '@/utils/requestError'
 import { ref, type Ref } from 'vue'
 import { i18n } from '@/i18n'
 import { cloudApi, type CloudDrive, type StrmRule, type StrmRecord, type StrmResult } from '@/api/cloud'
@@ -78,15 +79,17 @@ export function useCloudStrmRules(
   async function loadRules() {
     try {
       rules.value = await cloudApi.listRules()
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('opusecloudstrmrules.k1'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('opusecloudstrmrules.k1'))
     }
   }
   async function loadRecords() {
     try {
       records.value = await cloudApi.listRecords()
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('opusecloudstrmrules.k2'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('opusecloudstrmrules.k2'))
     }
   }
 
@@ -145,8 +148,9 @@ export function useCloudStrmRules(
       }
       showRuleForm.value = false
       await loadRules()
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('common.saveFailed'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('common.saveFailed'))
     } finally {
       ruleSaving.value = false
     }
@@ -162,8 +166,9 @@ export function useCloudStrmRules(
       await cloudApi.removeRule(r.id)
       ElMessage.success(t('common.deleted'))
       await loadRules()
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('common.deleteFailed'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('common.deleteFailed'))
     }
   }
 
@@ -185,8 +190,9 @@ export function useCloudStrmRules(
       const res = await cloudApi.generateRule(r.id)
       report(res, r.name)
       await loadRecords()
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('opusecloudstrmrules.k5'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('opusecloudstrmrules.k5'))
     } finally {
       generating.value = null
     }
@@ -198,8 +204,9 @@ export function useCloudStrmRules(
       const outcome = generateAllOutcome(await cloudApi.generateAll())
       ElMessage[outcome.kind](outcome.text)
       setTimeout(loadRecords, 1500)
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('common.requestFailed'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('common.requestFailed'))
     } finally {
       generatingAll.value = false
     }
@@ -210,8 +217,9 @@ export function useCloudStrmRules(
     try {
       const outcome = subSyncOutcome(await cloudApi.syncSubscriptions())
       ElMessage[outcome.kind](outcome.text)
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('common.requestFailed'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('common.requestFailed'))
     } finally {
       subsSyncing.value = false
     }
@@ -229,8 +237,9 @@ export function useCloudStrmRules(
     try {
       await cloudApi.removeRecord(r.id)
       await loadRecords()
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('common.deleteFailed'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('common.deleteFailed'))
     }
   }
 

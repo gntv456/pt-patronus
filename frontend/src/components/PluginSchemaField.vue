@@ -18,25 +18,29 @@ const { t } = useI18n()
 
 const props = defineProps<{
   field: PluginConfigField
-  modelValue: any
+  modelValue: unknown
   /** 这个字段当前算不算「改过」。改过的字段标签旁有一个小点。 */
   changed?: boolean
   /** 密码字段已经存过值：输入框显示「已设置」而不是明文圆点，留空即不改。 */
   secretSet?: boolean
 }>()
 
-const emit = defineEmits<{ (e: 'update:modelValue', value: any): void }>()
+const emit = defineEmits<{ (e: 'update:modelValue', value: unknown): void }>()
 
-const update = (v: any) => emit('update:modelValue', v)
+const update = (v: unknown) => emit('update:modelValue', v)
 const helpId = computed(() => 'pf-' + props.field.key + '-help')
 
 /** 绑到控件上的值与输入事件。所有控件同名，写成对象一次备好。 */
 const value = computed(() => ({
   id: inputId.value,
-  modelValue: props.modelValue,
   'aria-describedby': props.field.help ? helpId.value : undefined,
   'onUpdate:modelValue': update,
 }))
+const textValue = computed(() => String(props.modelValue ?? ''))
+const selectValue = computed(() => {
+  const v = props.modelValue
+  return typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean' ? v : undefined
+})
 const isSwitch = computed(() => props.field.type === 'switch')
 const type = computed(() => props.field.type)
 const isWide = computed(() => type.value === 'textarea' || isMulti.value)
@@ -83,11 +87,11 @@ const secretPh = computed(() => {
       </span>
     </label>
     <div class="pt-field-control">
-      <el-switch v-if="isSwitch" v-bind="value" />
+      <el-switch v-if="isSwitch" v-bind="value" :model-value="Boolean(modelValue)" />
       <el-select
         v-else-if="isMulti"
         :id="inputId"
-        :model-value="modelValue"
+        :model-value="Array.isArray(modelValue) ? modelValue : []"
         multiple
         collapse-tags
         collapse-tags-tooltip
@@ -101,7 +105,7 @@ const secretPh = computed(() => {
       <el-select
         v-else-if="field.type === 'select'"
         :id="inputId"
-        :model-value="modelValue"
+        :model-value="selectValue"
         @update:model-value="update"
       >
         <el-option v-for="opt in options" :key="optKey(opt)" v-bind="opt" />
@@ -109,13 +113,13 @@ const secretPh = computed(() => {
       <el-input-number
         v-else-if="field.type === 'number'"
         :id="inputId"
-        :model-value="modelValue"
+        :model-value="typeof modelValue === 'number' ? modelValue : undefined"
         @update:model-value="update"
       />
       <el-input
         v-else-if="field.type === 'password'"
         :id="inputId"
-        :model-value="modelValue"
+        :model-value="textValue"
         type="password"
         show-password
         autocomplete="new-password"
@@ -125,12 +129,12 @@ const secretPh = computed(() => {
       <el-input
         v-else-if="field.type === 'textarea'"
         :id="inputId"
-        :model-value="modelValue"
+        :model-value="textValue"
         type="textarea"
         :rows="4"
         @update:model-value="update"
       />
-      <el-input v-else v-bind="value" />
+      <el-input v-else v-bind="value" :model-value="textValue" />
     </div>
     <div v-if="field.help" :id="helpId" class="pt-field-help">{{ field.help }}</div>
   </div>

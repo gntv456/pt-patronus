@@ -30,9 +30,13 @@ test.describe.serial('核心链路', () => {
     await page.getByPlaceholder('如：好学').fill(siteName)
     // 地址输入：选填，直接填 mock 域（真实连通性由搜索聚合容错路径验证）
     await page.getByPlaceholder(/http/).first().fill('https://e2e-mock.example.org')
+    const sync = page.waitForRequest(/\/api\/v1\/dashboard\/sync\/\d+$/)
     await page.getByRole('button', { name: '添加', exact: true }).click()
     // 列表应出现新站点（等待创建请求完成）
     await expect(page.getByText(siteName).first()).toBeVisible({ timeout: 15_000 })
+    await sync
+    await page.reload()
+    await expect(page.getByText(siteName).first()).toBeVisible()
   })
 
   test('跨站搜索：发起搜索并完成 SSE 轮次', async ({ page }) => {

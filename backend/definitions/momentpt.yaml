@@ -1,3 +1,4 @@
+# 站点已关停，标 dead：保留信息供展示，不参与抓取。
 # schema: nexusphp。selectors/user_info 若未列出则由 EnsureDefaults 自填校准默认。
 
 aka:
@@ -25,6 +26,7 @@ categories:
       name: 摄影器材
     - id: "411"
       name: 其他
+dead: true
 description: Moment 是摄影爱好者的净土。只有影像与心灵的对话，故本站禁止发布影视资源，望谅解
 id: momentpt
 level_requirements:

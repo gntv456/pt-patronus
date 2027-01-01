@@ -96,6 +96,8 @@ final List<({String title, List<NavItem> items})> navGroups = [
       NavItem(label: '推荐', glyph: 'recommend', from: const Color(0xFFF7971E), to: const Color(0xFFFF6A00), builder: (_) => const RecommendPage()),
       NavItem(label: '订阅', glyph: 'subscribe', from: const Color(0xFFE100FF), to: const Color(0xFFFF6A00), builder: (_) => const SubscriptionsPage(), desc: '追剧自动推送'),
       NavItem(label: '站点', glyph: 'sites', from: const Color(0xFF4285F4), to: const Color(0xFF22D3EE), builder: (_) => const SitesPage()),
+      NavItem(label: '下载器', glyph: 'downloaders', from: const Color(0xFF11998E), to: const Color(0xFF38EF7D), builder: (_) => const DownloadersPage()),
+      NavItem(label: '整理', glyph: 'transfer', from: const Color(0xFF6C5CE7), to: const Color(0xFF00B894), builder: (_) => const TransferPage(), desc: '下载完成自动整理入库'),
     ],
   ),
   (
@@ -119,7 +121,6 @@ final List<({String title, List<NavItem> items})> navGroups = [
     title: '内容获取',
     items: [
       NavItem(label: 'RSS', glyph: 'rss', from: const Color(0xFFF7971E), to: const Color(0xFFFF6A00), builder: (_) => const RssPage(), desc: '资源源订阅'),
-      NavItem(label: '整理', glyph: 'transfer', from: const Color(0xFF6C5CE7), to: const Color(0xFF00B894), builder: (_) => const TransferPage(), desc: '下载完成自动整理入库'),
       NavItem(label: '过滤规则', glyph: 'filter', from: const Color(0xFF5B86E5), to: const Color(0xFF36D1DC), builder: (_) => const FilterRulesPage(), desc: '资源筛选优先级规则'),
     ],
   ),
@@ -148,7 +149,6 @@ final List<({String title, List<NavItem> items})> navGroups = [
   (
     title: '基础设施',
     items: [
-      NavItem(label: '下载器', glyph: 'downloaders', from: const Color(0xFF11998E), to: const Color(0xFF38EF7D), builder: (_) => const DownloadersPage()),
       NavItem(label: '媒体服务器', glyph: 'mediaserver', from: const Color(0xFF52B788), to: const Color(0xFF2D6A4F), builder: (_) => const MediaServerPage(), desc: 'Emby/Jellyfin/Plex'),
       NavItem(label: '文件', glyph: 'files', from: const Color(0xFFF7971E), to: const Color(0xFFFFD200), builder: (_) => const FileManagePage()),
       NavItem(label: 'NAS', glyph: 'server', from: const Color(0xFF0F2027), to: const Color(0xFF2C5364), builder: (_) => const MonitorPage()),

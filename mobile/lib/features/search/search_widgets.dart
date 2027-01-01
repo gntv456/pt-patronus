@@ -105,7 +105,7 @@ extension on _SearchPageState {
                           vertical: 2,
                         ),
                         decoration: BoxDecoration(
-                          color: context.mainText,
+                          color: Colors.black87,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
@@ -137,11 +137,13 @@ extension on _SearchPageState {
                       ),
                     ),
                     const SizedBox(height: 4),
-                    Row(
+                    Wrap(
+                      spacing: 5,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         _typeBadge(m.type),
                         if (m.year > 0) ...[
-                          const SizedBox(width: 5),
                           Text(
                             '${m.year}',
                             style: TextStyle(
@@ -151,7 +153,6 @@ extension on _SearchPageState {
                           ),
                         ],
                         if (m.rating > 0) ...[
-                          const SizedBox(width: 5),
                           Text(
                             '⭐${m.rating.toStringAsFixed(1)}',
                             style: const TextStyle(
@@ -178,9 +179,7 @@ extension on _SearchPageState {
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(5),
-        gradient: LinearGradient(
-          colors: [PTColors.primary, PTColors.primary2],
-        ),
+        gradient: LinearGradient(colors: [PTColors.primary, PTColors.primary2]),
       ),
       child: Text(
         label,
@@ -192,7 +191,6 @@ extension on _SearchPageState {
       ),
     );
   }
-
 
   void _onPendingKeyword() {
     final q = SearchPage.pendingKeyword.value;
@@ -217,7 +215,7 @@ extension on _SearchPageState {
         siteName: tr.site,
         detailUrl: tr.t.detailUrl,
         torrent: tr.t,
-        onDownload: () => _download(tr.t),
+        onDownload: (url) => _download(tr.t, downloadUrl: url),
       ),
     );
   }

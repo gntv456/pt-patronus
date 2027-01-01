@@ -9,7 +9,7 @@ import { ElMessage } from 'element-plus'
 import { dashboardApi } from '@/api/dashboard'
 import { siteApi } from '@/api/site'
 import { useDashboardData } from '@/composables/useDashboardData'
-import { useWs, type TaskProgress } from '@/composables/useWs'
+import { useWs } from '@/composables/useWs'
 
 export type SyncLog = {
   id: number
@@ -67,7 +67,7 @@ function errorText(e: unknown): string {
  */
 async function syncStats(onDone?: () => void) {
   if (syncing.value) return
-  const { overview, allSites, trendDays, trend, fmtBytes } = useDashboardData()
+  const { overview, allSites, loadTrend, fmtBytes } = useDashboardData()
   syncing.value = true
   syncAborted = false
   syncTotal.value = 0
@@ -118,7 +118,7 @@ async function syncStats(onDone?: () => void) {
     }
     mirrorFinished(syncDone.value, syncTotal.value)
 
-    trend.value = await dashboardApi.trend(trendDays.value).catch(() => trend.value)
+    await loadTrend()
     if (syncErrors.value.length) {
       const msg = `同步完成：成功 ${syncSuccess.value} 个，失败 ${syncErrors.value.length} 个`
       addSyncLog(syncSuccess.value ? 'info' : 'error', '刷新统计', msg)

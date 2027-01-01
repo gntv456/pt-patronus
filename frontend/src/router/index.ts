@@ -3,6 +3,7 @@
 
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { isChunkError, showChunkError } from '@/utils/errorOverlay'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -237,46 +238,53 @@ const router = createRouter({
   ],
 })
 
-// 路由级 document.title（W5：此前标题恒定，多标签用户无法区分页面；NAS 用户常开多页）。
-// 名称复用侧栏 i18n（nav.items.*），登录页固定。守卫内在 pinia/i18n 就绪后取词。
-router.afterEach((to) => {
-  const base = 'PTPatronus'
-  if (to.name === 'login') {
-    document.title = base
-    return
-  }
-  // 动态 import 打破循环依赖：i18n 模块级单例，延迟到首次导航后取
-  import('@/i18n').then(({ i18n }) => {
-    const key = `nav.items.${String(to.name)}`
-    const label = i18n.global.te(key) ? i18n.global.t(key) : ''
-    document.title = label ? `${label} · ${base}` : base
-  })
-})
-
 router.beforeEach(async (to) => {
+  // Old cloud links reused the parent settings tab for the child pane.
+  if (to.name === 'settings' && to.query.section === 'connect' &&
+      typeof to.query.tab === 'string' &&
+      ['drives', 'rules', 'records', 'tasks'].includes(to.query.tab)) {
+    const query = { ...to.query, tab: 'cloud', cloudTab: to.query.tab }
+    return { path: to.path, query, hash: to.hash, replace: true }
+  }
   const auth = useAuthStore()
-  if (to.name !== 'login' && !auth.authenticated) return { name: 'login' }
   // 刷新后内存 user 丢失（只 token 在 localStorage）：token 有效则拉 status 恢复 user，
   // 否则顶栏会回退到 fallback 用户名、VIP 徽标也会失真。
   if (auth.authenticated && !auth.user) {
     await auth.restoreUser()
   }
+  if (to.name !== 'login' && !auth.authenticated) {
+    return { name: 'login', query: { redirect: to.fullPath } }
+  }
 })
 
-// 懒加载 chunk 加载失败兜底（限流 429 / 部署后旧 hash / 网络抖动）：路由组件
-// import() 失败时 Vue Router 抛 ChunkLoadError，页面会停在白屏。检测到后自动
-// 刷新一次（令牌桶/缓存窗口通常已过，刷新即恢复）；仅刷一次避免死循环。
-let reloadedForChunkError = false
-router.onError((error) => {
-  if (
-    !reloadedForChunkError &&
-    /Loading chunk|Failed to fetch dynamically imported module|Loading CSS chunk|Importing a module script failed/i.test(
-      error.message,
-    )
-  ) {
-    reloadedForChunkError = true
-    location.reload()
+// 部署后旧资源可能失效。重试标记需跨整页刷新保留，成功导航后才允许再试。
+const reloadKey = 'ptp_route_reload'
+router.afterEach((_to, _from, failure) => {
+  if (failure) return
+  try {
+    sessionStorage.removeItem(reloadKey)
+  } catch {
+    // 禁用会话存储时不自动刷新。
   }
+})
+router.onError((error, to) => {
+  if (!isChunkError(error)) return
+  try {
+    const target = new URL(to.fullPath, location.origin)
+    if (
+      target.origin === location.origin &&
+      sessionStorage.getItem(reloadKey) !== target.pathname
+    ) {
+      sessionStorage.setItem(reloadKey, target.pathname)
+      // 同一 URL 含锚点时 replace 只滚动到锚点，不会重新请求页面。
+      if (target.href === location.href) location.reload()
+      else location.replace(target.href)
+      return
+    }
+  } catch {
+    // 无法记录重试次数时直接提供手动恢复入口，避免死循环。
+  }
+  showChunkError(error)
 })
 
 export default router

@@ -4,6 +4,7 @@
 -->
 
 <script setup lang="ts">
+import { requestError } from '@/utils/requestError'
 import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
@@ -40,9 +41,10 @@ async function search() {
   try {
     results.value = await subtitleApi.search(q.value.trim(), language.value)
     if (!results.value.length) ElMessage.info(t('subtitle.notFound'))
-  } catch (e: any) {
-    ElMessage.error(e?.message || t('subtitle.searchFailed'))
-    error.value = e?.message || t('subtitle.searchFailed')
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.message || t('subtitle.searchFailed'))
+    error.value = e.message || t('subtitle.searchFailed')
     results.value = []
     searched.value = false // 出错时不显示「未找到」，由 error 态承接，避免误导
   } finally {
@@ -64,9 +66,10 @@ async function download(sub: SubtitleResult) {
     document.body.removeChild(a)
     URL.revokeObjectURL(url)
     ElMessage.success(t('subtitle.downloadedAs', { name: filename }))
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     // blob 错误体需手动解析（axios 拦截器对 blob 不解析 JSON）
-    ElMessage.error(e?.message || t('subtitle.downloadFailed'))
+    ElMessage.error(e.message || t('subtitle.downloadFailed'))
   } finally {
     downloading.value = null
   }
@@ -95,8 +98,9 @@ async function openConfig() {
       target_lang: cfg.value.target_lang || '',
     }
     showConfig.value = true
-  } catch (e: any) {
-    ElMessage.error(e?.message || t('subtitle.loadCfgFailed'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.message || t('subtitle.loadCfgFailed'))
   }
 }
 
@@ -112,8 +116,9 @@ async function saveConfig() {
     })
     ElMessage.success(t('common.saved'))
     showConfig.value = false
-  } catch (e: any) {
-    ElMessage.error(e?.message || t('common.saveFailed'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.message || t('common.saveFailed'))
   } finally {
     cfgSaving.value = false
   }

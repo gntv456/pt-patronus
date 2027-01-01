@@ -202,11 +202,11 @@ const taskCntLabel = computed(() => {
           >{{ t('reseed.tasks') }}<span class="cnt text-muted">（{{ taskCntLabel }}）</span></span
         >
         <el-radio-group v-model="statusFilter" size="small" @change="loadTasks">
-          <el-radio-button label="pending">{{ t('reseed.st.pending') }}</el-radio-button>
-          <el-radio-button label="added">{{ t('reseed.st.added') }}</el-radio-button>
-          <el-radio-button label="skipped">{{ t('reseed.st.skipped') }}</el-radio-button>
-          <el-radio-button label="failed">{{ t('reseed.st.failed') }}</el-radio-button>
-          <el-radio-button label="">{{ t('assessment.filter.all') }}</el-radio-button>
+          <el-radio-button value="pending">{{ t('reseed.st.pending') }}</el-radio-button>
+          <el-radio-button value="added">{{ t('reseed.st.added') }}</el-radio-button>
+          <el-radio-button value="skipped">{{ t('reseed.st.skipped') }}</el-radio-button>
+          <el-radio-button value="failed">{{ t('reseed.st.failed') }}</el-radio-button>
+          <el-radio-button value="">{{ t('assessment.filter.all') }}</el-radio-button>
         </el-radio-group>
       </div>
       <div class="table-wrap">

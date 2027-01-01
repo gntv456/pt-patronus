@@ -27,7 +27,7 @@ const emit = defineEmits<{
   selectCompose: [tpl: ComposeTemplate]
 }>()
 
-const ALL = t('das.catAll')
+const ALL = dockerTemplateCategories[0].key
 const storeMode = ref<'single' | 'compose'>('single')
 
 function setStoreMode(m: 'single' | 'compose') {
@@ -58,7 +58,7 @@ const filteredTemplates = computed(() => {
     list = list.filter((t) => t.category === activeCategory.value)
   }
   if (searchText.value.trim()) {
-    const q = searchText.value.toLowerCase()
+    const q = searchText.value.trim().toLowerCase()
     list = list.filter(
       (t) =>
         t.name.toLowerCase().includes(q) ||
@@ -76,8 +76,11 @@ const filteredCompose = computed(() => {
     list = list.filter((t) => t.category === activeComposeCategory.value)
   }
   if (searchText.value.trim()) {
-    const q = searchText.value.toLowerCase()
-    list = list.filter((t) => t.name.toLowerCase().includes(q) || t.description.toLowerCase().includes(q))
+    const q = searchText.value.trim().toLowerCase()
+    list = list.filter(
+      (t) =>
+        t.name.toLowerCase().includes(q) || t.description.toLowerCase().includes(q),
+    )
   }
   return list
 })
@@ -108,7 +111,9 @@ function portSummary(tpl: DockerTemplate): string {
 }
 
 const resultCount = computed(() =>
-  storeMode.value === 'single' ? filteredTemplates.value.length : filteredCompose.value.length,
+  storeMode.value === 'single'
+    ? filteredTemplates.value.length
+    : filteredCompose.value.length,
 )
 </script>
 
@@ -127,25 +132,77 @@ const resultCount = computed(() =>
       <aside class="app-store-sidebar">
         <!-- 模式切换 -->
         <div class="store-mode-switch">
-          <button class="mode-tab" :class="{ active: storeMode === 'single' }" @click="setStoreMode('single')">
-            <SptIcon name="package" :size="16" aria-hidden="true" /> {{ t('das.modeSingle') }}
+          <button
+            class="mode-tab"
+            :aria-pressed="storeMode === 'single'"
+            :class="{ active: storeMode === 'single' }"
+            @click="setStoreMode('single')"
+          >
+            <SptIcon name="package" :size="16" aria-hidden="true" />
+            {{ t('das.modeSingle') }}
           </button>
-          <button class="mode-tab" :class="{ active: storeMode === 'compose' }" @click="setStoreMode('compose')">
-            <SptIcon name="layers" :size="16" aria-hidden="true" /> {{ t('das.modeCompose') }}
+          <button
+            class="mode-tab"
+            :aria-pressed="storeMode === 'compose'"
+            :class="{ active: storeMode === 'compose' }"
+            @click="setStoreMode('compose')"
+          >
+            <SptIcon name="layers" :size="16" aria-hidden="true" />
+            {{ t('das.modeCompose') }}
           </button>
         </div>
 
+        <select
+          v-if="storeMode === 'single'"
+          v-model="activeCategory"
+          class="compact-category"
+          :aria-label="t('das.category')"
+        >
+          <option
+            v-for="cat in dockerTemplateCategories"
+            :key="cat.key"
+            :value="cat.key"
+          >
+            {{ cat.key === ALL ? t('das.catAll') : cat.key }} ({{
+              countForCategory(cat.key)
+            }})
+          </option>
+        </select>
+        <select
+          v-else
+          v-model="activeComposeCategory"
+          class="compact-category"
+          :aria-label="t('das.category')"
+        >
+          <option
+            v-for="cat in composeTemplateCategories"
+            :key="cat.key"
+            :value="cat.key"
+          >
+            {{ cat.key === ALL ? t('das.catAll') : cat.key }} ({{
+              countForComposeCategory(cat.key)
+            }})
+          </option>
+        </select>
         <!-- 单容器分类 -->
         <template v-if="storeMode === 'single'">
           <button
             v-for="cat in dockerTemplateCategories"
             :key="cat.key"
             class="cat-item"
+            :aria-pressed="activeCategory === cat.key"
             :class="{ active: activeCategory === cat.key }"
             @click="activeCategory = cat.key"
           >
-            <SptIcon class="cat-icon" :name="cat.icon" :size="18" aria-hidden="true" />
-            <span class="cat-name">{{ cat.key }}</span>
+            <SptIcon
+              class="cat-icon"
+              :name="cat.icon"
+              :size="18"
+              aria-hidden="true"
+            />
+            <span class="cat-name">{{
+              cat.key === ALL ? t('das.catAll') : cat.key
+            }}</span>
             <span class="cat-count">{{ countForCategory(cat.key) }}</span>
           </button>
         </template>
@@ -156,11 +213,19 @@ const resultCount = computed(() =>
             v-for="cat in composeTemplateCategories"
             :key="cat.key"
             class="cat-item"
+            :aria-pressed="activeComposeCategory === cat.key"
             :class="{ active: activeComposeCategory === cat.key }"
             @click="activeComposeCategory = cat.key"
           >
-            <SptIcon class="cat-icon" :name="cat.icon" :size="18" aria-hidden="true" />
-            <span class="cat-name">{{ cat.key }}</span>
+            <SptIcon
+              class="cat-icon"
+              :name="cat.icon"
+              :size="18"
+              aria-hidden="true"
+            />
+            <span class="cat-name">{{
+              cat.key === ALL ? t('das.catAll') : cat.key
+            }}</span>
             <span class="cat-count">{{ countForComposeCategory(cat.key) }}</span>
           </button>
         </template>
@@ -173,6 +238,7 @@ const resultCount = computed(() =>
           <el-input
             v-model="searchText"
             :placeholder="t('das.searchPh')"
+            :aria-label="t('das.searchPh')"
             clearable
             size="large"
             class="store-search-input"
@@ -185,14 +251,19 @@ const resultCount = computed(() =>
               </svg>
             </template>
           </el-input>
-          <span class="store-result-count">{{ t('das.appCount', { n: resultCount }) }}</span>
+          <span class="store-result-count">{{
+            t('das.appCount', { n: resultCount })
+          }}</span>
         </div>
 
         <!-- 单容器应用卡片网格 -->
         <div v-if="storeMode === 'single'" class="store-app-grid">
           <div v-for="tpl in filteredTemplates" :key="tpl.id" class="store-app-card">
             <div class="app-card-top">
-              <div class="app-icon" :style="{ background: tpl.color + '22', color: tpl.color }">
+              <div
+                class="app-icon"
+                :style="{ background: tpl.color + '22', color: tpl.color }"
+              >
                 <SptIcon :name="tpl.icon" :size="18" aria-hidden="true" />
               </div>
               <div class="app-info">
@@ -202,10 +273,14 @@ const resultCount = computed(() =>
             </div>
             <div class="app-card-meta">
               <span class="app-cat-tag">{{ tpl.category }}</span>
-              <span class="app-port" :title="portSummary(tpl)">{{ portSummary(tpl) }}</span>
+              <span class="app-port" :title="portSummary(tpl)">{{
+                portSummary(tpl)
+              }}</span>
             </div>
             <button class="app-install-btn" @click="selectTemplate(tpl)">
-              <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" /></svg>
+              <svg viewBox="0 0 24 24">
+                <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+              </svg>
               {{ t('das.install') }}
             </button>
           </div>
@@ -213,9 +288,16 @@ const resultCount = computed(() =>
 
         <!-- Compose 编排卡片网格 -->
         <div v-else class="store-app-grid">
-          <div v-for="tpl in filteredCompose" :key="tpl.id" class="store-app-card store-app-card--compose">
+          <div
+            v-for="tpl in filteredCompose"
+            :key="tpl.id"
+            class="store-app-card store-app-card--compose"
+          >
             <div class="app-card-top">
-              <div class="app-icon" :style="{ background: tpl.color + '22', color: tpl.color }">
+              <div
+                class="app-icon"
+                :style="{ background: tpl.color + '22', color: tpl.color }"
+              >
                 <SptIcon :name="tpl.icon" :size="18" aria-hidden="true" />
               </div>
               <div class="app-info">
@@ -225,11 +307,18 @@ const resultCount = computed(() =>
             </div>
             <div class="app-card-meta">
               <span class="compose-services">
-                <span v-for="s in tpl.services" :key="s" class="compose-svc-chip">{{ s }}</span>
+                <span v-for="s in tpl.services" :key="s" class="compose-svc-chip">{{
+                  s
+                }}</span>
               </span>
             </div>
-            <button class="app-install-btn app-install-btn--compose" @click="selectComposeTemplate(tpl)">
-              <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" /></svg>
+            <button
+              class="app-install-btn app-install-btn--compose"
+              @click="selectComposeTemplate(tpl)"
+            >
+              <svg viewBox="0 0 24 24">
+                <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+              </svg>
               {{ t('das.deployCompose') }}
             </button>
           </div>
@@ -237,7 +326,9 @@ const resultCount = computed(() =>
 
         <!-- 空状态 -->
         <div v-if="!resultCount" class="store-empty">
-          <div class="store-empty-icon"><SptIcon name="search" :size="28" aria-hidden="true" /></div>
+          <div class="store-empty-icon">
+            <SptIcon name="search" :size="28" aria-hidden="true" />
+          </div>
           <p>{{ t('das.emptyTitle') }}</p>
           <span>{{ t('das.emptyHint') }}</span>
         </div>

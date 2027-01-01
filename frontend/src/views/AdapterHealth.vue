@@ -3,6 +3,8 @@
   Copyright (C) 2026 The PTPatronus Authors
 -->
 <script setup lang="ts">
+import LoadFailure from '@/components/LoadFailure.vue'
+import { requestError } from '@/utils/requestError'
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { siteApi, type SiteConnectivityStatus } from '@/api/site'
 import { diagKindKey, diagTarget } from '@/utils/siteDefinitionDiag'
@@ -67,6 +69,7 @@ const copy = computed(() =>
       },
 )
 const items = ref<SiteConnectivityStatus[]>([])
+const loadError = ref('')
 const loading = ref(false)
 const rechecking = ref(false)
 const controller = ref<AbortController | null>(null)
@@ -142,9 +145,11 @@ async function load() {
   loading.value = true
   try {
     items.value = await siteApi.statuses()
-    defDiags.value = await siteApi.definitionDiagnostics().catch(() => [])
-  } catch (e) {
-    feedback.error(String(e))
+    defDiags.value = await siteApi.definitionDiagnostics()
+    loadError.value = ''
+  } catch (reason: unknown) {
+    const err = requestError(reason)
+    loadError.value = err.userMessage || err.message || t('common.loadFailed')
   } finally {
     loading.value = false
   }
@@ -183,6 +188,7 @@ load()
 
 <template>
   <div class="adapter-health" v-loading="loading">
+    <LoadFailure v-if="loadError && !loading" :title="t('common.loadFailed')" :detail="loadError" @retry="load" />
     <el-alert type="info" :closable="false" show-icon class="tip">
       {{ copy.tip }}
     </el-alert>
@@ -204,7 +210,7 @@ load()
         {{ copy.moreNotListed(defDiags.length - 5) }}
       </span>
     </el-alert>
-    <div class="cards">
+    <div v-if="items.length || (!loadError && !loading)" class="cards">
       <el-card v-for="c in statCards" :key="c.label" shadow="never">
         <div class="num" :class="c.cls">{{ c.value }}</div>
         <div class="lab">{{ c.label }}</div>
@@ -218,7 +224,7 @@ load()
       >{{ copy.recheck }}</el-button>
       <el-button @click="load">{{ copy.refresh }}</el-button>
     </div>
-    <el-table :data="items" stripe v-loading="rechecking" row-key="site_id">
+    <el-table v-if="items.length || (!loadError && !loading)" :data="items" stripe v-loading="rechecking" row-key="site_id">
       <el-table-column prop="site_name" :label="copy.colSite" min-width="140" />
       <el-table-column :label="copy.colStatus" width="110">
         <template #default="{ row }">

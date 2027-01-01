@@ -234,6 +234,10 @@ func ApplyFilters(raw string, fs []Filter) string {
 			s = strconv.FormatInt(myanonamouseSizeSum(s, "seedUnsat", "seedHnr", "sSat", "upAct"), 10)
 		case "myanonamouse_uploads":
 			s = strconv.Itoa(myanonamouseCountSum(s, "upAct", "upInact"))
+		case "myanonamouse_messages":
+			// 上游 sumNotifs：notifs 对象各键值（数字/数字字符串）求和；
+			// 坏 JSON/非对象 → 0，字段不悬空。
+			s = strconv.Itoa(myanonamouseMessagesSum(s))
 		}
 	}
 	return strings.TrimSpace(s)

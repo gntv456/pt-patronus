@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Apple HIG dark-mode: 主题三态循环 + 系统外观跟随的纯函数验证。
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { describe, it, expect, vi, afterEach } from 'vitest'
 import { nextThemeMode } from './useUiPrefs'
 
 describe('nextThemeMode (auto → light → dark → auto)', () => {

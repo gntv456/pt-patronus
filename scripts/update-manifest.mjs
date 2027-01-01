@@ -52,6 +52,12 @@ fill('ohos', 'ohos-arm64')
 fill('agent-linux-amd64', 'agent-linux-amd64')
 fill('agent-linux-arm64', 'agent-linux-arm64')
 
+// 新部署和在线更新使用相同镜像；只改发行模板，不触碰本地部署配置。
+const template = 'docker-compose.example.yml'
+const compose = readFileSync(template, 'utf8')
+const imageLine = /^( *image: +)ghcr\.io\/gntv456\/pt-patronus:\S+/m
+if (!imageLine.test(compose)) throw new Error(`未找到 ${template} 中的应用镜像`)
+writeFileSync(template, compose.replace(imageLine, `$1${manifest.targets.docker.image}`))
 writeFileSync('update-manifest.json', JSON.stringify(manifest, null, 2) + '\n')
 
 // 发布前完整性校验：url 声明了下载渠道的 target 必须带 64 位 hex sha256

@@ -8,10 +8,12 @@
  * 种子模式结果区：失败站折叠提示 + 流式进度 + 筛选条 + 结果表 + 渲染上限 + 空态。
  * 数据/筛选/状态均由父组件传入；下载与详情通过事件交还父组件处理。
  */
+import { useMobileViewport } from '@/composables/useMobileViewport'
 import { useI18n } from 'vue-i18n'
 import SearchFilterBar from '@/components/SearchFilterBar.vue'
 import EmptyState from '@/components/EmptyState.vue'
-import { useSearchFilter, type SearchFilterHandle } from '@/composables/useSearchFilter'
+import LoadFailure from '@/components/LoadFailure.vue'
+import type { useSearchFilter } from '@/composables/useSearchFilter'
 import type { EnrichedMeta } from '@/utils/torrentMeta'
 import type { SiteSearchResult, SiteTorrent } from '@/api/search'
 
@@ -20,7 +22,7 @@ type SearchRow = SiteTorrent & EnrichedMeta & { site_id: number; site_name: stri
 
 const props = defineProps<{
   // useSearchFilter 句柄（filter/sort/options/filtered/...），由父组件创建并维护。
-  filter: SearchFilterHandle
+  filter: ReturnType<typeof useSearchFilter<SearchRow>>
   // 派生 enriched 行（enrichTorrent 后）
   enrichedRows: SearchRow[]
   results: SiteSearchResult[]
@@ -30,16 +32,23 @@ const props = defineProps<{
 }>()
 
 const { t } = useI18n()
+const { isMobileViewport } = useMobileViewport(760)
 
 const emit = defineEmits<{
   startPush: [row: SearchRow]
   openDetail: [row: SearchRow]
+  retry: []
 }>()
 
 // 失败站折叠本地状态
 import { ref, computed } from 'vue'
 const showFailed = ref(false)
 const failedSites = computed(() => props.results.filter((r) => r.error))
+const allFailed = computed(() =>
+  !props.loading && !props.enrichedRows.length &&
+  failedSites.value.length > 0 &&
+  failedSites.value.length === props.results.length,
+)
 const streamDoneSites = computed(() => props.results.length)
 
 // 失败站后端 JSON 里 torrents 可能是 null（Go slice nil），不能直接 .map。
@@ -55,6 +64,7 @@ const visibleRows = computed(() => {
 defineExpose({
   resetShowAll: () => {
     showAll.value = false
+    showFailed.value = false
   },
 })
 </script>
@@ -63,7 +73,7 @@ defineExpose({
   <div>
     <!-- 单站失败折叠提示（聚合容错：失败不影响已返回的结果） -->
     <div v-if="failedSites.length" class="fail-bar solid-card">
-      <button class="fail-toggle" @click="showFailed = !showFailed">
+      <button class="fail-toggle" :aria-expanded="showFailed" @click="showFailed = !showFailed">
         <span class="warn"><SptIcon name="alert-triangle" :size="14" aria-hidden="true" /> {{ t('trt.failedSites', { n: failedSites.length }) }}</span>
         <span class="caret">{{ showFailed ? t('trt.collapse') : t('trt.expand') }}</span>
       </button>
@@ -93,9 +103,56 @@ defineExpose({
       :remove-filter="filter.removeFilter"
       :clear-all="filter.clearAll"
     />
-    <div v-loading="loading && !enrichedRows.length" class="card solid-card">
+    <LoadFailure
+      v-if="allFailed" :title="t('trt.allFailed')" @retry="emit('retry')"
+    />
+    <div v-else v-loading="loading && !enrichedRows.length"
+      class="card solid-card">
+      <ul v-if="visibleRows.length && isMobileViewport" class="torrent-list">
+        <li v-for="(row, i) in visibleRows" :key="i" class="torrent-row">
+          <div class="torrent-meta">
+            <span class="site-tag">
+              {{ row.site_name }}
+            </span>
+            <span>
+              {{ row.size }}
+            </span>
+            <span class="num up" :title="t('trt.seeders')">
+              ↑ {{ row.seeders }}
+            </span>
+            <span class="num" :title="t('trt.leechers')">
+              ↓ {{ row.leechers }}
+            </span>
+            <span v-if="row.free" class="pt-chip pt-chip--success">FREE</span>
+          </div>
+          <div class="t-title">
+            {{ row.title }}
+          </div>
+          <div v-if="row.subtitle" class="t-sub text-muted">
+            {{ row.subtitle }}
+          </div>
+          <div v-if="row.promo || row.tags?.length" class="t-tags">
+            <span v-if="row.promo"
+              class="ttag promo" :class="`tone-${row.promo.tone}`">
+              {{ row.promo.text }}
+            </span>
+            <span v-for="tag in row.tags" :key="tag.label"
+              class="ttag" :class="`tone-${tag.tone}`">
+              {{ tag.label }}
+            </span>
+          </div>
+          <div class="torrent-actions">
+            <el-button @click="emit('openDetail', row)">
+              {{ t('dc.detail') }}
+            </el-button>
+            <el-button type="primary" @click="emit('startPush', row)">
+              {{ t('trt.download') }}
+            </el-button>
+          </div>
+        </li>
+      </ul>
       <el-table
-        v-if="visibleRows.length"
+        v-else-if="visibleRows.length"
         :data="visibleRows"
         style="width: 100%"
         :row-style="{ background: 'transparent' }"
@@ -161,13 +218,15 @@ defineExpose({
 
       <!-- 空态：区分「未搜」/「搜了无果」/「筛选无结果」 -->
       <EmptyState
-        v-else-if="!loading"
+        v-else-if="!loading && !visibleRows.length"
         :title="
-          searched ? (filter.hasActive.value ? t('trt.emptyFiltered') : t('trt.emptyNoResult')) : t('trt.emptyIdle')
+          searched
+            ? (enrichedRows.length ? t('trt.emptyFiltered') : t('trt.emptyNoResult'))
+            : t('trt.emptyIdle')
         "
         :description="
           searched
-            ? filter.hasActive.value
+            ? enrichedRows.length
               ? t('trt.emptyFilteredDesc')
               : t('trt.emptyNoResultDesc')
             : t('trt.emptyIdleDesc')
@@ -177,147 +236,4 @@ defineExpose({
   </div>
 </template>
 
-<style scoped>
-.card {
-  padding: 18px;
-  min-height: 200px;
-}
-.site-tag {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: var(--radius-pill);
-  background: var(--pt-primary-bg);
-  color: var(--pt-info-fg);
-  font-size: var(--fs-xs);
-  white-space: nowrap;
-}
-.t-title {
-  font-weight: 600;
-  line-height: 1.4;
-}
-.t-sub {
-  margin-top: 2px;
-  font-size: var(--fs-xs);
-  line-height: 1.4;
-}
-.t-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-1);
-  margin-top: 3px;
-}
-.ttag {
-  display: inline-block;
-  padding: 0 5px;
-  border-radius: var(--radius-2xs);
-  font-size: var(--fs-2xs);
-  font-weight: 600;
-  color: #fff;
-  line-height: 1.5;
-}
-.ttag.tone-res {
-  background: #7b1fa2;
-}
-.ttag.tone-src {
-  background: #8000ff;
-}
-.ttag.tone-codec {
-  background: #ff9800;
-}
-.ttag.tone-hdr {
-  background: #e91e63;
-}
-.ttag.tone-audio {
-  background: #00897b;
-}
-.ttag.tone-lang {
-  background: #5c6bc0;
-}
-.ttag.tone-misc {
-  background: #607d8b;
-}
-.ttag.promo {
-  background: var(--pt-success-fg);
-}
-.ttag.promo.tone-half {
-  background: #ff5722;
-}
-.ttag.promo.tone-double {
-  background: #9c27b0;
-}
-.num {
-  font-variant-numeric: tabular-nums;
-}
-.num.up {
-  color: var(--pt-success-fg);
-  font-weight: 600;
-}
-.chip {
-  display: inline-block;
-  padding: 1px 8px;
-  border-radius: var(--radius-pill);
-  background: var(--surface-muted);
-  font-size: var(--fs-2xs);
-  margin: 2px;
-}
-.chip.free {
-  background: var(--pt-success-bg);
-  color: var(--pt-success-fg);
-  font-weight: 600;
-}
-.fail-bar {
-  padding: 10px 16px;
-}
-.fail-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  font-size: var(--fs-md);
-  color: var(--text-strong);
-}
-.warn {
-  color: var(--pt-warn-fg);
-  font-weight: 600;
-}
-.caret {
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-}
-.fail-list {
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-}
-.fail-list li {
-  font-size: var(--fs-body);
-  display: flex;
-  gap: var(--sp-2);
-}
-.row-cap {
-  padding: var(--sp-2) var(--sp-3);
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-}
-
-.stream-progress {
-  margin: 0 0 10px;
-  font-size: var(--fs-body);
-  line-height: 1.4;
-}
-:deep(.el-table),
-:deep(.el-table tr),
-:deep(.el-table td),
-:deep(.el-table th) {
-  background-color: transparent !important;
-}
-:deep(.el-table) {
-  --el-table-border-color: var(--color-border);
-}
-</style>
+<style scoped src="./torrentResults.css"></style>

@@ -22,7 +22,8 @@ async function mount(items: number[]) {
 describe('VirtualList 键盘可达（组件层 C1）', () => {
   it('视口可聚焦且带 region / list / listitem 语义', async () => {
     const el = await mount(Array.from({ length: 100 }, (_, i) => i))
-    const vp = el.querySelector<HTMLElement>('.virtual-list')!
+    const vp = el.querySelector<HTMLElement>('.virtual-list')
+    if (!vp) throw new Error('Missing test element: vp')
     expect(vp.getAttribute('tabindex')).toBe('0')
     expect(vp.getAttribute('role')).toBe('region')
     expect(vp.getAttribute('aria-label')).toBe('可滚动列表，使用方向键浏览条目')
@@ -35,7 +36,8 @@ describe('VirtualList 键盘可达（组件层 C1）', () => {
 
   it('End 键把视口外条目带进 DOM', async () => {
     const el = await mount(Array.from({ length: 100 }, (_, i) => i))
-    const vp = el.querySelector<HTMLElement>('.virtual-list')!
+    const vp = el.querySelector<HTMLElement>('.virtual-list')
+    if (!vp) throw new Error('Missing test element: vp')
     vp.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'End', bubbles: true }),
     )
@@ -50,7 +52,8 @@ describe('VirtualList 键盘可达（组件层 C1）', () => {
 
   it('Home 键回到开头', async () => {
     const el = await mount(Array.from({ length: 100 }, (_, i) => i))
-    const vp = el.querySelector<HTMLElement>('.virtual-list')!
+    const vp = el.querySelector<HTMLElement>('.virtual-list')
+    if (!vp) throw new Error('Missing test element: vp')
     vp.scrollTop = 2000
     vp.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'Home', bubbles: true }),

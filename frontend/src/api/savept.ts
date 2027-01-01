@@ -92,17 +92,20 @@ export interface SaveptResult {
   summary: SaveptSummary
   alerts: SaveptAlert[]
   cards: SaveptSiteCard[]
-  fetched_at: string
+  fetched_at?: string
+  catalog_only?: boolean
   cached: boolean
   stale?: boolean // 降级：抓取失败时返回的缓存快照（可能已过期）
   notice?: string // 降级/提示文案
 }
 
 export const saveptApi = {
-  // 冷启动那一轮要并发探 60 个独有站（每站 8s 超时、12 路并发，最坏约 40s），
-  // 走默认 15s 超时的话重启后第一次打开必然「请求超时」，所以显式放宽。
-  get: (refresh = false) =>
+  // 只有能明确展示离线提示的调用方才可以请求本地目录。
+  get: (refresh = false, allowCatalog = false) =>
     http
-      .get<SaveptResult>(`/savept${refresh ? '?refresh=1' : ''}`, { timeout: 60000 })
+      .get<SaveptResult>('/savept', {
+        params: { refresh: refresh ? 1 : undefined, fallback: allowCatalog ? 'catalog' : undefined },
+        timeout: 60000,
+      })
       .then((r) => r.data),
 }

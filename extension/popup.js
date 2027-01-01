@@ -3,11 +3,11 @@
 
 // popup 主逻辑：MP 式底部 Tab 布局——概览(数据卡+站点行)/搜索(种子流式+影视)/下载(实时任务)/快捷/签到。
 // 目标：主要操作在弹窗内完成，不再"打开网页才能干活"；网页版仍作为深度操作入口。
-import { getConfig, isConfigured, api, searchTorrentsStream, searchMedia, createSubscription, openWebSearch, baseUrl } from './api.js'
+import { getConfig, isConfigured, api, searchTorrentsStream, searchMedia, createSubscription, baseUrl } from './api.js'
 import { overview, fmtBonus } from './dashboard.js'
 import { listDownloaders, listTorrents, pauseTorrent, resumeTorrent, globalStats } from './downloads.js'
 import { esc, $, fmtBytes, pushFailed, pushResultLabel } from './util.js'
-import { loadAccent, applyAccent, fetchServerAccent } from './accent.js'
+import { loadAccent, applyAccent, saveAccent, fetchServerAccent } from './accent.js'
 import { KEY_UPDATE } from './extension_update.js'
 
 async function currentSelection() {
@@ -39,8 +39,11 @@ function switchTab(name) {
     if (t === name) $(btn).setAttribute('aria-current', 'page')
     else $(btn).removeAttribute('aria-current')
   }
-  // 首次进入下载 Tab 才拉数据（懒加载）。
-  if (name === 'dl' && !$('dlList').dataset.loaded) loadDownloads()
+  if (name === 'dl') loadDownloads()
+  else {
+    ++dlRevision
+    clearTimeout(dlTimer)
+  }
 }
 
 // ============ 概览 Tab：数据卡 + 站点行 ============
@@ -53,13 +56,20 @@ async function loadHome(cfg) {
     $('statBonus').textContent = fmtBonus(t.bonus)
     $('statsBox').style.display = ''
     renderSites(d.sites || [])
-  } catch { /* 服务器忙/离线：留空 */ }
+  } catch (e) {
+    $('siteList').textContent = `概览加载失败：${e.message}`
+    const retry = document.createElement('button')
+    retry.textContent = '重试'
+    retry.onclick = () => { retry.disabled = true; loadHome(cfg) }
+    $('siteList').appendChild(retry)
+  }
 }
 
 function renderSites(sites) {
   const box = $('siteList')
   const top = [...sites].sort((a, b) => (b.uploaded || 0) - (a.uploaded || 0)).slice(0, 12)
   box.innerHTML = ''
+  if (!top.length) box.textContent = '暂无站点数据，请在站点管理中添加站点。'
   for (const s of top) {
     const row = document.createElement('div')
     row.className = 'siteitem'
@@ -84,42 +94,41 @@ function renderSites(sites) {
 
 // ============ 下载 Tab：任务列表 + 暂停/继续 ============
 let dlTimer = null
+let dlRevision = 0
 async function loadDownloads() {
+  const request = ++dlRevision
+  clearTimeout(dlTimer)
   const cfg = await getConfig()
+  if (request !== dlRevision) return
+  $('dlDl').textContent = $('dlUp').textContent = '—'
   if (!isConfigured(cfg)) {
     $('dlName').textContent = '未登录'
     $('dlList').innerHTML = '<div class="dlitem"><div class="t" style="color:var(--warn)">点右上角「设置」登录后查看下载任务</div></div>'
-    $('dlList').dataset.loaded = '1'
     return
   }
   try {
     const dls = await listDownloaders(cfg)
+    if (request !== dlRevision) return
     if (!dls.length) {
       $('dlName').textContent = '无下载器'
       $('dlList').innerHTML = '<div class="dlitem"><div class="t" style="color:var(--ink-3)">服务器尚未配置下载器</div></div>'
-      $('dlList').dataset.loaded = '1'
       return
     }
-    const dl = dls.find((d) => d.is_default) || dls[0]
+    const dl = dls.find((d) => d.id === Number(cfg.downloaderId)) || dls.find((d) => d.is_default) || dls[0]
     $('dlName').textContent = `${dl.name || '下载器'} · ${dls.length} 台`
-    const list = await listTorrents(cfg, dl.id)
-    const arr = (list && (list.torrents || list)) || []
-    renderDlList(cfg, dl.id, arr, (list && list.error) || '')
-    $('dlList').dataset.loaded = '1'
-    // 弹窗存活期内 5s 轮询速率/进度（popup 关闭即停）。
-    if (dlTimer) clearInterval(dlTimer)
-    dlTimer = setInterval(async () => {
-      try {
-        const l2 = await listTorrents(cfg, dl.id)
-        renderDlList(cfg, dl.id, (l2 && (l2.torrents || l2)) || [], (l2 && l2.error) || '')
-        const st = await globalStats(cfg, dl.id).catch(() => null)
-        if (st) {
-          $('dlDl').textContent = fmtBytes(st.dl_rate || 0) + '/s'
-          $('dlUp').textContent = fmtBytes(st.up_rate || 0) + '/s'
-        }
-      } catch { /* 网络抖动忽略 */ }
-    }, 5000)
+    async function poll() {
+      const list = await listTorrents(cfg, dl.id)
+      if (request !== dlRevision) return
+      renderDlList(cfg, dl.id, list.torrents, list.error)
+      const st = list.error ? null : await globalStats(cfg, dl.id).catch(() => null)
+      if (request !== dlRevision) return
+      $('dlDl').textContent = st ? fmtBytes(st.dl_rate || 0) + '/s' : '—'
+      $('dlUp').textContent = st ? fmtBytes(st.up_rate || 0) + '/s' : '—'
+      dlTimer = setTimeout(poll, 5000)
+    }
+    await poll()
   } catch (e) {
+    if (request !== dlRevision) return
     $('dlName').textContent = '下载器'
     $('dlList').innerHTML = `<div class="dlitem"><div class="t" style="color:var(--danger)">${esc(String(e.message || e).slice(0, 60))}</div></div>`
   }
@@ -129,7 +138,7 @@ function renderDlList(cfg, dlId, arr, readError = '') {
   const box = $('dlList')
   box.innerHTML = ''
   // 活动任务（下载中/暂停）优先，做种靠后，最多 20 条。
-  const ACTIVE = ['downloading', 'stalledDL', 'pausedDL', 'queuedDL', 'metaDL', 'checkingDL']
+  const ACTIVE = ['downloading', 'stalledDL', 'pausedDL', 'stoppedDL', 'paused', 'stopped', 'queuedDL', 'metaDL', 'checkingDL']
   const sorted = [...arr].sort((a, b) => {
     const ai = ACTIVE.indexOf(a.state) === -1 ? 99 : ACTIVE.indexOf(a.state)
     const bi = ACTIVE.indexOf(b.state) === -1 ? 99 : ACTIVE.indexOf(b.state)
@@ -156,7 +165,7 @@ function renderDlList(cfg, dlId, arr, readError = '') {
     title.title = t.name || ''
     const ops = document.createElement('div')
     ops.className = 'ops'
-    const paused = /paused/i.test(t.state || '')
+    const paused = /paused|stopped/i.test(t.state || '')
     const btn = document.createElement('button')
     btn.className = 'btn-ghost'
     btn.textContent = paused ? '继续' : '暂停'
@@ -166,8 +175,11 @@ function renderDlList(cfg, dlId, arr, readError = '') {
       btn.disabled = true
       try {
         await (paused ? resumeTorrent(cfg, dlId, t.hash) : pauseTorrent(cfg, dlId, t.hash))
-        setTimeout(() => loadDownloads(), 600)
-      } catch { btn.disabled = false }
+        if ($('panel-dl').classList.contains('on')) await loadDownloads()
+      } catch (e) {
+        $('status').textContent = `${btn.title}失败：${e.message}`
+        btn.disabled = false
+      }
     }
     ops.appendChild(btn)
     row.append(title, ops)
@@ -178,8 +190,8 @@ function renderDlList(cfg, dlId, arr, readError = '') {
     const bits = [
       prog,
       esc(fmtSize(t.size)),
-      t.dlspeed ? `<span class="spd">↓ ${fmtBytes(t.dlspeed)}/s</span>` : '',
-      t.upspeed ? `<span class="spd">↑ ${fmtBytes(t.upspeed)}/s</span>` : '',
+      t.dl_rate ? `<span class="spd">↓ ${fmtBytes(t.dl_rate)}/s</span>` : '',
+      t.up_rate ? `<span class="spd">↑ ${fmtBytes(t.up_rate)}/s</span>` : '',
       esc(t.state || ''),
     ].filter(Boolean)
     // meta 用 DOM 拼（防任务名注入走 textContent 已隔离；state 来自站点，过 esc 后再 innerHTML）。
@@ -193,6 +205,26 @@ function renderDlList(cfg, dlId, arr, readError = '') {
 
 // ============ 搜索：种子流式 + 影视卡片 ============
 let searchMode = 'torrent'
+let currentSearch
+
+function bindTorrentPush(btn, torrent) {
+  if (!torrent.download_url) {
+    btn.disabled = true
+    btn.textContent = '无下载链接'
+    return
+  }
+  btn.onclick = async () => {
+    btn.disabled = true; btn.textContent = '推送中…'
+    try {
+      const r = await chrome.runtime.sendMessage({ type: 'ptp-push-download', url: torrent.download_url })
+      btn.textContent = pushResultLabel(r)
+      if (pushFailed(r)) btn.disabled = false
+    } catch (e) {
+      btn.textContent = pushResultLabel({ ok: false, error: e.message || String(e) })
+      btn.disabled = false
+    }
+  }
+}
 
 function renderItem(cfg, keyword, t, box) {
   const div = document.createElement('div')
@@ -219,17 +251,7 @@ function renderItem(cfg, keyword, t, box) {
   subBtn.onclick = () => subscribe(cfg, keyword, t, subBtn)
   const pushBtn = document.createElement('button')
   pushBtn.textContent = '推送'
-  pushBtn.onclick = async () => {
-    pushBtn.disabled = true; pushBtn.textContent = '推送中…'
-    try {
-      const r = await chrome.runtime.sendMessage({ type: 'ptp-push-download', url: t.detail_url || t.download_url })
-      pushBtn.textContent = pushResultLabel(r)
-      if (pushFailed(r)) pushBtn.disabled = false
-    } catch (e) {
-      pushBtn.textContent = pushResultLabel({ ok: false, error: (e && e.message) || String(e) })
-      pushBtn.disabled = false
-    }
-  }
+  bindTorrentPush(pushBtn, t)
   const detailBtn = document.createElement('button')
   detailBtn.textContent = '详情'
   detailBtn.onclick = () => openDetailDrawer(t)
@@ -242,11 +264,10 @@ function renderItem(cfg, keyword, t, box) {
 let detailDrawer = null
 function openDetailDrawer(t) {
   if (detailDrawer) detailDrawer.remove()
-  const mask = document.createElement('div')
-  mask.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2147483647;display:flex;align-items:flex-end'
+  const mask = document.createElement('dialog')
+  mask.setAttribute('aria-label', '种子详情')
+  mask.className = 'torrent-detail'
   const sheet = document.createElement('div')
-  sheet.setAttribute('role', 'dialog')
-  sheet.setAttribute('aria-label', '种子详情')
   Object.assign(sheet.style, {
     width: '100%', maxHeight: '72%', overflowY: 'auto', boxSizing: 'border-box',
     background: 'var(--bg-overlay)', borderTop: '1px solid var(--border-strong)',
@@ -277,40 +298,37 @@ function openDetailDrawer(t) {
     sheet.appendChild(line)
   }
   const btns = document.createElement('div')
-  btns.style.cssText = 'display:flex; gap:8px; margin-top:12px'
+  btns.style.cssText = 'display:flex; flex-wrap:wrap; gap:8px; margin-top:12px'
   const push = document.createElement('button')
   push.className = 'btn-primary'
   push.textContent = '推送下载'
-  push.onclick = async () => {
-    push.disabled = true; push.textContent = '推送中…'
-    try {
-      const r = await chrome.runtime.sendMessage({ type: 'ptp-push-download', url: t.detail_url || t.download_url })
-      push.textContent = pushResultLabel(r)
-      if (pushFailed(r)) push.disabled = false
-    } catch (e) {
-      push.textContent = pushResultLabel({ ok: false, error: (e && e.message) || String(e) })
-      push.disabled = false
-    }
-  }
+  bindTorrentPush(push, t)
   const open = document.createElement('button')
   open.className = 'btn-ghost'
   open.textContent = '打开站点页'
-  open.onclick = () => { if (t.detail_url) chrome.tabs.create({ url: t.detail_url }) }
-  btns.append(push, open)
+  open.disabled = !/^https?:\/\//i.test(t.detail_url)
+  open.onclick = () => chrome.tabs.create({ url: t.detail_url })
+  const close = document.createElement('button')
+  close.textContent = '关闭'
+  close.autofocus = true
+  close.onclick = () => mask.close()
+  btns.append(push, open, close)
   sheet.appendChild(btns)
   mask.appendChild(sheet)
-  mask.addEventListener('click', (ev) => { if (ev.target === mask) { mask.remove(); detailDrawer = null } })
+  mask.addEventListener('click', (ev) => { if (ev.target === mask) mask.close() })
+  mask.onclose = () => { mask.remove(); if (detailDrawer === mask) detailDrawer = null }
   document.body.appendChild(mask)
   detailDrawer = mask
+  mask.showModal()
 }
 
 function renderMediaItem(cfg, m, box) {
   const div = document.createElement('div')
   div.className = 'item media'
-  if (m.poster_path) {
+  if (m.poster_url || m.poster_path) {
     const img = document.createElement('img')
     img.className = 'poster'
-    img.src = m.poster_path
+    img.src = m.poster_url || m.poster_path
     img.alt = ''
     img.loading = 'lazy'
     div.appendChild(img)
@@ -328,7 +346,7 @@ function renderMediaItem(cfg, m, box) {
   const subBtn = document.createElement('button')
   subBtn.className = 'primary'
   subBtn.textContent = '订阅'
-  subBtn.onclick = () => subscribe(cfg, m.title || m.name, { year: m.year, source: m.source, source_id: m.source_id }, subBtn)
+  subBtn.onclick = () => subscribe(cfg, m.title || m.name, m, subBtn)
   actions.appendChild(subBtn)
   col.append(title, meta, actions)
   div.appendChild(col)
@@ -336,23 +354,35 @@ function renderMediaItem(cfg, m, box) {
 }
 
 async function runSearch(keyword) {
+  currentSearch?.abort()
+  currentSearch = new AbortController()
+  const { signal } = currentSearch
+  const box = $('results')
+  box.replaceChildren()
+  if (!keyword) {
+    $('status').textContent = '请输入搜索关键词'
+    $('keyword').focus()
+    return
+  }
+  switchTab('search')
   const cfg = await getConfig()
+  if (signal.aborted) return
   if (!isConfigured(cfg)) {
     $('status').innerHTML = '<span class="warn">未登录：点右上角「设置」用本地账号登录</span>'
     return
   }
-  switchTab('search')
-  const box = $('results')
   box.innerHTML = Array.from({ length: 3 }, () =>
     '<div class="sk-item"><div class="ln skeleton" style="width:88%"></div><div class="ln skeleton" style="width:45%"></div></div>').join('')
   if (searchMode === 'media') {
     $('status').innerHTML = '<span class="spin"></span> 影视源搜索中…'
     try {
-      const list = await searchMedia(cfg, keyword)
+      const list = await searchMedia(cfg, keyword, signal)
+      if (signal.aborted) return
       box.innerHTML = ''
       list.slice(0, 12).forEach((m) => renderMediaItem(cfg, m, box))
-      $('status').textContent = list.length ? `${list.length} 部影视 · 点订阅自动追更` : '无匹配影视'
+      $('status').textContent = list.length ? `${list.length} 部影视${list.length > 12 ? '（仅显示前 12）' : ''} · 点订阅自动追更` : '无匹配影视'
     } catch (e) {
+      if (signal.aborted) return
       box.innerHTML = ''
       $('status').innerHTML = `<span class="warn">搜索失败：${esc(e.message)}</span>`
     }
@@ -362,24 +392,34 @@ async function runSearch(keyword) {
   let total = 0
   let sitesDone = 0
   let sitesErr = 0
+  let firstError = ''
   const res = await searchTorrentsStream(cfg, keyword, (g) => {
+    if (signal.aborted) return
     sitesDone++
-    if (g.error) { sitesErr++; return }
+    if (g.error) { sitesErr++; firstError ||= g.error; return }
     if (box.querySelector('.sk-item')) box.innerHTML = ''
     for (const t of g.torrents || []) {
-      if (total >= 30) return
-      renderItem(cfg, keyword, { ...t, site_name: t.site_name || g.site_name, site_id: t.site_id || g.site_id }, box)
       total++
+      if (total <= 30) renderItem(cfg, keyword, { ...t, site_name: t.site_name || g.site_name, site_id: t.site_id || g.site_id }, box)
     }
-  })
+  }, '', signal)
+  if (signal.aborted) return
+  if (!total) box.replaceChildren()
   if (res && res.error) {
-    $('status').innerHTML = `<span class="warn">搜索失败：${esc(res.error)}</span>`
-    $('results').innerHTML = ''
+    $('status').textContent = `${total ? '搜索未完成' : '搜索失败'}：${res.error}`
+    return
+  }
+  if (!sitesDone) {
+    $('status').textContent = '没有可搜索的站点，请先在站点管理中启用站点'
+    return
+  }
+  if (sitesDone === sitesErr) {
+    $('status').textContent = `全部 ${sitesErr} 站搜索失败：${firstError}`
     return
   }
   const errNote = sitesErr ? ` · ${sitesErr} 站失败` : ''
   $('status').textContent = total
-    ? `${total} 条结果 · ${sitesDone} 站${errNote}（仅显示前 30）`
+    ? `${total} 条结果 · ${sitesDone} 站${errNote}${total > 30 ? '（仅显示前 30）' : ''}`
     : `无结果 · ${sitesDone} 站${errNote}（换个关键词试试）`
 }
 
@@ -395,6 +435,7 @@ async function subscribe(cfg, keyword, ref, btn) {
       const list = await searchMedia(cfg, keyword)
       if (!list.length) {
         btn.textContent = '未匹配媒体'
+        btn.disabled = false
         return
       }
       media = [list[0]]
@@ -405,6 +446,7 @@ async function subscribe(cfg, keyword, ref, btn) {
     btn.textContent = `已订阅 ${m.title || m.name || ''}`
   } catch (e) {
     btn.textContent = `失败: ${e.message.slice(0, 20)}`
+    btn.disabled = false
   }
 }
 
@@ -425,6 +467,7 @@ function renderQuick(cfg) {
   box.innerHTML = ''
   for (const q of QUICK_LINKS) {
     const a = document.createElement('a')
+    a.href = !isConfigured(cfg) || q.url('') === '__options__' ? chrome.runtime.getURL('options.html') : q.url(baseUrl(cfg))
     const ico = document.createElement('span')
     ico.className = 'ico'
     ico.innerHTML = q.svg // 静态内联 SVG，无插值；字形带 aria-hidden
@@ -446,18 +489,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   // 主题色：先应用上次的调色盘选择再初始化界面（避免闪默认色）；
   // 已配置且已登录时跟随服务端偏好（Web 换色 → 扩展自动跟随）。
   applyAccent(await loadAccent())
-  try {
-    const cfg = await getConfig()
-    if (isConfigured(cfg) && cfg.token) {
-      const remote = await fetchServerAccent((path) => api(cfg, path))
-      if (remote) {
-        applyAccent(remote)
-        await saveAccent(remote)
-      }
-    }
-  } catch { /* 未登录：本地色即可 */ }
   $('openOptions').onclick = () => chrome.runtime.openOptionsPage()
   const cfg = await getConfig()
+  if (isConfigured(cfg) && cfg.token) {
+    fetchServerAccent((path) => api(cfg, path)).then((remote) => {
+      if (remote) {
+        applyAccent(remote)
+        saveAccent(remote)
+      }
+    })
+  }
 
   // 扩展更新条：background 每 24h 自动检查的结果落在 storage，这里只读不查——
   // popup 打开是高频动作，检查（网络请求）留给 background。点击进设置页「关于」。
@@ -478,24 +519,24 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('tabQuick').onclick = () => switchTab('quick')
   $('modeTorrent').setAttribute('aria-pressed', 'true')
   $('modeMedia').setAttribute('aria-pressed', 'false')
-  $('modeTorrent').onclick = () => {
-    searchMode = 'torrent'
-    $('modeTorrent').classList.add('on')
-    $('modeMedia').classList.remove('on')
-    $('modeTorrent').setAttribute('aria-pressed', 'true')
-    $('modeMedia').setAttribute('aria-pressed', 'false')
-    $('keyword').placeholder = '跨站搜索全部 PT 站…'
+  function changeMode(mode) {
+    if (mode === searchMode) return
+    searchMode = mode
+    currentSearch?.abort()
+    $('results').replaceChildren()
+    $('status').textContent = ''
+    const media = mode === 'media'
+    $('modeMedia').classList.toggle('on', media)
+    $('modeTorrent').classList.toggle('on', !media)
+    $('modeMedia').setAttribute('aria-pressed', String(media))
+    $('modeTorrent').setAttribute('aria-pressed', String(!media))
+    $('keyword').placeholder = media ? '影视名 / 剧集名（TMDB 豆瓣）…' : '跨站搜索全部 PT 站…'
+    $('keyword').focus()
   }
-  $('modeMedia').onclick = () => {
-    searchMode = 'media'
-    $('modeMedia').classList.add('on')
-    $('modeTorrent').classList.remove('on')
-    $('modeMedia').setAttribute('aria-pressed', 'true')
-    $('modeTorrent').setAttribute('aria-pressed', 'false')
-    $('keyword').placeholder = '影视名 / 剧集名（TMDB 豆瓣）…'
-  }
+  $('modeTorrent').onclick = () => changeMode('torrent')
+  $('modeMedia').onclick = () => changeMode('media')
   $('search').onclick = () => runSearch($('keyword').value.trim())
-  $('keyword').onkeydown = (ev) => { if (ev.key === 'Enter') runSearch($('keyword').value.trim()) }
+  $('keyword').onkeydown = (ev) => { if (ev.key === 'Enter' && !ev.isComposing) runSearch($('keyword').value.trim()) }
 
   if (cfg.user && (cfg.user.username || cfg.user.hxpt_username)) {
     const name = cfg.user.username || cfg.user.hxpt_username
@@ -556,20 +597,22 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
       const rs = body.results || []
       const ok = rs.filter((r) => r.success).length
-      $('checkinTxt').textContent = `签到成功 ${ok}/${rs.length}`
+      $('checkinTxt').textContent = rs.length ? `签到成功 ${ok}/${rs.length}` : '暂无可签到站点'
     } catch (e) {
       $('checkinTxt').textContent = `签到失败：${String(e.message).slice(0, 12)}`
+    } finally {
+      setTimeout(() => { $('checkinTxt').textContent = '签到'; $('checkin').classList.remove('busy'); checkinBusy = false }, 3500)
     }
-    setTimeout(() => { $('checkinTxt').textContent = '签到'; $('checkin').classList.remove('busy'); checkinBusy = false }, 3500)
   }
 
   // 初始数据：已登录拉概览；快捷入口渲染。
   if (isConfigured(cfg)) loadHome(cfg)
+  else $('siteList').textContent = '点右上角「设置」登录后查看站点数据。'
   renderQuick(cfg)
 
   // 启动时带入当前选中词。
   const sel = (await currentSelection()).trim()
-  if (sel) {
+  if (sel && !$('keyword').value && !currentSearch && searchMode === 'torrent') {
     $('keyword').value = sel.slice(0, 200)
     runSearch($('keyword').value)
   }

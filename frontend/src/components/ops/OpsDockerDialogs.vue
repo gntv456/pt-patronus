@@ -7,7 +7,6 @@
 // Docker 运维页的抽屉/向导/商店组：日志与 Compose 对话框、详情抽屉、exec 终端、
 // 创建向导、本地 Compose 编辑器、应用商店。从 OpsDocker.vue 迁出。
 // v-model:xxx 绑定 props 字段属"向宿主转发更新"（prop→emit 链），整文件豁免 no-mutating-props。
-/* eslint-disable vue/no-mutating-props */
 import type { DockerListResp, DockerStatsRow } from '@/api/docker'
 import type { DockerTemplate } from '@/data/dockerTemplates'
 import type { ComposeTemplate } from '@/data/composeTemplates'

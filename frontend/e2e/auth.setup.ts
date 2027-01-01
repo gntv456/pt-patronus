@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { E2E_LOCAL_PASSWORD, E2E_LOCAL_USER } from '../playwright.config'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const stateFile = join(here, '.auth', 'state.json')
+const stateFile = process.env.E2E_AUDIT_STATE || join(here, '.auth', 'state.json')
 
 test('登录并保存会话', async ({ page }) => {
   await page.goto('/login')

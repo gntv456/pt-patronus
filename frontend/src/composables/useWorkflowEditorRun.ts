@@ -4,27 +4,53 @@
 // useWorkflowEditor 的保存/运行/输入构建（从主文件拆出；行为不变）。
 import { ElMessage } from 'element-plus'
 import { i18n } from '@/i18n'
-import type { GraphNode, GraphEdge, ParamField } from '@/api/workflow'
+import type {
+  GraphNode, GraphEdge, WorkflowRun, EventCondition, workflowApi,
+} from '@/api/workflow'
+import type { Ref } from 'vue'
+import type { Router } from 'vue-router'
+import type { Edge, Node } from '@vue-flow/core'
+import type { WfNodeData } from './useWorkflowEditor'
 
+interface EditorRunOptions {
+  name: Ref<string>
+  description: Ref<string>
+  triggerType: Ref<string>
+  timer: Ref<string>
+  eventType: Ref<string>
+  eventConditions: Ref<EventCondition[]>
+  enabled: Ref<boolean>
+  saving: Ref<boolean>
+  running: Ref<boolean>
+  dirty: Ref<boolean>
+  wfId: Ref<number>
+  showResult: Ref<boolean>
+  runResult: Ref<WorkflowRun | null>
+  router: Router
+  workflowApi: typeof workflowApi
+  toObject: () => { nodes: Node<WfNodeData>[]; edges: Edge[] }
+}
 
 const t = (k: string) => i18n.global.t(k)
 
-export function useWorkflowEditorRun(opts: Record<string, any>) {
+export function useWorkflowEditorRun(opts: EditorRunOptions) {
   const { name, description, triggerType, timer, eventType, eventConditions, enabled,
-    saving, running, dirty, edges, router, wfId, markDirty, load,
+    saving, running, dirty, router, wfId, runResult,
     toObject, showResult, workflowApi } = opts
-  const wfApi = workflowApi ?? opts.wfApi
-  const runResult = opts.runResult
-function buildInput() {
+
+  function buildInput() {
     const obj = toObject()
-    const nodes: GraphNode[] = obj.nodes.map((n: any) => ({
-      id: n.id,
-      type: (n.data as any).type,
-      name: (n.data as any).name,
-      params: (n.data as any).params || {},
-      position: n.position,
-    }))
-    const edges: GraphEdge[] = obj.edges.map((e: any) => ({
+    const nodes: GraphNode[] = obj.nodes.map((n) => {
+      if (!n.data) throw new Error(t('common.saveFailed'))
+      return {
+        id: n.id,
+        type: n.data.type,
+        name: n.data.name,
+        params: n.data.params || {},
+        position: n.position,
+      }
+    })
+    const edges: GraphEdge[] = obj.edges.map((e) => ({
       id: e.id,
       source: e.source,
       target: e.target,
@@ -43,7 +69,8 @@ function buildInput() {
       edges,
     }
   }
-async function save() {
+
+  async function save() {
     if (!name.value.trim()) {
       ElMessage.warning(t('opuseworkfloweditorrun.k1'))
       return
@@ -52,11 +79,15 @@ async function save() {
     const obj0 = toObject()
     const missingNodes: string[] = []
     for (const n of obj0.nodes) {
-      const info = (n.data as any).info
-      const params = (n.data as any).params || {}
+      if (!n.data) {
+        missingNodes.push(n.id)
+        continue
+      }
+      const info = n.data.info
+      const params = n.data.params || {}
       if (!info?.param_schema) continue
-      const nodeName = (n.data as any).name || n.id
-      for (const f of info.param_schema as ParamField[]) {
+      const nodeName = n.data.name || n.id
+      for (const f of info.param_schema) {
         if (!f.required) continue
         const val = params[f.name]
         if (val === undefined || val === null || val === '' || (Array.isArray(val) && !val.length)) {
@@ -87,7 +118,8 @@ async function save() {
       saving.value = false
     }
   }
-async function run() {
+
+  async function run() {
     if (!wfId.value) {
       ElMessage.warning(t('opuseworkfloweditorrun.k2'))
       return

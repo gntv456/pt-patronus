@@ -12,7 +12,7 @@
 [![Flutter](https://img.shields.io/badge/mobile-Flutter-02569B?logo=flutter&logoColor=white)](mobile)
 [![Release](https://img.shields.io/github/v/release/gntv456/pt-patronus?include_prereleases)](https://github.com/gntv456/pt-patronus/releases)
 
-**Docker 一行起全功能** · 三端（Web / Android / Windows 等）· 300+ 站点定义热更新 · 中文界面
+**Docker Compose 部署** · 三端（Web / Android / Windows 等）· 300+ 站点定义热更新 · 中文界面
 
 </div>
 
@@ -25,13 +25,18 @@ PT 站玩家的「保号 + 追剧 + 管种」一体化平台：把散落在各 P
 
 ```bash
 mkdir ptpatronus && cd ptpatronus
-curl -O https://raw.githubusercontent.com/gntv456/pt-patronus/main/docker-compose.example.yml
-docker compose up -d
-# 浏览器打开 http://<NAS的IP>:8088
+curl -fL -o docker-compose.yml https://raw.githubusercontent.com/gntv456/pt-patronus/main/docker-compose.example.yml
 ```
 
-> 部署前把 compose 里的 `ADMIN_PASSWORD` 占位符改成自己的强密码（未替换会拒绝启动；模板已预设 admin 账号，
-> 公网部署另建议在「设置 → OIDC」接入 SSO）。详见 [快速开始](README/快速开始.md)。
+编辑 `docker-compose.yml`，把 `ADMIN_PASSWORD` 占位符换成自己的密码（至少 8 位，含字母和数字），保存后启动：
+
+```bash
+docker compose config --quiet
+docker compose up -d
+docker compose ps
+```
+
+浏览器打开 `http://<NAS的IP>:8088`，用 `admin` 和刚设置的密码登录。详见 [快速开始](README/快速开始.md)。
 
 ## 🖼️ 界面一览
 
@@ -66,7 +71,7 @@ docker compose up -d
 
 ## 🚀 快速开始
 
-五步走（约 5 分钟）：**部署 → 登录 → 添加站点 → 添加下载器 → 打开仪表盘**
+五步走（约 5 分钟）：**部署 → 登录 → 添加下载器 → 添加站点 → 打开仪表盘**
 → [完整图文步骤](README/快速开始.md)
 
 <details>

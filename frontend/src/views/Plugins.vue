@@ -238,7 +238,7 @@ async function batchToggle(enabled: boolean) {
 </script>
 
 <template>
-  <div class="page">
+  <div class="page plugins-page">
     <div class="head">
       <nav class="nav-tabs" role="tablist" :aria-label="t('plugins.tabInstalled')">
         <button
@@ -271,7 +271,7 @@ async function batchToggle(enabled: boolean) {
           {{ t('plugins.tabMarket') }}
         </button>
       </nav>
-      <div class="head-actions">
+      <div class="head-actions" :class="{ 'market-actions': activeTab === 'market' }">
         <template v-if="activeTab === 'installed'">
           <el-input
             v-model="pluginSearch"
@@ -300,6 +300,7 @@ async function batchToggle(enabled: boolean) {
         <template v-else>
           <el-input
             v-model="marketSearch"
+            :aria-label="t('plugins.searchMarketPh')"
             :placeholder="t('plugins.searchMarketPh')"
             :prefix-icon="Search"
             size="small"

@@ -1,0 +1,242 @@
+[
+  {
+    "view": "popup",
+    "width": 360,
+    "key": "home",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "popup",
+    "width": 360,
+    "key": "search",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "popup",
+    "width": 360,
+    "key": "dl",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "popup",
+    "width": 360,
+    "key": "quick",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 360,
+    "key": "account",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 360,
+    "key": "stats",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 360,
+    "key": "cookies",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 360,
+    "key": "downloads",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 360,
+    "key": "collection",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 360,
+    "key": "totp",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 360,
+    "key": "creds",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 360,
+    "key": "plugins",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 360,
+    "key": "ai",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 360,
+    "key": "sync",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 360,
+    "key": "about",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "popup",
+    "width": 1024,
+    "key": "home",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "popup",
+    "width": 1024,
+    "key": "search",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "popup",
+    "width": 1024,
+    "key": "dl",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "popup",
+    "width": 1024,
+    "key": "quick",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 1024,
+    "key": "account",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 1024,
+    "key": "stats",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 1024,
+    "key": "cookies",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 1024,
+    "key": "downloads",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 1024,
+    "key": "collection",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 1024,
+    "key": "totp",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 1024,
+    "key": "creds",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 1024,
+    "key": "plugins",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 1024,
+    "key": "ai",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 1024,
+    "key": "sync",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  },
+  {
+    "view": "options",
+    "width": 1024,
+    "key": "about",
+    "selected": true,
+    "visible": true,
+    "overflow": 0
+  }
+]

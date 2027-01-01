@@ -11,8 +11,8 @@
 import { useI18n } from 'vue-i18n'
 
 defineProps<{
-  notifCfg: any
-  notif: any
+  notifCfg: import('@/api/notification').NotifyConfig | null
+  notif: import('@/api/notification').NotifyConfigInput
   notifSaving: boolean
   testLoading: boolean
   testResults: { channel: string; ok: boolean; error?: string }[]
@@ -22,7 +22,7 @@ defineProps<{
 }>()
 
 const emit = defineEmits<{
-  save: [cfg?: any]
+  save: [cfg?: import('@/api/notification').NotifyConfigInput]
   test: [channel: string]
   wxLogin: []
   stopWxPoll: []

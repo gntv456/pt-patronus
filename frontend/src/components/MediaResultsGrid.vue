@@ -18,6 +18,7 @@ const { t } = useI18n()
 defineProps<{
   results: MediaInfo[]
   loading: boolean
+  searched: boolean
 }>()
 
 const emit = defineEmits<{ open: [m: MediaInfo] }>()
@@ -31,13 +32,13 @@ function sourceBadge(v: string) {
 </script>
 
 <template>
-  <div v-loading="loading" :aria-busy="loading" class="grid">
+  <div v-if="loading || results.length" :aria-busy="loading" class="grid">
     <template v-if="loading">
       <PtSkeleton v-for="i in 8" :key="i" height="280px" />
     </template>
     <div
       v-a11y-button
-      v-for="(m, i) in results"
+      v-for="(m, i) in loading ? [] : results"
       :key="i"
       class="solid-card mcard clickable"
       @click="emit('open', m)"
@@ -57,7 +58,9 @@ function sourceBadge(v: string) {
       </div>
     </div>
   </div>
-  <EmptyState v-if="!results.length && !loading"  :title="t('mrg.title')" :description="t('mrg.desc')" />
+  <EmptyState v-else class="solid-card"
+    :title="searched ? t('mrg.noMatch') : t('mrg.title')"
+    :description="searched ? t('mrg.tryAgain') : t('mrg.desc')" />
 </template>
 
 <style scoped>

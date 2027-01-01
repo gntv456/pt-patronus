@@ -3,25 +3,45 @@
 
 // 下载任务页（从 options.js 拆出，行为不变）：任务列表 + 快捷推送 + 拖放链接。
 import { esc, fmtBytes } from './util.js'
-import { api, getConfig, isConfigured } from './api.js'
+import { getConfig, isConfigured } from './api.js'
 import {
-  listDownloaders, listTorrents, pauseTorrent, resumeTorrent, removeTorrent, addByUrl, globalStats,
+  listDownloaders, listTorrents, listAllTorrents, pauseTorrent, resumeTorrent, removeTorrent, addByUrl, globalStats,
 } from './downloads.js'
 
 export function initDownloadsPage($, feedback) {
   let dlTimer = null
   let dlCurId = 0
+  let revision = 0
+  let loading = false
+
+  function reset() {
+    clearInterval(dlTimer)
+    revision++
+    dlCurId = 0
+    loading = false
+    $('dl').innerHTML = ''
+    $('dlRows').innerHTML = ''
+    $('dlStats').textContent = ''
+    for (const id of ['dl', 'pauseAll', 'resumeAll', 'add']) $(id).disabled = true
+  }
 
   async function renderDownloads() {
     if (!dlCurId) return
+    const id = dlCurId
+    const request = ++revision
     let data
+    let cfg
     try {
-      data = await listTorrents(await getConfig(), dlCurId)
+      cfg = await getConfig()
+      if (request !== revision) return
+      data = await listTorrents(cfg, id)
     } catch (e) {
+      if (request !== revision) return
       $('dlRows').innerHTML = ''
       $('dlStats').innerHTML = `<span class="err">${esc(e.message)}</span>`
       return
     }
+    if (request !== revision) return
     if (data.error) {
       $('dlRows').innerHTML = `<tr><td colspan="8" class="empty">${esc(data.error)}（下载器不可达？）</td></tr>`
       $('dlStats').textContent = ''
@@ -32,10 +52,10 @@ export function initDownloadsPage($, feedback) {
     const upSum = ts.reduce((a, t) => a + (t.up_rate || 0), 0)
     const active = ts.filter((t) => /downloading|uploading/.test(t.state || '')).length
     $('dlStats').innerHTML = `<b style="color:var(--ink)">${data.total}</b> 任务 · ${active} 活动 · ↓ <b style="color:var(--accent-strong)">${fmtSpeedLocal(dlSum)}</b> · ↑ <b style="color:var(--ok)">${fmtSpeedLocal(upSum)}</b> <span id="freespace" style="color:var(--ink-3)"></span>`
-    globalStats(await getConfig(), dlCurId).then((st) => {
-      const el = document.getElementById('freespace')
-      if (el) el.textContent = st.free_space > 0 ? `· 余 ${fmtBytes(st.free_space)}` : ''
-    }).catch(() => { const el = document.getElementById('freespace'); if (el) el.textContent = '' })
+    const space = document.getElementById('freespace')
+    globalStats(cfg, id).then((st) => {
+      if (space && request === revision) space.textContent = st.free_space > 0 ? `· 余 ${fmtBytes(st.free_space)}` : ''
+    }).catch(() => {})
     if (!ts.length) {
       $('dlRows').innerHTML = '<tr><td colspan="8" class="empty">无任务</td></tr>'
       return
@@ -71,26 +91,36 @@ export function initDownloadsPage($, feedback) {
   document.addEventListener('click', async (ev) => {
     const btn = ev.target.closest('#page-downloads button[data-dlop]')
     if (!btn) return
-    const cfgDl = await getConfig()
+    const id = dlCurId
+    if (!id || btn.disabled) return
     const h = btn.dataset.h
     btn.disabled = true
     try {
+      const cfgDl = await getConfig()
+      if (id !== dlCurId || !btn.isConnected) return
       if (btn.dataset.dlop === 'remove') {
         if (!confirm(`删除任务「${btn.dataset.n}」？（不删除文件）`)) { btn.disabled = false; return }
-        await removeTorrent(cfgDl, dlCurId, h)
+        await removeTorrent(cfgDl, id, h)
       } else if (btn.dataset.dlop === 'pause') {
-        await pauseTorrent(cfgDl, dlCurId, h)
+        await pauseTorrent(cfgDl, id, h)
       } else {
-        await resumeTorrent(cfgDl, dlCurId, h)
+        await resumeTorrent(cfgDl, id, h)
       }
     } catch (e) {
-      $('dlStats').innerHTML = `<span class="err">操作失败：${esc(e.message)}</span>`
+      btn.disabled = false
+      feedback(`操作失败：${e.message}`, 'err')
+      return
     }
-    await refreshDownloads()
+    if (id === dlCurId) await refreshDownloads()
   })
 
   async function loadDownloads() {
+    reset()
+    const request = revision
+    $('refreshDl').onclick = loadDownloads
+    $('dlRows').innerHTML = '<tr><td colspan="8" class="empty">加载中…</td></tr>'
     const cfgDl = await getConfig()
+    if (request !== revision) return
     if (!isConfigured(cfgDl)) {
       $('dlRows').innerHTML = '<tr><td colspan="8" class="empty err">请先在「账号与登录」页登录</td></tr>'
       $('dlStats').textContent = ''
@@ -100,9 +130,12 @@ export function initDownloadsPage($, feedback) {
     try {
       dls = await listDownloaders(cfgDl)
     } catch (e) {
+      if (request !== revision) return
+      $('dlRows').innerHTML = ''
       $('dlStats').innerHTML = `<span class="err">${esc(e.message)}</span>`
       return
     }
+    if (request !== revision) return
     if (!dls.length) {
       $('dl').innerHTML = ''
       $('dlRows').innerHTML = '<tr><td colspan="8" class="empty">服务器未配置下载器</td></tr>'
@@ -110,71 +143,82 @@ export function initDownloadsPage($, feedback) {
       return
     }
     $('dl').innerHTML = dls.map((d) => `<option value="${d.id}">${esc(d.name)}${d.is_default ? '（默认）' : ''}</option>`).join('')
-    const saved = Number((await chrome.storage.sync.get({ downloaderId: 0 })).downloaderId)
+    const saved = Number(cfgDl.downloaderId)
     dlCurId = dls.some((d) => d.id === saved) ? saved : (dls.find((d) => d.is_default) || dls[0]).id
     $('dl').value = dlCurId
+    for (const id of ['dl', 'pauseAll', 'resumeAll', 'add']) $(id).disabled = false
 
     $('dl').onchange = async () => {
       dlCurId = Number($('dl').value)
-      await chrome.storage.sync.set({ downloaderId: dlCurId })
+      $('dlRows').innerHTML = '<tr><td colspan="8" class="empty">加载中…</td></tr>'
+      $('dlStats').textContent = ''
+      chrome.storage.sync.set({ downloaderId: dlCurId }).catch(() => feedback('无法记住选中的下载器', 'err'))
       await refreshDownloads()
     }
     $('refreshDl').onclick = refreshDownloads
     $('pauseAll').onclick = async () => {
-      // listTorrents 是**永不抛**的出口（downloads.js 内建 .catch）：读不到下载器时
-      // 回 {torrents:[], error:'原因'}，与「真的没有任务」长得一模一样。此前这里裸解构
-      // { torrents } 把 .error 丢掉，于是读不到清单 ⇒ hs 为空 ⇒ 直接 return，
-      // 页面一个字都不变——用户看到的是「点了全部暂停，任务却还在」，实际是压根没连上。
-      // 同文件的 renderDownloads 早就消费了 .error，这里是漏的另一半。
-      const { torrents, error: listErr } = await listTorrents(await getConfig(), dlCurId)
+      const id = dlCurId
+      const cfg = await getConfig()
+      const { torrents, error: listErr } = await listAllTorrents(cfg, id)
+      if (id !== dlCurId) return
       if (listErr) {
-        $('dlStats').innerHTML = `<span class="err">读不到任务清单：${esc(String(listErr).slice(0, 80))}（下载器不可达？）</span>`
+        feedback(`读不到任务清单：${listErr}`, 'err')
         return
       }
       const hs = torrents.filter((t) => !/paused|stopped/.test(t.state || '')).map((t) => t.hash)
-      if (!hs.length) return
+      if (!hs.length) return feedback('没有需要暂停的任务', 'info')
       try {
-        for (const h of hs) await pauseTorrent(await getConfig(), dlCurId, h)
+        await pauseTorrent(cfg, id, hs)
       } catch (e) {
-        $('dlStats').innerHTML = `<span class="err">全部暂停失败：${esc(e.message)}</span>`
+        feedback(`全部暂停失败：${e.message}`, 'err')
       }
-      await refreshDownloads()
+      if (id === dlCurId) await refreshDownloads()
     }
     $('resumeAll').onclick = async () => {
-      // 同 pauseAll：.error 是「读不到清单」与「没有任务」唯一的可判别信号，不许丢。
-      const { torrents, error: listErr } = await listTorrents(await getConfig(), dlCurId)
+      const id = dlCurId
+      const cfg = await getConfig()
+      const { torrents, error: listErr } = await listAllTorrents(cfg, id)
+      if (id !== dlCurId) return
       if (listErr) {
-        $('dlStats').innerHTML = `<span class="err">读不到任务清单：${esc(String(listErr).slice(0, 80))}（下载器不可达？）</span>`
+        feedback(`读不到任务清单：${listErr}`, 'err')
         return
       }
       const hs = torrents.filter((t) => /paused|stopped/.test(t.state || '')).map((t) => t.hash)
-      if (!hs.length) return
+      if (!hs.length) return feedback('没有需要继续的任务', 'info')
       try {
-        for (const h of hs) await resumeTorrent(await getConfig(), dlCurId, h)
+        await resumeTorrent(cfg, id, hs)
       } catch (e) {
-        $('dlStats').innerHTML = `<span class="err">全部继续失败：${esc(e.message)}</span>`
+        feedback(`全部继续失败：${e.message}`, 'err')
       }
-      await refreshDownloads()
+      if (id === dlCurId) await refreshDownloads()
     }
     $('add').onclick = async () => {
+      const id = dlCurId
       const url = $('addurl').value.trim()
-      if (!url) return
+      if (!url) return feedback('请先输入下载链接', 'info')
       $('add').disabled = true
       try {
-        await addByUrl(await getConfig(), dlCurId, url)
-        $('addurl').value = ''
+        await addByUrl(await getConfig(), id, url)
+        if ($('addurl').value.trim() === url) $('addurl').value = ''
         feedback('已添加下载任务')
       } catch (e) {
         feedback(`添加失败：${e.message}`, 'err')
       }
-      $('add').disabled = false
-      await refreshDownloads()
+      $('add').disabled = !dlCurId
+      if (id === dlCurId) await refreshDownloads()
     }
-    await refreshDownloads()
-    dlTimer = setInterval(refreshDownloads, 5000)
-    window.addEventListener('beforeunload', () => clearInterval(dlTimer))
+    async function poll() {
+      if (loading) return
+      loading = true
+      try { await refreshDownloads() } finally { loading = false }
+    }
+    dlTimer = setInterval(() => {
+      if (!document.hidden && $('page-downloads').classList.contains('on')) poll()
+    }, 5000)
+    await poll()
   }
 
   // 首次导航进入时的加载入口（对齐原 loadOnce 懒加载语义）。
-  return { initDownloadsPage: loadDownloads }
+  window.addEventListener('beforeunload', () => clearInterval(dlTimer))
+  return { initDownloadsPage: loadDownloads, reset }
 }

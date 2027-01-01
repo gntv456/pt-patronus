@@ -1,15 +1,16 @@
 .sidebar {
-  width: var(--sidebar-width);
+  width: clamp(var(--sidebar-width), 15rem, 30vw);
+  flex: none;
   display: flex;
   flex-direction: column;
-  padding: 18px 14px;
+  padding: 12px 10px;
   box-sizing: border-box;
   transition:
     width var(--dur-base) var(--ease),
     transform var(--dur-slow) var(--ease);
 }
 .sidebar.collapsed {
-  width: 72px;
+  width: 76px;
 }
 .sidebar.collapsed .brand {
   justify-content: center;
@@ -23,7 +24,8 @@
   display: flex;
   align-items: center;
   gap: var(--sp-2);
-  padding: 6px 8px 18px;
+  padding: 0 8px 12px;
+  min-height: 48px;
   font-weight: 700;
   font-size: var(--fs-xl);
 }
@@ -41,7 +43,8 @@
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding-right: 2px;
+  padding: 4px;
+  overscroll-behavior: contain;
 }
 .nav-group {
   display: flex;
@@ -63,7 +66,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-1);
-  padding: 6px 10px 2px 14px;
+  min-height: 32px;
+  padding: 4px 10px;
   width: 100%;
   border: none;
   background: transparent;
@@ -80,7 +84,7 @@
 }
 .group-chevron {
   font-size: var(--fs-xs);
-  opacity: 0.45;
+  color: var(--color-text-secondary);
   transition: transform var(--dur-base) var(--ease);
   transform: rotate(90deg);
 }
@@ -88,8 +92,8 @@
   transform: rotate(0deg);
 }
 .group-action {
-  min-width: 24px;
-  min-height: 24px;
+  min-width: 32px;
+  min-height: 32px;
   border: none;
   background: transparent;
   color: var(--color-text-secondary);
@@ -104,31 +108,47 @@
   color: var(--color-text);
   background: var(--color-primary-soft);
 }
-.nav-item {
+.nav-row {
   display: flex;
   align-items: center;
-  gap: var(--sp-3);
-  min-height: var(--table-row-height);
-  padding: 9px 14px;
+  border-radius: var(--radius-card);
+}
+.settings-dock {
+  flex: none;
+  border-top: 1px solid var(--color-border);
+  padding: 8px 4px 0;
+}
+.settings-dock .nav-item:hover,
+.nav-row:hover {
+  background: var(--color-surface-hover);
+}
+.settings-dock .nav-item[aria-current="page"],
+.nav-row:has([aria-current="page"]) {
+  background: var(--color-primary-soft);
+}
+.nav-item {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 40px;
+  padding: 5px 6px;
   border-radius: var(--radius-card);
   text-decoration: none;
   color: var(--color-text);
-  font-size: var(--fs-lg);
+  font-size: 1rem;
   position: relative;
   transition:
     background var(--dur-fast) var(--ease),
     color var(--dur-fast) var(--ease);
 }
-.nav-item:hover {
-  background: var(--color-surface-hover);
-}
-.nav-item.router-link-active {
-  background: var(--color-primary-soft);
+.nav-item[aria-current="page"] {
   color: var(--pt-info-fg);
   font-weight: 600;
 }
 /* 激活态：2px 左主色条，不依赖颜色单独表达状态 */
-.nav-item.router-link-active::before {
+.nav-item[aria-current="page"]::before {
   content: '';
   position: absolute;
   left: 0;
@@ -141,17 +161,18 @@
 .nav-label {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .nav-icon {
-  font-size: var(--fs-xl);
+  background: transparent;
+  color: inherit;
+  border: 0;
 }
 .fav-btn {
+  font-size: var(--fs-lg);
   flex-shrink: 0;
-  min-width: 24px;
-  min-height: 24px;
+  min-width: 32px;
+  min-height: 32px;
   border: none;
   background: transparent;
   color: var(--color-text-muted);
@@ -165,8 +186,8 @@
   justify-content: center;
 }
 /* 键盘聚焦时常显：不仅 hover 可达 */
-.nav-item:hover .fav-btn,
-.nav-item:focus-within .fav-btn,
+.nav-row:hover .fav-btn,
+.nav-row:focus-within .fav-btn,
 .fav-btn.on,
 .fav-btn:focus-visible {
   opacity: 1;
@@ -177,19 +198,19 @@
 .fav-btn:hover {
   background: var(--color-primary-soft);
 }
-.sidebar-footer {
-  margin-top: auto;
-  padding: 12px 8px;
-}
-.vip-badge {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: var(--color-warning-soft);
-  border: 1px solid var(--color-warning);
-  color: var(--pt-warn-fg);
-  font-size: var(--fs-xs);
-  font-weight: 600;
+.close-drawer {
+  margin-left: auto;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  font-size: var(--fs-xl);
+  color: var(--color-text);
+  background: var(--color-surface-2);
+  cursor: pointer;
 }
 /* 通知中心未读徽标：静态数字 + 语义色，不靠无限动画表达状态。
    HIG tab-bars.md › Best practices 把 badge 描述为「红底白字的椭圆」，
@@ -198,7 +219,7 @@
 .nav-badge {
   position: absolute;
   top: 4px;
-  left: 30px;
+  left: 22px;
   min-width: 16px;
   height: 16px;
   padding: 0 4px;
@@ -232,7 +253,8 @@
 }
 .sidebar.collapsed .nav-badge {
   top: 2px;
-  left: 38px;
+  right: 0;
+  left: auto;
 }
 
 @media (max-width: 720px) {
@@ -240,7 +262,7 @@
     position: fixed;
     inset: 8px auto 8px 8px;
     z-index: 210;
-    width: min(260px, calc(100vw - 32px));
+    width: min(320px, calc(100vw - 48px));
     box-sizing: border-box;
     transform: translateX(calc(-100% - 16px));
     box-shadow: var(--shadow-popover);
@@ -248,7 +270,16 @@
   .sidebar.mobile-open {
     transform: translateX(0);
   }
+}
+@media (max-width: 720px), (any-pointer: coarse) {
+  .group-action { min-width: 44px; }
+  .fav-btn {
+    opacity: 1;
+    min-width: 44px;
+    font-size: 20px;
+  }
   .nav-item,
+  .nav-group-title-row,
   .fav-btn,
   .group-action {
     min-height: 44px;
@@ -259,11 +290,10 @@
 .fav-empty-hint {
   padding: 6px 12px;
   margin-bottom: var(--sp-2);
-  border: 1px dashed var(--color-border);
-  border-radius: var(--radius-card);
+  border-bottom: 1px solid var(--color-border);
 }
 .fav-hint-text {
-  font-size: var(--fs-xs);
+  font-size: 0.875rem;
   color: var(--color-text-secondary);
   line-height: 1.5;
 }

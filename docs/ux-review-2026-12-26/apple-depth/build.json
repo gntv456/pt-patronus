@@ -1,0 +1,15 @@
+{
+  "image": "ptp-ux-local:depth1226",
+  "id": "sha256:605774aa3a0c8ebaa735da5b836d1bcda2f8236b1da70ea641f942ec3d534587",
+  "productionGoFilesCompared": 835,
+  "distFilesCompared": 249,
+  "differences": 0,
+  "binarySHA256": "16fc66ca22a3368533fd8d732e2306d5dfe495dac0a212dd50e5505911c6f936",
+  "indexSHA256": "0af8d1f51e5fc06a8c49904aaba9ce283c2acd94ef9a03312a524424607930e7",
+  "oldImage": "ptp-ux-local:complete1226",
+  "oldId": "sha256:4de0a4132c8873c0828e499a1a95ecc8a97951f28d8825c8ca459fcc43da8b31",
+  "runningId": "sha256:605774aa3a0c8ebaa735da5b836d1bcda2f8236b1da70ea641f942ec3d534587",
+  "containerBinarySHA256": "16fc66ca22a3368533fd8d732e2306d5dfe495dac0a212dd50e5505911c6f936",
+  "businessId": "sha256:605774aa3a0c8ebaa735da5b836d1bcda2f8236b1da70ea641f942ec3d534587",
+  "businessBinarySHA256": "16fc66ca22a3368533fd8d732e2306d5dfe495dac0a212dd50e5505911c6f936"
+}

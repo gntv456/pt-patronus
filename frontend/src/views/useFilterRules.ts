@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 The PTPatronus Authors
 
+import { usePanelState } from '@/composables/usePanelState'
 import { ref, onMounted } from 'vue'
 import { i18n } from '@/i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -24,17 +25,22 @@ function errMsg(e: unknown, fb: string): string {
 const t = (k: string) => i18n.global.t(k)
 
 export function useFilterRules() {
-  const activeTab = ref<'builtin' | 'custom' | 'group'>('builtin')
+  const activeTab = usePanelState('rulesTab', 'builtin', [
+    'builtin', 'custom', 'group',
+  ])
 
   // ─────────────── 内置规则（只读） ───────────────
   const builtins = ref<FilterRule[]>([])
   const loadingBuiltins = ref(false)
+  const failedBuiltins = ref(false)
   async function loadBuiltins() {
+    if (loadingBuiltins.value) return
     loadingBuiltins.value = true
+    failedBuiltins.value = false
     try {
       builtins.value = await filterApi.builtins()
-    } catch (e: unknown) {
-      ElMessage.error(errMsg(e, t('opusefilterrules.k1')))
+    } catch {
+      failedBuiltins.value = true
     } finally {
       loadingBuiltins.value = false
     }
@@ -43,12 +49,15 @@ export function useFilterRules() {
   // ─────────────── 自定义规则（CRUD） ───────────────
   const customs = ref<FilterRule[]>([])
   const loadingCustom = ref(false)
+  const failedCustom = ref(false)
   async function loadCustom() {
+    if (loadingCustom.value) return
     loadingCustom.value = true
+    failedCustom.value = false
     try {
       customs.value = await filterApi.custom()
-    } catch (e: unknown) {
-      ElMessage.error(errMsg(e, t('opusefilterrules.k2')))
+    } catch {
+      failedCustom.value = true
     } finally {
       loadingCustom.value = false
     }
@@ -120,12 +129,15 @@ export function useFilterRules() {
   // ─────────────── 规则组（CRUD） ───────────────
   const groups = ref<FilterRuleGroup[]>([])
   const loadingGroups = ref(false)
+  const failedGroups = ref(false)
   async function loadGroups() {
+    if (loadingGroups.value) return
     loadingGroups.value = true
+    failedGroups.value = false
     try {
       groups.value = await filterApi.groups()
-    } catch (e: unknown) {
-      ElMessage.error(errMsg(e, t('opusefilterrules.k4')))
+    } catch {
+      failedGroups.value = true
     } finally {
       loadingGroups.value = false
     }
@@ -260,9 +272,11 @@ export function useFilterRules() {
     activeTab,
     builtins,
     loadingBuiltins,
+    failedBuiltins,
     loadBuiltins,
     customs,
     loadingCustom,
+    failedCustom,
     loadCustom,
     showCustomForm,
     editingCustom,
@@ -274,6 +288,7 @@ export function useFilterRules() {
     deleteCustom,
     groups,
     loadingGroups,
+    failedGroups,
     loadGroups,
     showGroupForm,
     editingGroup,

@@ -7,34 +7,44 @@ id: privatehd
 level_requirements:
     - id: 1
       name: Leech
-      privilege: Can download 1 torrent a day. Limited to download torrents uploaded 1 week ago. Cannot upload.
+      privilege: Members who haven't seeded (shared) back what they have downloaded are demoted to Leech class (limited access to download/upload). Leech can be promoted to Member class (with limitations) at 0.8 ratio. At 1.0 ratio full access is restored.
     - id: 2
       name: Newbie
-      privilege: Can download 5 torrents a day. Cannot upload. Cannot use RSS.
+      privilege: Newly registered users. Limited to download torrents uploaded 1 week ago. Limited to download 5 torrents a day.
     - id: 3
+      interval: P1W
       name: Member
-      privilege: Can download 100 torrents a day. Can upload. Can use RSS (must enable it in My Account settings).
+      privilege: Registered users with 5GB upload (seeded) and ratio above 1.0. Have full rights of membership (upload/download). Newbies are automatically promoted to member status when they have been newbies for 7 or more days and have achieved a ratio of 1.0 or higher with at least a 5GB upload/seeded.
+      ratio: 1
+      uploaded: 5GB
     - group_type: vip
       id: 100
       name: V.I.P.
-      privilege: Can download 200 torrents a day. Can upload.
+      privilege: Donator / Distinguished member / Retired Staff
     - group_type: manager
       id: 200
       name: Uploader
-      privilege: Can upload.
+      privilege: Promoted by site management on the basis of the quantity and quality of their uploads. Returned to member class if they stop uploading on a regular basis.
     - group_type: manager
       id: 201
       name: Editor
-      privilege: Can upload.
+      privilege: Make sure all torrents uploaded to site follow the upload rules.
+    - group_type: manager
+      id: 202
+      name: Staff
+      privilege: Site assistant; Edits/manages the torrents and users on the site.
     - group_type: manager
       id: 203
       name: Moderator
+      privilege: Moderates the site.
     - group_type: manager
       id: 204
       name: Admin
+      privilege: Admins.
     - group_type: manager
       id: 205
       name: Super Admin
+      privilege: The boss.
 name: PrivateHD
 schema: avistaz
 tags:

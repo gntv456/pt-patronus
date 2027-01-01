@@ -14,6 +14,7 @@
 //
 // 注入带 javascript: 的 profile / url，看渲染出来的 href 实际是什么 ——
 // 裸绑会把它原样放进 href，safeUrl 会置空。
+import SptIcon from '@/components/SptIcon.vue'
 import { describe, expect, it } from 'vitest'
 import { createApp, nextTick } from 'vue'
 import { createI18n } from 'vue-i18n'
@@ -31,7 +32,7 @@ const xsProfile = {
   works: [{ title: "W", url: "javascript:alert(2)" }],
 };
 
-async function render(comp: any, props: Record<string, unknown>): Promise<HTMLElement> {
+async function render(comp: import('vue').Component, props: Record<string, unknown>): Promise<HTMLElement> {
   // 上一轮渲染留下的节点会混进断言，先清干净（append-to-body 挂上去的也在 body 里）。
   document.body.innerHTML = '';
   const el = document.createElement("div");
@@ -40,6 +41,7 @@ async function render(comp: any, props: Record<string, unknown>): Promise<HTMLEl
   const app = createApp(comp, props);
   app.use(i18n);
   app.use(ElementPlus);
+  app.component('SptIcon', SptIcon);
   app.mount(el);
   await nextTick();
   return document.body;

@@ -28,11 +28,11 @@ level_requirements:
       privilege: can use Advanced bbcode tags；can use avatar size 150x200；can set forum signature (up to 512 characters)
       ratio: 2.5
       uploaded: 10TB
-      uploads: 150
+      uploads: 250
     - id: 5
       interval: P28W
       name: Toy Expert
-      privilege: 'can use Forum: Users Invite Forum；can make public upload templates.；upload, rank up and find out what unlocks.'
+      privilege: "can use Forum: Users Invite Forum；can make public upload templates.；upload, rank up and find out what unlocks."
       ratio: 5
       uploaded: 25TB
       uploads: 500

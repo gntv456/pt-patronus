@@ -1,0 +1,674 @@
+[
+  {
+    "key": "1360-zh-admin",
+    "destinations": [
+      {
+        "word": "Docker",
+        "first": "Docker",
+        "dest": "/ops-center?tab=docker",
+        "actual": "/ops-center?tab=docker"
+      },
+      {
+        "word": "磁盘",
+        "first": "磁盘",
+        "dest": "/ops-center?tab=disk",
+        "actual": "/ops-center?tab=disk"
+      },
+      {
+        "word": "数据库",
+        "first": "数据库",
+        "dest": "/ops-center?tab=database",
+        "actual": "/ops-center?tab=database"
+      },
+      {
+        "word": "进程",
+        "first": "进程",
+        "dest": "/ops-center?tab=process",
+        "actual": "/ops-center?tab=process"
+      },
+      {
+        "word": "系统监控",
+        "first": "监控",
+        "dest": "/ops-center?tab=monitor",
+        "actual": "/ops-center?tab=monitor"
+      },
+      {
+        "word": "终端",
+        "first": "终端",
+        "dest": "/ops-center?tab=terminal",
+        "actual": "/ops-center?tab=terminal"
+      },
+      {
+        "word": "SSH",
+        "first": "SSH",
+        "dest": "/ops-center?tab=ssh",
+        "actual": "/ops-center?tab=ssh"
+      },
+      {
+        "word": "插件市场",
+        "first": "插件市场",
+        "dest": "/plugins?tab=market",
+        "actual": "/plugins?tab=market"
+      },
+      {
+        "word": "RSS 订阅",
+        "first": "RSS 订阅",
+        "dest": "/subscriptions?tab=rss",
+        "actual": "/subscriptions?tab=rss"
+      },
+      {
+        "word": "待整理",
+        "first": "待入库",
+        "dest": "/transfer?view=pending",
+        "actual": "/transfer?view=pending"
+      },
+      {
+        "word": "娱乐总览",
+        "first": "娱乐总览",
+        "dest": "/entertainment/overview",
+        "actual": "/entertainment/overview"
+      },
+      {
+        "word": "新建工作流",
+        "first": "新建工作流",
+        "dest": "/workflow-editor",
+        "actual": "/workflow-editor"
+      },
+      {
+        "word": "关于",
+        "first": "关于与浏览器扩展",
+        "dest": "/settings#about",
+        "actual": "/settings?section=general&tab=general#about"
+      }
+    ],
+    "scopes": [
+      {
+        "mode": "media",
+        "word": "消息",
+        "sizes": [
+          [
+            308,
+            44
+          ],
+          [
+            308,
+            44
+          ]
+        ]
+      },
+      {
+        "mode": "torrent",
+        "word": "消息",
+        "sizes": [
+          [
+            308,
+            44
+          ],
+          [
+            308,
+            44
+          ]
+        ]
+      }
+    ],
+    "checks": [
+      "inline failure only",
+      "first retry",
+      "cached list on failure",
+      "localized action",
+      "updated list",
+      "filter cleared without refetch",
+      "no lingering error",
+      "settings isolated",
+      "extension in view",
+      "password cancelled",
+      "media also matches a page",
+      "media targets",
+      "torrent also matches a page",
+      "torrent targets",
+      "recent",
+      "return to settings"
+    ],
+    "errors": []
+  },
+  {
+    "key": "360-zh-admin",
+    "destinations": [
+      {
+        "word": "Docker",
+        "first": "Docker",
+        "dest": "/ops-center?tab=docker",
+        "actual": "/ops-center?tab=docker"
+      },
+      {
+        "word": "磁盘",
+        "first": "磁盘",
+        "dest": "/ops-center?tab=disk",
+        "actual": "/ops-center?tab=disk"
+      },
+      {
+        "word": "数据库",
+        "first": "数据库",
+        "dest": "/ops-center?tab=database",
+        "actual": "/ops-center?tab=database"
+      },
+      {
+        "word": "进程",
+        "first": "进程",
+        "dest": "/ops-center?tab=process",
+        "actual": "/ops-center?tab=process"
+      },
+      {
+        "word": "系统监控",
+        "first": "监控",
+        "dest": "/ops-center?tab=monitor",
+        "actual": "/ops-center?tab=monitor"
+      },
+      {
+        "word": "终端",
+        "first": "终端",
+        "dest": "/ops-center?tab=terminal",
+        "actual": "/ops-center?tab=terminal"
+      },
+      {
+        "word": "SSH",
+        "first": "SSH",
+        "dest": "/ops-center?tab=ssh",
+        "actual": "/ops-center?tab=ssh"
+      },
+      {
+        "word": "插件市场",
+        "first": "插件市场",
+        "dest": "/plugins?tab=market",
+        "actual": "/plugins?tab=market"
+      },
+      {
+        "word": "RSS 订阅",
+        "first": "RSS 订阅",
+        "dest": "/subscriptions?tab=rss",
+        "actual": "/subscriptions?tab=rss"
+      },
+      {
+        "word": "待整理",
+        "first": "待入库",
+        "dest": "/transfer?view=pending",
+        "actual": "/transfer?view=pending"
+      },
+      {
+        "word": "娱乐总览",
+        "first": "娱乐总览",
+        "dest": "/entertainment/overview",
+        "actual": "/entertainment/overview"
+      },
+      {
+        "word": "新建工作流",
+        "first": "新建工作流",
+        "dest": "/workflow-editor",
+        "actual": "/workflow-editor"
+      },
+      {
+        "word": "关于",
+        "first": "关于与浏览器扩展",
+        "dest": "/settings#about",
+        "actual": "/settings?section=general&tab=general#about"
+      }
+    ],
+    "scopes": [
+      {
+        "mode": "media",
+        "word": "消息",
+        "sizes": [
+          [
+            158,
+            44
+          ],
+          [
+            158,
+            44
+          ]
+        ]
+      },
+      {
+        "mode": "torrent",
+        "word": "消息",
+        "sizes": [
+          [
+            158,
+            44
+          ],
+          [
+            158,
+            44
+          ]
+        ]
+      }
+    ],
+    "checks": [
+      "inline failure only",
+      "first retry",
+      "cached list on failure",
+      "localized action",
+      "market touch sizes",
+      "selected market filter",
+      "updated list",
+      "filter cleared without refetch",
+      "no lingering error",
+      "settings isolated",
+      "extension in view",
+      "password cancelled",
+      "media also matches a page",
+      "media targets",
+      "torrent also matches a page",
+      "torrent targets",
+      "recent",
+      "return to settings"
+    ],
+    "errors": [],
+    "targets": [
+      {
+        "label": "已安装\n3",
+        "width": 169,
+        "height": 44
+      },
+      {
+        "label": "插件市场",
+        "width": 171,
+        "height": 44
+      },
+      {
+        "label": "search",
+        "width": 344,
+        "height": 44
+      },
+      {
+        "label": "仓库",
+        "width": 156,
+        "height": 44
+      },
+      {
+        "label": "刷新市场",
+        "width": 180,
+        "height": 44
+      },
+      {
+        "label": "全部",
+        "width": 89,
+        "height": 44
+      },
+      {
+        "label": "百宝袋",
+        "width": 117,
+        "height": 44
+      },
+      {
+        "label": "百鸟朝凤",
+        "width": 130,
+        "height": 44
+      },
+      {
+        "label": "重试",
+        "width": 60,
+        "height": 44
+      },
+      {
+        "label": "收藏",
+        "width": 44,
+        "height": 44
+      }
+    ]
+  },
+  {
+    "key": "1360-en-admin",
+    "destinations": [
+      {
+        "word": "Docker",
+        "first": "Docker",
+        "dest": "/ops-center?tab=docker",
+        "actual": "/ops-center?tab=docker"
+      },
+      {
+        "word": "Disk",
+        "first": "Disk",
+        "dest": "/ops-center?tab=disk",
+        "actual": "/ops-center?tab=disk"
+      },
+      {
+        "word": "Database",
+        "first": "Database",
+        "dest": "/ops-center?tab=database",
+        "actual": "/ops-center?tab=database"
+      },
+      {
+        "word": "Processes",
+        "first": "Processes",
+        "dest": "/ops-center?tab=process",
+        "actual": "/ops-center?tab=process"
+      },
+      {
+        "word": "System monitor",
+        "first": "Monitor",
+        "dest": "/ops-center?tab=monitor",
+        "actual": "/ops-center?tab=monitor"
+      },
+      {
+        "word": "Terminal",
+        "first": "Terminal",
+        "dest": "/ops-center?tab=terminal",
+        "actual": "/ops-center?tab=terminal"
+      },
+      {
+        "word": "SSH",
+        "first": "SSH",
+        "dest": "/ops-center?tab=ssh",
+        "actual": "/ops-center?tab=ssh"
+      },
+      {
+        "word": "Plugin market",
+        "first": "Plugin market",
+        "dest": "/plugins?tab=market",
+        "actual": "/plugins?tab=market"
+      },
+      {
+        "word": "RSS subscriptions",
+        "first": "RSS subscriptions",
+        "dest": "/subscriptions?tab=rss",
+        "actual": "/subscriptions?tab=rss"
+      },
+      {
+        "word": "Pending transfers",
+        "first": "Pending",
+        "dest": "/transfer?view=pending",
+        "actual": "/transfer?view=pending"
+      },
+      {
+        "word": "Entertainment overview",
+        "first": "Entertainment overview",
+        "dest": "/entertainment/overview",
+        "actual": "/entertainment/overview"
+      },
+      {
+        "word": "New workflow",
+        "first": "New workflow",
+        "dest": "/workflow-editor",
+        "actual": "/workflow-editor"
+      },
+      {
+        "word": "Browser extension",
+        "first": "About & browser extension",
+        "dest": "/settings#about",
+        "actual": "/settings?section=general&tab=general#about"
+      }
+    ],
+    "scopes": [
+      {
+        "mode": "media",
+        "word": "Messages",
+        "sizes": [
+          [
+            308,
+            44
+          ],
+          [
+            308,
+            44
+          ]
+        ]
+      },
+      {
+        "mode": "torrent",
+        "word": "Messages",
+        "sizes": [
+          [
+            308,
+            44
+          ],
+          [
+            308,
+            44
+          ]
+        ]
+      }
+    ],
+    "checks": [
+      "inline failure only",
+      "first retry",
+      "cached list on failure",
+      "localized action",
+      "updated list",
+      "filter cleared without refetch",
+      "no lingering error",
+      "settings isolated",
+      "extension in view",
+      "password cancelled",
+      "media also matches a page",
+      "media targets",
+      "torrent also matches a page",
+      "torrent targets",
+      "recent",
+      "return to settings"
+    ],
+    "errors": []
+  },
+  {
+    "key": "360-en-admin",
+    "destinations": [
+      {
+        "word": "Docker",
+        "first": "Docker",
+        "dest": "/ops-center?tab=docker",
+        "actual": "/ops-center?tab=docker"
+      },
+      {
+        "word": "Disk",
+        "first": "Disk",
+        "dest": "/ops-center?tab=disk",
+        "actual": "/ops-center?tab=disk"
+      },
+      {
+        "word": "Database",
+        "first": "Database",
+        "dest": "/ops-center?tab=database",
+        "actual": "/ops-center?tab=database"
+      },
+      {
+        "word": "Processes",
+        "first": "Processes",
+        "dest": "/ops-center?tab=process",
+        "actual": "/ops-center?tab=process"
+      },
+      {
+        "word": "System monitor",
+        "first": "Monitor",
+        "dest": "/ops-center?tab=monitor",
+        "actual": "/ops-center?tab=monitor"
+      },
+      {
+        "word": "Terminal",
+        "first": "Terminal",
+        "dest": "/ops-center?tab=terminal",
+        "actual": "/ops-center?tab=terminal"
+      },
+      {
+        "word": "SSH",
+        "first": "SSH",
+        "dest": "/ops-center?tab=ssh",
+        "actual": "/ops-center?tab=ssh"
+      },
+      {
+        "word": "Plugin market",
+        "first": "Plugin market",
+        "dest": "/plugins?tab=market",
+        "actual": "/plugins?tab=market"
+      },
+      {
+        "word": "RSS subscriptions",
+        "first": "RSS subscriptions",
+        "dest": "/subscriptions?tab=rss",
+        "actual": "/subscriptions?tab=rss"
+      },
+      {
+        "word": "Pending transfers",
+        "first": "Pending",
+        "dest": "/transfer?view=pending",
+        "actual": "/transfer?view=pending"
+      },
+      {
+        "word": "Entertainment overview",
+        "first": "Entertainment overview",
+        "dest": "/entertainment/overview",
+        "actual": "/entertainment/overview"
+      },
+      {
+        "word": "New workflow",
+        "first": "New workflow",
+        "dest": "/workflow-editor",
+        "actual": "/workflow-editor"
+      },
+      {
+        "word": "Browser extension",
+        "first": "About & browser extension",
+        "dest": "/settings#about",
+        "actual": "/settings?section=general&tab=general#about"
+      }
+    ],
+    "scopes": [
+      {
+        "mode": "media",
+        "word": "Messages",
+        "sizes": [
+          [
+            158,
+            44
+          ],
+          [
+            158,
+            44
+          ]
+        ]
+      },
+      {
+        "mode": "torrent",
+        "word": "Messages",
+        "sizes": [
+          [
+            158,
+            44
+          ],
+          [
+            158,
+            44
+          ]
+        ]
+      }
+    ],
+    "checks": [
+      "inline failure only",
+      "first retry",
+      "cached list on failure",
+      "localized action",
+      "market touch sizes",
+      "selected market filter",
+      "updated list",
+      "filter cleared without refetch",
+      "no lingering error",
+      "settings isolated",
+      "extension in view",
+      "password cancelled",
+      "media also matches a page",
+      "media targets",
+      "torrent also matches a page",
+      "torrent targets",
+      "recent",
+      "return to settings"
+    ],
+    "errors": [],
+    "targets": [
+      {
+        "label": "Installed\n3",
+        "width": 179,
+        "height": 44
+      },
+      {
+        "label": "Market",
+        "width": 161,
+        "height": 44
+      },
+      {
+        "label": "search",
+        "width": 344,
+        "height": 44
+      },
+      {
+        "label": "Repos",
+        "width": 144,
+        "height": 44
+      },
+      {
+        "label": "Refresh market",
+        "width": 192,
+        "height": 44
+      },
+      {
+        "label": "All",
+        "width": 84,
+        "height": 44
+      },
+      {
+        "label": "Favorites",
+        "width": 134,
+        "height": 44
+      },
+      {
+        "label": "Charts",
+        "width": 119,
+        "height": 44
+      },
+      {
+        "label": "Retry",
+        "width": 66,
+        "height": 44
+      },
+      {
+        "label": "Favorite",
+        "width": 44,
+        "height": 44
+      }
+    ]
+  },
+  {
+    "key": "1360-zh-reader",
+    "destinations": [],
+    "scopes": [],
+    "checks": [
+      "market hidden"
+    ],
+    "errors": []
+  },
+  {
+    "key": "360-zh-reader",
+    "destinations": [],
+    "scopes": [],
+    "checks": [
+      "market hidden"
+    ],
+    "errors": []
+  },
+  {
+    "key": "1360-en-reader",
+    "destinations": [],
+    "scopes": [],
+    "checks": [
+      "market hidden"
+    ],
+    "errors": []
+  },
+  {
+    "key": "360-en-reader",
+    "destinations": [],
+    "scopes": [],
+    "checks": [
+      "market hidden"
+    ],
+    "errors": []
+  }
+]

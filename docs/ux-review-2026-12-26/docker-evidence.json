@@ -1,0 +1,160 @@
+{
+  "build": {
+    "image": "ptp-ux-local:1226c",
+    "id": "sha256:e5145591274f239bee4f40a75c2055f6c55c0d87795405aa7a510748d70a95bc",
+    "productionGoFilesCompared": 835,
+    "distFilesCompared": 244,
+    "differences": 0,
+    "binarySHA256": "cafe3213ab55627d38d538ebe5b8086f88697cfb8be3428ac83f0f0fddc7cf29",
+    "indexSHA256": "b31665914bf77579d3ec782ad73530fa22bbcac4a59910793e04442a91c53843"
+  },
+  "defaultFreshVolume": {
+    "phase": "cold",
+    "health": {
+      "service": "ptpatronus",
+      "status": "ok"
+    },
+    "health/ready": {
+      "db": "ok",
+      "status": "ok"
+    },
+    "frontendMatches": true,
+    "features": {
+      "entertainment": false
+    },
+    "testSiteSaved": false,
+    "testDownloaderSaved": false,
+    "catalog": {
+      "catalog_only": true,
+      "total": 308,
+      "unknown": 308,
+      "cached": false,
+      "stale": false,
+      "hasFetchDate": false
+    },
+    "offlineImages": 0,
+    "offlineExternalRequests": 0,
+    "entertainmentRequests": []
+  },
+  "enabledAfterRecreateWithExistingVolume": {
+    "phase": "enabled",
+    "health": {
+      "service": "ptpatronus",
+      "status": "ok"
+    },
+    "health/ready": {
+      "db": "ok",
+      "status": "ok"
+    },
+    "frontendMatches": true,
+    "features": {
+      "entertainment": true
+    },
+    "testSiteSaved": true,
+    "testDownloaderSaved": true,
+    "entertainmentRequests": [
+      {
+        "route": "/api/v1/entertainment",
+        "status": 200
+      },
+      {
+        "route": "/api/v1/entertainment/overview",
+        "status": 200
+      }
+    ]
+  },
+  "reseedFilter": {
+    "api": [
+      {
+        "status": "pending",
+        "code": 200
+      },
+      {
+        "status": "added",
+        "code": 200
+      },
+      {
+        "status": "skipped",
+        "code": 200
+      },
+      {
+        "status": "failed",
+        "code": 200
+      },
+      {
+        "status": null,
+        "code": 200
+      },
+      {
+        "status": "pending",
+        "code": 200
+      }
+    ],
+    "warnings": []
+  },
+  "audits": {
+    "developmentFirstRound": {
+      "pairs": 68,
+      "narrow": 34,
+      "minTexts": 51,
+      "minControls": 83,
+      "overflow": 0,
+      "unmeasured": 0,
+      "lowContrast": 0,
+      "tinyTargets": 0,
+      "unnamed": 0,
+      "consoleErrors": 12,
+      "httpErrors": 12,
+      "reducedMotion": 0,
+      "unstableRoutes": 0,
+      "HTTPByRouteAndStatus": {
+        "/entertainment 503": 4,
+        "/entertainment/overview 503": 4,
+        "/savept 502": 4
+      }
+    },
+    "dockerBeforeOfflineIconFix": {
+      "pairs": 68,
+      "narrow": 34,
+      "minTexts": 51,
+      "minControls": 82,
+      "overflow": 0,
+      "unmeasured": 0,
+      "lowContrast": 0,
+      "tinyTargets": 0,
+      "unnamed": 0,
+      "consoleErrors": 215,
+      "httpErrors": 203,
+      "reducedMotion": 0,
+      "unstableRoutes": 0,
+      "HTTPByRouteAndStatus": {
+        "/savept 404": 203
+      }
+    },
+    "dockerFinal": {
+      "pairs": 68,
+      "narrow": 34,
+      "minTexts": 51,
+      "minControls": 82,
+      "overflow": 0,
+      "unmeasured": 0,
+      "lowContrast": 0,
+      "tinyTargets": 0,
+      "unnamed": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "reducedMotion": 0,
+      "unstableRoutes": 0,
+      "HTTPByRouteAndStatus": {}
+    }
+  },
+  "lint": {
+    "beforeWarnings": 376,
+    "maxWarnings": 0,
+    "exitCode": 0
+  },
+  "unitTestVueWarnings": {
+    "before": 261,
+    "after": 0
+  }
+}

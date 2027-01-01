@@ -87,6 +87,7 @@ tags:
 legacy_urls:
     - https://v6.nexushd.org/
 urls:
+    - https://v6.nexushd.org/
     - https://www.nexushd.org/
 user_info:
     path: index.php

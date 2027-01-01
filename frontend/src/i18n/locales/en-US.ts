@@ -3,9 +3,13 @@
 
 // en-US：与 zh-CN 同 key 的英文骨架（首批覆盖导航 / 登录 / 通用操作）。
 // 长尾文案迁移时按模块补齐；缺失 key 自动回落 zh-CN（fallbackLocale）。
+import { en as cpa } from './commandPalette'
+import { en as ml } from './mainLayout'
+
 export default {
   // api-layer fallback error messages (src/api/*.ts throws; components render err.message)
   apiErr: {
+    streamInterrupted: 'Connection interrupted. Results may be incomplete. Try again.',
     sessionExpired: 'Session expired, please sign in again',
     timeout: 'Request timed out, please try again later',
     network: 'Network connection failed, please check your network',
@@ -70,7 +74,7 @@ export default {
     removed: 'Removed',
     remove: 'Remove',
     noFiles: 'No files',
-    back: '← Back',
+    back: 'Back',
   },
 
   task: {
@@ -79,19 +83,19 @@ export default {
 
   nav: {
     favorites: 'Favorites',
-    favHint: 'Pin favorites here via ⌘K or the page star',
+    favHint: 'Select a star to pin a page here.',
     badgeTip: '{n} items pending, click to review',
     clearFavorites: 'Clear favorites',
     unfavorite: 'Unfavorite',
     favorite: 'Favorite',
     groups: {
-      overview: 'Overview',
+      overview: 'Essentials',
       activity: 'Activity',
       site: 'Site Activity',
       fun: 'Site Extras',
-      infra: 'Infrastructure',
+      infra: 'Devices & Maintenance',
       automation: 'Automation',
-      content: 'Content',
+      content: 'Media & Files',
       topbar: 'Top Bar',
       bottom: 'Bottom',
     },
@@ -101,9 +105,16 @@ export default {
       assistant: 'AI Assistant',
       assistantDesc: 'Natural language control for the whole platform',
       settings: 'Settings',
-      settingsDesc: 'General / notifications / OIDC / AI gateway',
+      settingsDesc: 'General, connections, media, automation and notifications',
     },
     items: {
+      'login': 'Sign in',
+      'site-detail': 'Site details',
+      'plugin-view': 'Plugin view',
+      'workflow-editor': 'Workflow editor',
+      'media-detail': 'Media details',
+      'adapter-health': 'Adapter health',
+      'entertainment-overview': 'Entertainment overview',
       dashboard: 'Dashboard',
       search: 'Search',
       recommend: 'Recommend',
@@ -260,8 +271,8 @@ export default {
     refreshing: 'Refreshing {done}/{total}',
     preparing: 'Preparing',
     loadSitesFailed: 'Failed to load sites',
-    loadFailed: 'Dashboard load failed: {err}',
-    retry: 'Retry',
+    loadFailed: 'Could not load the dashboard',
+    trendFailed: 'Could not load trend data',
     siteHealth: 'Site Health',
     connectivityDist: 'Connectivity distribution',
     online: 'online',
@@ -273,17 +284,18 @@ export default {
     addDownloader: 'Add downloader',
     welcome: {
       title: 'Welcome to PTPatronus',
-      subtitle: 'Three steps to unlock auto-subscriptions, cross-seeding, brushing and more',
+      subtitle: 'Add a site to see stats. The next two steps are for automatic downloads.',
       step1Title: 'Add PT sites',
-      step1Desc: 'Enter site URL and cookie; user stats are fetched automatically',
+      step1Desc: 'Choose a site and enter your credentials to sync stats.',
       step2Title: 'Configure a downloader',
       step2Desc: 'qBittorrent / Transmission / Deluge / Aria2 supported',
-      step3Title: 'Refresh stats',
-      step3Desc: 'Click "Refresh" at the top right after adding; the dashboard will aggregate site info',
-      refreshNow: 'Refresh now',
+      step3Title: 'Subscribe to media',
+      step3Desc: 'Find a movie or series and subscribe on its details page.',
     },
   },
   sites: {
+    create: 'Add site', edit: 'Edit site',
+    autoPasskey: 'Leave blank to retrieve automatically',
     diagTitle: '{n} site-definition entries are not taking effect',
     diagMore: '{n} more not listed',
     diagLoadFailed: 'Failed to load site-definition diagnostics: {err}',
@@ -353,7 +365,9 @@ export default {
     torrentPlaceholder: 'Enter a movie/series name or keyword to search across enabled sites…',
     mediaPlaceholder: 'Search media (movie / series titles)',
     scope: 'Searching {n} sites',
-    noSitesInScope: 'No site to search - enable one in Sites',
+    sitesDisabled: 'No active sites. Enable a site to search.',
+    manageSites: 'Manage sites',
+    noSitesInScope: 'Add a site to search for torrents',
     siteFilterTitle: 'Select sites to search',
     year: 'Year',
     category: 'Category',
@@ -364,13 +378,13 @@ export default {
     catTv: 'Series',
     catMusic: 'Music',
     submit: 'Search',
-    retry: 'Retry',
     emptyKeyword: 'Enter a keyword first',
     searchFailed: 'Search failed',
     noDetail: 'This torrent has no detail page link',
     loadDetailFailed: 'Failed to load details',
   },
   downloaders: {
+    missing: 'Downloader unavailable. Choose one from the list.',
     title: 'Downloaders',
     subtitle: 'Manage connections, tasks and live transfer stats in one place',
     add: 'Add downloader',
@@ -417,7 +431,7 @@ export default {
     },
     form: {
       kicker: 'Connection',
-      hint: 'Test the connection right after saving; empty password keeps existing credentials when editing.',
+      hint: 'You can test the connection after saving.',
       name: 'Display name',
       namePlaceholder: 'e.g. Home qB',
       isDefault: 'Set as default',
@@ -435,10 +449,9 @@ export default {
   },
   subscriptions: {
     title: 'Subscriptions',
-    subtitle:
-      'Cron runs cross-site search automatically; matches are pushed to the default downloader with notification. Open ',
-    subtitleSearch: 'Search',
-    subtitleTail: ' → media detail page to subscribe.',
+    subtitle: 'Scheduled searches send matches to your default downloader and notify you. ',
+    subtitleSearch: 'Search media',
+    loadFailed: 'Could not load subscriptions',
     tabMedia: 'Media Subscriptions',
     globalSettings: 'Global Defaults',
     globalTitle: 'Global Subscription Defaults',
@@ -489,8 +502,7 @@ export default {
     resume: 'Resume',
     pause: 'Pause',
     emptyTitle: 'No subscriptions yet',
-    emptyDesc:
-      'Go to Search, switch to Media, open a result detail page to subscribe; cron will search across sites and push automatically',
+    emptyDesc: 'Find a movie or series and open its details to subscribe.',
     goSearch: 'Search media',
     batch: {
       button: 'Batch actions',
@@ -615,7 +627,12 @@ export default {
       kwHintShort: "{'|'} separated",
       filterGroups: 'Filter rule groups',
       filterGroupsHint: 'Empty = no filtering',
+      subscriptionGroupsHint: 'Leave empty to use global subscription rules',
+      invalidSizeRange:
+        'Maximum size must be at least the minimum, or 0 for no limit',
       sizeRange: 'Size range',
+      min: 'Minimum',
+      max: 'Maximum',
       bytes: 'bytes',
       enabled: 'Enabled',
       defaultDownloader: 'Default downloader',
@@ -669,6 +686,7 @@ export default {
     notAdapted: 'This site is not adapted for announcement scraping',
   },
   savept: {
+    catalogOnly: 'Live monitoring is unavailable. Showing the local directory with unknown health. Refresh to retry.',
     searchPlaceholder: 'Search site name...',
     loadFailed: 'Failed to load SavePT data',
     refreshFailed: 'Refresh failed',
@@ -837,6 +855,8 @@ export default {
     },
   },
   entertainment: {
+    disabled: 'Entertainment is disabled',
+    disabledHint: 'Game automation may violate site rules. If permitted, an administrator can set ENTERTAINMENT_ENABLED=true and restart the service.',
     title: 'Entertainment',
     selectSite: 'Select site',
     selectGame: 'Select game',
@@ -881,6 +901,7 @@ export default {
     maxIterations: 'Max iterations',
     systemPrompt: 'System prompt',
     toolPerms: 'Tool permissions',
+    chooseTools: 'Select at least one tool or turn on Enable all tools.',
     allToolsHint: 'Enable all tools (unrestricted; new tools available automatically)',
     tools: {
       destructive: 'Destructive (still requires confirmation)',
@@ -906,7 +927,7 @@ export default {
     newTitle: 'New task',
     editTitle: 'Edit task',
     subtitle:
-      'Auto select and seed by rules; delete when delete rules (ratio / seed hours / upload) are met, cycling upload volume and ratio.',
+      'Select and seed automatically. Cleanup runs when removal rules match or the size limit is exceeded. Check which tasks also delete files.',
     focusTitle: 'Showing brush tasks for "{site}" only ({n})',
     nameSiteDlRequired: 'Name, site and downloader are required',
     confirmDelete: 'Delete brush task "{name}"?',
@@ -915,6 +936,7 @@ export default {
     sweep: 'Sweep',
     selectDone: 'Selection done',
     sweepDone: 'Sweep done',
+    sweepFiles: 'Run a sweep for “{name}”? Matching torrents and their downloaded files will be deleted.',
     history: 'History',
     seedsTitle: 'Seed history · {name}',
     noRecords: 'No records',
@@ -930,25 +952,27 @@ export default {
       kwHint: 'Empty = all',
       sizeMB: 'Size (MB)',
       seeders: 'Seeders',
+      invalidSeeders: 'Maximum seeders must be at least the minimum, or 0 for no limit',
       freeOnly: 'Free only',
       zeroAny: '0 = any',
-      delRules: '',
+      delRules: 'Torrent removal and stop conditions',
+      removeFiles: 'Files are deleted with torrents',
       noDelRule: 'none (never auto-delete)',
       logic: 'Logic',
       logicOr: 'Any match',
       logicAnd: 'All match',
       exprWins: 'Ladder expression takes precedence when set',
       delRatio: 'Ratio ≥',
-      delSeedHours: 'Seed (hours) ≥',
-      delUpload: 'Upload (MB) ≥',
-      delMinRate: 'Min upload (KB/s)',
+      delSeedHours: 'Hours since added ≥',
+      delUpload: 'Uploaded (MiB) ≥',
+      delMinRate: 'Upload rate (KiB/s)',
       delMinRateHint: 'Completed seeds only; delete when upload rate falls below',
       delInactive: 'Inactive (hours)',
       delInactiveHint: 'Delete when last active exceeds this',
       expr: 'Ladder expression',
-      exprPlaceholder: "swarm_seeders>50 {'||'} and ratio>=1, seed_hours>=24",
-      exprHint: "Vars: ratio / seed_hours / upload_mb / up_rate_kb / inactive_hours; supports {'&&'} {'||'} () >= <= > < ==",
-      maxTotalSize: 'Max total size (GB)',
+      exprPlaceholder: "swarm_seeders>50 {'||'} (ratio>=1 {'&&'} seed_hours>=24)",
+      exprHint: "Variables: ratio / seed_hours (hours since added) / upload_mb / up_rate_kb / inactive_hours / swarm_seeders / swarm_leechers; supports {'&&'} {'||'} () >= <= > < ==",
+      maxTotalSize: 'Max total size (GiB)',
       maxTotalSizeHint: 'Evict slowest uploads when exceeded; 0 = unlimited',
       maxSwarmSeeders: 'Max swarm seeders',
       maxSwarmSeedersHint: 'Delete when swarm seeders exceed; 0 = unlimited',
@@ -969,7 +993,6 @@ export default {
     title: 'Recommend',
     loadFailed: 'Failed to load recommendations',
     loadMoreFailed: 'Failed to load more',
-    partialSources: 'Some sources did not respond; results may be incomplete: {list}',
     loadMore: 'Load more',
     noMore: 'No more items',
     pageInfo: 'Page {page} · {n} items',
@@ -1393,6 +1416,8 @@ export default {
     },
   },
   filemanager: {
+    selectAll: 'Select all',
+    invalidName: 'Enter a valid filename',
     storages: 'Storages',
     readonly: 'read-only',
     checking: 'Checking…',
@@ -1401,7 +1426,7 @@ export default {
     noStorageTitle: 'No storages yet',
     noStorageDesc: 'Add local, WebDAV, SMB, Agent or a cloud drive to browse files.',
     noStorageTitle2: 'No storage connected',
-    noStorageDesc2: 'Click "Add storage" at the bottom left to connect.',
+    noStorageDesc2: 'Choose “Add storage” to connect.',
     storagesAdminOnly: 'Storage backends are admin-only; cloud drives stay browsable',
     addStorage: 'Add storage',
     up: 'Up',
@@ -1421,8 +1446,8 @@ export default {
     extract: 'Extract',
     calcSize: 'Calculate size',
     folder: 'Folder',
-    selectStorageTitle: 'Select a storage on the left',
-    selectStorageDesc: 'Click any storage on the left to start browsing.',
+    selectStorageTitle: 'Select storage',
+    selectStorageDesc: 'Choose a storage location to browse.',
     col: { name: 'Name' },
   },
   mediaquality: {
@@ -1605,6 +1630,10 @@ export default {
     addMonitorItem: '+ Add monitor item',
     addMonitorItemAction: 'Add monitor item',
     addAsset: '+ Add device',
+    emptyGroup: 'Nothing added under {type} yet',
+    selectAll: 'Select all',
+    selectedCount: '{n} selected',
+    selectDevice: 'Select {name}',
     monitorItem: 'monitor item',
     device: 'device',
     addFirst: 'Add the first one',
@@ -1718,7 +1747,8 @@ export default {
     title: 'Cloud Drives · STRM',
     titleEmbedded: 'Cloud Accounts / STRM Rules',
     sub: 'Native 115 / Quark / 123 cloud drive integration: browse remote files and batch-generate .strm direct-link files for media servers; subscription follow-up links generated STRM to media subscriptions with alerts.',
-    subEmbedded: 'Account & rule configuration; use the Files page for browsing / STRM generation.',
+    subEmbedded: 'Choose a drive to browse files or set up STRM rules.',
+    confirmOrganize: 'Organize {path} on {drive}? Files in this folder may be moved and renamed.',
     syncSubs: 'Follow subscriptions',
     generateAll: 'Generate all STRM',
     addDrive: '+ Add drive',
@@ -1891,7 +1921,7 @@ export default {
     tasksTruncatedUnknown: 'Latest {n} (more not listed)',
   },
   wfe: {
-    back: '← Back',
+    back: 'Back',
     editWf: 'Edit workflow',
     newWf: 'New workflow',
     templates: 'Templates',
@@ -1899,7 +1929,7 @@ export default {
     import: 'Import',
     run: 'Run',
     history: 'History',
-    palette: 'Node palette (drag onto canvas)',
+    palette: 'Nodes (tap or drag to add)',
     searchNode: 'Search nodes…',
     noNodeMatch: 'No matching nodes',
     wfSettings: 'Workflow settings',
@@ -1945,7 +1975,7 @@ export default {
     lockView: 'Lock or unlock canvas',
   },
   sitedetail: {
-    backSites: '← Sites',
+    backSites: 'Sites',
     badId: 'Invalid site ID',
     notFound: 'Site not found or deleted',
     backList: 'Back to list',
@@ -2093,7 +2123,7 @@ export default {
       'Market plugin installs verify signatures against these keys; unsigned plugins can only be installed with the switch above enabled.',
   },
   mediadetail: {
-    back: '← Back',
+    back: 'Back',
     runtimeMin: '{n} min',
     released: 'Released {date}',
     voters: '{n} votes',
@@ -2755,6 +2785,7 @@ export default {
     incomplete: 'Some sections could not be read — numbers and to-dos below may be incomplete',
     friend: 'friend',
     next: {
+      enable: 'Enable a configured site to search for torrents.',
       title: 'Next best action',
       sites: 'Add your first PT site to start aggregating data',
       downloaders: 'Connect qB/TR/Deluge/Aria2 to complete the pipeline',
@@ -3247,6 +3278,8 @@ export default {
     douban: 'Douban',
     title: 'Search media',
     desc: 'Enter keywords to find metadata, posters and ratings',
+    noMatch: 'No matching movies or series',
+    tryAgain: 'Try another title or clear the year and search again.',
   },
 
   dtc: {
@@ -3436,6 +3469,8 @@ export default {
   },
 
   sh: {
+    offline: 'Local site directory',
+    listed: 'Listed',
     title: 'PT ICU',
     desc: 'Real-time site health monitoring',
     all: 'All',
@@ -3616,6 +3651,7 @@ export default {
   },
 
   das: {
+    category: 'App category',
     title: 'App store',
     modeSingle: 'Single container',
     catAll: 'All',
@@ -3667,7 +3703,7 @@ export default {
     paused: 'Add paused',
     noDl: 'No downloader configured',
     noDlHint: 'Add a downloader first to start downloading',
-    goConfig: 'Configure downloaders',
+    goConfig: 'Add downloader',
     startDownload: 'Start download',
   },
 
@@ -3740,6 +3776,7 @@ export default {
   },
 
   trt: {
+    allFailed: 'All site searches failed. Check connectivity and sign-in status, then try again.',
     failedSites: '{n} site(s) failed to search',
     collapse: 'Collapse',
     expand: 'Expand',
@@ -3973,9 +4010,9 @@ export default {
     mBonus: 'Bonus',
     issuesTitle: 'Pending items',
     issuesN: '{n} item(s) need attention',
-    allOk: 'All running normally',
+    allOk: 'No alerts received',
     noIssues: 'Nothing pending',
-    noIssuesHint: 'Site connections, cookies and H&R status are healthy',
+    noIssuesHint: 'Connection, cookie and H&R alerts appear here.',
     goSites: 'Go to sites',
   },
 
@@ -4154,15 +4191,7 @@ export default {
     clearAll: 'Clear all',
   },
 
-  cpa: {
-    aria: 'Command palette',
-    placeholder: 'Jump to… menu / settings / PT jargon (brushing · rank · H&R)',
-    noMatchPre: 'No matching menu · press Enter to search "',
-    noMatchPost: '"',
-    select: 'Select',
-    open: 'Open',
-    toggle: 'Toggle',
-  },
+  cpa,
 
   gnb: {
     cookieExpired: 'Cookie expired: {site}',
@@ -4365,18 +4394,7 @@ export default {
     myHistory: 'My scratch history',
   },
 
-  ml: {
-    openNav: 'Open navigation',
-    collapseNav: 'Collapse navigation',
-    searchTitle: 'Jump to… (Ctrl+K)',
-    openPalette: 'Open command palette',
-    jumpTo: 'Jump to…',
-    aiAssistant: 'AI assistant',
-    switchTheme: 'Switch theme',
-    settings: 'Settings',
-    changePassword: 'Change password',
-    logout: 'Log out',
-  },
+  ml,
 
   pwdDialog: {
     title: 'Change password', old: 'Current password',
@@ -4385,7 +4403,7 @@ export default {
     setupTitle: 'Set your local password', setupOk: 'Local password set',
     setupHint: 'Set a local password; all settings are kept.',
     err: {
-      fill: 'Please enter current and new password',
+      fill: 'Enter your current password',
       fillNew: 'Please enter a new password',
       mismatch: 'New passwords do not match',
       failed: 'Failed to change password',
@@ -4556,10 +4574,10 @@ export default {
     k3: '购买失败',
   },
   opusesearchpush: {
-    k1: '该站点暂不支持直接下载',
-    k2: '加载下载器失败',
-    k3: '下载器',
-    k4: '推送失败',
+    k1: 'Direct downloads are unavailable for this site',
+    k2: 'Could not load downloaders',
+    k3: 'Downloader',
+    k4: 'Could not send the torrent to the downloader',
   },
   opusesitematrixdata: {
     k1: '站点统计已刷新',

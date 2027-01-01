@@ -4,6 +4,7 @@
 -->
 
 <script setup lang="ts">
+import { requestError } from '@/utils/requestError'
 import { useI18n } from 'vue-i18n'
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import {
@@ -19,11 +20,10 @@ import {
 import type { StrmRule, StrmRecord } from '@/api/cloud'
 import { registerPolling } from '@/composables/usePolling'
 import { strmRepairNotices } from './strmRepairNotices'
-import EmptyState from '@/components/EmptyState.vue'
 import { ElMessageBox, ElMessage } from 'element-plus'
 import { useCloudDriveBrowse, fmtSize } from '@/composables/useCloudDriveBrowse'
 import { useCloudStrmRules } from '@/composables/useCloudStrmRules'
-import { useQueryState } from '@/composables/useUrlState'
+import { usePanelState } from '@/composables/usePanelState'
 import CloudDialogs from '@/components/cloud/CloudDialogs.vue'
 import CloudDrivesTab from '@/components/cloud/CloudDrivesTab.vue'
 import CloudRecordsTab from '@/components/cloud/CloudRecordsTab.vue'
@@ -64,37 +64,32 @@ async function doMkdir() {
     /* cancel */
   }
 }
-async function doOffline() {
+async function submitCloudLink(op: 'offline' | 'share-save') {
+  const drive = curDrive.value
+  if (!drive) return ElMessage.warning(t('cloud.pickDriveFirst'))
+  const path = browsePath.value
+  const offline = op === 'offline'
   try {
-    const { value } = await ElMessageBox.prompt(t('cloud.offlinePrompt'), t('cloud.offlineTitle'), {
+    const label = t(offline ? 'cloud.offlinePrompt' : 'cloud.sharePrompt')
+    const title = t(offline ? 'cloud.offlineTitle' : 'cloud.shareTitle')
+    const { value } = await ElMessageBox.prompt(label, title, {
       inputPattern: /^https?:\/\//i,
       inputErrorMessage: t('common.urlFormat'),
     })
-    await cloudApi.fileOp('offline', { drive_id: curDrive.value!.id, path: browsePath.value, url: value.trim() })
-    ElMessage.success(t('cloud.offlineSubmitted'))
-  } catch {
-    /* cancel */
+    const extra = offline ? {} : {
+      pwd: (await ElMessageBox.prompt(t('cloud.pwdPrompt'), title)).value,
+    }
+    await cloudApi.fileOp(op, {
+      drive_id: drive.id, path, url: value.trim(), ...extra,
+    })
+    ElMessage.success(t(offline ? 'cloud.offlineSubmitted' : 'cloud.shareSubmitted'))
+  } catch (err) {
+    if (err === 'cancel' || err === 'close') return
+    ElMessage.error(requestError(err).message || t('common.actionFailed'))
   }
 }
-async function doShareSave() {
-  try {
-    const { value } = await ElMessageBox.prompt(t('cloud.sharePrompt'), t('cloud.shareTitle'), {
-      inputPattern: /^https?:\/\//i,
-      inputErrorMessage: t('common.urlFormat'),
-    })
-    // 密码弹窗取消即中止整个转存流程（不再以空密码提交）。
-    const { value: pwd } = await ElMessageBox.prompt(t('cloud.pwdPrompt'), t('cloud.pwdTitle'))
-    await cloudApi.fileOp('share-save', {
-      drive_id: curDrive.value!.id,
-      path: browsePath.value,
-      url: value.trim(),
-      pwd,
-    })
-    ElMessage.success(t('cloud.shareSubmitted'))
-  } catch {
-    /* cancel */
-  }
-}
+const doOffline = () => submitCloudLink('offline')
+const doShareSave = () => submitCloudLink('share-save')
 const repairing = ref(false)
 async function doStrmRepair() {
   repairing.value = true
@@ -107,27 +102,6 @@ async function doStrmRepair() {
     repairing.value = false
   }
 }
-const organizing = ref(false)
-async function doOrganize() {
-  if (!curDrive.value) {
-    ElMessage.warning(t('cloud.pickDriveOnly'))
-    return
-  }
-  organizing.value = true
-  try {
-    const r = await cloudApi.organize({
-      drive_id: curDrive.value.id,
-      src_dir: browsePath.value || '/',
-      rename: true,
-    })
-    ElMessage.success(t('cloud.organizeDone', { moved: r.moved ?? r.Moved ?? 0, skipped: r.skipped ?? r.Skipped ?? 0 }))
-  } catch (e) {
-    ElMessage.error((e as Error).message || t('cloud.organizeFailed'))
-  } finally {
-    organizing.value = false
-  }
-}
-
 // ---- 115 开放平台扫码授权（拆至 composables/useCloud115Auth.ts；授权成功回调刷新网盘）----
 const {
   showAuth115,
@@ -156,6 +130,7 @@ const importing = ref(false)
 const treeForm = ref({ drive_id: 0, base: '', output_dir: '', tree: '' })
 
 // 任务请求序号：筛选切换时丢弃过期响应，避免旧筛选结果覆盖新筛选。
+const tasksFailed = ref(false)
 let tasksSeq = 0
 // 连续失败计数：连续 3 次拉取失败即停止自动轮询并提示（避免后端宕机时空转刷错误）。
 let taskFailCount = 0
@@ -165,6 +140,7 @@ async function loadTasks() {
   try {
     const res = await cloudApi.listTasks(taskStatusFilter.value)
     if (seq !== tasksSeq) return
+    tasksFailed.value = false
     tasks.value = res.tasks ?? []
     tasksMeta.value = { total: res.total, limit: res.limit, truncated: res.truncated }
     taskFailCount = 0
@@ -172,6 +148,7 @@ async function loadTasks() {
     syncTaskPolling()
   } catch {
     if (seq !== tasksSeq) return
+    tasksFailed.value = true
     taskFailCount += 1
     if (taskFailCount >= 3) {
       ElMessage.warning(t('common.loadFailed'))
@@ -251,11 +228,13 @@ async function doImportTree() {
 
 const props = withDefaults(defineProps<{ embedded?: boolean }>(), { embedded: false })
 
-const activeTab = useQueryState('tab', 'drives')
+const activeTab = usePanelState('cloudTab', 'drives', [
+  'drives', 'rules', 'records', 'tasks',
+])
 
-// 网盘 CRUD/测试/配额拆出 useCloudDrives
 const {
   drives,
+  driveError,
   loading,
   showDriveForm,
   editingDrive,
@@ -279,6 +258,10 @@ const {
   browsePath,
   browseFiles,
   browseLoading,
+  browseFailed,
+  browseTarget,
+  organizing,
+  doOrganize,
   openBrowse,
   fetchBrowse,
   enterDir,
@@ -343,7 +326,7 @@ onMounted(async () => {
     <div class="head">
       <h2 v-if="!props.embedded" class="title">{{ t('cloud.title') }}</h2>
       <h3 v-else class="title embedded-title">{{ t('cloud.titleEmbedded') }}</h3>
-      <div class="head-actions">
+      <div v-if="drives.length" class="head-actions">
         <el-button :loading="subsSyncing" @click="syncSubs">{{ t('cloud.syncSubs') }}</el-button>
         <el-button :loading="generatingAll" @click="generateAll">{{ t('cloud.generateAll') }}</el-button>
         <el-button type="primary" @click="openCreateDrive">{{ t('cloud.addDrive') }}</el-button>
@@ -352,12 +335,13 @@ onMounted(async () => {
     <p v-if="!props.embedded" class="sub">{{ t('cloud.sub') }}</p>
     <p v-else class="sub embedded-sub">{{ t('cloud.subEmbedded') }}</p>
 
-    <el-tabs v-model="activeTab" class="tabs">
+    <el-tabs v-model="activeTab" class="tabs cloud-tabs">
       <CloudDrivesTab
         :drives="drives"
+        :failed="driveError"
+        @retry="loadDrives"
         mode="cloud"
         :testing="testing"
-        :organizing="organizing"
         :repairing="repairing"
         :loading="loading"
         :quotas="quotas"
@@ -365,12 +349,11 @@ onMounted(async () => {
         @generate="(r: any) => generateOne(r)"
         @test="testDrive"
         @quota="loadQuota"
-        @browse="(d: any) => openBrowse(d, () => {})"
+        @browse="openBrowse"
         @create="openCreateDrive"
         @edit="openEditDrive"
         @remove="removeDrive"
         @auth="openAuth115"
-        @organize="doOrganize"
         @repair="doStrmRepair"
       />
       <CloudRulesTab
@@ -385,6 +368,7 @@ onMounted(async () => {
       <CloudRecordsTab
         :records="records"
         :tasks="tasks"
+        :failed="tasksFailed"
         :tasks-meta="tasksMeta"
         :loading="loading"
         :drive-name="driveName"
@@ -417,6 +401,11 @@ onMounted(async () => {
       :browse-files="browseFiles"
       :browse-path="browsePath"
       :browse-loading="browseLoading"
+      :browse-failed="browseFailed"
+      :picking="!!browseTarget"
+      :organizing="organizing"
+      @retry-browse="fetchBrowse"
+      @organize="doOrganize"
       :qr-image="qrImage"
       :editing-drive="editingDrive"
       :editing-rule="editingRule"

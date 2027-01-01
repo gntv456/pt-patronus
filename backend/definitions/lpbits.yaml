@@ -1,0 +1,29 @@
+# lpbits - LP-Bits：NexusPHP 站，新增定义，走 NexusPHP 通用适配器，未做登录态实测。
+
+aka:
+    - LP-Bits 2.0
+categories:
+    - id: "409"
+      name: Video Audience Shot
+    - id: "404"
+      name: "Documentaries \\ Misc"
+    - id: "406"
+      name: Music Videos
+    - id: "407"
+      name: Audio Professional
+    - id: "408"
+      name: Pro Shot Video
+    - id: "410"
+      name: Audio Audience Shot
+description: LP-Bits 是专注于 Linkin Park 音乐发布的私有站点。
+id: lpbits
+name: LP-Bits
+schema: nexusphp
+selectors:
+    rows:
+        selectors:
+            - table.torrents > tbody > tr:has(a[href^='download.php?id='])
+tags:
+    - 音乐
+urls:
+    - https://lp-bits.com/

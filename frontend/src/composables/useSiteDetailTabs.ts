@@ -31,12 +31,14 @@ export function useSiteDetailTabs(getSiteId: () => number, getSiteName: () => st
   const contractFailed = ref(false)
   const flFailed = ref(false)
   const bfFailed = ref(false)
+  const saveptNotice = ref('')
   const saveptFailed = ref(false)
 
   // 请求序号：切站点时 clearTabState + 重载走同一 loadTab，序号自增即可丢弃旧站点的过期响应。
   let tabSeq = 0
 
   function clearTabState() {
+    ++tabSeq
     assess.value = null
     contract.value = null
     contractCheck.value = null
@@ -49,6 +51,7 @@ export function useSiteDetailTabs(getSiteId: () => number, getSiteName: () => st
     flFailed.value = false
     bfFailed.value = false
     saveptFailed.value = false
+    saveptNotice.value = ''
   }
 
   async function loadTab(name: string) {
@@ -94,6 +97,7 @@ export function useSiteDetailTabs(getSiteId: () => number, getSiteName: () => st
         }
       }
     } else if (name === 'freeleech') {
+      flFailed.value = false
       flLoading.value = true
       try {
         const all = await freeleechApi.all(false)
@@ -107,6 +111,7 @@ export function useSiteDetailTabs(getSiteId: () => number, getSiteName: () => st
         if (seq === tabSeq) flLoading.value = false
       }
     } else if (name === 'brushflow') {
+      bfFailed.value = false
       bfLoading.value = true
       try {
         const tasks = await brushflowApi.list()
@@ -120,10 +125,14 @@ export function useSiteDetailTabs(getSiteId: () => number, getSiteName: () => st
         if (seq === tabSeq) bfLoading.value = false
       }
     } else if (name === 'savept') {
+      saveptFailed.value = false
       saveptLoading.value = true
       try {
-        const result = await saveptApi.get(false)
+        const result = await saveptApi.get(false, true)
         if (seq !== tabSeq) return
+        saveptNotice.value = result.catalog_only
+          ? 'savept.catalogOnly'
+          : result.stale ? 'savept.refreshBlocked' : ''
         const cards = result.cards || []
         saveptCard.value =
           cards.find((c) => c.local_site_id === siteId) ||
@@ -179,6 +188,7 @@ export function useSiteDetailTabs(getSiteId: () => number, getSiteName: () => st
     saveptCard,
     saveptLoading,
     saveptFailed,
+    saveptNotice,
     reseedHint,
     reseedLoading,
     clearTabState,

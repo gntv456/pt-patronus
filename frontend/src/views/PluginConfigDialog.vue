@@ -9,7 +9,7 @@ import type { PluginInfo, PluginConfigField } from '@/api/plugin'
 const props = defineProps<{
   visible: boolean
   target: PluginInfo | null
-  form: Record<string, any>
+  form: Record<string, unknown>
   expanded: string[]
   titledGroups: Array<{ name: string; fields: PluginConfigField[] }>
   untitledFields: PluginConfigField[]
@@ -20,7 +20,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   (e: 'update:visible', v: boolean): void
-  (e: 'update:form', v: Record<string, any>): void
+  (e: 'update:form', v: Record<string, unknown>): void
   (e: 'update:expanded', v: string[]): void
   (e: 'save'): void
   (e: 'reset'): void

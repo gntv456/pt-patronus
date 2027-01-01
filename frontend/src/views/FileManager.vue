@@ -6,22 +6,9 @@
 <script setup lang="ts">
 import { onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { fileApi, type FileEntry } from '@/api/filemanager'
-import {
-  Folder,
-  Document,
-  Top,
-  Refresh,
-  Upload,
-  FolderAdd,
-  Download,
-  Edit,
-  Rank as MoveIcon,
-  CopyDocument,
-  Delete,
-  Link,
-  ArrowDown,
-} from '@element-plus/icons-vue'
+import type { FileEntry } from '@/api/filemanager'
+import FileItemMenu from '@/components/FileItemMenu.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import FileManagerSidebar from '@/components/FileManagerSidebar.vue'
 import FileManagerToolbar from '@/components/FileManagerToolbar.vue'
@@ -32,7 +19,9 @@ import { useFileOps } from '@/composables/useFileOps'
 import { useFileExtraOps } from '@/composables/useFileExtraOps'
 
 const { t } = useI18n()
-const props = withDefaults(defineProps<{ embedded?: boolean }>(), { embedded: false })
+const props = withDefaults(defineProps<{ embedded?: boolean }>(), {
+  embedded: false,
+})
 
 const fm = useFileManager()
 const ops = useFileOps(fm)
@@ -50,6 +39,7 @@ const {
   path,
   entries,
   bloading,
+  browseError,
   viewMode,
   selected,
   uploadProgress,
@@ -135,11 +125,23 @@ const {
   itemIcon,
   itemLabel,
 } = ops
-const { openEditFile, doSaveFile, openArchive, doArchive, doExtract, openChmod, doChmod, calcDirSize, openPreview } =
-  extra
+const {
+  openEditFile,
+  doSaveFile,
+  openArchive,
+  doArchive,
+  doExtract,
+  openChmod,
+  doChmod,
+  calcDirSize,
+  openPreview,
+} = extra
 
 function onFileExtra(cmd: string, e: FileEntry) {
-  if (cmd === 'edit') openEditFile(e)
+  if (cmd === 'rename') openRename(e)
+  else if (cmd === 'move' || cmd === 'copy') openMoveCopy(cmd, [e])
+  else if (cmd === 'delete') delOne(e)
+  else if (cmd === 'edit') openEditFile(e)
   else if (cmd === 'archive') openArchive(e)
   else if (cmd === 'extract') doExtract(e)
   else if (cmd === 'chmod') openChmod(e)
@@ -166,7 +168,7 @@ watch(
 </script>
 
 <template>
-  <div class="fm-page" :class="{ embedded: props.embedded }">
+  <div class="fm-page" :class="{ embedded: props.embedded, unconfigured: !list.length }">
     <!-- 左栏 -->
     <FileManagerSidebar
       :list="list"
@@ -187,7 +189,7 @@ watch(
     />
 
     <!-- 右栏 -->
-    <section class="fm-main">
+    <section v-if="list.length" class="fm-main">
       <template v-if="current">
         <FileManagerToolbar
           :path="path"
@@ -211,130 +213,112 @@ watch(
         />
 
         <div v-loading="bloading" class="fm-files">
-          <el-table
-            v-if="viewMode === 'list'"
-            :data="entries"
-            :empty-text="t('filemanager.dirEmpty')"
-            @selection-change="onSelectionChange"
-            style="width: 100%"
-          >
-            <el-table-column v-if="!curReadOnly" type="selection" width="40" />
-            <el-table-column :label="t('filemanager.col.name')" min-width="220">
-              <template #default="{ row }">
-                <a v-if="row.is_dir" v-a11y-button class="link" @click="enter(row as FileEntry)"
-                  ><el-icon><Folder /></el-icon>&nbsp;{{ row.name }}</a
+          <LoadFailure
+            v-if="browseError"
+            :title="t('common.loadFailed')"
+            :detail="browseError"
+            @retry="refresh"
+          />
+          <template v-else-if="entries.length">
+            <div class="file-head">
+              <el-checkbox
+                v-if="!curReadOnly"
+                :model-value="selected.length === entries.length"
+                :indeterminate="
+                  !!selected.length && selected.length < entries.length
+                "
+                @change="onSelectionChange($event ? [...entries] : [])"
+                >{{ t('filemanager.selectAll') }}</el-checkbox
+              >
+              <span>{{ t('filemanager.col.name') }} · {{ entries.length }}</span>
+            </div>
+            <ul class="file-items" :class="{ grid: viewMode === 'grid' }">
+              <li
+                v-for="e in entries"
+                :key="e.path"
+                class="file-item"
+                :class="{ selected: isSelected(e) }"
+              >
+                <el-checkbox
+                  v-if="!curReadOnly"
+                  :model-value="isSelected(e)"
+                  :aria-label="e.name"
+                  @change="toggleSelect(e)"
+                />
+                <component
+                  :is="e.is_dir || !curReadOnly ? 'button' : 'div'"
+                  class="file-main"
+                  :title="e.name"
+                  @click="e.is_dir ? enter(e) : !curReadOnly && openPreview(e)"
                 >
-                <span v-else
-                  ><el-icon><Document /></el-icon>&nbsp;{{ row.name }}</span
-                >
-              </template>
-            </el-table-column>
-            <el-table-column :label="t('rss.col.size')" width="120"
-              ><template #default="{ row }"
-                ><span v-if="row.is_dir">{{ dirSizeMap[row.path] || '-' }}</span
-                ><span v-else>{{ fmtBytes(row.size) }}</span></template
-              ></el-table-column
-            >
-            <el-table-column :label="curReadOnly ? t('reseed.col.actions') : ''" :width="curReadOnly ? 130 : 280">
-              <template #default="{ row }">
+                  <SptIcon
+                    :name="e.is_dir ? 'folder' : 'file'"
+                    :size="viewMode === 'grid' ? 32 : 21"
+                    aria-hidden="true"
+                  />
+                  <span class="file-info">
+                    <strong>{{ e.name }}</strong>
+                    <span>{{
+                      e.is_dir
+                        ? dirSizeMap[e.path] || t('filemanager.folder')
+                        : fmtBytes(e.size)
+                    }}</span>
+                  </span>
+                </component>
                 <el-button
-                  v-if="row.is_dir && curReadOnly"
-                  size="small"
+                  v-if="e.is_dir && curReadOnly"
                   link
-                  :icon="Link"
-                  @click="openStrm(row as FileEntry)"
+                  @click="openStrm(e)"
                   >{{ t('filemanager.genStrm') }}</el-button
                 >
-                <template v-else-if="!curReadOnly">
-                  <el-button
-                    v-if="!row.is_dir"
-                    size="small"
-                    link
-                    :icon="Download"
-                    tag="a"
-                    :href="dlUrl(row as FileEntry)"
-                    target="_blank"
-                    rel="noopener"
-                    >{{ t('harem.down') }}</el-button
-                  >
-                  <el-button size="small" link :icon="Edit" @click="openRename(row as FileEntry)">{{
-                    t('filemanager.rename')
-                  }}</el-button>
-                  <el-button size="small" link :icon="MoveIcon" @click="openMoveCopy('move', [row as FileEntry])">{{
-                    t('filemanager.move')
-                  }}</el-button>
-                  <el-button size="small" link :icon="CopyDocument" @click="openMoveCopy('copy', [row as FileEntry])">{{
-                    t('filemanager.copy')
-                  }}</el-button>
-                  <el-button size="small" link type="danger" :icon="Delete" @click="delOne(row as FileEntry)">{{
-                    t('common.delete')
-                  }}</el-button>
-                  <el-dropdown v-if="curFs" trigger="click" @command="(cmd) => onFileExtra(cmd, row as FileEntry)">
-                    <el-button size="small" link
-                      >{{ t('filemanager.more') }}<el-icon class="el-icon--right"><ArrowDown /></el-icon
-                    ></el-button>
-                    <template #dropdown
-                      ><el-dropdown-menu>
-                        <el-dropdown-item v-if="!row.is_dir" command="preview">{{
-                          t('filemanager.preview')
-                        }}</el-dropdown-item>
-                        <el-dropdown-item v-if="!row.is_dir" command="edit">{{ t('common.edit') }}</el-dropdown-item>
-                        <el-dropdown-item v-if="supportsFsCmds()" command="archive">{{
-                          t('filemanager.archive')
-                        }}</el-dropdown-item>
-                        <el-dropdown-item v-if="isArchive(row as FileEntry)" command="extract">{{
-                          t('filemanager.extract')
-                        }}</el-dropdown-item>
-                        <el-dropdown-item v-if="supportsFsCmds()" command="chmod">{{
-                          t('harem.permission')
-                        }}</el-dropdown-item>
-                        <el-dropdown-item v-if="row.is_dir" command="dirsize">{{
-                          t('filemanager.calcSize')
-                        }}</el-dropdown-item>
-                      </el-dropdown-menu></template
+                <template v-if="!curReadOnly">
+                  <div class="file-shortcuts">
+                    <el-button
+                      v-if="!e.is_dir"
+                      link
+                      tag="a"
+                      :href="dlUrl(e)"
+                      target="_blank"
+                      rel="noopener"
                     >
-                  </el-dropdown>
+                      {{ t('harem.down') }}
+                    </el-button>
+                    <el-button link @click="openRename(e)">{{
+                      t('filemanager.rename')
+                    }}</el-button>
+                    <el-button link @click="openMoveCopy('move', [e])">{{
+                      t('filemanager.move')
+                    }}</el-button>
+                    <el-button link @click="openMoveCopy('copy', [e])">{{
+                      t('filemanager.copy')
+                    }}</el-button>
+                  </div>
+                  <FileItemMenu
+                    :e="e"
+                    :href="dlUrl(e)"
+                    :archive="isArchive(e)"
+                    :local="supportsFsCmds()"
+                    @command="onFileExtra($event, e)"
+                  />
                 </template>
-              </template>
-            </el-table-column>
-          </el-table>
-
-          <div v-else class="grid-view">
-            <div
-              v-a11y-button
-              v-for="e in entries"
-              :key="e.path"
-              class="grid-card solid-card"
-              :class="{ sel: !curReadOnly && !e.is_dir && isSelected(e) }"
-              @click="e.is_dir ? enter(e) : !curReadOnly && toggleSelect(e)"
-            >
-              <div v-if="!curReadOnly && !e.is_dir" class="grid-check" :class="{ on: isSelected(e) }">
-                <SptIcon v-if="isSelected(e)" name="check" :size="14" aria-hidden="true" />
-              </div>
-              <div class="grid-icon"><SptIcon :name="e.is_dir ? 'folder' : 'film'" :size="34" aria-hidden="true" /></div>
-              <div class="grid-name" :title="e.name">{{ e.name }}</div>
-              <div class="grid-meta">{{ e.is_dir ? t('filemanager.folder') : fmtBytes(e.size) }}</div>
-              <el-button
-                v-if="e.is_dir && curReadOnly"
-                size="small"
-                link
-                class="grid-strm"
-                :icon="Link"
-                @click.stop="openStrm(e)"
-                >STRM</el-button
-              >
-            </div>
-            <div v-if="!entries.length" class="grid-empty">{{ t('filemanager.dirEmpty') }}</div>
+              </li>
+            </ul>
+          </template>
+          <div v-else-if="!bloading" class="grid-empty">
+            {{ t('filemanager.dirEmpty') }}
           </div>
         </div>
       </template>
 
       <div v-else class="fm-empty">
-        <EmptyState
-          
-          :title="list.length ? t('filemanager.selectStorageTitle') : t('filemanager.noStorageTitle2')"
-          :description="list.length ? t('filemanager.selectStorageDesc') : t('filemanager.noStorageDesc2')"
+        <LoadFailure
+          v-if="fsFailed || drivesFailed"
+          :title="t('common.loadFailed')"
+          @retry="loadStorages"
         />
+        <EmptyState v-else-if="!loading"
+          :title="t('filemanager.selectStorageTitle')"
+          :description="t('filemanager.selectStorageDesc')" />
       </div>
     </section>
 

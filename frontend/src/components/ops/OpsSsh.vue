@@ -4,16 +4,16 @@
 -->
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { requestError } from '@/utils/requestError'
+import { ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { sshApi, type SshServiceStatus, type SshSessionRow, type SshLogRow } from '@/api/ssh_admin'
-import { monitorApi, type MonitorTarget } from '@/api/monitor'
+import { useOpsHosts } from './useOpsHosts'
+import OpsHostState from './OpsHostState.vue'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 
-const targets = ref<MonitorTarget[]>([])
-const selectedTarget = ref<number>(0)
 const loading = ref(false)
 const error = ref('')
 const view = ref<'service' | 'sessions' | 'logs'>('service')
@@ -26,16 +26,7 @@ const logs = ref<SshLogRow[]>([])
 const configForm = ref({ port: '', listen_addr: '', confirm: false })
 const configVisible = ref(false)
 
-const sshTargets = computed(() => targets.value.filter((t) => t.type === 'host'))
 
-async function loadTargets() {
-  try {
-    targets.value = await monitorApi.list()
-    if (sshTargets.value.length && !selectedTarget.value) selectedTarget.value = sshTargets.value[0].id
-  } catch (e: any) {
-    error.value = e.message
-  }
-}
 
 async function refresh() {
   if (!selectedTarget.value) return
@@ -51,7 +42,8 @@ async function refresh() {
       const r = await sshApi.logs(selectedTarget.value, 200)
       logs.value = r.logs || []
     }
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     error.value = e.message
   } finally {
     loading.value = false
@@ -74,8 +66,9 @@ async function doAction(action: 'start' | 'stop' | 'restart' | 'reload', label: 
       ElMessage.success(t('ssh.actionOk', { label }))
       refresh()
     } else ElMessage.error(res.error || t('ssh.actionFailed', { label }))
-  } catch (e: any) {
-    if (e !== 'cancel') ElMessage.error(e.message)
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    if (reason !== 'cancel') ElMessage.error(e.message)
   }
 }
 
@@ -87,7 +80,8 @@ async function toggleEnable(val: string | number | boolean) {
       ElMessage.success(enable ? t('ssh.autoStartOn') : t('ssh.autoStartOff'))
       refresh()
     } else ElMessage.error(res.error || t('common.actionFailed'))
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     ElMessage.error(e.message)
   }
 }
@@ -115,7 +109,8 @@ async function saveConfig() {
       configVisible.value = false
       refresh()
     } else ElMessage.error(res.error || t('ssh.cfgFailed'))
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     ElMessage.error(e.message)
   }
 }
@@ -130,8 +125,9 @@ async function killSession(s: SshSessionRow) {
       ElMessage.success(t('ssh.killed'))
       refresh()
     } else ElMessage.error(res.error || t('ssh.killFailed'))
-  } catch (e: any) {
-    if (e !== 'cancel') ElMessage.error(e.message)
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    if (reason !== 'cancel') ElMessage.error(e.message)
   }
 }
 
@@ -141,18 +137,16 @@ function logTypeColor(t: string): string {
   return '#95a5a6'
 }
 
-onMounted(async () => {
-  await loadTargets()
-  if (selectedTarget.value) refresh()
-})
+const { selectedTarget, sshTargets, hostState, loadTargets } = useOpsHosts(refresh)
 </script>
 
 <template>
   <div class="ops-ssh">
-    <div class="ssh-toolbar solid-card">
+    <OpsHostState :state="hostState" @retry="loadTargets" />
+    <div v-if="sshTargets.length" class="ssh-toolbar solid-card">
       <div class="toolbar-left">
         <label class="target-label">{{ t('ssh.targetHost') }}</label>
-        <el-select v-model="selectedTarget" :placeholder="t('ssh.pickHost')"
+        <el-select v-model="selectedTarget" :aria-label="t('opsproc.targetHost')" :placeholder="t('ssh.pickHost')"
           style="width: 200px" @change="refresh">
           <el-option v-for="t in sshTargets" :key="t.id" :label="t.name" :value="t.id" />
         </el-select>
@@ -170,7 +164,6 @@ onMounted(async () => {
     </div>
 
     <div v-if="error" class="ssh-error">{{ error }}</div>
-    <div v-if="!sshTargets.length" class="ssh-empty solid-card">{{ t('ssh.emptyHosts') }}</div>
 
     <!-- 服务配置 -->
     <div v-if="view === 'service' && sshTargets.length" v-loading="loading" class="ssh-panel solid-card">

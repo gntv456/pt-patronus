@@ -3,6 +3,7 @@
 
 // 调度频率（聚合站点快照 cron，平衡站点隐蔽性与数据时效）。
 // 从 Settings.vue 抽出：管理快照与保活 cron 预设与保存。
+import { requestError } from '@/utils/requestError'
 import { ref } from 'vue'
 import { trackForm, markSaved } from '@/composables/useUnsavedGuard'
 import { i18n } from '@/i18n'
@@ -49,8 +50,9 @@ async function saveSchedule() {
     })
     ElMessage.success(t('opuseschedule.k2'))
     await loadSchedule()
-  } catch (e: any) {
-    ElMessage.error(e?.response?.data?.error || e?.message || t('common.saveFailed'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.error || e.message || t('common.saveFailed'))
   } finally {
     schedSaving.value = false
   }

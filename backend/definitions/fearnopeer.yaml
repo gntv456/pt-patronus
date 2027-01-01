@@ -1,49 +1,65 @@
+# 站点已关停，标 dead：保留信息供展示，不参与抓取。
 # schema: unit3d。已接入通用/专用适配器，待真实站点校准。
 aka:
     - FNP
+dead: true
 description: FearNoPear is a Private Torrent Tracker for MOVIES / TV / GENERAL
 id: fearnopeer
 level_requirements:
+    - id: 0
+      name: Leech
+      privilege: 下载槽 0；可上传种子
     - id: 1
       name: User
-      privilege: 新用户默认等级；下载队列10个，可以发布种子
+      privilege: 下载槽 7；可上传种子
+      ratio: 0.8
     - id: 2
       interval: P1M
       name: PowerUser
-      privilege: 下载队列20个，可以发布种子，可以寄出邀请
+      privilege: 下载槽 13；可上传种子；可发送邀请
+      ratio: 0.8
       uploaded: 1TiB
     - id: 3
       interval: P2M
       name: SuperUser
-      privilege: 下载队列30个，直接发布种子，可以寄出邀请
+      privilege: 下载槽 17；可上传种子；可发送邀请；可绕过种子审核（Torrent moderation bypass）
+      ratio: 0.8
       uploaded: 5TiB
     - id: 4
       interval: P3M
       name: ExtremeUser
-      privilege: 下载队列40个，直接发布种子，可以寄出邀请
+      privilege: 下载槽 25；可上传种子；可发送邀请；可绕过种子审核（Torrent moderation bypass）
+      ratio: 0.8
       uploaded: 20TiB
+      uploads: 5
     - id: 5
       interval: P6M
       name: InsaneUser
-      privilege: 下载队列50个，直接发布种子，可以寄出邀请
+      privilege: 下载槽 30；可上传种子；可发送邀请；可绕过种子审核（Torrent moderation bypass）
+      ratio: 0.8
       uploaded: 50TiB
+      uploads: 5
     - id: 6
-      interval: P1M
+      interval: P2M
       name: Seeder
-      privilege: 下载队列60个，直接发布种子，可以寄出邀请，可以无视H&R
+      privilege: 下载槽 70；可上传种子；可发送邀请；免疫自动 H&R 警告；可绕过种子审核（Torrent moderation bypass）
+      ratio: 0.8
     - id: 7
       interval: P2M
       name: Curator
-      privilege: 下载队列60个，直接发布种子，可以寄出邀请，可以无视H&R
+      privilege: 下载槽 70；可上传种子；可发送邀请；免疫自动 H&R 警告；可绕过种子审核（Torrent moderation bypass）
+      ratio: 0.8
     - id: 8
-      interval: P12M
+      interval: P1Y
       name: Veteran
-      privilege: 下载队列60个，直接发布种子，可以寄出邀请，可以无视H&R
+      privilege: 下载槽 70；可上传种子；可发送邀请；Freeleech；免疫自动 H&R 警告；可绕过种子审核（Torrent moderation bypass）
+      ratio: 0.8
       uploaded: 100TiB
     - id: 9
       interval: P3M
       name: Archivist
-      privilege: 下载队列60个，直接发布种子，可以寄出邀请，可以无视H&R，双倍上传
+      privilege: 下载槽 75；可上传种子；可发送邀请；Freeleech；Double upload；免疫自动 H&R 警告；可绕过种子审核（Torrent moderation bypass）
+      ratio: 0.8
 name: FearNoPeer
 schema: unit3d
 selectors:

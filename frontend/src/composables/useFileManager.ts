@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 The PTPatronus Authors
 
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed } from 'vue'
 import { i18n } from '@/i18n'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessage } from 'element-plus'
 import { fileApi, type FileStorage, type FileEntry } from '@/api/filemanager'
 import { cloudApi, type CloudDrive, type CloudFile } from '@/api/cloud'
 import { agentApi, type Agent } from '@/api/monitor'
@@ -40,6 +40,8 @@ export function useFileManager() {
   const path = ref('/')
   const entries = ref<FileEntry[]>([])
   const bloading = ref(false)
+  const browseError = ref('')
+  let browseVersion = 0
   const viewMode = ref<'list' | 'grid'>(localStorage.getItem('fm.view') === 'grid' ? 'grid' : 'list')
   const selected = ref<FileEntry[]>([])
   const uploadProgress = ref(-1)
@@ -237,18 +239,22 @@ export function useFileManager() {
 
   async function refresh() {
     if (!current.value) return
+    const version = ++browseVersion
     bloading.value = true
+    browseError.value = ''
+    entries.value = []
     selected.value = []
     try {
-      if (current.value.kind === 'fs') entries.value = await fileApi.files(current.value.fs.id, path.value)
-      else entries.value = (await cloudApi.browse(current.value.drive.id, path.value)).map(toEntry)
+      const items = current.value.kind === 'fs'
+        ? await fileApi.files(current.value.fs.id, path.value)
+        : (await cloudApi.browse(current.value.drive.id, path.value)).map(toEntry)
+      if (version === browseVersion) entries.value = items
     } catch (e: unknown) {
-      entries.value = []
+      if (version !== browseVersion) return
       const be = (e as { response?: { data?: { error?: string } } })?.response?.data?.error
-      const msg = be || (e as Error).message || ''
-      ElMessage.warning(`读取「${path.value}」失败${msg ? '：' + msg : ''}`)
+      browseError.value = be || (e as Error).message || t('common.loadFailed')
     } finally {
-      bloading.value = false
+      if (version === browseVersion) bloading.value = false
     }
   }
 
@@ -287,11 +293,7 @@ export function useFileManager() {
     refresh()
   }
   function up() {
-    const parts = path.value.replace(/\/$/, '').split('/').filter(Boolean)
-    parts.pop()
-    path.value = '/' + parts.join('/')
-    if (path.value !== '/') path.value += '/'
-    refresh()
+    if (crumbs.value.length > 1) jump(crumbs.value[crumbs.value.length - 2].path)
   }
   function dlUrl(e: FileEntry) {
     return curFs.value ? fileApi.downloadUrl(curFs.value.id, e.path) : ''
@@ -311,6 +313,7 @@ export function useFileManager() {
     path,
     entries,
     bloading,
+    browseError,
     viewMode,
     selected,
     uploadProgress,

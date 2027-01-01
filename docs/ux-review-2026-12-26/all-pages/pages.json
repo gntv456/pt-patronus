@@ -1,0 +1,4468 @@
+[
+  {
+    "path": "/adapter-health",
+    "width": 360,
+    "before": {
+      "location": "/adapter-health",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 295,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/adapter-health",
+      "title": "Adapter health · PTPatronus",
+      "selected": [],
+      "textLength": 295,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/adapter-health",
+    "width": 1360,
+    "before": {
+      "location": "/adapter-health",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 137,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/adapter-health",
+      "title": "适配器健康 · PTPatronus",
+      "selected": [],
+      "textLength": 137,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/announcements",
+    "width": 360,
+    "before": {
+      "location": "/announcements",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 143,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/announcements",
+      "title": "Announcements · PTPatronus",
+      "selected": [],
+      "textLength": 143,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/announcements",
+    "width": 1360,
+    "before": {
+      "location": "/announcements",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 57,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/announcements",
+      "title": "公告 · PTPatronus",
+      "selected": [],
+      "textLength": 57,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/assessment",
+    "width": 360,
+    "before": {
+      "location": "/assessment",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 195,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/assessment",
+      "title": "Assessment · PTPatronus",
+      "selected": [],
+      "textLength": 195,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/assessment",
+    "width": 1360,
+    "before": {
+      "location": "/assessment",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 84,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/assessment",
+      "title": "考核 · PTPatronus",
+      "selected": [],
+      "textLength": 84,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/assistant",
+    "width": 360,
+    "before": {
+      "location": "/assistant",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 174,
+      "mainCount": 1,
+      "overflow": 27,
+      "clipped": 1,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/assistant",
+      "title": "AI Assistant · PTPatronus",
+      "selected": [],
+      "textLength": 174,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/assistant",
+    "width": 1360,
+    "before": {
+      "location": "/assistant",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 57,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/assistant",
+      "title": "AI 助手 · PTPatronus",
+      "selected": [],
+      "textLength": 57,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/backup",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=maintain&tab=backup",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-backup"
+      ],
+      "textLength": 667,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=maintain&tab=backup",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-backup"
+      ],
+      "textLength": 667,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/backup",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=maintain&tab=backup",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-backup"
+      ],
+      "textLength": 334,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=maintain&tab=backup",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-backup"
+      ],
+      "textLength": 334,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/brushflow",
+    "width": 360,
+    "before": {
+      "location": "/brushflow",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 235,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/brushflow",
+      "title": "Brushing · PTPatronus",
+      "selected": [],
+      "textLength": 235,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/brushflow",
+    "width": 1360,
+    "before": {
+      "location": "/brushflow",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 92,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/brushflow",
+      "title": "刷流 · PTPatronus",
+      "selected": [],
+      "textLength": 92,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/cloud",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=connect&tab=cloud",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-cloud"
+      ],
+      "textLength": 360,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 1,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=cloud",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-cloud"
+      ],
+      "textLength": 360,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/cloud",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=connect&tab=cloud",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-cloud"
+      ],
+      "textLength": 179,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=cloud",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-cloud"
+      ],
+      "textLength": 179,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/contract",
+    "width": 360,
+    "before": {
+      "location": "/contract",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 213,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/contract",
+      "title": "Seed Contract · PTPatronus",
+      "selected": [],
+      "textLength": 213,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/contract",
+    "width": 1360,
+    "before": {
+      "location": "/contract",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 90,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/contract",
+      "title": "保种契约 · PTPatronus",
+      "selected": [],
+      "textLength": 90,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/dashboard",
+    "width": 360,
+    "before": {
+      "location": "/dashboard",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 367,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/dashboard",
+      "title": "Dashboard · PTPatronus",
+      "selected": [],
+      "textLength": 367,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/dashboard",
+    "width": 1360,
+    "before": {
+      "location": "/dashboard",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 205,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/dashboard",
+      "title": "仪表盘 · PTPatronus",
+      "selected": [],
+      "textLength": 205,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/doctor",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=maintain&tab=doctor",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-doctor"
+      ],
+      "textLength": 911,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=maintain&tab=doctor",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-doctor"
+      ],
+      "textLength": 911,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/doctor",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=maintain&tab=doctor",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-doctor"
+      ],
+      "textLength": 760,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=maintain&tab=doctor",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-doctor"
+      ],
+      "textLength": 760,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/downloaders",
+    "width": 360,
+    "before": {
+      "location": "/downloaders",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 317,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/downloaders",
+      "title": "Downloaders · PTPatronus",
+      "selected": [],
+      "textLength": 317,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/downloaders",
+    "width": 1360,
+    "before": {
+      "location": "/downloaders",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 124,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/downloaders",
+      "title": "下载器 · PTPatronus",
+      "selected": [],
+      "textLength": 124,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/entertainment",
+    "width": 360,
+    "before": {
+      "location": "/entertainment",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 170,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/entertainment",
+      "title": "Games · PTPatronus",
+      "selected": [],
+      "textLength": 170,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/entertainment",
+    "width": 1360,
+    "before": {
+      "location": "/entertainment",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 75,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/entertainment",
+      "title": "娱乐 · PTPatronus",
+      "selected": [],
+      "textLength": 75,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/entertainment/overview",
+    "width": 360,
+    "before": {
+      "location": "/entertainment/overview",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 179,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/entertainment/overview",
+      "title": "Entertainment overview · PTPatronus",
+      "selected": [],
+      "textLength": 179,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/entertainment/overview",
+    "width": 1360,
+    "before": {
+      "location": "/entertainment/overview",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 77,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/entertainment/overview",
+      "title": "娱乐总览 · PTPatronus",
+      "selected": [],
+      "textLength": 77,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/files",
+    "width": 360,
+    "before": {
+      "location": "/files",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 172,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/files",
+      "title": "Files · PTPatronus",
+      "selected": [],
+      "textLength": 172,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/files",
+    "width": 1360,
+    "before": {
+      "location": "/files",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 70,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/files",
+      "title": "文件 · PTPatronus",
+      "selected": [],
+      "textLength": 70,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/filter-rules",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=media&tab=filter-rules",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-filter-rules",
+        "tab-builtin"
+      ],
+      "textLength": 1595,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=media&tab=filter-rules",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-filter-rules",
+        "tab-builtin"
+      ],
+      "textLength": 1595,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/filter-rules",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=media&tab=filter-rules",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-filter-rules",
+        "tab-builtin"
+      ],
+      "textLength": 1487,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=media&tab=filter-rules",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-filter-rules",
+        "tab-builtin"
+      ],
+      "textLength": 1487,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/freeleech",
+    "width": 360,
+    "before": {
+      "location": "/freeleech",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 238,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/freeleech",
+      "title": "Freeleech · PTPatronus",
+      "selected": [],
+      "textLength": 238,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/freeleech",
+    "width": 1360,
+    "before": {
+      "location": "/freeleech",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 108,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/freeleech",
+      "title": "站免 · PTPatronus",
+      "selected": [],
+      "textLength": 108,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/harem",
+    "width": 360,
+    "before": {
+      "location": "/harem",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 256,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/harem",
+      "title": "Invites · PTPatronus",
+      "selected": [],
+      "textLength": 256,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/harem",
+    "width": 1360,
+    "before": {
+      "location": "/harem",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 116,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/harem",
+      "title": "后宫 · PTPatronus",
+      "selected": [],
+      "textLength": 116,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/login",
+    "width": 360,
+    "before": {
+      "location": "/login",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 368,
+      "mainCount": 0,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/login",
+      "title": "Sign in · PTPatronus",
+      "selected": [],
+      "textLength": 368,
+      "mainCount": 0,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/login",
+    "width": 1360,
+    "before": {
+      "location": "/login",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 191,
+      "mainCount": 0,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/login",
+      "title": "登录 · PTPatronus",
+      "selected": [],
+      "textLength": 191,
+      "mainCount": 0,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/medal-wall",
+    "width": 360,
+    "before": {
+      "location": "/medal-wall",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 305,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/medal-wall",
+      "title": "Medal Wall · PTPatronus",
+      "selected": [],
+      "textLength": 305,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/medal-wall",
+    "width": 1360,
+    "before": {
+      "location": "/medal-wall",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 128,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/medal-wall",
+      "title": "勋章墙 · PTPatronus",
+      "selected": [],
+      "textLength": 128,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/media-detail",
+    "width": 360,
+    "before": {
+      "location": "/media-detail",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 28,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/media-detail",
+      "title": "Media details · PTPatronus",
+      "selected": [],
+      "textLength": 28,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/media-detail",
+    "width": 1360,
+    "before": {
+      "location": "/media-detail",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 23,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/media-detail",
+      "title": "媒体详情 · PTPatronus",
+      "selected": [],
+      "textLength": 23,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/media-settings",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=media&tab=media-settings",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-media-settings"
+      ],
+      "textLength": 1008,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=media&tab=media-settings",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-media-settings"
+      ],
+      "textLength": 1008,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/media-settings",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=media&tab=media-settings",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-media-settings"
+      ],
+      "textLength": 456,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=media&tab=media-settings",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-media-settings"
+      ],
+      "textLength": 456,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/mediaquality",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=media&tab=mediaquality",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-mediaquality"
+      ],
+      "textLength": 565,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=media&tab=mediaquality",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-mediaquality"
+      ],
+      "textLength": 565,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/mediaquality",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=media&tab=mediaquality",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-mediaquality"
+      ],
+      "textLength": 212,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=media&tab=mediaquality",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-mediaquality"
+      ],
+      "textLength": 212,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/mediaserver",
+    "width": 360,
+    "before": {
+      "location": "/mediaserver",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 331,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/mediaserver",
+      "title": "Media Servers · PTPatronus",
+      "selected": [],
+      "textLength": 331,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/mediaserver",
+    "width": 1360,
+    "before": {
+      "location": "/mediaserver",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 156,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/mediaserver",
+      "title": "媒体服务器 · PTPatronus",
+      "selected": [],
+      "textLength": 156,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/messages",
+    "width": 360,
+    "before": {
+      "location": "/messages",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 135,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/messages",
+      "title": "Messages · PTPatronus",
+      "selected": [],
+      "textLength": 135,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/messages",
+    "width": 1360,
+    "before": {
+      "location": "/messages",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 57,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/messages",
+      "title": "消息 · PTPatronus",
+      "selected": [],
+      "textLength": 57,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/nas-server",
+    "width": 360,
+    "before": {
+      "location": "/nas-server",
+      "title": "PTPatronus",
+      "selected": [
+        "tab-host"
+      ],
+      "textLength": 195,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 3,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/nas-server",
+      "title": "NAS · PTPatronus",
+      "selected": [
+        "tab-host"
+      ],
+      "textLength": 203,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/nas-server",
+    "width": 1360,
+    "before": {
+      "location": "/nas-server",
+      "title": "PTPatronus",
+      "selected": [
+        "tab-host"
+      ],
+      "textLength": 101,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/nas-server",
+      "title": "NAS · PTPatronus",
+      "selected": [
+        "tab-host"
+      ],
+      "textLength": 97,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/notices",
+    "width": 360,
+    "before": {
+      "location": "/notices",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 101,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/notices",
+      "title": "Notifications · PTPatronus",
+      "selected": [],
+      "textLength": 101,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/notices",
+    "width": 1360,
+    "before": {
+      "location": "/notices",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 31,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/notices",
+      "title": "通知中心 · PTPatronus",
+      "selected": [],
+      "textLength": 31,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/ops-center",
+    "width": 360,
+    "before": {
+      "location": "/ops-center",
+      "title": "PTPatronus",
+      "selected": [
+        "monitor"
+      ],
+      "textLength": 354,
+      "mainCount": 2,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/ops-center",
+      "title": "Ops Center · PTPatronus",
+      "selected": [
+        "ops-monitor"
+      ],
+      "textLength": 366,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/ops-center",
+    "width": 1360,
+    "before": {
+      "location": "/ops-center",
+      "title": "PTPatronus",
+      "selected": [
+        "monitor"
+      ],
+      "textLength": 258,
+      "mainCount": 2,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/ops-center",
+      "title": "运维 · PTPatronus",
+      "selected": [
+        "ops-monitor"
+      ],
+      "textLength": 258,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/ops-center?tab=database",
+    "width": 360,
+    "before": {
+      "location": "/ops-center?tab=database",
+      "title": "PTPatronus",
+      "selected": [
+        "database"
+      ],
+      "textLength": 1067,
+      "mainCount": 2,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/ops-center?tab=database",
+      "title": "Ops Center · PTPatronus",
+      "selected": [
+        "ops-database"
+      ],
+      "textLength": 1067,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/ops-center?tab=database",
+    "width": 1360,
+    "before": {
+      "location": "/ops-center?tab=database",
+      "title": "PTPatronus",
+      "selected": [
+        "database"
+      ],
+      "textLength": 1023,
+      "mainCount": 2,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/ops-center?tab=database",
+      "title": "运维 · PTPatronus",
+      "selected": [
+        "ops-database"
+      ],
+      "textLength": 1023,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/ops-center?tab=disk",
+    "width": 360,
+    "before": {
+      "location": "/ops-center?tab=disk",
+      "title": "PTPatronus",
+      "selected": [
+        "disk"
+      ],
+      "textLength": 201,
+      "mainCount": 2,
+      "overflow": 90,
+      "clipped": 1,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/ops-center?tab=disk",
+      "title": "Ops Center · PTPatronus",
+      "selected": [
+        "ops-disk"
+      ],
+      "textLength": 201,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/ops-center?tab=disk",
+    "width": 1360,
+    "before": {
+      "location": "/ops-center?tab=disk",
+      "title": "PTPatronus",
+      "selected": [
+        "disk"
+      ],
+      "textLength": 111,
+      "mainCount": 2,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/ops-center?tab=disk",
+      "title": "运维 · PTPatronus",
+      "selected": [
+        "ops-disk"
+      ],
+      "textLength": 111,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/ops-center?tab=docker",
+    "width": 360,
+    "before": {
+      "location": "/ops-center?tab=docker",
+      "title": "PTPatronus",
+      "selected": [
+        "docker"
+      ],
+      "textLength": 282,
+      "mainCount": 2,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/ops-center?tab=docker",
+      "title": "Ops Center · PTPatronus",
+      "selected": [
+        "ops-docker"
+      ],
+      "textLength": 282,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/ops-center?tab=docker",
+    "width": 1360,
+    "before": {
+      "location": "/ops-center?tab=docker",
+      "title": "PTPatronus",
+      "selected": [
+        "docker"
+      ],
+      "textLength": 215,
+      "mainCount": 2,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/ops-center?tab=docker",
+      "title": "运维 · PTPatronus",
+      "selected": [
+        "ops-docker"
+      ],
+      "textLength": 215,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/ops-center?tab=files",
+    "width": 360,
+    "before": {
+      "location": "/ops-center?tab=files",
+      "title": "PTPatronus",
+      "selected": [
+        "files"
+      ],
+      "textLength": 230,
+      "mainCount": 2,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/ops-center?tab=files",
+      "title": "Ops Center · PTPatronus",
+      "selected": [
+        "ops-files"
+      ],
+      "textLength": 230,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/ops-center?tab=files",
+    "width": 1360,
+    "before": {
+      "location": "/ops-center?tab=files",
+      "title": "PTPatronus",
+      "selected": [
+        "files"
+      ],
+      "textLength": 100,
+      "mainCount": 2,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/ops-center?tab=files",
+      "title": "运维 · PTPatronus",
+      "selected": [
+        "ops-files"
+      ],
+      "textLength": 100,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/ops-center?tab=process",
+    "width": 360,
+    "before": {
+      "location": "/ops-center?tab=process",
+      "title": "PTPatronus",
+      "selected": [
+        "process"
+      ],
+      "textLength": 169,
+      "mainCount": 2,
+      "overflow": 260,
+      "clipped": 3,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/ops-center?tab=process",
+      "title": "Ops Center · PTPatronus",
+      "selected": [
+        "ops-process"
+      ],
+      "textLength": 169,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/ops-center?tab=process",
+    "width": 1360,
+    "before": {
+      "location": "/ops-center?tab=process",
+      "title": "PTPatronus",
+      "selected": [
+        "process"
+      ],
+      "textLength": 91,
+      "mainCount": 2,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/ops-center?tab=process",
+      "title": "运维 · PTPatronus",
+      "selected": [
+        "ops-process"
+      ],
+      "textLength": 91,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/ops-center?tab=ssh",
+    "width": 360,
+    "before": {
+      "location": "/ops-center?tab=ssh",
+      "title": "PTPatronus",
+      "selected": [
+        "ssh"
+      ],
+      "textLength": 162,
+      "mainCount": 2,
+      "overflow": 315,
+      "clipped": 4,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/ops-center?tab=ssh",
+      "title": "Ops Center · PTPatronus",
+      "selected": [
+        "ops-ssh"
+      ],
+      "textLength": 162,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/ops-center?tab=ssh",
+    "width": 1360,
+    "before": {
+      "location": "/ops-center?tab=ssh",
+      "title": "PTPatronus",
+      "selected": [
+        "ssh"
+      ],
+      "textLength": 81,
+      "mainCount": 2,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/ops-center?tab=ssh",
+      "title": "运维 · PTPatronus",
+      "selected": [
+        "ops-ssh"
+      ],
+      "textLength": 81,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/ops-center?tab=terminal",
+    "width": 360,
+    "before": {
+      "location": "/ops-center?tab=terminal",
+      "title": "PTPatronus",
+      "selected": [
+        "terminal"
+      ],
+      "textLength": 173,
+      "mainCount": 2,
+      "overflow": 384,
+      "clipped": 4,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/ops-center?tab=terminal",
+      "title": "Ops Center · PTPatronus",
+      "selected": [
+        "ops-terminal"
+      ],
+      "textLength": 173,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/ops-center?tab=terminal",
+    "width": 1360,
+    "before": {
+      "location": "/ops-center?tab=terminal",
+      "title": "PTPatronus",
+      "selected": [
+        "terminal"
+      ],
+      "textLength": 98,
+      "mainCount": 2,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/ops-center?tab=terminal",
+      "title": "运维 · PTPatronus",
+      "selected": [
+        "ops-terminal"
+      ],
+      "textLength": 98,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/plugins",
+    "width": 360,
+    "before": {
+      "location": "/plugins",
+      "title": "PTPatronus",
+      "selected": [
+        "installed"
+      ],
+      "textLength": 383,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/plugins",
+      "title": "Plugins · PTPatronus",
+      "selected": [
+        "installed"
+      ],
+      "textLength": 383,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/plugins",
+    "width": 1360,
+    "before": {
+      "location": "/plugins",
+      "title": "PTPatronus",
+      "selected": [
+        "installed"
+      ],
+      "textLength": 399,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/plugins",
+      "title": "插件 · PTPatronus",
+      "selected": [
+        "installed"
+      ],
+      "textLength": 399,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/plugins?tab=market",
+    "width": 360,
+    "before": {
+      "location": "/plugins?tab=market",
+      "title": "PTPatronus",
+      "selected": [
+        "market"
+      ],
+      "textLength": 255,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": [
+        [
+          "/api/v1/plugins/market",
+          502
+        ]
+      ]
+    },
+    "after": {
+      "location": "/plugins?tab=market",
+      "title": "Plugins · PTPatronus",
+      "selected": [
+        "market"
+      ],
+      "textLength": 255,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": [
+        [
+          "/api/v1/plugins/market",
+          502
+        ]
+      ]
+    }
+  },
+  {
+    "path": "/plugins?tab=market",
+    "width": 1360,
+    "before": {
+      "location": "/plugins?tab=market",
+      "title": "PTPatronus",
+      "selected": [
+        "market"
+      ],
+      "textLength": 88,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": [
+        [
+          "/api/v1/plugins/market",
+          502
+        ]
+      ]
+    },
+    "after": {
+      "location": "/plugins?tab=market",
+      "title": "插件 · PTPatronus",
+      "selected": [
+        "market"
+      ],
+      "textLength": 88,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": [
+        [
+          "/api/v1/plugins/market",
+          502
+        ]
+      ]
+    }
+  },
+  {
+    "path": "/plugins/view/review/summary",
+    "width": 360,
+    "before": {
+      "location": "/plugins/view/review/summary?tab=installed",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 45,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": [
+        [
+          "/api/v1/plugins/review",
+          503
+        ]
+      ]
+    },
+    "after": {
+      "location": "/plugins/view/review/summary?tab=installed",
+      "title": "Plugin view · PTPatronus",
+      "selected": [],
+      "textLength": 31,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/plugins/view/review/summary",
+    "width": 1360,
+    "before": {
+      "location": "/plugins/view/review/summary?tab=installed",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 37,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": [
+        [
+          "/api/v1/plugins/review",
+          503
+        ]
+      ]
+    },
+    "after": {
+      "location": "/plugins/view/review/summary?tab=installed",
+      "title": "插件页面 · PTPatronus",
+      "selected": [],
+      "textLength": 26,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/recommend",
+    "width": 360,
+    "before": {
+      "location": "/recommend",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 267,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/recommend",
+      "title": "Recommend · PTPatronus",
+      "selected": [],
+      "textLength": 267,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/recommend",
+    "width": 1360,
+    "before": {
+      "location": "/recommend",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 136,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/recommend",
+      "title": "推荐 · PTPatronus",
+      "selected": [],
+      "textLength": 136,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/reseed",
+    "width": 360,
+    "before": {
+      "location": "/reseed",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 443,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/reseed",
+      "title": "Cross-seed · PTPatronus",
+      "selected": [],
+      "textLength": 443,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/reseed",
+    "width": 1360,
+    "before": {
+      "location": "/reseed",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 204,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/reseed",
+      "title": "辅种 · PTPatronus",
+      "selected": [],
+      "textLength": 204,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/rss",
+    "width": 360,
+    "before": {
+      "location": "/rss",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 280,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/rss",
+      "title": "RSS · PTPatronus",
+      "selected": [],
+      "textLength": 280,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/rss",
+    "width": 1360,
+    "before": {
+      "location": "/rss",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 127,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/rss",
+      "title": "RSS · PTPatronus",
+      "selected": [],
+      "textLength": 127,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/savept",
+    "width": 360,
+    "before": {
+      "location": "/savept",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 12563,
+      "mainCount": 1,
+      "overflow": 411,
+      "clipped": 1,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/savept",
+      "title": "Watchdog · PTPatronus",
+      "selected": [],
+      "textLength": 12563,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/savept",
+    "width": 1360,
+    "before": {
+      "location": "/savept",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 7953,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/savept",
+      "title": "监护室 · PTPatronus",
+      "selected": [],
+      "textLength": 7953,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/search",
+    "width": 360,
+    "before": {
+      "location": "/search",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 86,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/search",
+      "title": "Search · PTPatronus",
+      "selected": [],
+      "textLength": 86,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/search",
+    "width": 1360,
+    "before": {
+      "location": "/search",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 40,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/search",
+      "title": "搜索 · PTPatronus",
+      "selected": [],
+      "textLength": 40,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings",
+    "width": 360,
+    "before": {
+      "location": "/settings",
+      "title": "PTPatronus",
+      "selected": [
+        "tab-general"
+      ],
+      "textLength": 480,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-general"
+      ],
+      "textLength": 480,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings",
+    "width": 1360,
+    "before": {
+      "location": "/settings",
+      "title": "PTPatronus",
+      "selected": [
+        "tab-general"
+      ],
+      "textLength": 238,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-general"
+      ],
+      "textLength": 238,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=automation&tab=schedule",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=automation&tab=schedule",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-automation"
+      ],
+      "textLength": 2732,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=automation&tab=schedule",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-automation"
+      ],
+      "textLength": 2728,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=automation&tab=schedule",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=automation&tab=schedule",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-automation"
+      ],
+      "textLength": 2174,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=automation&tab=schedule",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-automation"
+      ],
+      "textLength": 2168,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=connect&tab=cloud",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=connect&tab=cloud",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-cloud"
+      ],
+      "textLength": 360,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 1,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=cloud",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-cloud"
+      ],
+      "textLength": 360,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=connect&tab=cloud",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=connect&tab=cloud",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-cloud"
+      ],
+      "textLength": 179,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=cloud",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-cloud"
+      ],
+      "textLength": 179,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=connect&tab=cookiecloud",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=connect&tab=cookiecloud",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-cookiecloud"
+      ],
+      "textLength": 1150,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=cookiecloud",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-cookiecloud"
+      ],
+      "textLength": 1150,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=connect&tab=cookiecloud",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=connect&tab=cookiecloud",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-cookiecloud"
+      ],
+      "textLength": 589,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=cookiecloud",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-cookiecloud"
+      ],
+      "textLength": 589,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=connect&tab=files",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=connect&tab=files",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-files"
+      ],
+      "textLength": 329,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=files",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-files"
+      ],
+      "textLength": 329,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=connect&tab=files",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=connect&tab=files",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-files"
+      ],
+      "textLength": 158,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=files",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-files"
+      ],
+      "textLength": 158,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=connect&tab=llmgateway",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=connect&tab=llmgateway",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-llmgateway"
+      ],
+      "textLength": 458,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=llmgateway",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-llmgateway"
+      ],
+      "textLength": 458,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=connect&tab=llmgateway",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=connect&tab=llmgateway",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-llmgateway"
+      ],
+      "textLength": 301,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=llmgateway",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-llmgateway"
+      ],
+      "textLength": 301,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=connect&tab=ocr",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=connect&tab=ocr",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-ocr"
+      ],
+      "textLength": 581,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=ocr",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-ocr"
+      ],
+      "textLength": 581,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=connect&tab=ocr",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=connect&tab=ocr",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-ocr"
+      ],
+      "textLength": 277,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=ocr",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-ocr"
+      ],
+      "textLength": 277,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=connect&tab=oidc",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=connect&tab=oidc",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-oidc"
+      ],
+      "textLength": 434,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=oidc",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-oidc"
+      ],
+      "textLength": 434,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=connect&tab=oidc",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=connect&tab=oidc",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-oidc"
+      ],
+      "textLength": 283,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=oidc",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-oidc"
+      ],
+      "textLength": 283,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=connect&tab=servarr",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=connect&tab=servarr",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-servarr"
+      ],
+      "textLength": 585,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=servarr",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-servarr"
+      ],
+      "textLength": 585,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=connect&tab=servarr",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=connect&tab=servarr",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-servarr"
+      ],
+      "textLength": 415,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=servarr",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-servarr"
+      ],
+      "textLength": 415,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=connect&tab=trakt",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=connect&tab=trakt",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-trakt"
+      ],
+      "textLength": 205,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=trakt",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-trakt"
+      ],
+      "textLength": 205,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=connect&tab=trakt",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=connect&tab=trakt",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-trakt"
+      ],
+      "textLength": 112,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=trakt",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-trakt"
+      ],
+      "textLength": 112,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=maintain&tab=backup",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=maintain&tab=backup",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-backup"
+      ],
+      "textLength": 667,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=maintain&tab=backup",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-backup"
+      ],
+      "textLength": 667,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=maintain&tab=backup",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=maintain&tab=backup",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-backup"
+      ],
+      "textLength": 334,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=maintain&tab=backup",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-backup"
+      ],
+      "textLength": 334,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=maintain&tab=doctor",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=maintain&tab=doctor",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-doctor"
+      ],
+      "textLength": 911,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=maintain&tab=doctor",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-doctor"
+      ],
+      "textLength": 911,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=maintain&tab=doctor",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=maintain&tab=doctor",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-doctor"
+      ],
+      "textLength": 760,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=maintain&tab=doctor",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-doctor"
+      ],
+      "textLength": 760,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=maintain&tab=logs",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=maintain&tab=logs",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-logs"
+      ],
+      "textLength": 67893,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=maintain&tab=logs",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-logs"
+      ],
+      "textLength": 67981,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=maintain&tab=logs",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=maintain&tab=logs",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-logs"
+      ],
+      "textLength": 67994,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=maintain&tab=logs",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-maintain",
+        "tab-logs"
+      ],
+      "textLength": 67754,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=media&tab=filter-rules",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=media&tab=filter-rules",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-filter-rules",
+        "tab-builtin"
+      ],
+      "textLength": 1595,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=media&tab=filter-rules",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-filter-rules",
+        "tab-builtin"
+      ],
+      "textLength": 1595,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=media&tab=filter-rules",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=media&tab=filter-rules",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-filter-rules",
+        "tab-builtin"
+      ],
+      "textLength": 1487,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=media&tab=filter-rules",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-filter-rules",
+        "tab-builtin"
+      ],
+      "textLength": 1487,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=media&tab=media-settings",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=media&tab=media-settings",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-media-settings"
+      ],
+      "textLength": 1008,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=media&tab=media-settings",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-media-settings"
+      ],
+      "textLength": 1008,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=media&tab=media-settings",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=media&tab=media-settings",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-media-settings"
+      ],
+      "textLength": 456,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=media&tab=media-settings",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-media-settings"
+      ],
+      "textLength": 456,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=media&tab=mediaquality",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=media&tab=mediaquality",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-mediaquality"
+      ],
+      "textLength": 565,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=media&tab=mediaquality",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-mediaquality"
+      ],
+      "textLength": 565,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=media&tab=mediaquality",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=media&tab=mediaquality",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-mediaquality"
+      ],
+      "textLength": 212,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=media&tab=mediaquality",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-mediaquality"
+      ],
+      "textLength": 212,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=media&tab=subtitle",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=media&tab=subtitle",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-subtitle"
+      ],
+      "textLength": 296,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=media&tab=subtitle",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-subtitle"
+      ],
+      "textLength": 296,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=media&tab=subtitle",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=media&tab=subtitle",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-subtitle"
+      ],
+      "textLength": 119,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=media&tab=subtitle",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-subtitle"
+      ],
+      "textLength": 119,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=notify&tab=notification",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=notify&tab=notification",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-notify",
+        "tab-notification"
+      ],
+      "textLength": 1296,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=notify&tab=notification",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-notify",
+        "tab-notification"
+      ],
+      "textLength": 1296,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=notify&tab=notification",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=notify&tab=notification",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-notify",
+        "tab-notification"
+      ],
+      "textLength": 815,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=notify&tab=notification",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-notify",
+        "tab-notification"
+      ],
+      "textLength": 815,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=notify&tab=tgbot",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=notify&tab=tgbot",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-notify",
+        "tab-tgbot"
+      ],
+      "textLength": 691,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=notify&tab=tgbot",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-notify",
+        "tab-tgbot"
+      ],
+      "textLength": 691,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/settings?section=notify&tab=tgbot",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=notify&tab=tgbot",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-notify",
+        "tab-tgbot"
+      ],
+      "textLength": 305,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=notify&tab=tgbot",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-notify",
+        "tab-tgbot"
+      ],
+      "textLength": 305,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/site-requests",
+    "width": 360,
+    "before": {
+      "location": "/site-requests",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 253,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/site-requests",
+      "title": "Requests · PTPatronus",
+      "selected": [],
+      "textLength": 253,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/site-requests",
+    "width": 1360,
+    "before": {
+      "location": "/site-requests",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 110,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/site-requests",
+      "title": "求种 · PTPatronus",
+      "selected": [],
+      "textLength": 110,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/sites",
+    "width": 360,
+    "before": {
+      "location": "/sites",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 97,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/sites",
+      "title": "Sites · PTPatronus",
+      "selected": [],
+      "textLength": 97,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/sites",
+    "width": 1360,
+    "before": {
+      "location": "/sites",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 229,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/sites",
+      "title": "站点 · PTPatronus",
+      "selected": [],
+      "textLength": 229,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/sites/1",
+    "width": 360,
+    "before": {
+      "location": "/sites/1",
+      "title": "PTPatronus",
+      "selected": [
+        "tab-overview"
+      ],
+      "textLength": 326,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": [
+        [
+          "/api/v1/sites/icon-by-url",
+          404
+        ]
+      ]
+    },
+    "after": {
+      "location": "/sites/1",
+      "title": "Site details · PTPatronus",
+      "selected": [
+        "tab-overview"
+      ],
+      "textLength": 306,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/sites/1",
+    "width": 1360,
+    "before": {
+      "location": "/sites/1",
+      "title": "PTPatronus",
+      "selected": [
+        "tab-overview"
+      ],
+      "textLength": 144,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": [
+        [
+          "/api/v1/sites/icon-by-url",
+          404
+        ]
+      ]
+    },
+    "after": {
+      "location": "/sites/1",
+      "title": "站点详情 · PTPatronus",
+      "selected": [
+        "tab-overview"
+      ],
+      "textLength": 124,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/sites/1?tab=assessment",
+    "width": 360,
+    "before": {
+      "location": "/sites/1?tab=assessment",
+      "title": "PTPatronus",
+      "selected": [
+        "tab-assessment"
+      ],
+      "textLength": 246,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": [
+        [
+          "/api/v1/sites/icon-by-url",
+          404
+        ]
+      ]
+    },
+    "after": {
+      "location": "/sites/1?tab=assessment",
+      "title": "Site details · PTPatronus",
+      "selected": [
+        "tab-assessment"
+      ],
+      "textLength": 228,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/sites/1?tab=assessment",
+    "width": 1360,
+    "before": {
+      "location": "/sites/1?tab=assessment",
+      "title": "PTPatronus",
+      "selected": [
+        "tab-assessment"
+      ],
+      "textLength": 104,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": [
+        [
+          "/api/v1/sites/icon-by-url",
+          404
+        ]
+      ]
+    },
+    "after": {
+      "location": "/sites/1?tab=assessment",
+      "title": "站点详情 · PTPatronus",
+      "selected": [
+        "tab-assessment"
+      ],
+      "textLength": 86,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/sites/1?tab=brushflow",
+    "width": 360,
+    "before": {
+      "location": "/sites/1?tab=brushflow",
+      "title": "PTPatronus",
+      "selected": [
+        "tab-brushflow"
+      ],
+      "textLength": 229,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": [
+        [
+          "/api/v1/sites/icon-by-url",
+          404
+        ]
+      ]
+    },
+    "after": {
+      "location": "/sites/1?tab=brushflow",
+      "title": "Site details · PTPatronus",
+      "selected": [
+        "tab-brushflow"
+      ],
+      "textLength": 211,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/sites/1?tab=brushflow",
+    "width": 1360,
+    "before": {
+      "location": "/sites/1?tab=brushflow",
+      "title": "PTPatronus",
+      "selected": [
+        "tab-brushflow"
+      ],
+      "textLength": 91,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": [
+        [
+          "/api/v1/sites/icon-by-url",
+          404
+        ]
+      ]
+    },
+    "after": {
+      "location": "/sites/1?tab=brushflow",
+      "title": "站点详情 · PTPatronus",
+      "selected": [
+        "tab-brushflow"
+      ],
+      "textLength": 73,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/sites/1?tab=freeleech",
+    "width": 360,
+    "before": {
+      "location": "/sites/1?tab=freeleech",
+      "title": "PTPatronus",
+      "selected": [
+        "tab-freeleech"
+      ],
+      "textLength": 197,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": [
+        [
+          "/api/v1/sites/icon-by-url",
+          404
+        ]
+      ]
+    },
+    "after": {
+      "location": "/sites/1?tab=freeleech",
+      "title": "Site details · PTPatronus",
+      "selected": [
+        "tab-freeleech"
+      ],
+      "textLength": 179,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/sites/1?tab=freeleech",
+    "width": 1360,
+    "before": {
+      "location": "/sites/1?tab=freeleech",
+      "title": "PTPatronus",
+      "selected": [
+        "tab-freeleech"
+      ],
+      "textLength": 84,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": [
+        [
+          "/api/v1/sites/icon-by-url",
+          404
+        ]
+      ]
+    },
+    "after": {
+      "location": "/sites/1?tab=freeleech",
+      "title": "站点详情 · PTPatronus",
+      "selected": [
+        "tab-freeleech"
+      ],
+      "textLength": 66,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/sites/1?tab=reseed",
+    "width": 360,
+    "before": {
+      "location": "/sites/1?tab=reseed",
+      "title": "PTPatronus",
+      "selected": [
+        "tab-reseed"
+      ],
+      "textLength": 194,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": [
+        [
+          "/api/v1/sites/icon-by-url",
+          404
+        ]
+      ]
+    },
+    "after": {
+      "location": "/sites/1?tab=reseed",
+      "title": "Site details · PTPatronus",
+      "selected": [
+        "tab-reseed"
+      ],
+      "textLength": 176,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/sites/1?tab=reseed",
+    "width": 1360,
+    "before": {
+      "location": "/sites/1?tab=reseed",
+      "title": "PTPatronus",
+      "selected": [
+        "tab-reseed"
+      ],
+      "textLength": 112,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": [
+        [
+          "/api/v1/sites/icon-by-url",
+          404
+        ]
+      ]
+    },
+    "after": {
+      "location": "/sites/1?tab=reseed",
+      "title": "站点详情 · PTPatronus",
+      "selected": [
+        "tab-reseed"
+      ],
+      "textLength": 94,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/sites/1?tab=savept",
+    "width": 360,
+    "before": {
+      "location": "/sites/1?tab=savept",
+      "title": "PTPatronus",
+      "selected": [
+        "tab-savept"
+      ],
+      "textLength": 182,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": [
+        [
+          "/api/v1/sites/icon-by-url",
+          404
+        ],
+        [
+          "/api/v1/savept",
+          502
+        ]
+      ]
+    },
+    "after": {
+      "location": "/sites/1?tab=savept",
+      "title": "Site details · PTPatronus",
+      "selected": [
+        "tab-savept"
+      ],
+      "textLength": 258,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/sites/1?tab=savept",
+    "width": 1360,
+    "before": {
+      "location": "/sites/1?tab=savept",
+      "title": "PTPatronus",
+      "selected": [
+        "tab-savept"
+      ],
+      "textLength": 81,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": [
+        [
+          "/api/v1/sites/icon-by-url",
+          404
+        ],
+        [
+          "/api/v1/savept",
+          502
+        ]
+      ]
+    },
+    "after": {
+      "location": "/sites/1?tab=savept",
+      "title": "站点详情 · PTPatronus",
+      "selected": [
+        "tab-savept"
+      ],
+      "textLength": 100,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/subscriptions",
+    "width": 360,
+    "before": {
+      "location": "/subscriptions",
+      "title": "PTPatronus",
+      "selected": [
+        "tab-media"
+      ],
+      "textLength": 233,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/subscriptions",
+      "title": "Subscriptions · PTPatronus",
+      "selected": [
+        "tab-media"
+      ],
+      "textLength": 233,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/subscriptions",
+    "width": 1360,
+    "before": {
+      "location": "/subscriptions",
+      "title": "PTPatronus",
+      "selected": [
+        "tab-media"
+      ],
+      "textLength": 83,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/subscriptions",
+      "title": "订阅 · PTPatronus",
+      "selected": [
+        "tab-media"
+      ],
+      "textLength": 83,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/subtitle",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=media&tab=subtitle",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-subtitle"
+      ],
+      "textLength": 296,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=media&tab=subtitle",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-subtitle"
+      ],
+      "textLength": 296,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/subtitle",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=media&tab=subtitle",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-subtitle"
+      ],
+      "textLength": 119,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=media&tab=subtitle",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-media",
+        "tab-subtitle"
+      ],
+      "textLength": 119,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/trakt",
+    "width": 360,
+    "before": {
+      "location": "/settings?section=connect&tab=trakt",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-trakt"
+      ],
+      "textLength": 205,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=trakt",
+      "title": "Settings · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-trakt"
+      ],
+      "textLength": 205,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/trakt",
+    "width": 1360,
+    "before": {
+      "location": "/settings?section=connect&tab=trakt",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-trakt"
+      ],
+      "textLength": 112,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/settings?section=connect&tab=trakt",
+      "title": "系统设置 · PTPatronus",
+      "selected": [
+        "tab-connect",
+        "tab-trakt"
+      ],
+      "textLength": 112,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/transfer",
+    "width": 360,
+    "before": {
+      "location": "/transfer",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 390,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/transfer",
+      "title": "Organize · PTPatronus",
+      "selected": [],
+      "textLength": 390,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/transfer",
+    "width": 1360,
+    "before": {
+      "location": "/transfer",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 175,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/transfer",
+      "title": "整理 · PTPatronus",
+      "selected": [],
+      "textLength": 175,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/workflow",
+    "width": 360,
+    "before": {
+      "location": "/workflow",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 368,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/workflow",
+      "title": "Workflows · PTPatronus",
+      "selected": [],
+      "textLength": 368,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/workflow",
+    "width": 1360,
+    "before": {
+      "location": "/workflow",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 176,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/workflow",
+      "title": "工作流 · PTPatronus",
+      "selected": [],
+      "textLength": 176,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/workflow-editor",
+    "width": 360,
+    "before": {
+      "location": "/workflow-editor",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 580,
+      "mainCount": 1,
+      "overflow": 276,
+      "clipped": 4,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/workflow-editor",
+      "title": "Workflow editor · PTPatronus",
+      "selected": [],
+      "textLength": 575,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  },
+  {
+    "path": "/workflow-editor",
+    "width": 1360,
+    "before": {
+      "location": "/workflow-editor",
+      "title": "PTPatronus",
+      "selected": [],
+      "textLength": 445,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    },
+    "after": {
+      "location": "/workflow-editor",
+      "title": "工作流编辑器 · PTPatronus",
+      "selected": [],
+      "textLength": 450,
+      "mainCount": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "errors": [],
+      "http": []
+    }
+  }
+]

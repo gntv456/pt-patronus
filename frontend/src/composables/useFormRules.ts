@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 The PTPatronus Authors
 
-import { reactive, ref, type ObjectEmitsOptions } from 'vue'
+import { reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 // 统一表单校验（W3：以 Downloaders 的「必填 + URL 正则」模式为模板铺开）。

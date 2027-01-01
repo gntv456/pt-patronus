@@ -8,6 +8,7 @@ import (
 	"crypto/subtle"
 	"errors"
 	"log/slog"
+	"net/http"
 	"strings"
 
 	"github.com/hxpt/ptpatronus/internal/api/errcode"
@@ -20,6 +21,21 @@ import (
 // bearerOwnAuth 该路径的 Authorization: Bearer 由路由自己校验，JWT 中间件不得消费。
 func bearerOwnAuth(path string) bool {
 	return strings.TrimSuffix(path, "/") == "/api/v1/mcp"
+}
+
+// 登录页需要这两个接口返回公开的登录方式。仅浏览器自动带上的失效 cookie
+// 按匿名处理，不注入身份；显式 Bearer、续期、私有路由及数据库故障均保留原错误。
+func rejectInvalidSession(
+	c *gin.Context, fromCookie bool, reason *errcode.Error,
+) {
+	if fromCookie && c.Request.Method == http.MethodGet {
+		switch c.FullPath() {
+		case "/api/v1/auth/status", "/api/v1/system/info":
+			c.Next()
+			return
+		}
+	}
+	errcode.Respond(c, reason)
 }
 
 // JWTAuth 校验凭证（优先级：X-API-Key > Authorization Bearer > ptp_token httpOnly cookie）
@@ -56,6 +72,7 @@ func JWTAuth(j *security.JWT, apiKey string, tvCache *auth.TokenVersionCache, sk
 			}
 		}
 		token := ""
+		fromCookie := false
 		if h := c.GetHeader("Authorization"); strings.HasPrefix(h, "Bearer ") {
 			// MCP 的 Bearer 是插件配置里那枚配对 token，不是本服务的 JWT：
 			// 交给 mcp.Server 自己校验（常量时间比较）。这里若按 JWT 解析必然
@@ -66,6 +83,7 @@ func JWTAuth(j *security.JWT, apiKey string, tvCache *auth.TokenVersionCache, sk
 		} else if !shouldSkipCookie(c.Request.URL.Path) {
 			if ck, err := c.Cookie("ptp_token"); err == nil && ck != "" {
 				token = ck
+				fromCookie = true
 			}
 		}
 		if token == "" {
@@ -74,7 +92,7 @@ func JWTAuth(j *security.JWT, apiKey string, tvCache *auth.TokenVersionCache, sk
 		}
 		claims, err := j.Parse(token)
 		if err != nil {
-			errcode.Respond(c, errcode.InvalidToken)
+			rejectInvalidSession(c, fromCookie, errcode.InvalidToken)
 			return
 		}
 		// TokenVersion 失效校验：与 User.TokenVersion 不符（登出/改绑后）即拒绝。
@@ -85,13 +103,13 @@ func JWTAuth(j *security.JWT, apiKey string, tvCache *auth.TokenVersionCache, sk
 			switch {
 			case err == nil:
 				if cur != claims.TokenVersion {
-					errcode.Respond(c, errcode.TokenMismatch)
+					rejectInvalidSession(c, fromCookie, errcode.TokenMismatch)
 					return
 				}
 			case errors.Is(err, auth.ErrUserMissing):
 				slog.Warn("auth rejected: token points at a missing user",
 					"uid", claims.UserID, "path", c.Request.URL.Path)
-				errcode.Respond(c, errcode.TokenMismatch)
+				rejectInvalidSession(c, fromCookie, errcode.TokenMismatch)
 				return
 			default:
 				// 不把拒绝理由甩锅给会话：日志留真因，界面只说「稍后重试」。

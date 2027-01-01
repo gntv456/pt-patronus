@@ -25,6 +25,7 @@ vi.mock('@/components/MediaPoster.vue', () => ({
 const Card = (await import('@/components/subscribe/SubscriptionCard.vue')).default
 
 let app: ReturnType<typeof createApp> | undefined
+const override = vi.fn()
 
 function mountWith(lastCheckError?: string): HTMLElement {
   document.body.innerHTML = ''
@@ -38,6 +39,9 @@ function mountWith(lastCheckError?: string): HTMLElement {
     status: 'subscribed',
     year: 2024,
     resolution: '',
+    enable_rating_guard: null,
+    best_version: null,
+    official_only: null,
     promo_types: [],
     site_ids: [],
     current_priority: 0,
@@ -61,6 +65,9 @@ function mountWith(lastCheckError?: string): HTMLElement {
         effRatingGuard: noop,
         effBestVersion: noop,
         effOfficialOnly: noop,
+        onSetRatingGuard: override,
+        onSetBestVersion: override,
+        onSetOfficialOnly: override,
         statusText: () => '订阅中',
         fmtTime: (t?: string) => (t ? '10-14 08:00' : '-'),
         promoLabel: (v: string) => v,
@@ -85,6 +92,17 @@ afterEach(() => {
 })
 
 describe('订阅卡片要写出「本轮哪几个站读不出来」', () => {
+  it('跟随全局的三个开关均能明确设为 false', async () => {
+    const el = mountWith()
+    override.mockClear()
+    const controls = el.querySelectorAll<HTMLElement>('.el-switch')
+    expect(controls).toHaveLength(3)
+    for (const control of controls) control.click()
+    await settle(el)
+    const values = override.mock.calls.map(call => call[1])
+    expect(values).toEqual([false, false, false])
+  })
+
   it('有 last_check_error ⇒ 屏幕上出现那句原因（而不是只报上次检查时间）', async () => {
     const reason = '1/2 个站本轮读不出来：bad（该站点登录态已失效，请更新 Cookie）'
     const txt = await settle(mountWith(reason))

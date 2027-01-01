@@ -13,6 +13,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import type { SiteSearchResult, SiteTorrent } from '@/api/search'
 import { siteApi, type Site } from '@/api/site'
 import SearchFilterBar from '@/components/SearchFilterBar.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 import TorrentCard from '@/components/search/TorrentCard.vue'
 import TorrentFindMoreDialog from '@/components/search/TorrentFindMoreDialog.vue'
 import TorrentPushDialog from '@/components/search/TorrentPushDialog.vue'
@@ -31,6 +32,7 @@ const props = withDefaults(
     modelValue: boolean
     title: string
     loading: boolean
+    error?: string
     results: SiteSearchResult[]
     posterUrl?: string
   }>(),
@@ -40,6 +42,7 @@ const props = withDefaults(
 const emit = defineEmits<{
   'update:modelValue': [v: boolean]
   close: []
+  retry: []
 }>()
 
 const sites = ref<Site[]>([])
@@ -87,6 +90,10 @@ const {
   openMore,
   openDetail,
 } = useTorrentFindCards(resultsComputed, siteMap)
+const allFailed = computed(() =>
+  !props.loading && !hitTotal.value && failedSites.value.length > 0 &&
+  failedSites.value.length === props.results.length,
+)
 
 const {
   visible: pushVisible,
@@ -99,6 +106,8 @@ const {
   showAdvanced,
   paused,
   loading: pushLoading,
+  listFailed,
+  loadDownloaders,
   pushedDlName,
   subtitle: pushSubtitle,
   start: startPush,
@@ -133,10 +142,12 @@ watch(
     append-to-body
     align-center
     destroy-on-close
-    @closed="emit('close')"
   >
     <div class="sf-body">
-      <div class="sf-status">
+      <LoadFailure v-if="error || allFailed"
+        :title="error ? t('search.searchFailed') : t('trt.allFailed')"
+        :detail="error" @retry="emit('retry')" />
+      <div v-if="(!error && !allFailed) || hitTotal" class="sf-status">
         <template v-if="loading">
           <span class="sf-spinner" aria-hidden="true" />
           <span>
@@ -183,7 +194,10 @@ watch(
         </ul>
       </div>
 
-      <div v-if="!loading && !flatRows.length" class="sf-empty text-muted">
+      <div
+        v-if="!loading && !flatRows.length && !error && !allFailed"
+        class="sf-empty text-muted"
+      >
         {{ t('stfd.noResults') }}
       </div>
       <div v-else-if="hasActive && !cards.length" class="sf-empty text-muted">
@@ -225,6 +239,8 @@ watch(
     :downloaders="downloaders"
     :categories="categories"
     :loading="pushLoading"
+    :list-failed="listFailed"
+    @retry="loadDownloaders"
     :pushed-dl-name="pushedDlName"
     v-model:selected-dl="selectedDl"
     v-model:selected-category="selectedCategory"

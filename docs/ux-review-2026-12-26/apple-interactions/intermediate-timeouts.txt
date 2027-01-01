@@ -1,0 +1,8 @@
+360-zh-CN-light-1 13  [ 'locator.tap: Timeout 5500ms exceeded.' ]
+320-en-US-light-2 43  [ 'page.goto: Timeout 5500ms exceeded.' ]
+320-zh-CN-dark-1 53  [ 'page.goto: Timeout 5500ms exceeded.' ]
+390-en-US-dark-1 62  []
+667-zh-CN-light-1 62  []
+768-en-US-dark-2 62  []
+1360-zh-CN-light-1 62  []
+1360-en-US-dark-1 62  []

@@ -10,6 +10,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { createI18n } from 'vue-i18n'
 import ElementPlus from 'element-plus'
 import zhCN from '@/i18n/locales/zh-CN'
+import pluginUi from '@/i18n/locales/pluginUi'
 import { useAdminTabs } from '@/composables/useAdminTabs'
 
 const httpState = vi.hoisted(() => ({
@@ -69,7 +70,7 @@ async function mountSettings(): Promise<HTMLElement> {
   document.body.appendChild(el)
   const app = createApp({ render: () => h(Settings as never) })
   app.use(createPinia())
-  app.use(createI18n({ legacy: false, locale: 'zh-CN', messages: { 'zh-CN': zhCN } }))
+  app.use(createI18n({ legacy: false, locale: 'zh-CN', messages: { 'zh-CN': { ...zhCN, ...pluginUi.zh } } }))
   app.use(ElementPlus)
   // vitest 只挂了 AutoImport，没挂 unplugin-vue-components：子面板手工注册空壳，
   // 否则「Failed to resolve component」刷屏会埋掉真告警。
@@ -80,6 +81,7 @@ async function mountSettings(): Promise<HTMLElement> {
     'CookieCloudPanel',
     'OcrPanel',
     'SchedulePanel',
+    'JobStatusPanel',
     'NotificationPanel',
     'TgBotPanel',
     'LogsPanel',
@@ -160,7 +162,7 @@ async function mountPlugins(isAdmin: boolean): Promise<HTMLElement> {
   document.body.appendChild(el)
   const app = createApp({ render: () => h(Plugins as never) })
   app.use(createPinia())
-  app.use(createI18n({ legacy: false, locale: 'zh-CN', messages: { 'zh-CN': zhCN } }))
+  app.use(createI18n({ legacy: false, locale: 'zh-CN', messages: { 'zh-CN': { ...zhCN, ...pluginUi.zh } } }))
   app.use(ElementPlus)
   app.mount(el)
   mounted.push({ app, el })

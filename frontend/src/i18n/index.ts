@@ -45,9 +45,11 @@ const loaded = new Set<AppLocale>()
 // 导出给一致性测试：实际 messages = 主表 + 本清单全部模块，测试与运行时共用同一份
 // 清单，不会因为一边加了模块另一边没跟进而漏检。
 export const extraModules = [
+  () => import('./locales/nextStep'),
   () => import('./locales/cameraBridge'),
   () => import('./locales/opsStatus'),
   () => import('./locales/pluginUi'),
+  () => import('./locales/mediaNavigation'),
   () => import('./locales/securityCopy'),
 ]
 

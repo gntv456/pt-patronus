@@ -99,13 +99,18 @@ test.describe('Apple HIG 整改回归', () => {
   test('auto 模式跟随系统外观切换', async ({ browser }) => {
     for (const [scheme, expected] of [['dark', true], ['light', false]] as const) {
       // 未登录上下文：localStorage pref.ui 是唯一偏好源，排除服务端同步干扰
-      const ctx = await browser.newContext({ colorScheme: scheme })
+      const ctx = await browser.newContext({
+        colorScheme: scheme,
+        storageState: { cookies: [], origins: [] },
+      })
       const page = await ctx.newPage()
       await page.goto('/login')
+      await expect(page.getByPlaceholder('用户名')).toBeVisible()
       await expect(page.locator('html')).toHaveClass(expected ? /dark/ : /^(?!.*dark).*$/)
       // 显式锁定 dark 不受浅色系统影响
       await page.evaluate(() => localStorage.setItem('pref.ui', JSON.stringify({ theme: 'dark' })))
       await page.reload()
+      await expect(page.getByPlaceholder('用户名')).toBeVisible()
       await expect(page.locator('html')).toHaveClass(/dark/)
       await ctx.close()
     }
@@ -198,9 +203,12 @@ test.describe('Apple HIG 运行时缺陷回归', () => {
   })
 
   test('行内引导链接的命中区 >= 44px（视觉排版不变）', async ({ page }) => {
+    await page.route('**/api/v1/dashboard', (r) =>
+      r.fulfill({ json: { site_count: 1, downloader_count: 0, sites: [], totals: {} } }),
+    )
     await page.goto('/dashboard')
     const link = page.locator('.wb-empty a').first()
-    if ((await link.count()) === 0) test.skip(true, '当前无空态引导链接')
+    await expect(link).toBeVisible()
     const h = await link.evaluate((el) => {
       const ps = getComputedStyle(el, '::after')
       return Math.max(el.getBoundingClientRect().height, parseFloat(ps.height) || 0)

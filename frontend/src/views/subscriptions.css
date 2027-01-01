@@ -19,17 +19,6 @@
 .global-btn {
   flex: none;
 }
-.gd-row {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  margin-bottom: 12px;
-  flex-wrap: wrap;
-}
-.gd-label {
-  width: 64px;
-  flex: none;
-}
 .title {
   margin: 4px 0;
   font-size: var(--fs-title);
@@ -135,11 +124,6 @@
   margin-top: 4px;
   padding: 4px 10px 12px;
 }
-.global-subscribe-dialog :deep(.el-dialog__body) {
-  max-height: 72vh;
-  overflow-y: auto;
-  padding-right: 8px;
-}
 .batch-bar {
   display: flex;
   align-items: center;
@@ -170,3 +154,12 @@
 }
 
 /* 订阅卡入场动画与 hover 位移已移除（去 AI 感） */
+
+.media-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.media-actions .el-button {
+  margin: 0;
+}

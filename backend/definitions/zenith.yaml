@@ -1,0 +1,44 @@
+# zenith - Zenith：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+# 该站启用了 Unit3D API 插件，列表走 JSON 接口；本项目按网页版抓取，未实测。
+
+aka:
+    - ZNTH
+description: Zenith 是一个 UNIT3D 架构的 Ratioless 影视站（影视 / 音乐 / 图书 / 游戏 / 软件等），搜索走官方 JSON API。
+id: zenith
+level_requirements:
+    - id: 1
+      name: User
+      privilege: 基础用户组（站点 Ratioless，但晋级仍按下方要求逐级考核）
+    - id: 2
+      interval: P2W
+      name: Seeker
+      ratio: 0.69
+    - id: 3
+      interval: P3W
+      name: Bulker
+      ratio: 0.69
+      seeding_time: P1W
+    - id: 4
+      interval: P3W
+      name: Climber
+      ratio: 0.69
+      seeding_time: P1W
+      uploads: 2
+    - id: 5
+      interval: P1M
+      name: Force
+      ratio: 0.69
+      seeding_time: P2W
+      uploads: 10
+    - id: 6
+      interval: P1M
+      name: Hoarder
+      ratio: 0.69
+      seeding_time: P2W
+name: Zenith
+schema: unit3d
+tags:
+    - 综合
+timezone_offset: "+0000"
+urls:
+    - https://znth.cx/

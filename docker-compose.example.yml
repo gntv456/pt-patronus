@@ -1,12 +1,12 @@
-# PTPatronus 终端用户部署 —— 复制保存为 docker-compose.yml，docker compose up -d 即用。
-# 首次启动后端自动生成密钥（落 ./data/），零配置。升级：docker compose pull && docker compose up -d。
+# 另存为 docker-compose.yml，替换 ADMIN_PASSWORD 后再运行 docker compose up -d。
+# 首次启动密钥存入 ./data/。升级时先更改下方 image 版本，再运行 docker compose up -d。
 
 services:
   ptpatronus:
     # 版本锁定（收权加固）：默认锁定具体版本号（与 update-manifest 的 docker.image 一致），
     # 升级 = 改这里的版本号再 up -d——可精确回滚（改回旧版本号即可），不会被 latest 漂移。
     # 想跟随最新版：把 tag 改成 latest 并保留 pull_policy: always（失去回滚锚点，自担）。
-    image: ghcr.io/gntv456/pt-patronus:1.03.34
+    image: ghcr.io/gntv456/pt-patronus:1.03.35
     container_name: ptpatronus
     restart: unless-stopped
     # 锁定版本时不需要 always 拉取；改用 latest 跟随时再取消注释：
@@ -18,7 +18,7 @@ services:
       # 设置 → 调度频率 会显示当前生效时区与下次执行时间。
       TZ: ${TZ:-Asia/Shanghai}
       # APP_ENV 必填：触发 release 模式 + 密钥自动生成 + 生产安全限制。
-      # 账号为本地用户名密码：空库首次登录自动建号并成为管理员，无需任何外部 VIP 站点配置。
+      # 新部署用下方预设的管理员账号登录。未预设账号时才使用首登建号。
       # 从旧版（好学 VIP 账号）升级：保持 ./data 卷不动，设下面的 ADMIN_PASSWORD 后重启即可。
       # 后端给存量账号原地补本地密码（不改 User.ID、不新建账号），站点/下载器/订阅等
       # 配置全部保留，无需导出导入、无需跑 CLI；起来后用原用户名 + 该密码登录。

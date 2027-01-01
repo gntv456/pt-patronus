@@ -201,7 +201,7 @@ const RULES = computed(() => [t('pf.r1'), t('pf.r2'), t('pf.r3'), t('pf.r4'), t(
           class="tile"
           :class="{ flipped: t.flipped, active: playing === t.index }"
           :style="t.flipped && t.tierId ? { background: tierColorOf(t.tierId) } : {}"
-          :disabled="playing !== null || t.flipped"
+          :disabled="!state || playing !== null || t.flipped"
           :aria-label="t.flipped && t.tierId ? tierNameOf(t.tierId) : pfTileN(t.index)"
           :title="t.flipped && t.tierId ? tierNameOf(t.tierId) : pfTileN(t.index)"
           @click="flip(t.index)"

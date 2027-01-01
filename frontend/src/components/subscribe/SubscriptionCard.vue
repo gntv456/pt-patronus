@@ -5,10 +5,9 @@
 
 <script setup lang="ts">
 // 订阅卡片信息区：标题/三态开关簇/分辨率/促销/站点过滤/操作按钮。
-// 从 Subscriptions.vue 迁出；s 为宿主列表项引用，行内编辑直接改 s 并调 API（乐观更新）。
-/* eslint-disable vue/no-mutating-props */
+// 行内编辑由宿主保存，分辨率输入先保留为草稿以便失败回滚。
 import type { Subscription, GlobalDefaults } from '@/api/subscribe'
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import MediaPoster from '@/components/MediaPoster.vue'
 import SiteFilterDialog from '@/components/SiteFilterDialog.vue'
@@ -22,6 +21,7 @@ const props = defineProps<{
   selected: boolean
   checking: number | null
   globalDefaults: GlobalDefaults
+  defaultsUnavailable?: boolean
   sites: { id: number; name: string }[]
   promoOptions: { value: string; label: string }[]
   effRatingGuard: (s: Subscription) => boolean
@@ -31,6 +31,9 @@ const props = defineProps<{
   fmtTime: (t?: string) => string
   promoLabel: (v: string) => string
 }>()
+
+const resolutionDraft = ref(props.s.resolution)
+watch(() => props.s.resolution, value => { resolutionDraft.value = value })
 
 // 剧集进度：非洗版剧集才追踪「已获取集」（洗版走画质升级，不适用）。
 const progress = computed(() => {
@@ -47,7 +50,7 @@ function statusChipClass(status: string): string {
 
 const emit = defineEmits<{
   (e: 'toggleSelect', id: number): void
-  (e: 'setResolution', s: Subscription): void
+  (e: 'setResolution', s: Subscription, value: string): void
   (e: 'setRatingGuard', s: Subscription, v: boolean): void
   (e: 'resetRatingGuard', s: Subscription): void
   (e: 'setBestVersion', s: Subscription, v: boolean): void
@@ -114,11 +117,13 @@ const emit = defineEmits<{
       <div class="res-row">
         <span class="small">{{ t('subscriptions.resFilter') }}</span>
         <el-input
-          v-model="s.resolution"
+          v-model="resolutionDraft"
           size="small"
           style="width: 120px"
-          :placeholder="t('subscriptions.unlimited')"
-          @change="emit('setResolution', s)"
+          :aria-label="t('subscriptions.resolution')"
+          :maxlength="32"
+          :placeholder="globalDefaults.resolution || t('subscriptions.unlimited')"
+          @change="resolutionDraft = resolutionDraft.trim(); emit('setResolution', s, resolutionDraft)"
         />
         <span
           v-if="!s.resolution && globalDefaults.resolution"
@@ -133,13 +138,14 @@ const emit = defineEmits<{
         <span class="small">{{ t('subscriptions.ratingGuardColon') }}</span>
         <el-switch
           :model-value="effRatingGuard(s)"
-          :disabled="s.enable_rating_guard === null"
+          :disabled="defaultsUnavailable && s.enable_rating_guard == null"
+          :aria-label="t('subscriptions.ratingGuard')"
           size="small"
           @update:model-value="(v: any) => emit('setRatingGuard', s, !!v)"
         />
-        <span v-if="s.enable_rating_guard === null" class="small text-muted">{{
+        <span v-if="s.enable_rating_guard == null" class="small text-muted">{{
           t('subscriptions.followGlobal', {
-            v: globalDefaults.enable_rating_guard
+            v: defaultsUnavailable ? '—' : globalDefaults.enable_rating_guard
               ? t('common.on')
               : t('common.off'),
           })
@@ -161,13 +167,14 @@ const emit = defineEmits<{
         <span class="small">{{ t('subscriptions.bestVersionColon') }}</span>
         <el-switch
           :model-value="effBestVersion(s)"
-          :disabled="s.best_version === null"
+          :disabled="defaultsUnavailable && s.best_version == null"
+          :aria-label="t('subscriptions.bestVersion')"
           size="small"
           @update:model-value="(v: any) => emit('setBestVersion', s, !!v)"
         />
-        <span v-if="s.best_version === null" class="small text-muted">{{
+        <span v-if="s.best_version == null" class="small text-muted">{{
           t('subscriptions.followGlobal', {
-            v: globalDefaults.best_version ? t('common.on') : t('common.off'),
+            v: defaultsUnavailable ? '—' : globalDefaults.best_version ? t('common.on') : t('common.off'),
           })
         }}</span>
         <template v-else>
@@ -192,13 +199,14 @@ const emit = defineEmits<{
         <span class="small">{{ t('subscriptions.officialOnlyColon') }}</span>
         <el-switch
           :model-value="effOfficialOnly(s)"
-          :disabled="s.official_only === null"
+          :disabled="defaultsUnavailable && s.official_only == null"
+          :aria-label="t('subscriptions.officialOnly')"
           size="small"
           @update:model-value="(v: any) => emit('setOfficialOnly', s, !!v)"
         />
-        <span v-if="s.official_only === null" class="small text-muted">{{
+        <span v-if="s.official_only == null" class="small text-muted">{{
           t('subscriptions.followGlobal', {
-            v: globalDefaults.official_only ? t('common.on') : t('common.off'),
+            v: defaultsUnavailable ? '—' : globalDefaults.official_only ? t('common.on') : t('common.off'),
           })
         }}</span>
         <template v-else>
@@ -223,7 +231,8 @@ const emit = defineEmits<{
           collapse-tags-tooltip
           size="small"
           style="width: 240px"
-          :placeholder="t('subscriptions.unlimited')"
+          :aria-label="t('subscriptions.promoTypes')"
+          :placeholder="globalDefaults.promo_types.map(promoLabel).join('、') || t('subscriptions.unlimited')"
           @change="(v: any) => emit('setPromoTypes', s, v as string[])"
         >
           <el-option
@@ -263,7 +272,7 @@ const emit = defineEmits<{
           }}</span>
         </SiteFilterDialog>
         <span
-          v-if="!s.site_ids.length && globalDefaults.site_ids.length"
+          v-if="globalDefaults.site_ids.length"
           class="small text-muted">{{
           t('subscriptions.sitesFollowGlobalHint')
         }}</span>

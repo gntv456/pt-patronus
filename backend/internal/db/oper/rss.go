@@ -102,6 +102,15 @@ func (o *RssItemOper) Exists(subID uint, key string) (bool, error) {
 	return count > 0, err
 }
 
+// TorrentURLForKey 返回去重记录的下载链接，无记录时为空。
+func (o *RssItemOper) TorrentURLForKey(subID uint, key string) (string, error) {
+	var item models.RssItem
+	err := o.db.Select("torrent_url").
+		Where("subscription_id = ? AND item_key = ?", subID, key).
+		Limit(1).Find(&item).Error
+	return item.TorrentURL, err
+}
+
 // Create 新建条目（联合唯一索引兜底）。
 func (o *RssItemOper) Create(it *models.RssItem) error { return o.db.Create(it).Error }
 

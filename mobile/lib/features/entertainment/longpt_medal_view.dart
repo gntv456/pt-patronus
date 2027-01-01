@@ -172,15 +172,14 @@ class _LongPTMedalViewState extends State<LongPTMedalView> {
   Widget _shardBar() => GlassCard(
         padding: const EdgeInsets.all(14),
         child: Column(children: [
-          Row(children: [
-            _shardTile('⚊', _shards?.yangYao, '阳爻'),
-            const Spacer(),
-            _convertBtn(-1, '阳→阴', _shards?.yangYao ?? 0),
-            const SizedBox(width: 20),
-            _shardTile('⚋', _shards?.yinYao, '阴爻'),
-            const Spacer(),
-            _convertBtn(1, '阴→阳', _shards?.yinYao ?? 0),
-          ]),
+          for (final (icon, count, name, direction, label) in [
+            ('⚊', _shards?.yangYao, '阳爻', -1, '阳→阴'),
+            ('⚋', _shards?.yinYao, '阴爻', 1, '阴→阳'),
+          ])
+            Row(children: [
+              Expanded(child: _shardTile(icon, count, name)),
+              _convertBtn(direction, label, count ?? 0),
+            ]),
           const SizedBox(height: 8),
           Text('阴阳互转：10000 魔力 / 个', style: TextStyle(fontSize: 11, color: context.dimText)),
         ]),
@@ -189,19 +188,24 @@ class _LongPTMedalViewState extends State<LongPTMedalView> {
   Widget _shardTile(String icon, int? val, String label) => Row(mainAxisSize: MainAxisSize.min, children: [
         Text(icon, style: const TextStyle(fontSize: 26, color: Color(0xFF6C5CE7))),
         const SizedBox(width: 6),
-        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Flexible(child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('${val ?? '--'}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
           Text(label, style: TextStyle(fontSize: 11, color: context.dimText)),
-        ]),
+        ])),
       ]);
 
-  Widget _convertBtn(int yiYang, String label, int cur) => SizedBox(
-        width: 64,
-        child: FilledButton.tonal(
-          style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4), textStyle: const TextStyle(fontSize: 11)),
-          onPressed: (cur < 1 || _converting == yiYang) ? null : () => _confirmAndConvert(yiYang),
-          child: _converting == yiYang ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)) : Text(label),
+  Widget _convertBtn(int yiYang, String label, int cur) => FilledButton.tonal(
+        style: FilledButton.styleFrom(
+          padding: const EdgeInsets.all(4),
+          textStyle: const TextStyle(fontSize: 11),
         ),
+        onPressed: (cur < 1 || _converting == yiYang)
+            ? null : () => _confirmAndConvert(yiYang),
+        child: _converting == yiYang
+            ? const SizedBox.square(
+                dimension: 14, child: CircularProgressIndicator(strokeWidth: 2))
+            : Text(label),
       );
 
   Widget _level(String name, List<MedalNode> nodes) {

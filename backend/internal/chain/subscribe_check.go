@@ -7,7 +7,7 @@ import (
 	"context"
 	"fmt"
 	"log/slog"
-	"sort"
+	"strings"
 
 	"github.com/hxpt/ptpatronus/internal/db/models"
 	"github.com/hxpt/ptpatronus/internal/downloader"
@@ -15,8 +15,6 @@ import (
 	"github.com/hxpt/ptpatronus/internal/filter"
 	"github.com/hxpt/ptpatronus/internal/site"
 	"github.com/hxpt/ptpatronus/internal/transfer"
-
-	"strings"
 )
 
 // checkWithDefaults 检查单个订阅（用传入全局默认计算有效设置）：跨站搜 → 分辨率过滤 → 去重 → 推送 → 通知。
@@ -128,61 +126,32 @@ func (c *SubscribeChain) checkWithDefaults(ctx context.Context, sub *models.Subs
 	if eff.OfficialOnly {
 		all = filterByOfficial(all)
 	}
-	// 规则引擎排序（保留 PriOrder 供洗版门控）：
-	//   普通订阅 → FilterGroups 优先，否则全局 SubscribeFilterRuleGroups；
-	//   洗版订阅 → BestVersionFilterRuleGroups 优先（允许更严格的画质门槛），空则回退普通绑定。
-	type candidate struct {
-		t   site.Torrent
-		pri int
-	}
-	var ranked []candidate
-	if c.filterEng != nil {
-		groups := resolveFilterGroups(c.filterEng, sub, eff.BestVersion)
-		if len(groups) > 0 {
-			media := &filter.MediaInfo{Type: sub.Type, Category: sub.Category}
-			matched, err := c.filterEng.Filter(ctx, groups, all, media)
-			if err != nil {
-				slog.Warn("subscribe filter engine failed, fall back to unfiltered", "sub", sub.ID, "err", err)
-			} else {
-				for _, mt := range matched {
-					ranked = append(ranked, candidate{t: mt.Torrent, pri: mt.PriOrder})
-				}
-			}
+	media := &filter.MediaInfo{Type: sub.Type, Category: sub.Category}
+	ranked, err := rankSubscription(ctx, c.filterEng, sub.FilterGroups,
+		eff.BestVersion, sub.BestVersionFull, all, media)
+	if err != nil {
+		reason := "过滤规则不可用，本轮未下载：" + errtext.Text(err)
+		if checkErr != "" {
+			reason += "；" + checkErr
 		}
-	}
-	if len(ranked) == 0 {
-		// 无规则或过滤失败 → 全部保留（PriOrder=0，洗版门控此时仅放行 CurrentPriority==0 的首版）。
-		for _, t := range all {
-			ranked = append(ranked, candidate{t: t})
+		if e := c.op.MarkCheckedWithResult(sub.ID, reason); e != nil {
+			slog.Warn("subscribe MarkChecked failed", "sub", sub.ID, "err", e)
 		}
-	}
-
-	// BestVersionFull（整季包优先）：剧集订阅开启时，候选稳定排序把整季包（Season Pack）置顶，
-	// 同类内按 PriOrder 降序。配合下方洗版门控优先用整季包提升整季进度；若整季包未改善，
-	// 单集仍有机会（回退）。字段定义见 models.Subscription.BestVersionFull。仅影响剧集订阅排序顺序，
-	// 不改变去重/洗版门控语义，故 BestVersionFull=false 时行为完全不变。
-	if sub.BestVersionFull && sub.Type == "tv" && len(ranked) > 1 {
-		sort.SliceStable(ranked, func(i, j int) bool {
-			iPack := isSeasonPackTitle(ranked[i].t.Title)
-			jPack := isSeasonPackTitle(ranked[j].t.Title)
-			if iPack != jPack {
-				return iPack // 整季包排前
-			}
-			if ranked[i].pri != ranked[j].pri {
-				return ranked[i].pri > ranked[j].pri // 同类内 PriOrder 降序
-			}
-			return ranked[i].t.SitePriority > ranked[j].t.SitePriority // 同层站优先级高者在前
-		})
-	} else if len(ranked) > 1 {
-		// 非整季包路径：PriOrder 已由规则引擎按站优先级并列排序；此处兜底无规则场景
-		// （ranked 全部 PriOrder=0）也能享受站点优先级择优。
-		sort.SliceStable(ranked, func(i, j int) bool {
-			return ranked[i].t.SitePriority > ranked[j].t.SitePriority
-		})
+		c.noticeStable(ctx, sub, "filter-failed", "订阅检查："+sub.Title, reason, "warning")
+		return 0, fmt.Errorf("订阅过滤失败：%w", err)
 	}
 
 	// 推送（按 PriOrder 降序，去重 + 洗版门控 + 推送 + 通知）。
 	pushed := 0
+	// 手动和定时检查都可能在加锁前读到旧快照；按锁内最新进度决定是否洗版。
+	if eff.BestVersion {
+		fresh, err := c.op.Get(sub.ID)
+		if err != nil {
+			return 0, fmt.Errorf("读取订阅洗版进度失败：%w", err)
+		}
+		sub.CurrentPriority = fresh.CurrentPriority
+		sub.EpisodePriority = fresh.EpisodePriority
+	}
 	epPri := loadEpisodePriority(sub.EpisodePriority) // 剧集洗版按集进度（非洗版/电影不使用）
 	// 电影洗版的「是否已有基线」判据：未配规则组时候选 PriOrder 全为 0，没有画质信息可比，
 	// 只能靠「推过没有」决定要不要放行首版。查询失败按「已推过」处理——宁可少推也不重复下载
@@ -211,10 +180,12 @@ func (c *SubscribeChain) checkWithDefaults(ctx context.Context, sub *models.Subs
 	// 去重，「S01E01-E12」与「S01」键不同，互相拦不住。
 	multiPushed := map[int]bool{}
 	for _, cand := range ranked {
-		t, pri := cand.t, cand.pri
+		t, pri := cand.Torrent, cand.PriOrder
 		cov, covOK := torrentCover{}, false
-		if trackGot {
+		if sub.Type == "tv" {
 			cov, covOK = coverOf(t.Title)
+		}
+		if trackGot {
 			if covOK && got.alreadyGot(cov) {
 				continue // 覆盖的集已全部获取，不必再推
 			}
@@ -228,11 +199,8 @@ func (c *SubscribeChain) checkWithDefaults(ctx context.Context, sub *models.Subs
 				if !interestedMovie(sub.CurrentPriority, pri, movieHasBaseline) {
 					continue
 				}
-			} else {
-				keys, seasonPack := episodeKeys(t.Title)
-				if !interestedEpisode(epPri, keys, seasonPack, pri) {
-					continue
-				}
+			} else if !covOK || !cov.improves(epPri, pri) {
+				continue
 			}
 		} else if epk := roundEpisodeKey(t.Title); epk != "" && pushedEpisodes[epk] {
 			continue // 本轮已为这一集推过更好的候选
@@ -306,8 +274,7 @@ func (c *SubscribeChain) checkWithDefaults(ctx context.Context, sub *models.Subs
 				// （否则无规则组时同一轮的多个站点会被一起放行，一次下好几份）。
 				movieHasBaseline = true
 			} else {
-				keys, seasonPack := episodeKeys(t.Title)
-				updateEpisodePriority(epPri, keys, seasonPack, pri)
+				cov.recordPriority(epPri, pri)
 			}
 		}
 	}
@@ -320,7 +287,8 @@ func (c *SubscribeChain) checkWithDefaults(ctx context.Context, sub *models.Subs
 	}
 	// 洗版进度持久化 + 完成判定。
 	if eff.BestVersion && pushed > 0 {
-		if err := c.op.SetBestVersionProgress(sub.ID, sub.CurrentPriority, saveEpisodePriority(epPri)); err != nil {
+		sub.EpisodePriority = saveEpisodePriority(epPri)
+		if err := c.op.SetBestVersionProgress(sub.ID, sub.CurrentPriority, sub.EpisodePriority); err != nil {
 			slog.Warn("subscribe SetBestVersionProgress failed", "sub", sub.ID, "err", err)
 		}
 		// 电影达最高画质（PriOrder≥100）视为洗版完成；剧集持续升级，不自动完成。

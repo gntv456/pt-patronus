@@ -43,7 +43,9 @@ describe('siteDefinitionDiag', () => {
 
   it('zh / en 两套 locale 必须覆盖每个 kind + other + 三条标题文案', () => {
     for (const loc of [zh, en]) {
-      const s = (loc as any).sites
+      const s: {
+        [key: string]: unknown; diagKind?: Record<string, string>
+      } = loc.sites
       for (const k of KINDS.concat('other')) {
         expect(typeof s.diagKind?.[k], `diagKind.${k}`).toBe('string')
       }

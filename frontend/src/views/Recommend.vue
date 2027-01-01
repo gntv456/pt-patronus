@@ -5,6 +5,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { useRecommendationFeed } from './useRecommendationFeed'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
@@ -17,6 +18,8 @@ import {
 } from '@/api/recommend'
 import { discoverApi } from '@/api/discover'
 import EmptyState from '@/components/EmptyState.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
+import { useLatestRequest } from '@/composables/useLatestRequest'
 import SiteTorrentFindDialog from '@/components/SiteTorrentFindDialog.vue'
 import { useFindOnSites } from '@/composables/useFindOnSites'
 
@@ -25,88 +28,31 @@ const router = useRouter()
 
 // 两种数据态：信息流（默认）+ 关键词搜索结果（原「探索」并入后共用本页）。
 // items 按是否处于搜索态返回对应数组；搜索结果一次性返回，不参与分页。
-const feedItems = ref<MediaInfo[]>([])
 const searchItems = ref<MediaInfo[]>([])
 const searchMode = ref(false)
-const items = computed<MediaInfo[]>(() => (searchMode.value ? searchItems.value : feedItems.value))
 
-const loading = ref(false)
-const searchLoading = ref(false)
+
+const searchRequest = useLatestRequest()
+const searchLoading = searchRequest.running
+const searchError = ref('')
 const source = ref('')
 const category = ref('movie')
 const keyword = ref('')
-
-// 分页：首页加载后用「加载更多」追加下一页。不同源每页条数不一，故用最小阈值
-// 推断是否还有下一页（单页返回不足阈值 → 视为末页）。
-const page = ref(1)
-const loadingMore = ref(false)
-const hasMore = ref(true)
-const PAGE_MIN_HINT = 8
+const {
+  load, loadMore, loading, loadingMore, feedItems, sourceErrors, page, hasMore,
+} = useRecommendationFeed(source, category, searchMode)
+const items = computed(() =>
+  searchMode.value ? searchItems.value : feedItems.value,
+)
 
 // find-on-sites 弹窗（composable 封装）
-const { findVisible, findLoading, findTitle, findPoster, findResults, findOnSites, closeFindDialog, abortFind } =
+const { findVisible, findLoading, findTitle, findPoster, findResults, findError, findOnSites, closeFindDialog, retryFind } =
   useFindOnSites()
 
-let abortCtrl: AbortController | null = null
-
-async function load(refresh = false) {
-  abortCtrl?.abort()
-  const ctrl = new AbortController()
-  abortCtrl = ctrl
-  loading.value = true
-  searchMode.value = false
-  page.value = 1
-  hasMore.value = true
-  feedItems.value = []
-  try {
-    await recommendApi.feedStream(
-      source.value,
-      category.value,
-      1,
-      refresh,
-      (items) => {
-        feedItems.value.push(...items)
-      },
-      ctrl.signal,
-      (sum) => {
-        // 后端每个源各 15s 超时（与 axios 全局超时同值）：某源没回来时页面只是少几行卡片，
-        // 看着像「今天就这些」，所以要把「哪几个源没回来」说出来。
-        const failed = sum.failed ?? []
-        if (failed.length && abortCtrl === ctrl) {
-          ElMessage.warning(t('recommend.partialSources', { list: failed.slice(0, 3).join('；') }))
-        }
-      },
-    )
-    if (feedItems.value.length < PAGE_MIN_HINT) hasMore.value = false
-  } catch (e: unknown) {
-    // 切换筛选时 abort 上一次流，AbortError 是预期，不报错
-    if ((e as Error).name !== 'AbortError') ElMessage.error((e as Error).message || t('recommend.loadFailed'))
-  } finally {
-    if (abortCtrl === ctrl) {
-      loading.value = false
-      abortCtrl = null
-    }
-  }
-}
-
-async function loadMore() {
-  if (loadingMore.value || !hasMore.value) return
-  loadingMore.value = true
-  const next = page.value + 1
-  try {
-    const more = await recommendApi.feed(source.value, category.value, next, false)
-    if (!more.length) {
-      hasMore.value = false
-    } else {
-      feedItems.value.push(...more)
-      page.value = next
-      if (more.length < PAGE_MIN_HINT) hasMore.value = false
-    }
-  } catch (e: unknown) {
-    ElMessage.error((e as Error).message || t('recommend.loadMoreFailed'))
-  } finally {
-    loadingMore.value = false
-  }
+function submitSearch(event: Event & Partial<KeyboardEvent>) {
+  if (event.isComposing || event.keyCode === 229 || event.repeat) return
+  event.preventDefault()
+  void doSearch()
 }
 
 // 关键词跨源搜索（原「探索」页）：搜索态接管列表，沿用当前选中的源筛选。
@@ -116,20 +62,22 @@ async function doSearch() {
     ElMessage.warning(t('search.emptyKeyword'))
     return
   }
-  searchLoading.value = true
+  closeCalendar()
   searchMode.value = true
+  searchItems.value = []
+  searchError.value = ''
   try {
-    searchItems.value = await discoverApi.search(kw, 0, source.value)
+    const items = await searchRequest.run(() => discoverApi.search(kw, 0, source.value))
+    if (items) searchItems.value = items
   } catch (e: unknown) {
-    ElMessage.error((e as Error).message || t('search.searchFailed'))
-    searchMode.value = false
-  } finally {
-    searchLoading.value = false
+    searchError.value = (e as Error).message || t('search.searchFailed')
   }
 }
 
 // 清空关键词 → 退出搜索态回到信息流。
 function clearSearch() {
+  searchRequest.invalidate()
+  searchError.value = ''
   if (searchMode.value) {
     searchMode.value = false
     searchItems.value = []
@@ -138,11 +86,17 @@ function clearSearch() {
 
 // 顶部刷新：搜索态重搜，否则刷信息流。
 function refresh() {
-  if (searchMode.value) doSearch()
+  if (calMode.value) void selectCalendar(calMode.value)
+  else if (searchMode.value) doSearch()
   else load(true)
 }
 
-const sourceLabel = (key: string) => recommendSources.find((s) => s.key === key)?.label ?? key
+function sourceLabel(key: string) {
+  if (!key) return t('cloud.all')
+  if (key === 'douban') return t('search.srcDouban')
+  if (key === 'cunguangji') return t('search.srcCunguangji')
+  return recommendSources.find((s) => s.key === key)?.label ?? key
+}
 
 // 与搜索页 MediaResultsGrid 同款徽标：类型/来源统一中文展示。
 const TYPE_LABELS = computed<Record<string, string>>(() => ({
@@ -161,6 +115,8 @@ function genreText(m: MediaInfo) {
 // 避免「寸光集 + 热映电影」「豆瓣 + 短剧」这类必然空态组合。后端 CategoryCapable 亦会兜底
 // 跳过不支持当前分类的源，但这里联动让选中态始终自洽。
 function selectSource(k: string) {
+  closeCalendar()
+  clearSearch()
   source.value = k
   if (k === 'cunguangji') {
     category.value = 'duanju'
@@ -171,6 +127,8 @@ function selectSource(k: string) {
 }
 
 function selectCategory(k: string) {
+  closeCalendar()
+  clearSearch()
   category.value = k
   if (k === 'duanju') {
     source.value = ''
@@ -187,7 +145,9 @@ function openMediaDetail(m: MediaInfo) {
 
 // ---- 开播日历 / 订阅日历（第三视图，与信息流/搜索并列） ----
 const calMode = ref<'' | 'tv' | 'movie' | 'mine'>('')
-const calLoading = ref(false)
+const calendarRequest = useLatestRequest()
+const calLoading = calendarRequest.running
+const calendarError = ref('')
 const calData = ref<Record<string, CalendarEpisode[]>>({})
 const calDays = ref(14)
 const calDates = computed(() => Object.keys(calData.value).sort())
@@ -196,18 +156,22 @@ function fmtDateLabel(d: string) {
   const weekday = t('recommend.weekday.' + dt.getDay())
   return t('recommend.dateLabel', { m: dt.getMonth() + 1, d: dt.getDate(), w: weekday })
 }
-async function selectCalendar(mode: '' | 'tv' | 'movie' | 'mine') {
-  calMode.value = mode
+function closeCalendar() {
+  calendarRequest.invalidate()
+  calMode.value = ''
+  calendarError.value = ''
   calData.value = {}
+}
+async function selectCalendar(mode: '' | 'tv' | 'movie' | 'mine') {
+  closeCalendar()
   if (mode === '') return
-  calLoading.value = true
+  calMode.value = mode
   try {
-    calData.value =
-      mode === 'mine' ? await recommendApi.subscriptionCalendar(30) : await recommendApi.calendar(mode, calDays.value)
+    const data = await calendarRequest.run(() =>
+      mode === 'mine' ? recommendApi.subscriptionCalendar(30) : recommendApi.calendar(mode, calDays.value))
+    if (data) calData.value = data
   } catch (e: unknown) {
-    ElMessage.error((e as Error).message || t('recommend.calendarLoadFailed'))
-  } finally {
-    calLoading.value = false
+    calendarError.value = (e as Error).message || t('recommend.calendarLoadFailed')
   }
 }
 function openCalendarDetail(ep: CalendarEpisode) {
@@ -219,8 +183,9 @@ function openCalendarDetail(ep: CalendarEpisode) {
 
 onMounted(() => load())
 onUnmounted(() => {
-  abortCtrl?.abort()
-  abortFind()
+  searchRequest.invalidate()
+  calendarRequest.invalidate()
+  closeFindDialog()
 })
 </script>
 
@@ -228,7 +193,7 @@ onUnmounted(() => {
   <div class="page" v-loading="searchLoading">
     <div class="head">
       <h2 class="title">{{ t('recommend.title') }}</h2>
-      <el-button :loading="loading || searchLoading" @click="refresh">{{ t('common.refresh') }}</el-button>
+      <el-button :loading="calMode ? calLoading : loading || searchLoading" @click="refresh">{{ t('common.refresh') }}</el-button>
     </div>
 
     <div class="filter-bar solid-card">
@@ -241,7 +206,7 @@ onUnmounted(() => {
           :aria-pressed="source === s.key"
           @click="selectSource(s.key)"
         >
-          {{ s.label }}
+          {{ sourceLabel(s.key) }}
         </button>
       </div>
       <div class="filter-group">
@@ -253,7 +218,7 @@ onUnmounted(() => {
           :aria-pressed="category === c.key && !calMode"
           @click="selectCategory(c.key)"
         >
-          {{ c.label }}
+          {{ t('recommend.filters.' + c.key) }}
         </button>
       </div>
       <!-- 开播日历视图：剧集/电影日历 + 我的订阅日历（单集粒度） -->
@@ -282,10 +247,11 @@ onUnmounted(() => {
       <div class="search-group">
         <el-input
           v-model="keyword"
+          :aria-label="t('recommend.searchPlaceholder')"
           :placeholder="t('recommend.searchPlaceholder')"
           clearable
           size="small"
-          @keyup.enter="doSearch"
+          @keydown.enter="submitSearch"
           @clear="clearSearch"
         />
         <el-button size="small" type="primary" :loading="searchLoading" @click="doSearch">{{
@@ -295,10 +261,29 @@ onUnmounted(() => {
     </div>
 
     <p v-if="loading && !items.length && !searchMode && !calMode" class="sub">{{ t('common.loading') }}</p>
+    <div
+      v-if="sourceErrors.length && !searchMode && !calMode"
+      class="source-status"
+    >
+      <span role="status">
+        {{ t('recommend.partialSources', { n: sourceErrors.length }) }}
+      </span>
+      <el-button :loading="loading" @click="refresh">
+        {{ t('common.retry') }}
+      </el-button>
+      <details>
+        <summary>{{ t('recommend.sourceDetails') }}</summary>
+        <ul><li v-for="(reason, i) in sourceErrors" :key="i">{{ reason }}</li></ul>
+      </details>
+    </div>
 
     <!-- 日历视图：按日期分组的开播/上映条目 -->
     <div v-if="calMode" v-loading="calLoading" class="calendar-view">
-      <template v-if="calDates.length">
+      <LoadFailure
+        v-if="calendarError" :title="t('recommend.calendarLoadFailed')"
+        :detail="calendarError" @retry="refresh"
+      />
+      <template v-else-if="calDates.length">
         <div v-for="d in calDates" :key="d" class="cal-day card solid-card">
           <div class="cal-date">
             {{ fmtDateLabel(d) }}<span class="text-muted small">（{{ d }}）</span>
@@ -321,17 +306,17 @@ onUnmounted(() => {
       </template>
       <EmptyState
         v-else-if="!calLoading"
-        
         :title="calMode === 'mine' ? t('recommend.calEmptyMine') : t('recommend.calEmpty')"
         :description="calMode === 'mine' ? t('recommend.calEmptyMineDesc') : t('recommend.calEmptyDesc')"
       />
     </div>
 
+    <LoadFailure v-else-if="searchError" :title="t('search.searchFailed')" :detail="searchError" @retry="doSearch" />
     <div v-else class="cards">
       <div
         v-a11y-button
         v-for="(m, i) in items"
-        :key="m.source_id || i"
+        :key="`${m.source}:${m.source_id || i}`"
         class="rec-card solid-card clickable"
         @click="openMediaDetail(m)"
       >
@@ -358,7 +343,7 @@ onUnmounted(() => {
     </div>
 
     <EmptyState
-      v-if="!items.length && !loading && !searchLoading && !calMode"
+      v-if="!items.length && !calMode && (searchMode ? !searchLoading && !searchError : !loading && !sourceErrors.length)"
       
       :title="searchMode ? t('recommend.noSearchResults') : t('recommend.emptyFeed')"
       :description="searchMode ? t('recommend.noSearchResultsDesc') : t('recommend.emptyFeedDesc')"
@@ -380,6 +365,8 @@ onUnmounted(() => {
       :poster-url="findPoster"
       :loading="findLoading"
       :results="findResults"
+      :error="findError"
+      @retry="retryFind"
       @close="closeFindDialog"
     />
   </div>

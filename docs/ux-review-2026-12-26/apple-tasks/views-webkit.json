@@ -1,0 +1,1190 @@
+[
+  {
+    "width": 320,
+    "id": "cspt_scratch",
+    "textLength": 79,
+    "height": 440,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "jgg",
+    "textLength": 140,
+    "height": 613,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "magic_scratch",
+    "textLength": 57,
+    "height": 433,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "medal_synthesis",
+    "textLength": 68,
+    "height": 221,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "longpt_wheel",
+    "textLength": 51,
+    "height": 557,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "longpt_daily",
+    "textLength": 42,
+    "height": 397,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "longpt_medal",
+    "textLength": 86,
+    "height": 366,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "novahd_scratch",
+    "textLength": 72,
+    "height": 360,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "novahd_lucky",
+    "textLength": 56,
+    "height": 346,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "ourbits_bet",
+    "textLength": 21,
+    "height": 213,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "panda_flip",
+    "textLength": 627,
+    "height": 1757,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "pting_gobang",
+    "textLength": 110,
+    "height": 506,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "panda_friendtrade",
+    "textLength": 5,
+    "height": 74,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "siqi_fishing",
+    "textLength": 5,
+    "height": 74,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "13city_wheel",
+    "textLength": 16,
+    "height": 502,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "13city_dice",
+    "textLength": 51,
+    "height": 327,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "cbg_wheel",
+    "textLength": 16,
+    "height": 512,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "cbg_slot",
+    "textLength": 15,
+    "height": 318,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "hdvideo_hilo",
+    "textLength": 29,
+    "height": 373,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "tangpt_lottery",
+    "textLength": 18,
+    "height": 510,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "ub_wheel",
+    "textLength": 44,
+    "height": 566,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "luckydraw_wheel",
+    "textLength": 44,
+    "height": 566,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "march_wheel",
+    "textLength": 44,
+    "height": 566,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "hxpt_redpacket",
+    "textLength": 44,
+    "height": 566,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "hhan_lucky_wheel",
+    "textLength": 44,
+    "height": 566,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "cbg_sicbo",
+    "textLength": 23,
+    "height": 292,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "ubits_redpacket",
+    "textLength": 21,
+    "height": 289,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "crab_fastthree",
+    "textLength": 52,
+    "height": 440,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "tangpt_slot",
+    "textLength": 21,
+    "height": 238,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "hdvideo_slots",
+    "textLength": 26,
+    "height": 292,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "hdvideo_bigsmall",
+    "textLength": 23,
+    "height": 292,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "hxpt_bigsmall",
+    "textLength": 235,
+    "height": 1365,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "panda_bigsmall",
+    "textLength": 235,
+    "height": 1365,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "tangpt_bigsmall",
+    "textLength": 235,
+    "height": 1365,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "audiences_blackjack",
+    "textLength": 46,
+    "height": 244,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "nxp_blackjack",
+    "textLength": 46,
+    "height": 244,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "opencd_blackjack",
+    "textLength": 46,
+    "height": 244,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "hdvideo_blackjack",
+    "textLength": 46,
+    "height": 244,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "magic_farm",
+    "textLength": 18,
+    "height": 153,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "siqi_plant",
+    "textLength": 18,
+    "height": 153,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "dubhe_stardust",
+    "textLength": 18,
+    "height": 153,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "zmpt_lotto",
+    "textLength": 214,
+    "height": 833,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "crab_unionlotto",
+    "textLength": 212,
+    "height": 833,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "id": "generic_sample",
+    "textLength": 14,
+    "height": 206,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "cspt_scratch",
+    "textLength": 79,
+    "height": 440,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "jgg",
+    "textLength": 140,
+    "height": 653,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "magic_scratch",
+    "textLength": 57,
+    "height": 433,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "medal_synthesis",
+    "textLength": 68,
+    "height": 200,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "longpt_wheel",
+    "textLength": 51,
+    "height": 597,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "longpt_daily",
+    "textLength": 42,
+    "height": 397,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "longpt_medal",
+    "textLength": 86,
+    "height": 366,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "novahd_scratch",
+    "textLength": 72,
+    "height": 360,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "novahd_lucky",
+    "textLength": 56,
+    "height": 346,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "ourbits_bet",
+    "textLength": 21,
+    "height": 213,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "panda_flip",
+    "textLength": 627,
+    "height": 1917,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "pting_gobang",
+    "textLength": 110,
+    "height": 506,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "panda_friendtrade",
+    "textLength": 5,
+    "height": 74,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "siqi_fishing",
+    "textLength": 5,
+    "height": 74,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "13city_wheel",
+    "textLength": 16,
+    "height": 446,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "13city_dice",
+    "textLength": 51,
+    "height": 327,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "cbg_wheel",
+    "textLength": 16,
+    "height": 456,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "cbg_slot",
+    "textLength": 15,
+    "height": 318,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "hdvideo_hilo",
+    "textLength": 29,
+    "height": 373,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "tangpt_lottery",
+    "textLength": 18,
+    "height": 466,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "ub_wheel",
+    "textLength": 44,
+    "height": 606,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "luckydraw_wheel",
+    "textLength": 44,
+    "height": 606,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "march_wheel",
+    "textLength": 44,
+    "height": 606,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "hxpt_redpacket",
+    "textLength": 44,
+    "height": 606,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "hhan_lucky_wheel",
+    "textLength": 44,
+    "height": 606,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "cbg_sicbo",
+    "textLength": 23,
+    "height": 292,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "ubits_redpacket",
+    "textLength": 21,
+    "height": 289,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "crab_fastthree",
+    "textLength": 52,
+    "height": 416,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "tangpt_slot",
+    "textLength": 21,
+    "height": 238,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "hdvideo_slots",
+    "textLength": 26,
+    "height": 292,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "hdvideo_bigsmall",
+    "textLength": 23,
+    "height": 292,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "hxpt_bigsmall",
+    "textLength": 235,
+    "height": 1279,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "panda_bigsmall",
+    "textLength": 235,
+    "height": 1279,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "tangpt_bigsmall",
+    "textLength": 235,
+    "height": 1279,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "audiences_blackjack",
+    "textLength": 46,
+    "height": 244,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "nxp_blackjack",
+    "textLength": 46,
+    "height": 244,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "opencd_blackjack",
+    "textLength": 46,
+    "height": 244,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "hdvideo_blackjack",
+    "textLength": 46,
+    "height": 244,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "magic_farm",
+    "textLength": 18,
+    "height": 153,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "siqi_plant",
+    "textLength": 18,
+    "height": 153,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "dubhe_stardust",
+    "textLength": 18,
+    "height": 153,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "zmpt_lotto",
+    "textLength": 212,
+    "height": 737,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "crab_unionlotto",
+    "textLength": 213,
+    "height": 737,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "id": "generic_sample",
+    "textLength": 14,
+    "height": 206,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "cspt_scratch",
+    "textLength": 79,
+    "height": 440,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "jgg",
+    "textLength": 140,
+    "height": 789,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "magic_scratch",
+    "textLength": 57,
+    "height": 433,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "medal_synthesis",
+    "textLength": 68,
+    "height": 157,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "longpt_wheel",
+    "textLength": 51,
+    "height": 673,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "longpt_daily",
+    "textLength": 42,
+    "height": 286,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "longpt_medal",
+    "textLength": 86,
+    "height": 346,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "novahd_scratch",
+    "textLength": 72,
+    "height": 360,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "novahd_lucky",
+    "textLength": 56,
+    "height": 297,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "ourbits_bet",
+    "textLength": 21,
+    "height": 213,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "panda_flip",
+    "textLength": 627,
+    "height": 716,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "pting_gobang",
+    "textLength": 110,
+    "height": 436,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "panda_friendtrade",
+    "textLength": 5,
+    "height": 74,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "siqi_fishing",
+    "textLength": 5,
+    "height": 74,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "13city_wheel",
+    "textLength": 16,
+    "height": 442,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "13city_dice",
+    "textLength": 51,
+    "height": 327,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "cbg_wheel",
+    "textLength": 16,
+    "height": 452,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "cbg_slot",
+    "textLength": 15,
+    "height": 330,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "hdvideo_hilo",
+    "textLength": 29,
+    "height": 373,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "tangpt_lottery",
+    "textLength": 18,
+    "height": 462,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "ub_wheel",
+    "textLength": 44,
+    "height": 571,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "luckydraw_wheel",
+    "textLength": 44,
+    "height": 571,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "march_wheel",
+    "textLength": 44,
+    "height": 571,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "hxpt_redpacket",
+    "textLength": 44,
+    "height": 571,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "hhan_lucky_wheel",
+    "textLength": 44,
+    "height": 571,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "cbg_sicbo",
+    "textLength": 23,
+    "height": 292,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "ubits_redpacket",
+    "textLength": 21,
+    "height": 289,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "crab_fastthree",
+    "textLength": 52,
+    "height": 392,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "tangpt_slot",
+    "textLength": 21,
+    "height": 238,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "hdvideo_slots",
+    "textLength": 26,
+    "height": 292,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "hdvideo_bigsmall",
+    "textLength": 23,
+    "height": 292,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "hxpt_bigsmall",
+    "textLength": 235,
+    "height": 951,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "panda_bigsmall",
+    "textLength": 235,
+    "height": 951,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "tangpt_bigsmall",
+    "textLength": 235,
+    "height": 951,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "audiences_blackjack",
+    "textLength": 46,
+    "height": 195,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "nxp_blackjack",
+    "textLength": 46,
+    "height": 195,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "opencd_blackjack",
+    "textLength": 46,
+    "height": 195,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "hdvideo_blackjack",
+    "textLength": 46,
+    "height": 195,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "magic_farm",
+    "textLength": 18,
+    "height": 153,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "siqi_plant",
+    "textLength": 18,
+    "height": 153,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "dubhe_stardust",
+    "textLength": 18,
+    "height": 153,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "zmpt_lotto",
+    "textLength": 213,
+    "height": 545,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "crab_unionlotto",
+    "textLength": 213,
+    "height": 545,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "id": "generic_sample",
+    "textLength": 14,
+    "height": 206,
+    "overflow": 0,
+    "selected": 1,
+    "errors": []
+  }
+]

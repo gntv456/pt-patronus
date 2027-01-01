@@ -9,12 +9,14 @@ import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { announcementApi, type AnnouncementResult } from '@/api/announcement'
 import { friendlySiteError } from '@/utils/siteError'
-import EmptyState from '@/components/EmptyState.vue'
+import SiteResultsEmpty from '@/components/SiteResultsEmpty.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 import SiteFilterDialog from '@/components/SiteFilterDialog.vue'
 
 const { t } = useI18n()
 const results = ref<AnnouncementResult[]>([])
-const loading = ref(false)
+const loading = ref(true)
+const loadFailed = ref(false)
 const syncingId = ref<number | null>(null)
 // 每站是否展开完整正文（多条公告时折叠）
 const openSite = ref<Record<number, boolean>>({})
@@ -37,6 +39,7 @@ async function load(refresh = false) {
   const ctrl = new AbortController()
   abortCtrl = ctrl
   loading.value = true
+  loadFailed.value = false
   results.value = []
   try {
     await announcementApi.streamAll(
@@ -50,7 +53,7 @@ async function load(refresh = false) {
       ctrl.signal,
     )
   } catch (e: unknown) {
-    if ((e as Error).name !== 'AbortError') ElMessage.error((e as Error).message || t('announcements.loadFailed'))
+    if (!ctrl.signal.aborted && (e as Error).name !== 'AbortError') loadFailed.value = true
   } finally {
     if (abortCtrl === ctrl) {
       loading.value = false
@@ -77,20 +80,21 @@ onUnmounted(() => abortCtrl?.abort())
 </script>
 
 <template>
-  <div class="page" v-loading="loading && !filtered.length">
+  <div class="page site-results" v-loading="loading && !filtered.length">
     <div class="head">
       <h2 class="title">{{ t('announcements.title') }}</h2>
       <div class="head-tools">
-        <SiteFilterDialog v-model="selectedSiteIds" :sites="sites" :title="t('announcements.siteFilterTitle')" />
+        <SiteFilterDialog v-if="sites.length || selectedSiteIds.length"
+          v-model="selectedSiteIds" :sites="sites" :title="t('announcements.siteFilterTitle')" />
         <el-button :loading="loading" @click="load(true)">{{ t('announcements.refreshAll') }}</el-button>
       </div>
     </div>
 
-    <EmptyState
-      v-if="!filtered.length && !loading"
-      
-      :title="selectedSiteIds.length === 0 ? t('announcements.emptyTitle') : t('announcements.emptySiteTitle')"
-      :description="selectedSiteIds.length === 0 ? t('announcements.emptyDesc') : t('announcements.emptySiteDesc')"
+    <LoadFailure v-if="loadFailed" :title="t('announcements.loadFailed')"
+      @retry="load(true)" />
+    <SiteResultsEmpty v-else-if="!loading && !filtered.length"
+      :title="t('nextStep.announcements')"
+      :filtered="!!selectedSiteIds.length" @reset="selectedSiteIds = []"
     />
 
     <div class="groups">

@@ -15,7 +15,7 @@ import { useFeedback } from '@/composables/useFeedback'
 // （父级 v-model:params）：表单字段修改经 update:params 回传，消除对 prop 的直接突变。
 const { t } = useI18n()
 const feedback = useFeedback()
-const params = defineModel<Record<string, any>>('params', { required: true })
+const params = defineModel<Record<string, unknown>>('params', { required: true })
 
 const props = defineProps<{ schema: ParamField[] }>()
 
@@ -44,14 +44,18 @@ watch(() => props.schema, loadOptions, { immediate: true })
 
 // kv 字段新增一行：行内输入框录入键名，避免 window.prompt 阻塞且键盘可达。
 const kvNewKey = ref<Record<string, string>>({})
-function addKvRow(target: Record<string, any>, field: string) {
+function entries(field: string): Record<string, string> {
+  const value = params.value[field]
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
+  return value as Record<string, string>
+}
+function addKvRow(field: string) {
   const k = (kvNewKey.value[field] || '').trim()
   if (!k) {
     feedback.toast(t('npf.keyName'), 'warning')
     return
   }
-  if (!target[field]) target[field] = {}
-  target[field][k] = ''
+  params.value[field] = { ...entries(field), [k]: '' }
   kvNewKey.value[field] = ''
 }
 
@@ -104,7 +108,7 @@ const advOpen = ref(false)
         <el-input
           v-if="f.type === 'text'"
           :id="'npf-' + f.name"
-          v-model="params[f.name]"
+          v-model="params[f.name] as string"
           size="small"
           :placeholder="f.help || ''"
           :aria-invalid="!!fieldErrors[f.name]"
@@ -114,14 +118,15 @@ const advOpen = ref(false)
         <!-- 数字 -->
         <el-input-number
           v-else-if="f.type === 'number'"
-          v-model="params[f.name]"
+          v-model="params[f.name] as number"
           size="small"
           controls-position="right"
           style="width: 100%"
         />
 
         <!-- 选择 -->
-        <el-select v-else-if="f.type === 'select'" v-model="params[f.name]" size="small" style="width: 100%">
+        <el-select v-else-if="f.type === 'select'"
+          v-model="params[f.name] as string | number | boolean" size="small" style="width: 100%">
           <el-option v-for="o in f.options || []" :key="String(o.value)" :label="o.label" :value="o.value" />
         </el-select>
 
@@ -129,7 +134,7 @@ const advOpen = ref(false)
         <el-input
           v-else-if="f.type === 'textarea'"
           :id="'npf-' + f.name"
-          v-model="params[f.name]"
+          v-model="params[f.name] as string"
           type="textarea"
           size="small"
           :rows="3"
@@ -139,13 +144,14 @@ const advOpen = ref(false)
         />
 
         <!-- 开关 -->
-        <el-switch v-else-if="f.type === 'switch'" v-model="params[f.name]" />
+        <el-switch v-else-if="f.type === 'switch'"
+          v-model="params[f.name] as boolean" />
 
         <!-- 键值对 -->
         <div v-else-if="f.type === 'kv'" class="kv">
-          <div v-for="(row, idx) in Object.keys(params[f.name] || {})" :key="idx" class="kv-row">
-            <el-input v-model="params[f.name][row]" size="small" style="flex: 1" :aria-label="row" />
-            <el-button size="small" type="danger" plain :aria-label="t('common.delete')" @click="delete params[f.name][row]">
+          <div v-for="(row, idx) in Object.keys(entries(f.name))" :key="idx" class="kv-row">
+            <el-input v-model="entries(f.name)[row]" size="small" style="flex: 1" :aria-label="row" />
+            <el-button size="small" type="danger" plain :aria-label="t('common.delete')" @click="delete entries(f.name)[row]">
               <SptIcon name="x" :size="14" />
             </el-button>
           </div>
@@ -155,9 +161,9 @@ const advOpen = ref(false)
               size="small"
               :placeholder="t('npf.keyName')"
               :aria-label="t('npf.keyName')"
-              @keyup.enter="addKvRow(params, f.name)"
+              @keyup.enter="addKvRow(f.name)"
             />
-            <el-button size="small" @click="addKvRow(params, f.name)">
+            <el-button size="small" @click="addKvRow(f.name)">
               <SptIcon name="plus" :size="14" /> {{ t('common.add') }}
             </el-button>
           </div>
@@ -166,7 +172,7 @@ const advOpen = ref(false)
         <!-- 站点选择 -->
         <el-select
           v-else-if="f.type === 'site_select'"
-          v-model="params[f.name]"
+          v-model="params[f.name] as number"
           size="small"
           filterable
           style="width: 100%"
@@ -178,7 +184,7 @@ const advOpen = ref(false)
         <!-- 下载器选择 -->
         <el-select
           v-else-if="f.type === 'downloader_select'"
-          v-model="params[f.name]"
+          v-model="params[f.name] as number"
           size="small"
           filterable
           style="width: 100%"
@@ -200,16 +206,18 @@ const advOpen = ref(false)
       </button>
       <div v-if="advOpen" class="adv-body">
         <div class="field row">
-          <el-switch v-model="params['loop']" />
+          <el-switch v-model="params.loop as boolean" />
           <span class="small">{{ t('npf.retryEnable') }}</span>
         </div>
         <div class="field">
           <label>{{ t('npf.retryTimes') }}</label>
-          <el-input-number v-model="params['loop_times']" size="small" :min="1" :max="20" style="width: 100%" />
+          <el-input-number v-model="params.loop_times as number"
+            size="small" :min="1" :max="20" style="width: 100%" />
         </div>
         <div class="field">
           <label>{{ t('npf.retryInterval') }}</label>
-          <el-input-number v-model="params['loop_interval_sec']" size="small" :min="0" :max="60" style="width: 100%" />
+          <el-input-number v-model="params.loop_interval_sec as number"
+            size="small" :min="0" :max="60" style="width: 100%" />
         </div>
       </div>
     </div>

@@ -1,0 +1,71 @@
+# Flutter · 65 个界面
+
+四种模拟尺寸和字号，离线测试。WebView 只覆盖原生外壳。点击实测数字可核对独立矩阵日志。
+
+| 页面 | 320 / 1× | 360 / 1× | 360 / 2× | 1024 / 1.3× |
+|---|---|---|---|---|
+| [AccountPage](../../../mobile/lib/features/account/account_page.dart#L24) | [通过](matrix.log#L137) | [通过](matrix.log#L7) | [通过](matrix.log#L72) | [通过](matrix.log#L202) |
+| [AdapterHealthPage](../../../mobile/lib/features/adapter_health/adapter_health_page.dart#L17) | [通过](matrix.log#L138) | [通过](matrix.log#L8) | [通过](matrix.log#L73) | [通过](matrix.log#L203) |
+| [AnnouncementsPage](../../../mobile/lib/features/announcements/announcements_page.dart#L14) | [通过](matrix.log#L139) | [通过](matrix.log#L9) | [通过](matrix.log#L74) | [通过](matrix.log#L204) |
+| [AssessmentPage](../../../mobile/lib/features/assessment/assessment_page.dart#L15) | [通过](matrix.log#L140) | [通过](matrix.log#L10) | [通过](matrix.log#L75) | [通过](matrix.log#L205) |
+| [AssistantPage](../../../mobile/lib/features/assistant/assistant_page.dart#L18) | [通过](matrix.log#L141) | [通过](matrix.log#L11) | [通过](matrix.log#L76) | [通过](matrix.log#L206) |
+| [BackupPage](../../../mobile/lib/features/backup/backup_page.dart#L17) | [通过](matrix.log#L142) | [通过](matrix.log#L12) | [通过](matrix.log#L77) | [通过](matrix.log#L207) |
+| [BrushFlowPage](../../../mobile/lib/features/brushflow/brushflow_page.dart#L24) | [通过](matrix.log#L143) | [通过](matrix.log#L13) | [通过](matrix.log#L78) | [通过](matrix.log#L208) |
+| [CloudPage](../../../mobile/lib/features/cloud/cloud_page.dart#L21) | [通过](matrix.log#L144) | [通过](matrix.log#L14) | [通过](matrix.log#L79) | [通过](matrix.log#L209) |
+| [ContractPage](../../../mobile/lib/features/contract/contract_page.dart#L20) | [通过](matrix.log#L145) | [通过](matrix.log#L15) | [通过](matrix.log#L80) | [通过](matrix.log#L210) |
+| [DashboardPage](../../../mobile/lib/features/dashboard/dashboard_page.dart#L73) | [通过](matrix.log#L146) | [通过](matrix.log#L16) | [通过](matrix.log#L81) | [通过](matrix.log#L211) |
+| [DoctorPage](../../../mobile/lib/features/doctor/doctor_page.dart#L10) | [通过](matrix.log#L147) | [通过](matrix.log#L17) | [通过](matrix.log#L82) | [通过](matrix.log#L212) |
+| [DownloadersPage](../../../mobile/lib/features/downloaders/downloaders_page.dart#L124) | [通过](matrix.log#L148) | [通过](matrix.log#L18) | [通过](matrix.log#L83) | [通过](matrix.log#L213) |
+| [BetGameView](../../../mobile/lib/features/entertainment/bet_game_view.dart#L10) | [通过](matrix.log#L149) | [通过](matrix.log#L19) | [通过](matrix.log#L84) | [通过](matrix.log#L214) |
+| [BigSmallView](../../../mobile/lib/features/entertainment/bigsmall_view.dart#L19) | [通过](matrix.log#L150) | [通过](matrix.log#L20) | [通过](matrix.log#L85) | [通过](matrix.log#L215) |
+| [BlackjackGameView](../../../mobile/lib/features/entertainment/blackjack_game_view.dart#L9) | [通过](matrix.log#L151) | [通过](matrix.log#L21) | [通过](matrix.log#L86) | [通过](matrix.log#L216) |
+| [CardSynthView](../../../mobile/lib/features/entertainment/card_synth_view.dart#L10) | [通过](matrix.log#L152) | [通过](matrix.log#L22) | [通过](matrix.log#L87) | [通过](matrix.log#L217) |
+| [CsptScratchView](../../../mobile/lib/features/entertainment/cspt_scratch_view.dart#L13) | [通过](matrix.log#L153) | [通过](matrix.log#L23) | [通过](matrix.log#L88) | [通过](matrix.log#L218) |
+| [EntertainmentPage](../../../mobile/lib/features/entertainment/entertainment_page.dart#L32) | [通过](matrix.log#L165) | [通过](matrix.log#L35) | [通过](matrix.log#L100) | [通过](matrix.log#L230) |
+| [EventBetView](../../../mobile/lib/features/entertainment/event_bet_view.dart#L11) | [通过](matrix.log#L154) | [通过](matrix.log#L24) | [通过](matrix.log#L89) | [通过](matrix.log#L219) |
+| [JggGameView](../../../mobile/lib/features/entertainment/jgg_game_view.dart#L13) | [通过](matrix.log#L155) | [通过](matrix.log#L25) | [通过](matrix.log#L90) | [通过](matrix.log#L220) |
+| [LongPTDailyView](../../../mobile/lib/features/entertainment/longpt_daily_view.dart#L11) | [通过](matrix.log#L156) | [通过](matrix.log#L26) | [通过](matrix.log#L91) | [通过](matrix.log#L221) |
+| [LongPTMedalView](../../../mobile/lib/features/entertainment/longpt_medal_view.dart#L11) | [通过](matrix.log#L157) | [通过](matrix.log#L27) | [通过](matrix.log#L92) | [通过](matrix.log#L222) |
+| [LongPTWheelView](../../../mobile/lib/features/entertainment/longpt_wheel_view.dart#L14) | [通过](matrix.log#L158) | [通过](matrix.log#L28) | [通过](matrix.log#L93) | [通过](matrix.log#L223) |
+| [MagicFarmView](../../../mobile/lib/features/entertainment/magic_farm_view.dart#L11) | [通过](matrix.log#L159) | [通过](matrix.log#L29) | [通过](matrix.log#L94) | [通过](matrix.log#L224) |
+| [MagicScratchView](../../../mobile/lib/features/entertainment/magic_scratch_view.dart#L10) | [通过](matrix.log#L160) | [通过](matrix.log#L30) | [通过](matrix.log#L95) | [通过](matrix.log#L225) |
+| [NovaHDLuckyView](../../../mobile/lib/features/entertainment/novahd_lucky_view.dart#L11) | [通过](matrix.log#L161) | [通过](matrix.log#L31) | [通过](matrix.log#L96) | [通过](matrix.log#L226) |
+| [NovaHDScratchView](../../../mobile/lib/features/entertainment/novahd_scratch_view.dart#L11) | [通过](matrix.log#L162) | [通过](matrix.log#L32) | [通过](matrix.log#L97) | [通过](matrix.log#L227) |
+| [PandaFlipView](../../../mobile/lib/features/entertainment/panda_flip_view.dart#L17) | [通过](matrix.log#L163) | [通过](matrix.log#L33) | [通过](matrix.log#L98) | [通过](matrix.log#L228) |
+| [SpinnerGameView](../../../mobile/lib/features/entertainment/spinner_game_view.dart#L12) | [通过](matrix.log#L164) | [通过](matrix.log#L34) | [通过](matrix.log#L99) | [通过](matrix.log#L229) |
+| [FileManagePage](../../../mobile/lib/features/file_manage/file_manage_page.dart#L70) | [通过](matrix.log#L166) | [通过](matrix.log#L36) | [通过](matrix.log#L101) | [通过](matrix.log#L231) |
+| [FilterRulesPage](../../../mobile/lib/features/filter_rules/filter_rules_page.dart#L27) | [通过](matrix.log#L167) | [通过](matrix.log#L37) | [通过](matrix.log#L102) | [通过](matrix.log#L232) |
+| [FreeleechPage](../../../mobile/lib/features/freeleech/freeleech_page.dart#L17) | [通过](matrix.log#L168) | [通过](matrix.log#L38) | [通过](matrix.log#L103) | [通过](matrix.log#L233) |
+| [HaremPage](../../../mobile/lib/features/harem/harem_page.dart#L35) | [通过](matrix.log#L169) | [通过](matrix.log#L39) | [通过](matrix.log#L104) | [通过](matrix.log#L234) |
+| [HomeShell](../../../mobile/lib/features/home/home_shell.dart#L24) | [通过](matrix.log#L134) | [通过](matrix.log#L4) | [通过](matrix.log#L69) | [通过](matrix.log#L199) |
+| [LoginPage](../../../mobile/lib/features/login/login_page.dart#L18) | [通过](matrix.log#L170) | [通过](matrix.log#L40) | [通过](matrix.log#L105) | [通过](matrix.log#L235) |
+| [ServerConfigPage](../../../mobile/lib/features/login/server_config_page.dart#L16) | [通过](matrix.log#L171) | [通过](matrix.log#L41) | [通过](matrix.log#L106) | [通过](matrix.log#L236) |
+| [MedalWallPage](../../../mobile/lib/features/medal_wall/medal_wall_page.dart#L19) | [通过](matrix.log#L172) | [通过](matrix.log#L42) | [通过](matrix.log#L107) | [通过](matrix.log#L237) |
+| [MediaDetailPage](../../../mobile/lib/features/media/media_detail_page.dart#L29) | [通过](matrix.log#L173) | [通过](matrix.log#L43) | [通过](matrix.log#L108) | [通过](matrix.log#L238) |
+| [MediaSettingsPage](../../../mobile/lib/features/media/media_settings_page.dart#L11) | [通过](matrix.log#L174) | [通过](matrix.log#L44) | [通过](matrix.log#L109) | [通过](matrix.log#L239) |
+| [MediaQualityPage](../../../mobile/lib/features/media_quality/media_quality_page.dart#L15) | [通过](matrix.log#L175) | [通过](matrix.log#L45) | [通过](matrix.log#L110) | [通过](matrix.log#L240) |
+| [MediaServerPage](../../../mobile/lib/features/media_server/media_server_page.dart#L21) | [通过](matrix.log#L176) | [通过](matrix.log#L46) | [通过](matrix.log#L111) | [通过](matrix.log#L241) |
+| [MessagesPage](../../../mobile/lib/features/messages/messages_page.dart#L13) | [通过](matrix.log#L177) | [通过](matrix.log#L47) | [通过](matrix.log#L112) | [通过](matrix.log#L242) |
+| [InAppWebViewPage](../../../mobile/lib/features/monitor/inapp_webview_page.dart#L8) | [通过](matrix.log#L135) | [通过](matrix.log#L5) | [通过](matrix.log#L70) | [通过](matrix.log#L200) |
+| [MonitorDetailPage](../../../mobile/lib/features/monitor/monitor_detail_page.dart#L21) | [通过](matrix.log#L178) | [通过](matrix.log#L48) | [通过](matrix.log#L113) | [通过](matrix.log#L243) |
+| [MonitorPage](../../../mobile/lib/features/monitor/monitor_page.dart#L26) | [通过](matrix.log#L179) | [通过](matrix.log#L49) | [通过](matrix.log#L114) | [通过](matrix.log#L244) |
+| [NoticePage](../../../mobile/lib/features/notice/notice_page.dart#L17) | [通过](matrix.log#L180) | [通过](matrix.log#L50) | [通过](matrix.log#L115) | [通过](matrix.log#L245) |
+| [NotificationSettingsPage](../../../mobile/lib/features/notification/notification_settings_page.dart#L17) | [通过](matrix.log#L181) | [通过](matrix.log#L51) | [通过](matrix.log#L116) | [通过](matrix.log#L246) |
+| [OpsPage](../../../mobile/lib/features/ops/ops_page.dart#L19) | [通过](matrix.log#L182) | [通过](matrix.log#L52) | [通过](matrix.log#L117) | [通过](matrix.log#L247) |
+| [PluginPage](../../../mobile/lib/features/plugin/plugin_page.dart#L11) | [通过](matrix.log#L183) | [通过](matrix.log#L53) | [通过](matrix.log#L118) | [通过](matrix.log#L248) |
+| [RecommendPage](../../../mobile/lib/features/recommend/recommend_page.dart#L22) | [通过](matrix.log#L184) | [通过](matrix.log#L54) | [通过](matrix.log#L119) | [通过](matrix.log#L249) |
+| [ReseedPage](../../../mobile/lib/features/reseed/reseed_page.dart#L25) | [通过](matrix.log#L185) | [通过](matrix.log#L55) | [通过](matrix.log#L120) | [通过](matrix.log#L250) |
+| [RssPage](../../../mobile/lib/features/rss/rss_page.dart#L21) | [通过](matrix.log#L186) | [通过](matrix.log#L56) | [通过](matrix.log#L121) | [通过](matrix.log#L251) |
+| [SaveptPage](../../../mobile/lib/features/savept/savept_page.dart#L27) | [通过](matrix.log#L187) | [通过](matrix.log#L57) | [通过](matrix.log#L122) | [通过](matrix.log#L252) |
+| [SearchPage](../../../mobile/lib/features/search/search_page.dart#L35) | [通过](matrix.log#L188) | [通过](matrix.log#L58) | [通过](matrix.log#L123) | [通过](matrix.log#L253) |
+| [SiteRequestsPage](../../../mobile/lib/features/site_requests/site_requests_page.dart#L17) | [通过](matrix.log#L189) | [通过](matrix.log#L59) | [通过](matrix.log#L124) | [通过](matrix.log#L254) |
+| [SitesPage](../../../mobile/lib/features/sites/sites_page.dart#L25) | [通过](matrix.log#L190) | [通过](matrix.log#L60) | [通过](matrix.log#L125) | [通过](matrix.log#L255) |
+| [SubscriptionsPage](../../../mobile/lib/features/subscriptions/subscriptions_page.dart#L24) | [通过](matrix.log#L191) | [通过](matrix.log#L61) | [通过](matrix.log#L126) | [通过](matrix.log#L256) |
+| [SubtitlePage](../../../mobile/lib/features/subtitle/subtitle_page.dart#L18) | [通过](matrix.log#L192) | [通过](matrix.log#L62) | [通过](matrix.log#L127) | [通过](matrix.log#L257) |
+| [LogsPage](../../../mobile/lib/features/system/logs_page.dart#L17) | [通过](matrix.log#L193) | [通过](matrix.log#L63) | [通过](matrix.log#L128) | [通过](matrix.log#L258) |
+| [SystemSettingsPage](../../../mobile/lib/features/system_settings/system_settings_page.dart#L30) | [通过](matrix.log#L194) | [通过](matrix.log#L64) | [通过](matrix.log#L129) | [通过](matrix.log#L259) |
+| [TraktPage](../../../mobile/lib/features/trakt/trakt_page.dart#L15) | [通过](matrix.log#L195) | [通过](matrix.log#L65) | [通过](matrix.log#L130) | [通过](matrix.log#L260) |
+| [TransferPage](../../../mobile/lib/features/transfer/transfer_page.dart#L19) | [通过](matrix.log#L196) | [通过](matrix.log#L66) | [通过](matrix.log#L131) | [通过](matrix.log#L261) |
+| [WebViewLoginPage](../../../mobile/lib/features/webview_login/webview_login_page.dart#L12) | [通过](matrix.log#L136) | [通过](matrix.log#L6) | [通过](matrix.log#L71) | [通过](matrix.log#L201) |
+| [WorkflowEditorPage](../../../mobile/lib/features/workflow/workflow_editor_page.dart#L20) | [通过](matrix.log#L197) | [通过](matrix.log#L67) | [通过](matrix.log#L132) | [通过](matrix.log#L262) |
+| [WorkflowListPage](../../../mobile/lib/features/workflow/workflow_list_page.dart#L18) | [通过](matrix.log#L198) | [通过](matrix.log#L68) | [通过](matrix.log#L133) | [通过](matrix.log#L263) |

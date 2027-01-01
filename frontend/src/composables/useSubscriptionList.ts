@@ -15,19 +15,26 @@ const t = (k: string) => i18n.global.t(k)
 export function useSubscriptionList() {
   const list = ref<Subscription[]>([])
   const loading = ref(false)
+  const loadError = ref('')
+  let loadSeq = 0
   const checking = ref<number | null>(null)
 
   async function load() {
+    const seq = ++loadSeq
     loading.value = true
+    loadError.value = ''
     try {
       const items = await subscribeApi.list()
+      if (seq !== loadSeq) return
       // 归一列表项切片字段：旧订阅/异常数据可能回 null，模板直接读 .length 会崩整个页面。
       list.value = items.map((s) => ({ ...s, promo_types: s.promo_types ?? [], site_ids: s.site_ids ?? [] }))
       void fillMissingPosters(list.value)
     } catch (e: unknown) {
-      ElMessage.error((e as Error).message || t('common.loadFailed'))
+      if (seq === loadSeq) {
+        loadError.value = (e as Error).message || t('common.loadFailed')
+      }
     } finally {
-      loading.value = false
+      if (seq === loadSeq) loading.value = false
     }
   }
 
@@ -75,11 +82,15 @@ export function useSubscriptionList() {
     }
   }
 
-  async function setResolution(s: Subscription) {
+  async function setResolution(s: Subscription, value: string) {
+    const prev = s.resolution
+    if (value === prev) return
+    s.resolution = value
     try {
-      await subscribeApi.update(s.id, { resolution: s.resolution })
+      await subscribeApi.update(s.id, { resolution: value })
       ElMessage.success(t('opusesubscriptionlist.k3'))
     } catch (e: unknown) {
+      if (s.resolution === value) s.resolution = prev
       ElMessage.error((e as Error).message || t('common.updateFailed'))
     }
   }
@@ -127,5 +138,8 @@ export function useSubscriptionList() {
     }
   }
 
-  return { list, loading, checking, load, checkNow, toggleStatus, setResolution, setPromoTypes, setSiteIds, remove }
+  return {
+    list, loading, loadError, checking, load, checkNow, toggleStatus,
+    setResolution, setPromoTypes, setSiteIds, remove,
+  }
 }

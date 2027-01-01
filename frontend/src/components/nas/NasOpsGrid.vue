@@ -26,6 +26,7 @@ const emit = defineEmits<{
   (e: 'credentials'): void
   (e: 'configs'): void
   (e: 'monitor'): void
+  (e: 'alerts'): void
 }>()
 </script>
 
@@ -90,7 +91,7 @@ const emit = defineEmits<{
       </svg>
       <span>{{ t('nog.opsCenter') }}</span>
     </button>
-    <button class="sc-tab sc-alert" @click="emit('go', 'settings')">
+    <button class="sc-tab sc-alert" @click="emit('alerts')">
       <svg viewBox="0 0 24 24" class="sc-ico">
         <path
           d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5S10.5 3.17 10.5 4v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"
@@ -178,9 +179,9 @@ const emit = defineEmits<{
 }
 
 @media (max-width: 760px) {
-  .sc-tab span {
-    font-size: 0;
-  }
+  .ops-shortcuts { flex-wrap: wrap; }
+  .sc-tab span { font-size: var(--fs-xs); }
+  .sc-tab { min-height: 44px; }
   .sc-tab em {
     font-size: var(--fs-2xs);
   }

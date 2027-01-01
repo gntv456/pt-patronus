@@ -31,14 +31,25 @@ const emit = defineEmits<{
   detail: [hash: string]
 }>()
 
-const selected = ref<string[]>([])
+const table = ref<{ clearSelection(): void }>()
+const selection = ref<string[]>([])
 const stateLabel = useStateLabel()
 
 const { search, stateFilter, categoryFilter, page, pageSize, filtered, paged, hasFilters, onSortChange, clearFilters } =
   useTorrentTableFilters(() => props.torrents)
 
+// 保留跨页勾选，但不能把已筛掉或已经消失的任务带进批量操作。
+const selected = computed(() => {
+  if (!selection.value.length) return []
+  const visible = new Set(filtered.value.map((row) => row.hash))
+  return selection.value.filter((hash) => visible.has(hash))
+})
+watch([search, stateFilter, categoryFilter, () => props.downloaderId], () => {
+  selection.value = []
+  table.value?.clearSelection()
+})
 function onSelectionChange(rows: Torrent[]) {
-  selected.value = rows.map((row) => row.hash)
+  selection.value = rows.map((row) => row.hash)
 }
 async function op(fn: () => Promise<DownloaderResult>, msg: string) {
   try {
@@ -182,6 +193,7 @@ function batchCmd(command: 'pause' | 'resume' | 'recheck' | 'reannounce' | 'forc
 }
 
 function onBatchCommand(command: string) {
+  if (!selected.value.length) return
   if (command === 'remove') emit('dialog', { kind: 'remove', hashes: selected.value })
   else if (['category', 'tags', 'limits', 'share-limits'].includes(command))
     emit('dialog', { kind: command as DialogKind, hashes: selected.value })
@@ -259,7 +271,9 @@ function onBatchCommand(command: string) {
     </div>
 
     <el-table
+      ref="table"
       :data="paged"
+      :empty-text="hasFilters ? t('tt.noMatch') : t('common.noData')"
       style="width: 100%"
       row-key="hash"
       @selection-change="onSelectionChange"
@@ -337,8 +351,7 @@ function onBatchCommand(command: string) {
         </template>
       </el-table-column>
     </el-table>
-    <div v-if="!filtered.length" class="empty">{{ t('tt.noMatch') }}</div>
-    <div v-else class="pager-row">
+    <div v-if="filtered.length" class="pager-row">
       <el-pagination
         v-model:current-page="page"
         v-model:page-size="pageSize"
@@ -346,7 +359,7 @@ function onBatchCommand(command: string) {
         :page-sizes="[50, 100, 200]"
         layout="total, sizes, prev, pager, next"
         background
-        small
+        size="small"
       />
     </div>
 

@@ -78,7 +78,12 @@ class _ReseedPageState extends State<ReseedPage> with ReseedOpsMixin {
             style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
           ),
           const SizedBox(width: 8),
-          _iyuuBadge(),
+          Flexible(
+            child: LayoutBuilder(
+              builder: (context, box) =>
+                  _iyuuBadge(compact: box.maxWidth < 116),
+            ),
+          ),
         ],
       ),
       actions: [

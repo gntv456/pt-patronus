@@ -201,8 +201,9 @@ class _SpinnerGameViewState extends State<SpinnerGameView>
                 boxShadow: const [BoxShadow(color: Color(0x4D6366F1), blurRadius: 14, spreadRadius: 2)]),
               child: _playing
                   ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 3))
-                  : Column(mainAxisAlignment: MainAxisAlignment.center, children: const [
-                      Text('🎲', style: TextStyle(fontSize: 22)),
+                  : Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      if (MediaQuery.textScalerOf(context).scale(11) <= 13)
+                        const Text('🎲', style: TextStyle(fontSize: 22)),
                       Text('开始\n抽奖', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700, height: 1.1)),
                     ]),
             ),

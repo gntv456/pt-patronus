@@ -4,19 +4,19 @@
 -->
 
 <script setup lang="ts">
+import { requestError } from '@/utils/requestError'
 import { useI18n } from 'vue-i18n'
-import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Terminal } from '@xterm/xterm'
 import { FitAddon } from '@xterm/addon-fit'
 import { WebLinksAddon } from '@xterm/addon-web-links'
 import { authApi } from '@/api/auth'
-import { monitorApi, type MonitorTarget } from '@/api/monitor'
+import { useOpsHosts } from './useOpsHosts'
+import OpsHostState from './OpsHostState.vue'
 import '@xterm/xterm/css/xterm.css'
 
 const { t } = useI18n()
-const targets = ref<MonitorTarget[]>([])
-const selectedTarget = ref<number>(0)
 const connected = ref(false)
 const connecting = ref(false)
 const error = ref('')
@@ -43,7 +43,6 @@ const termConfig = ref({
 })
 const configVisible = ref(false)
 
-const sshTargets = computed(() => targets.value.filter((t) => t.type === 'host'))
 
 let term: Terminal | null = null
 let fitAddon: FitAddon | null = null
@@ -160,7 +159,8 @@ async function connect() {
       connecting.value = false
       term?.write('\r\n\x1b[33m[' + t('det.closed') + ']\x1b[0m\r\n')
     }
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     connecting.value = false
     error.value = e.message
   }
@@ -208,21 +208,11 @@ async function onTargetChange() {
   connect()
 }
 
-async function loadTargets() {
-  try {
-    targets.value = await monitorApi.list()
-    if (sshTargets.value.length && !selectedTarget.value) selectedTarget.value = sshTargets.value[0].id
-  } catch (e: any) {
-    error.value = e.message
-  }
-}
 
-onMounted(async () => {
-  loadQuickCmds()
-  await loadTargets()
-  await nextTick()
+onMounted(loadQuickCmds)
+const { selectedTarget, sshTargets, hostState, loadTargets } = useOpsHosts(() => {
   initTerm()
-  if (selectedTarget.value) connect()
+  connect()
 })
 
 onBeforeUnmount(() => {
@@ -235,10 +225,12 @@ onBeforeUnmount(() => {
 <template>
   <div class="ops-term">
     <!-- 工具栏 -->
-    <div class="term-toolbar solid-card">
+    <OpsHostState :state="hostState" @retry="loadTargets" />
+    <div v-if="sshTargets.length" class="term-toolbar solid-card">
       <div class="toolbar-left">
         <label class="target-label">{{ t('ot.host') }}</label>
-        <el-select v-model="selectedTarget" :placeholder="t('ot.hostPh')" style="width: 200px" @change="onTargetChange">
+        <el-select v-model="selectedTarget" :aria-label="t('opsproc.targetHost')"
+          :placeholder="t('ot.hostPh')" style="width: 200px" @change="onTargetChange">
           <el-option v-for="t in sshTargets" :key="t.id" :label="t.name" :value="t.id" />
         </el-select>
         <span class="conn-status" :class="{ on: connected, connecting }">
@@ -259,9 +251,6 @@ onBeforeUnmount(() => {
     </div>
 
     <div v-if="error" class="term-error">{{ error }}</div>
-    <div v-if="!sshTargets.length" class="term-empty solid-card">
-      {{ t('ot.noHosts') }}
-    </div>
 
     <!-- 快速命令条 -->
     <div v-if="sshTargets.length" class="quick-bar solid-card">

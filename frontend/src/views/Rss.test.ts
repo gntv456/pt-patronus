@@ -33,6 +33,7 @@ const state = vi.hoisted(() => ({
 }))
 const warn = vi.hoisted(() => vi.fn())
 const success = vi.hoisted(() => vi.fn())
+const update = vi.hoisted(() => vi.fn(async () => ({})))
 
 vi.mock('element-plus', async (importOriginal) => {
   const actual = await importOriginal<typeof import('element-plus')>()
@@ -44,7 +45,12 @@ vi.mock('element-plus', async (importOriginal) => {
 })
 vi.mock('@/api/rss', () => ({
   rssApi: {
-    list: vi.fn(async () => [{ id: 1, name: 'r1', url: 'https://x/rss', site_id: 0, enabled: true }]),
+    list: vi.fn(async () => [{
+      id: 1, name: 'r1', url: 'https://x/rss', site_id: 0,
+      enabled: false, interval_min: 0, min_size: 100, max_size: 50,
+      auto_download: false, filter_groups: 'A|B',
+    }]),
+    update,
     check: vi.fn(async () => state.checkRes as CheckResponse),
     items: vi.fn(async () => state.itemsRes as ItemsResponse),
   },
@@ -125,6 +131,36 @@ describe('Rss 表单下拉源：读失败要点名', () => {
   it('正控：三源都成功时不产生 warning', async () => {
     await mountRss()
     expect(warn).not.toHaveBeenCalled()
+  })
+
+  it('无效体积范围不写入，清空上限后保留禁用、默认间隔和规则组', async () => {
+    update.mockClear()
+    const el = await mountRss()
+    expect(el.textContent).toContain('间隔 30 分钟')
+    const edit = Array.from(el.querySelectorAll('button'))
+      .find(b => b.textContent?.trim() === '编辑')
+    if (!edit) throw new Error('未找到编辑按钮')
+    edit.click()
+    await vi.waitFor(() => {
+      expect(document.querySelectorAll('.sz input')).toHaveLength(2)
+    })
+    const save = document.querySelector<HTMLButtonElement>(
+      '.el-dialog__footer .el-button--primary',
+    )
+    if (!save) throw new Error('未找到保存按钮')
+    save.click()
+    await vi.waitFor(() => expect(warn).toHaveBeenCalled())
+    expect(update).not.toHaveBeenCalled()
+    const max = document.querySelectorAll<HTMLInputElement>('.sz input')[1]
+    max.value = '0'
+    max.dispatchEvent(new Event('input', { bubbles: true }))
+    max.dispatchEvent(new Event('change', { bubbles: true }))
+    save.click()
+    const expected = expect.objectContaining({
+      enabled: false, site_id: 0, interval_min: 30, min_size: 100, max_size: 0,
+      auto_download: false, filter_groups: 'A|B',
+    })
+    await vi.waitFor(() => expect(update).toHaveBeenCalledWith(1, expected))
   })
 })
 

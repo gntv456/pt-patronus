@@ -1,0 +1,89 @@
+PTPatronus · 2026-12-26 · selected raw check output
+
+Production frontend
+✓ 2646 modules transformed.
+✓ built in 40.81s
+
+UI gate
+[ui-gate] PASS：702 个 UI 文件，全部指标未回潮
+
+Vitest | full suite
+Test Files  139 passed (139)
+Tests  718 passed (718)
+
+Chromium | all entries
+pages: 75 measurements: 150 errors: 0
+
+WebKit | all entries
+pages: 75 measurements: 150 errors: 0
+
+Docker | desktop
+ok  1 [setup] › e2e\auth.setup.ts:16:1 › 登录并保存会话 (749ms)
+AUDIT_SUMMARY {"pages":68,"lowContrast":0,"disabledLowContrast":0,"tinyTargets":0,"unnamed":0,"overflow":0}
+ok  2 [chromium] › e2e\apple-audit-all.spec.ts:195:1 › 全界面 HIG 运行时审查 (3.9m)
+ok  3 [chromium] › e2e\apple-hig.spec.ts:42:3 › Apple HIG 整改回归 › skip link 是首个可聚焦元素且指向主内容 (637ms)
+ok  4 [chromium] › e2e\apple-hig.spec.ts:54:3 › Apple HIG 整改回归 › 当前导航项有 aria-current=page (522ms)
+ok  5 [chromium] › e2e\apple-hig.spec.ts:59:3 › Apple HIG 整改回归 › 顶栏图标按钮命中区 >= 32px (564ms)
+ok  6 [chromium] › e2e\apple-hig.spec.ts:68:3 › Apple HIG 整改回归 › 今日摘要分 3 组，流转条为签名元素 (1.3s)
+ok  7 [chromium] › e2e\apple-hig.spec.ts:81:3 › Apple HIG 整改回归 › 问候语为日期而非时段词 (1.3s)
+ok  8 [chromium] › e2e\apple-hig.spec.ts:90:3 › Apple HIG 整改回归 › 仪表盘页面级主按钮唯一（其余为 plain） (614ms)
+ok  9 [chromium] › e2e\apple-hig.spec.ts:99:3 › Apple HIG 整改回归 › auto 模式跟随系统外观切换 (1.2s)
+ok 10 [chromium] › e2e\apple-hig.spec.ts:127:5 › Apple HIG 运行时缺陷回归 › light: 实色主色按钮文字用配对前景色（非白字） (556ms)
+ok 11 [chromium] › e2e\apple-hig.spec.ts:127:5 › Apple HIG 运行时缺陷回归 › dark: 实色主色按钮文字用配对前景色（非白字） (640ms)
+ok 12 [chromium] › e2e\apple-hig.spec.ts:139:3 › Apple HIG 运行时缺陷回归 › nav-badge 在选中行上仍是实色填充（不被半透明底压低对比度） (1.0s)
+ok 13 [chromium] › e2e\apple-hig.spec.ts:150:3 › Apple HIG 运行时缺陷回归 › 禁用态按钮文字可读（不是浅色压浅色） (555ms)
+ok 14 [chromium] › e2e\apple-hig.spec.ts:169:3 › Apple HIG 运行时缺陷回归 › 空库引导的步骤按钮命中区 >= 44px（router-link 包按钮曾只有 19px） (797ms)
+ok 15 [chromium] › e2e\apple-hig.spec.ts:196:3 › Apple HIG 运行时缺陷回归 › 390px 窄屏无横向溢出（WsStatusDot 曾把顶栏撑宽 112px） (583ms)
+ok 16 [chromium] › e2e\apple-hig.spec.ts:205:3 › Apple HIG 运行时缺陷回归 › 行内引导链接的命中区 >= 44px（视觉排版不变） (868ms)
+ok 17 [chromium] › e2e\core-flow.spec.ts:25:3 › 核心链路 › 站点列表：添加站点 (2.2s)
+ok 18 [chromium] › e2e\core-flow.spec.ts:42:3 › 核心链路 › 跨站搜索：发起搜索并完成 SSE 轮次 (1.6s)
+ok 19 [chromium] › e2e\core-flow.spec.ts:53:3 › 核心链路 › 下发下载器：创建 qB → 测连 → 推送种子 → 任务出现 (2.4s)
+ok 20 [chromium] › e2e\customer-journey.spec.ts:12:1 › 登录：限流不误报停机，重新检查保留输入 (597ms)
+ok 21 [chromium] › e2e\customer-journey.spec.ts:45:1 › 站点首访：无统计快照时清单失败可重试，刷新仍能找到配置 (1.8s)
+ok 22 [chromium] › e2e\customer-journey.spec.ts:61:1 › 空库：总览失败可重试，三个向导入口可直接操作 (3.3s)
+ok 23 [chromium] › e2e\customer-journey.spec.ts:89:1 › 趋势单独失败不影响总览，重试只重载趋势 (1.3s)
+ok 24 [chromium] › e2e\customer-journey.spec.ts:105:1 › 站点状态：健康条、环形图和待办共享一次检测结果 (1.1s)
+ok 25 [chromium] › e2e\customer-journey.spec.ts:133:1 › 订阅读取失败不伪装空列表；零站点也能搜索影视、区分无结果 (1.3s)
+ok 26 [chromium] › e2e\customer-journey.spec.ts:156:1 › 搜索链接：等待慢站点列表，回车覆盖旧词，最终只发一次检索 (753ms)
+ok 27 [chromium] › e2e\customer-journey.spec.ts:183:1 › 搜索：站点读取失败可恢复原关键词，未启用任何站点时引导添加 (1.4s)
+ok 28 [chromium] › e2e\customer-journey.spec.ts:202:1 › 未登录访问带关键词的影视链接，登录后回原页并直接检索 (676ms)
+ok 29 [chromium] › e2e\customer-journey.spec.ts:226:3 › entertainment：失败保留原因，重试成功后才允许出现空态 (757ms)
+ok 30 [chromium] › e2e\customer-journey.spec.ts:226:3 › entertainment/overview：失败保留原因，重试成功后才允许出现空态 (733ms)
+ok 31 [chromium] › e2e\customer-journey.spec.ts:226:3 › savept：失败保留原因，重试成功后才允许出现空态 (715ms)
+ok 32 [chromium] › e2e\customer-journey.spec.ts:243:1 › 工作流运行成功后显示本次执行结果 (745ms)
+ok 33 [chromium] › e2e\customer-recovery.spec.ts:10:3 › rss：读取失败后原地重试，成功后才显示空数据 (760ms)
+ok 34 [chromium] › e2e\customer-recovery.spec.ts:10:3 › workflow：读取失败后原地重试，成功后才显示空数据 (750ms)
+ok 35 [chromium] › e2e\customer-recovery.spec.ts:10:3 › brushflow：读取失败后原地重试，成功后才显示空数据 (780ms)
+ok 36 [chromium] › e2e\customer-recovery.spec.ts:10:3 › adapter-health：读取失败后原地重试，成功后才显示空数据 (861ms)
+ok 37 [chromium] › e2e\customer-recovery.spec.ts:28:1 › 插件：载入失败可重试并显示实际视图 (866ms)
+ok 38 [chromium] › e2e\customer-recovery.spec.ts:51:1 › 设置：旧链接、冲突参数、切换与刷新都显示正确面板 (2.4s)
+ok 39 [chromium] › e2e\customer-recovery.spec.ts:71:1 › 窄屏：对话可输入、当前运维标签可见、单击添加一个工作流节点 (1.8s)
+ok 40 [chromium] › e2e\extended-flow.spec.ts:20:3 › 界面偏好与订阅 › i18n：切换 en-US 后界面变英文且刷新后持久 (1.8s)
+ok 41 [chromium] › e2e\extended-flow.spec.ts:34:3 › 界面偏好与订阅 › 订阅：API 建档 → 列表可见 → UI 删除（含确认框）→ 列表消失 (1.8s)
+ok 42 [chromium] › e2e\extended-flow.spec.ts:64:3 › 登录与会话 › 登录失败：错误口令出现可见错误提示且不跳转 (540ms)
+ok 43 [chromium] › e2e\extended-flow.spec.ts:74:3 › 登录与会话 › 登出：下拉菜单退出后回登录页且本地会话清除 (1.7s)
+43 passed (4.8m)
+
+Docker | narrow
+ok  1 [setup] › e2e\auth.setup.ts:16:1 › 登录并保存会话 (2.5s)
+ok  2 [chromium] › e2e\customer-journey.spec.ts:12:1 › 登录：限流不误报停机，重新检查保留输入 (751ms)
+ok  3 [chromium] › e2e\customer-journey.spec.ts:45:1 › 站点首访：无统计快照时清单失败可重试，刷新仍能找到配置 (1.7s)
+ok  4 [chromium] › e2e\customer-journey.spec.ts:61:1 › 空库：总览失败可重试，三个向导入口可直接操作 (3.2s)
+ok  5 [chromium] › e2e\customer-journey.spec.ts:89:1 › 趋势单独失败不影响总览，重试只重载趋势 (1.2s)
+ok  6 [chromium] › e2e\customer-journey.spec.ts:105:1 › 站点状态：健康条、环形图和待办共享一次检测结果 (1.0s)
+ok  7 [chromium] › e2e\customer-journey.spec.ts:133:1 › 订阅读取失败不伪装空列表；零站点也能搜索影视、区分无结果 (1.5s)
+ok  8 [chromium] › e2e\customer-journey.spec.ts:156:1 › 搜索链接：等待慢站点列表，回车覆盖旧词，最终只发一次检索 (992ms)
+ok  9 [chromium] › e2e\customer-journey.spec.ts:183:1 › 搜索：站点读取失败可恢复原关键词，未启用任何站点时引导添加 (1.7s)
+ok 10 [chromium] › e2e\customer-journey.spec.ts:202:1 › 未登录访问带关键词的影视链接，登录后回原页并直接检索 (957ms)
+ok 11 [chromium] › e2e\customer-journey.spec.ts:226:3 › entertainment：失败保留原因，重试成功后才允许出现空态 (996ms)
+ok 12 [chromium] › e2e\customer-journey.spec.ts:226:3 › entertainment/overview：失败保留原因，重试成功后才允许出现空态 (771ms)
+ok 13 [chromium] › e2e\customer-journey.spec.ts:226:3 › savept：失败保留原因，重试成功后才允许出现空态 (692ms)
+ok 14 [chromium] › e2e\customer-journey.spec.ts:243:1 › 工作流运行成功后显示本次执行结果 (750ms)
+ok 15 [chromium] › e2e\customer-recovery.spec.ts:10:3 › rss：读取失败后原地重试，成功后才显示空数据 (720ms)
+ok 16 [chromium] › e2e\customer-recovery.spec.ts:10:3 › workflow：读取失败后原地重试，成功后才显示空数据 (660ms)
+ok 17 [chromium] › e2e\customer-recovery.spec.ts:10:3 › brushflow：读取失败后原地重试，成功后才显示空数据 (805ms)
+ok 18 [chromium] › e2e\customer-recovery.spec.ts:10:3 › adapter-health：读取失败后原地重试，成功后才显示空数据 (739ms)
+ok 19 [chromium] › e2e\customer-recovery.spec.ts:28:1 › 插件：载入失败可重试并显示实际视图 (773ms)
+ok 20 [chromium] › e2e\customer-recovery.spec.ts:51:1 › 设置：旧链接、冲突参数、切换与刷新都显示正确面板 (2.4s)
+ok 21 [chromium] › e2e\customer-recovery.spec.ts:71:1 › 窄屏：对话可输入、当前运维标签可见、单击添加一个工作流节点 (1.2s)
+21 passed (28.3s)

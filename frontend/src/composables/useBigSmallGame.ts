@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 The PTPatronus Authors
 
-import { ref, computed, type Ref } from 'vue'
+import { ref, type Ref } from 'vue'
 import { i18n } from '@/i18n'
 import {
   entertainmentApi,
@@ -19,8 +19,6 @@ const t = tr
 export function useBigSmallChat(
   siteId: Ref<number>,
   game: Ref<string>,
-  load: (silent?: boolean) => Promise<void>,
-  state: Ref<BigSmallState | null>,
 ) {
   const chat = ref<BigSmallChat[]>([])
   const chatInput = ref('')
@@ -34,7 +32,7 @@ export function useBigSmallChat(
     if (inc.length) lastChatId.value = chat.value.reduce((m, c) => Math.max(m, c.id), lastChatId.value)
   }
 
-  async function refreshChat(silent = true) {
+  async function refreshChat() {
     try {
       const list = await entertainmentApi.bigsmallChat(siteId.value, game.value, lastChatId.value)
       if (list.length) mergeChat(list)

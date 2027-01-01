@@ -4,24 +4,24 @@
 -->
 
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue'
+import { ref, onMounted } from 'vue'
 import SubscriptionCard from '@/components/subscribe/SubscriptionCard.vue'
 import SubscriptionGlobalDialog from '@/components/subscribe/SubscriptionGlobalDialog.vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute, useRouter } from 'vue-router'
-import { subscribeApi, type Subscription, type GlobalDefaults } from '@/api/subscribe'
+import { usePanelState } from '@/composables/usePanelState'
+import { useRouter } from 'vue-router'
+import { subscribeApi, type GlobalDefaults } from '@/api/subscribe'
 import { siteApi } from '@/api/site'
 import { useSubscriptionToggles } from '@/composables/useSubscriptionToggles'
 import { useSubscriptionList } from '@/composables/useSubscriptionList'
 import EmptyState from '@/components/EmptyState.vue'
-import SiteFilterDialog from '@/components/SiteFilterDialog.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 import RssView from '@/views/Rss.vue'
 
 // 订阅列表：展示订阅状态，支持手动检查 / 暂停-恢复 / 改分辨率 / 删除。
 const { t } = useI18n()
-const route = useRoute()
 const router = useRouter()
-const mainTab = ref(String(route.query.tab || 'media'))
+const mainTab = usePanelState('tab', 'media', ['media', 'rss'])
 // 站点多选（参与订阅搜索）选项：活跃站点 {id,name}，复用 SiteFilterDialog。
 const sites = ref<{ id: number; name: string }[]>([])
 
@@ -44,18 +44,29 @@ const globalForm = ref<GlobalDefaults>({
   official_only: false,
 })
 const savingGlobal = ref(false)
+const globalPending = ref(false)
+const globalReady = ref(false)
+const globalError = ref('')
 
 // 列表加载与逐条操作抽出为 composable（useSubscriptionList）。
-const { list, loading, checking, load, checkNow, toggleStatus, setResolution, setPromoTypes, setSiteIds, remove } =
-  useSubscriptionList()
+const {
+  list, loading, loadError, checking, load, checkNow, toggleStatus,
+  setResolution, setPromoTypes, setSiteIds, remove,
+} = useSubscriptionList()
+const mediaSearch = { name: 'search', query: { mode: 'media' } }
 
 async function loadGlobalDefaults() {
+  if (globalPending.value) return
+  globalPending.value = true
   try {
-    const g = await subscribeApi.getGlobalDefaults()
-    // 后端零值切片历史会回 null（go-nil-slice-json-null），此处归一 [] 兜底，避免模板读 .length 崩溃。
-    globalDefaults.value = { ...g, promo_types: g.promo_types ?? [], site_ids: g.site_ids ?? [] }
-  } catch {
-    // 加载失败不阻塞订阅展示，「跟随全局」提示退化为不显示。
+    globalDefaults.value = normalizeGlobal(await subscribeApi.getGlobalDefaults())
+    globalReady.value = true
+    globalError.value = ''
+  } catch (e: unknown) {
+    globalReady.value = false
+    globalError.value = (e as Error)?.message || t('common.loadFailed')
+  } finally {
+    globalPending.value = false
   }
 }
 
@@ -64,16 +75,20 @@ function normalizeGlobal(g: GlobalDefaults): GlobalDefaults {
   return { ...g, promo_types: g.promo_types ?? [], site_ids: g.site_ids ?? [] }
 }
 
-function openGlobal() {
+async function openGlobal() {
+  if (!globalReady.value) await loadGlobalDefaults()
+  if (!globalReady.value || savingGlobal.value) return
   const g = globalDefaults.value
   globalForm.value = { ...g, promo_types: [...(g.promo_types ?? [])], site_ids: [...(g.site_ids ?? [])] }
   globalOpen.value = true
 }
 
 async function saveGlobal() {
+  if (!globalReady.value || savingGlobal.value) return
   savingGlobal.value = true
   try {
-    globalDefaults.value = normalizeGlobal(await subscribeApi.updateGlobalDefaults(globalForm.value))
+    const data = { ...globalForm.value, resolution: globalForm.value.resolution.trim() }
+    globalDefaults.value = normalizeGlobal(await subscribeApi.updateGlobalDefaults(data))
     globalOpen.value = false
     ElMessage.success(t('subscriptions.globalSaved'))
   } catch (e: unknown) {
@@ -215,18 +230,6 @@ async function runBatch(op: 'update' | 'check' | 'delete') {
   }
 }
 
-watch(
-  () => route.query.tab,
-  (v) => {
-    mainTab.value = String(v || 'media')
-  },
-)
-function onMainTab(name: string | number) {
-  const n = String(name)
-  mainTab.value = n
-  router.replace({ name: 'subscriptions', query: n === 'media' ? {} : { tab: n } })
-}
-
 onMounted(() => {
   load()
   loadSites()
@@ -239,25 +242,31 @@ onMounted(() => {
     <div class="head">
       <div class="head-left">
         <h2 class="title">{{ t('subscriptions.title') }}</h2>
-        <span class="text-muted hint"
-          >{{ t('subscriptions.subtitle')
-          }}<router-link to="/search">{{ t('subscriptions.subtitleSearch') }}</router-link
-          >{{ t('subscriptions.subtitleTail') }}</span
-        >
+        <span v-if="mainTab === 'media'" class="text-muted hint">
+          {{ t('subscriptions.subtitle') }}
+          <router-link :to="mediaSearch">
+            {{ t('subscriptions.subtitleSearch') }}
+          </router-link>
+        </span>
       </div>
-      <div style="display: flex; gap: 8px">
-        <el-button v-if="!batchMode && list.length" class="global-btn" @click="enterBatch">{{
+      <div v-if="mainTab === 'media'" class="media-actions">
+        <el-button v-if="!loadError && !batchMode && list.length"
+          class="global-btn" @click="enterBatch">{{
           t('subscriptions.batch.button')
         }}</el-button>
-        <el-button class="global-btn" @click="openGlobal">{{ t('subscriptions.globalSettings') }}</el-button>
+        <el-button class="global-btn" :loading="globalPending" @click="openGlobal">{{ t('subscriptions.globalSettings') }}</el-button>
       </div>
     </div>
 
-    <el-tabs v-model="mainTab" class="page-tabs solid-card" @tab-change="onMainTab">
+    <el-tabs v-model="mainTab" class="page-tabs solid-card">
       <el-tab-pane :label="t('subscriptions.tabMedia')" name="media">
+        <LoadFailure v-if="globalError" :title="t('subscriptions.globalSettings')"
+          :detail="globalError" @retry="loadGlobalDefaults" />
         <SubscriptionGlobalDialog v-model:open="globalOpen" :form="globalForm" :saving="savingGlobal" :all-sites="sites" @save="saveGlobal" />
 
-        <div v-loading="loading" class="card solid-card">
+        <LoadFailure v-if="loadError" :title="t('subscriptions.loadFailed')"
+          :detail="loadError" @retry="load" />
+        <div v-else v-loading="loading" class="card solid-card">
           <!-- 批量操作条：进入后卡片显示勾选框；编辑用字段开关控制只改所选字段 -->
           <div v-if="batchMode" class="batch-bar">
             <el-checkbox :model-value="allSelected()" @change="toggleSelectAll">{{
@@ -305,6 +314,7 @@ onMounted(() => {
               :selected="selectedIds.includes(s.id)"
               :checking="checking"
               :global-defaults="globalDefaults"
+              :defaults-unavailable="!globalReady"
               :sites="sites"
               :promo-options="PROMO_OPTIONS"
               :eff-rating-guard="effRatingGuard"
@@ -330,13 +340,12 @@ onMounted(() => {
           </div>
           <EmptyState
             v-else-if="!loading"
-            
             :title="t('subscriptions.emptyTitle')"
             :description="t('subscriptions.emptyDesc')"
           >
-            <router-link to="/search">
-              <el-button type="primary">{{ t('subscriptions.goSearch') }}</el-button>
-            </router-link>
+            <el-button type="primary" @click="router.push(mediaSearch)">
+              {{ t('subscriptions.goSearch') }}
+            </el-button>
           </EmptyState>
         </div>
       </el-tab-pane>

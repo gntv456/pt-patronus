@@ -5,14 +5,16 @@
 
 <script setup lang="ts">
 // Cloud.vue 的「网盘」tab：驱动卡片列表 + 测试/配额/浏览/整理/修复操作（从 Cloud.vue 拆出）。
+import EmptyState from '@/components/EmptyState.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 import { useI18n } from 'vue-i18n'
 import { TYPE_LABEL, type CloudDrive } from '@/api/cloud'
 
 defineProps<{
   drives: CloudDrive[]
+  failed?: boolean
   mode: string
   testing: number | null
-  organizing: boolean
   repairing: boolean
   loading: boolean
   quotas: Record<number, { used?: number; total?: number }>
@@ -20,6 +22,7 @@ defineProps<{
 }>()
 
 const emit = defineEmits<{
+  retry: []
   test: [d: CloudDrive]
   quota: [d: CloudDrive]
   browse: [d: CloudDrive]
@@ -27,7 +30,6 @@ const emit = defineEmits<{
   edit: [d: CloudDrive]
   remove: [d: CloudDrive]
   auth: []
-  organize: []
   repair: []
   generate: [d: unknown]
 }>()
@@ -89,9 +91,13 @@ const { t } = useI18n()
                 @click="emit('remove', d)">{{ t('common.delete') }}</el-button>
             </div>
           </div>
+          <LoadFailure
+            v-if="failed && !loading"
+            :title="t('cloud.loadDrivesFailed')"
+            @retry="emit('retry')"
+          />
           <EmptyState
-            v-if="!drives.length && !loading"
-           
+            v-else-if="!drives.length && !loading"
             :title="t('cloud.emptyTitle')"
             :description="t('cloud.emptyDesc')"
           >
@@ -101,13 +107,14 @@ const { t } = useI18n()
             <el-button @click="emit('auth')">
               {{ t('cloud.qrAuth115') }}
             </el-button>
-            <el-button
-              @click="emit('organize')"
-              :loading="organizing">{{ t('cloud.organize') }}</el-button>
+          </EmptyState>
+          <div v-if="drives.length" class="actions">
             <el-button
               @click="emit('repair')"
               :loading="repairing">{{ t('cloud.strmRepair') }}</el-button>
-          </EmptyState>
+          </div>
         </div>
       </el-tab-pane>
 </template>
+
+<style scoped src="../../views/Cloud.css"></style>

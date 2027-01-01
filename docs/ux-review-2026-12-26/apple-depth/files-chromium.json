@@ -1,0 +1,298 @@
+[
+  {
+    "width": 360,
+    "passed": [
+      "list fits",
+      "open 添加存储",
+      "six storage types",
+      "open 新建文件夹",
+      "open 重命名",
+      "open 移动到…",
+      "open 复制到…",
+      "open 编辑文件",
+      "open 修改权限",
+      "invalid octal rejected",
+      "open 预览：readme.txt",
+      "selection cleared",
+      "open 压缩",
+      "cancelled dialogs made no writes",
+      "submitted custom ZIP destination",
+      "error does not claim empty",
+      "retry restores files",
+      "stale result ignored",
+      "cloud root disables up",
+      "open 生成 STRM"
+    ],
+    "errors": [],
+    "writes": [
+      [
+        "archive",
+        "/自定义.zip"
+      ]
+    ],
+    "covered": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      7,
+      9,
+      12,
+      13,
+      10,
+      11,
+      8
+    ],
+    "dialogs": [
+      {
+        "id": 3,
+        "title": "添加存储",
+        "bounds": {
+          "x": 12,
+          "y": 112.734375,
+          "width": 336,
+          "height": 594.53125
+        }
+      },
+      {
+        "id": 5,
+        "title": "新建文件夹",
+        "bounds": {
+          "x": 12,
+          "y": 308,
+          "width": 336,
+          "height": 164
+        }
+      },
+      {
+        "id": 6,
+        "title": "重命名",
+        "bounds": {
+          "x": 12,
+          "y": 308,
+          "width": 336,
+          "height": 164
+        }
+      },
+      {
+        "id": 7,
+        "title": "移动到…",
+        "bounds": {
+          "x": 12,
+          "y": 302.5,
+          "width": 336,
+          "height": 215
+        }
+      },
+      {
+        "id": 7,
+        "title": "复制到…",
+        "bounds": {
+          "x": 12,
+          "y": 302.5,
+          "width": 336,
+          "height": 215
+        }
+      },
+      {
+        "id": 9,
+        "title": "编辑文件",
+        "bounds": {
+          "x": 12,
+          "y": 24,
+          "width": 336,
+          "height": 369
+        }
+      },
+      {
+        "id": 12,
+        "title": "修改权限",
+        "bounds": {
+          "x": 12,
+          "y": 4,
+          "width": 336,
+          "height": 291.1875
+        }
+      },
+      {
+        "id": 13,
+        "title": "预览：readme.txt",
+        "bounds": {
+          "x": 12,
+          "y": 4,
+          "width": 336,
+          "height": 272
+        }
+      },
+      {
+        "id": 10,
+        "title": "压缩",
+        "bounds": {
+          "x": 12,
+          "y": 24,
+          "width": 336,
+          "height": 376.78125
+        }
+      },
+      {
+        "id": 8,
+        "title": "生成 STRM",
+        "bounds": {
+          "x": 12,
+          "y": 177.09375,
+          "width": 336,
+          "height": 465.796875
+        }
+      }
+    ]
+  },
+  {
+    "width": 1360,
+    "passed": [
+      "list fits",
+      "open 添加存储",
+      "six storage types",
+      "open 新建文件夹",
+      "open 重命名",
+      "open 移动到…",
+      "open 复制到…",
+      "open 编辑文件",
+      "open 修改权限",
+      "invalid octal rejected",
+      "open 预览：readme.txt",
+      "selection cleared",
+      "open 压缩",
+      "cancelled dialogs made no writes",
+      "submitted custom ZIP destination",
+      "error does not claim empty",
+      "retry restores files",
+      "stale result ignored",
+      "cloud root disables up",
+      "open 生成 STRM"
+    ],
+    "errors": [],
+    "writes": [
+      [
+        "archive",
+        "/自定义.zip"
+      ]
+    ],
+    "covered": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      7,
+      9,
+      12,
+      13,
+      10,
+      11,
+      8
+    ],
+    "dialogs": [
+      {
+        "id": 3,
+        "title": "添加存储",
+        "bounds": {
+          "x": 450,
+          "y": 163.359375,
+          "width": 460,
+          "height": 493.265625
+        }
+      },
+      {
+        "id": 5,
+        "title": "新建文件夹",
+        "bounds": {
+          "x": 500,
+          "y": 314,
+          "width": 360,
+          "height": 152
+        }
+      },
+      {
+        "id": 6,
+        "title": "重命名",
+        "bounds": {
+          "x": 500,
+          "y": 314,
+          "width": 360,
+          "height": 152
+        }
+      },
+      {
+        "id": 7,
+        "title": "移动到…",
+        "bounds": {
+          "x": 400,
+          "y": 308.5,
+          "width": 560,
+          "height": 203
+        }
+      },
+      {
+        "id": 7,
+        "title": "复制到…",
+        "bounds": {
+          "x": 400,
+          "y": 308.5,
+          "width": 560,
+          "height": 203
+        }
+      },
+      {
+        "id": 9,
+        "title": "编辑文件",
+        "bounds": {
+          "x": 210,
+          "y": 24,
+          "width": 940,
+          "height": 357
+        }
+      },
+      {
+        "id": 12,
+        "title": "修改权限",
+        "bounds": {
+          "x": 480,
+          "y": 24,
+          "width": 400,
+          "height": 220
+        }
+      },
+      {
+        "id": 13,
+        "title": "预览：readme.txt",
+        "bounds": {
+          "x": 210,
+          "y": 24,
+          "width": 940,
+          "height": 272
+        }
+      },
+      {
+        "id": 10,
+        "title": "压缩",
+        "bounds": {
+          "x": 470,
+          "y": 24,
+          "width": 420,
+          "height": 270
+        }
+      },
+      {
+        "id": 8,
+        "title": "生成 STRM",
+        "bounds": {
+          "x": 440,
+          "y": 193.734375,
+          "width": 480,
+          "height": 432.53125
+        }
+      }
+    ]
+  }
+]

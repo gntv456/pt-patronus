@@ -1,0 +1,213 @@
+[
+  {
+    "width": 1360,
+    "lang": "en-US",
+    "errors": [
+      [
+        "picker",
+        "locator.waitFor: Timeout 6000ms exceeded. Call log: \u001b[2m  - waiting for locator('.site-card').first() to be visible\u001b[22m"
+      ]
+    ],
+    "checks": [
+      "direct return to media",
+      "add site announcements",
+      "opened announcements",
+      "add site freeleech",
+      "opened freeleech",
+      "add site assessment",
+      "opened assessment",
+      "add site messages",
+      "opened messages",
+      "add site medal-wall",
+      "opened medal-wall",
+      "add site harem",
+      "opened harem",
+      "add site site-requests",
+      "opened site-requests",
+      "configured opens management",
+      "inventory retry",
+      "failed without add disk",
+      "add SSH disk",
+      "no invalid controls disk",
+      "SSH preselected disk",
+      "new default disk",
+      "failed without add process",
+      "add SSH process",
+      "no invalid controls process",
+      "SSH preselected process",
+      "new default process",
+      "failed without add ssh",
+      "add SSH ssh",
+      "no invalid controls ssh",
+      "eight visible tabs",
+      "SSH preselected ssh",
+      "new default ssh",
+      "failed without add terminal",
+      "add SSH terminal",
+      "no invalid controls terminal",
+      "SSH preselected terminal",
+      "new default terminal",
+      "storage /files",
+      "single state /files",
+      "storage /ops-center?tab=files",
+      "single state /ops-center?tab=files",
+      "storage /settings?section=connect&tab=files",
+      "single state /settings?section=connect&tab=files",
+      "freeleech reset",
+      "freeleech reload",
+      "assessment reset",
+      "assessment reload",
+      "reset medal filter"
+    ],
+    "targets": [
+      {
+        "label": "add site announcements",
+        "x": 765.875,
+        "y": 295.4375,
+        "width": 84.234375,
+        "height": 37.59375
+      },
+      {
+        "label": "add site freeleech",
+        "x": 765.875,
+        "y": 295.4375,
+        "width": 84.234375,
+        "height": 37.59375
+      },
+      {
+        "label": "add site assessment",
+        "x": 765.875,
+        "y": 311.4375,
+        "width": 84.234375,
+        "height": 37.59375
+      },
+      {
+        "label": "add site messages",
+        "x": 765.875,
+        "y": 380.4375,
+        "width": 84.234375,
+        "height": 37.59375
+      },
+      {
+        "label": "add site medal-wall",
+        "x": 765.875,
+        "y": 311.4375,
+        "width": 84.234375,
+        "height": 37.59375
+      },
+      {
+        "label": "add site harem",
+        "x": 765.875,
+        "y": 313.4375,
+        "width": 84.234375,
+        "height": 37.59375
+      },
+      {
+        "label": "add site site-requests",
+        "x": 765.875,
+        "y": 328.4375,
+        "width": 84.234375,
+        "height": 37.59375
+      },
+      {
+        "label": "add SSH disk",
+        "x": 748.4375,
+        "y": 295.4375,
+        "width": 119.125,
+        "height": 37.59375
+      },
+      {
+        "label": "add SSH process",
+        "x": 748.4375,
+        "y": 295.4375,
+        "width": 119.125,
+        "height": 37.59375
+      },
+      {
+        "label": "add SSH ssh",
+        "x": 748.4375,
+        "y": 295.4375,
+        "width": 119.125,
+        "height": 37.59375
+      },
+      {
+        "label": "add SSH terminal",
+        "x": 748.4375,
+        "y": 295.4375,
+        "width": 119.125,
+        "height": 37.59375
+      },
+      {
+        "label": "storage /files",
+        "x": 743.0625,
+        "y": 298.9375,
+        "width": 129.859375,
+        "height": 37.59375
+      },
+      {
+        "label": "storage /ops-center?tab=files",
+        "x": 743.0625,
+        "y": 348.9375,
+        "width": 129.859375,
+        "height": 37.59375
+      },
+      {
+        "label": "storage /settings?section=connect&tab=files",
+        "x": 743.0625,
+        "y": 491.9375,
+        "width": 129.859375,
+        "height": 37.59375
+      }
+    ],
+    "tabs": [
+      [
+        288,
+        382.34375,
+        28,
+        0
+      ],
+      [
+        386.34375,
+        459.3125,
+        28,
+        0
+      ],
+      [
+        463.3125,
+        551.84375,
+        28,
+        0
+      ],
+      [
+        555.84375,
+        657.171875,
+        28,
+        0
+      ],
+      [
+        661.171875,
+        733.421875,
+        28,
+        0
+      ],
+      [
+        737.421875,
+        841,
+        28,
+        0
+      ],
+      [
+        845,
+        916.71875,
+        28,
+        0
+      ],
+      [
+        920.71875,
+        1017.046875,
+        28,
+        0
+      ]
+    ]
+  }
+]

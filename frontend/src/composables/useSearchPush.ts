@@ -2,10 +2,11 @@
 // Copyright (C) 2026 The PTPatronus Authors
 
 /**
- * 搜索页「确认下载」弹窗状态与逻辑（从 Search.vue 抽出，纯逻辑无 UI）。
+ * 搜索页和推荐页的「确认下载」共用同一套请求生命周期。
  * 行为不变：打开→加载下载器→选默认→推送→显示成功态→可跳下载器任务。
  */
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onScopeDispose } from 'vue'
+import { ElMessage } from 'element-plus'
 import { i18n } from '@/i18n'
 import { useRouter } from 'vue-router'
 import { downloaderApi, type Downloader } from '@/api/downloader'
@@ -28,7 +29,7 @@ export { dlTypeLabel }
 
 const t = (k: string) => i18n.global.t(k)
 
-export function useSearchPush() {
+export function useSearchPush(title?: () => string) {
   const router = useRouter()
 
   const visible = ref(false)
@@ -40,6 +41,7 @@ export function useSearchPush() {
   const savePath = ref('')
   const showAdvanced = ref(false)
   const paused = ref(false)
+  const listFailed = ref(false)
   const loading = ref(false)
   const pushedDlName = ref('')
   const pushedDlId = ref<number | null>(null)
@@ -47,24 +49,32 @@ export function useSearchPush() {
   const subtitle = computed(() => {
     const r = row.value
     if (!r) return ''
-    return [r.site_name, r.category].filter(Boolean).join(' · ')
+    return [r.site_name, title ? title() : r.category].filter(Boolean).join(' · ')
   })
 
-  async function loadCategories(dlId: number | null) {
+  // 切换下载器、关闭或重开弹窗后，旧请求不再属于当前确认单。
+  let generation = 0
+  function invalidate() {
+    generation++
+    selectedDl.value = null
+    loading.value = false
+  }
+  watch(visible, (open) => { if (!open) invalidate() }, { flush: 'sync' })
+  onScopeDispose(invalidate)
+
+  watch(selectedDl, async (dlId, _old, onCleanup) => {
     categories.value = []
     selectedCategory.value = ''
     if (dlId == null) return
+    let current = true
+    onCleanup(() => { current = false })
     try {
       const r = await downloaderApi.categories(dlId)
-      categories.value = r.categories ?? []
+      if (current) categories.value = r.categories ?? []
     } catch {
-      categories.value = []
+      // 分类读取失败仍可手填；切换时已清空旧分类。
     }
-  }
-
-  watch(selectedDl, (id) => {
-    void loadCategories(id)
-  })
+  }, { flush: 'sync' })
 
   async function start(r: PushRow) {
     if (!r.download_url) {
@@ -73,7 +83,6 @@ export function useSearchPush() {
     }
     row.value = r
     visible.value = true
-    loading.value = true
     selectedDl.value = null
     selectedCategory.value = ''
     savePath.value = ''
@@ -82,42 +91,54 @@ export function useSearchPush() {
     categories.value = []
     pushedDlName.value = ''
     pushedDlId.value = null
+    await loadDownloaders()
+  }
+
+  async function loadDownloaders() {
+    const current = ++generation
+    loading.value = true
+    listFailed.value = false
+    selectedDl.value = null
+    downloaders.value = []
     try {
-      downloaders.value = await downloaderApi.list()
-      if (!downloaders.value.length) {
-        // 不再弹 toast，弹窗内的空状态会引导用户前往配置
-      } else {
-        const def = downloaders.value.find((d) => d.is_default)
-        selectedDl.value = def ? def.id : downloaders.value[0].id
-      }
-    } catch (e: unknown) {
-      ElMessage.error((e as Error).message || t('opusesearchpush.k2'))
+      const list = await downloaderApi.list()
+      if (current !== generation) return
+      downloaders.value = list
+      selectedDl.value = (list.find((d) => d.is_default) ?? list[0])?.id ?? null
+    } catch {
+      if (current === generation) listFailed.value = true
     } finally {
-      loading.value = false
+      if (current === generation) loading.value = false
     }
   }
 
   async function confirm() {
-    if (!row.value || selectedDl.value == null) return
+    if (!visible.value || loading.value || pushedDlId.value != null) return
+    if (!row.value?.download_url) return
     const dl = downloaders.value.find((d) => d.id === selectedDl.value)
+    if (!dl) return
+    const current = generation
     loading.value = true
     try {
-      const r = await downloaderApi.add(selectedDl.value, row.value.download_url, {
+      const r = await downloaderApi.add(dl.id, row.value.download_url, {
         category: selectedCategory.value || undefined,
         save_path: savePath.value.trim() || undefined,
         paused: paused.value || undefined,
       })
+      if (current !== generation) return
       if (r.ok) {
-        ElMessage.success(`已推送到 ${dl?.name ?? t('opusesearchpush.k3')}`)
-        pushedDlName.value = dl?.name ?? '下载器'
-        pushedDlId.value = selectedDl.value
+        pushedDlName.value = dl.name || t('spd.downloader')
+        pushedDlId.value = dl.id
+        ElMessage.success(`${t('spd.pushedTo')} ${pushedDlName.value}`)
       } else {
         ElMessage.warning(r.error || t('opusesearchpush.k4'))
       }
     } catch (e: unknown) {
-      ElMessage.error((e as Error).message || t('opusesearchpush.k4'))
+      if (current === generation) {
+        ElMessage.error((e as Error).message || t('opusesearchpush.k4'))
+      }
     } finally {
-      loading.value = false
+      if (current === generation) loading.value = false
     }
   }
 
@@ -131,13 +152,9 @@ export function useSearchPush() {
     }
   }
 
-  function gotoDownloaderConfig() {
-    close()
-    router.push({ name: 'downloaders' })
-  }
-
   function close() {
     visible.value = false
+    row.value = null
     pushedDlName.value = ''
     pushedDlId.value = null
     showAdvanced.value = false
@@ -154,13 +171,14 @@ export function useSearchPush() {
     showAdvanced,
     paused,
     loading,
+    listFailed,
+    loadDownloaders,
     pushedDlName,
     pushedDlId,
     subtitle,
     start,
     confirm,
     gotoDownloaderTasks,
-    gotoDownloaderConfig,
     close,
   }
 }

@@ -236,7 +236,7 @@ function requestResync() {
 function scheduleReconnect() {
   if (stopped) return
   retry++
-  const secs = retry > 6 ? 60 : retry * 2 // 指数退避：2,4,6,8,10,12…封顶 60s（与移动端一致）
+  const secs = retry > 6 ? 60 : retry * 2 // 2,4,6,8,10,12…封顶 60s
   reconnectTimer = setTimeout(() => connect(), secs * 1000)
 }
 
@@ -247,9 +247,7 @@ function onClose() {
   // 若沿用旧 lastSeq/dirty，重连首帧到达前的窗口里 diff 判定会用过期基准。
   lastSeq = 0
   dirty = false
-  // 会话已失效（Bearer 过期/被登出）时不要无限重连：ws-ticket 换不到新 ticket，
-  // 每 3s 打一轮 401 只会刷日志并拖慢 http 拦截器里的会话跳转；http 拦截器已对
-  // 401/403 统一清态跳登录，这里停止重连即可。其余关闭（网络抖动/服务器重启）照常退避。
+  // 掉线后按退避间隔重连；下次换取票据遇到 401/403 时停止。
   scheduleReconnect()
 }
 
@@ -280,8 +278,9 @@ async function connect() {
   const url = `${proto}://${location.host}/api/v1/ws?ticket=${q}&proto=inc`
   try {
     ws = new WebSocket(url)
-    retry = 0
     ws.onopen = () => {
+      // 构造成功不代表握手成功；连续被拒时必须保留退避计数。
+      retry = 0
       connected.value = true
     }
     ws.onmessage = onMessage
@@ -299,6 +298,7 @@ async function connect() {
 /** 关闭并禁用重连（登出/离开鉴权外壳时调）。 */
 function disconnect() {
   stopped = true
+  retry = 0
   if (reconnectTimer) {
     clearTimeout(reconnectTimer)
     reconnectTimer = null

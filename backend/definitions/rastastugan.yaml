@@ -1,0 +1,17 @@
+# rastastugan - Rastastugan：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+
+id: rastastugan
+name: Rastastugan
+schema: unit3d
+selectors:
+    rows:
+        selectors:
+            - table.data-table > tbody > tr
+            - div.torrent-search--list__results > table > tbody > tr
+            - div.table-responsive table > tbody > tr
+tags:
+    - 影视
+    - 音乐
+    - 综合
+urls:
+    - https://rastastugan.org/

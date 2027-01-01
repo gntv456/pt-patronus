@@ -6,6 +6,7 @@
 // 背景：UNKNOWN 既非 DANGER 也非 PROGRESS——旧逻辑只统计两者，整站抓取失败（冷缓存截断/
 // cookie 失效）时卡片显示「考核状态平稳」绿色，给人假安心。此测试断言 UNKNOWN 计入数值、
 // 给出「无法核实」警示，并用全 SAFE 正控证明断言可判别（对照旧逻辑该测会红）。
+import { ElSkeleton } from 'element-plus'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createApp } from 'vue'
 import { createI18n } from 'vue-i18n'
@@ -47,6 +48,7 @@ async function mountAndSettle(): Promise<HTMLElement> {
   const app = createApp(DashboardTaskCards)
   app.use(i18n)
   app.directive('loading', {})
+  app.component('el-skeleton', ElSkeleton)
   app.mount(el)
   // 首帧 value 为 '—'；refresh() 完成后被真实统计替换（'0'/'N'）。
   await vi.waitFor(() => {

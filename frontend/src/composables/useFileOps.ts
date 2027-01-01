@@ -3,7 +3,8 @@
 
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { i18n } from '@/i18n'
-import { fileApi, targetReadFailedNotice, type FileStorage, type FileEntry } from '@/api/filemanager'
+import { fileApi, type FileStorage, type FileEntry } from '@/api/filemanager'
+import { useFileMoveCopy } from './useFileMoveCopy'
 import { cloudApi } from '@/api/cloud'
 import type { useFileManager } from './useFileManager'
 import type { StorageItem } from './useFileManager'
@@ -43,6 +44,16 @@ export function useFileOps(fm: FileManager) {
 
   async function handleUpload(opt: { file: File }) {
     if (!fm.curFs.value) return
+    const id = fm.curFs.value.id
+    const dir = fm.path.value
+    if (fm.bloading.value || fm.browseError.value) {
+      ElMessage.warning(fm.browseError.value || t('common.loading'))
+      return
+    }
+    if (!opt.file.name || /[\\/]/.test(opt.file.name) || ['.', '..'].includes(opt.file.name)) {
+      ElMessage.warning(t('filemanager.invalidName'))
+      return
+    }
     const dup = fm.entries.value.find((e) => !e.is_dir && e.name === opt.file.name)
     if (dup) {
       try {
@@ -53,11 +64,15 @@ export function useFileOps(fm: FileManager) {
         return
       }
     }
+    if (fm.curFs.value?.id !== id || fm.path.value !== dir) return
     fm.uploadProgress.value = 0
     try {
-      await fileApi.upload(fm.curFs.value.id, fm.path.value, opt.file, (p) => (fm.uploadProgress.value = p))
+      // 存储端直接将 path 当作完整文件名写入，不会再拼接 multipart 文件名。
+      const dst = dir.replace(/\/+$/, '') + '/' + opt.file.name
+      const result = await fileApi.upload(id, dst, opt.file, (p) => (fm.uploadProgress.value = p))
+      if (!result?.ok) throw new Error(result?.error || t('opusefileops.k6'))
       ElMessage.success(t('opusefileops.k5'))
-      await refresh()
+      if (fm.curFs.value?.id === id && fm.path.value === dir) await refresh()
     } catch (e: unknown) {
       ElMessage.error((e as Error).message || t('opusefileops.k6'))
     } finally {
@@ -93,6 +108,7 @@ export function useFileOps(fm: FileManager) {
 
   async function delOne(e: FileEntry) {
     if (!fm.curFs.value) return
+    const id = fm.curFs.value.id
     try {
       await ElMessageBox.confirm(`确认删除「${e.name}」？${e.is_dir ? t('opusefileops.k9') : ''}`, t('common.delete'), {
         type: 'warning',
@@ -101,7 +117,8 @@ export function useFileOps(fm: FileManager) {
       return
     }
     try {
-      await fileApi.removeFile(fm.curFs.value.id, e.path)
+      if (fm.curFs.value?.id !== id) return
+      await fileApi.removeFile(id, e.path)
       ElMessage.success(t('common.deleted'))
       await refresh()
     } catch (e2: unknown) {
@@ -116,13 +133,15 @@ export function useFileOps(fm: FileManager) {
   }
 
   async function delBatch() {
-    if (!fm.curFs.value || !fm.selected.value.length) return
+    if (!fm.curFs.value || !fm.selected.value.length || fm.batchDelProgress.value) return
+    const id = fm.curFs.value.id
     const items = [...fm.selected.value]
     try {
       await ElMessageBox.confirm(`确认删除选中的 ${items.length} 项？`, t('opusefileops.k10'), { type: 'warning' })
     } catch {
       return
     }
+    if (fm.curFs.value?.id !== id || fm.batchDelProgress.value) return
     batchDelCancelled = false
     fm.batchDelProgress.value = { done: 0, total: items.length }
     let ok = 0
@@ -131,7 +150,7 @@ export function useFileOps(fm: FileManager) {
       if (batchDelCancelled) break
       const e = items[i]
       try {
-        await fileApi.removeFile(fm.curFs.value.id, e.path)
+        await fileApi.removeFile(id, e.path)
         ok++
       } catch (err) {
         fail++
@@ -147,89 +166,7 @@ export function useFileOps(fm: FileManager) {
     } else if (!cancelled) {
       ElMessage.error(t('opusefileops.k11'))
     }
-    await refresh()
-  }
-
-  function openMoveCopy(mode: 'move' | 'copy', sources: FileEntry[]) {
-    fm.moveCopyMode.value = mode
-    fm.moveCopySources.value = sources
-    fm.moveCopyPath.value = fm.path.value
-    fm.moveCopyVisible.value = true
-    refreshMoveCopy()
-  }
-  async function refreshMoveCopy() {
-    if (!fm.curFs.value) return
-    fm.moveCopyLoading.value = true
-    try {
-      const all = await fileApi.files(fm.curFs.value.id, fm.moveCopyPath.value)
-      fm.moveCopyEntries.value = all.filter((e) => e.is_dir)
-    } catch {
-      fm.moveCopyEntries.value = []
-    } finally {
-      fm.moveCopyLoading.value = false
-    }
-  }
-  function moveCopyEnter(e: FileEntry) {
-    fm.moveCopyPath.value = e.path
-    refreshMoveCopy()
-  }
-  function moveCopyUp() {
-    const parts = fm.moveCopyPath.value.replace(/\/$/, '').split('/').filter(Boolean)
-    parts.pop()
-    fm.moveCopyPath.value = '/' + parts.join('/')
-    if (fm.moveCopyPath.value !== '/') fm.moveCopyPath.value += '/'
-    refreshMoveCopy()
-  }
-  async function doMoveCopy() {
-    if (!fm.curFs.value || !fm.moveCopySources.value.length || fm.submitting.value) return
-    // 目标目录同名覆盖确认：先取目标已有文件名，源 basename 命中则弹确认（后端静默覆盖会丢数据）。
-    // 列目录失败不再当「预检通过」：读不到目标就等于无法确认同名，交给用户决定。
-    try {
-      const targetEntries = await fileApi.files(fm.curFs.value.id, fm.moveCopyPath.value)
-      const existing = new Set(targetEntries.map((e) => e.name))
-      const conflicts = fm.moveCopySources.value.filter((s) => existing.has(s.name))
-      if (conflicts.length) {
-        try {
-          await ElMessageBox.confirm(
-            `目标存在同名 ${conflicts.length} 项（如「${conflicts[0].name}」），${fm.moveCopyMode.value === 'move' ? t('opusefileops.k12') : t('opusefileops.k13')}将覆盖，是否继续？`,
-            t('opusefileops.k4'),
-            { type: 'warning' },
-          )
-        } catch {
-          return // 用户取消覆盖
-        }
-      }
-    } catch {
-      // 读不到目标 ≠ 没有同名项（后端 move/copy 是同名静默覆盖）：这份不确定要交给用户决定，
-      // 从前这里当作「预检通过」直接放行，用户毫不知情就把同名文件盖掉了。
-      const n = targetReadFailedNotice(fm.moveCopyMode.value, fm.moveCopySources.value.length)
-      const go = await ElMessageBox.confirm(n.body, n.title, { type: 'warning' }).catch(() => false)
-      if (!go) return
-    }
-    const fn = fm.moveCopyMode.value === 'move' ? fileApi.move : fileApi.copy
-    const verb = fm.moveCopyMode.value === 'move' ? '移动' : '复制'
-    fm.submitting.value = true
-    let ok = 0
-    try {
-      for (const e of fm.moveCopySources.value) {
-        try {
-          await fn(fm.curFs.value.id, e.path, fm.moveCopyPath.value)
-          ok++
-        } catch (err) {
-          ElMessage.error(`「${e.name}」${verb}失败：${(err as Error).message}`)
-        }
-      }
-      // 全部失败时不弹 success（避免「已移动 0 项」误导）；至少一项成功才关对话框并刷新。
-      if (ok > 0) {
-        ElMessage.success(`已${verb} ${ok} 项`)
-        fm.moveCopyVisible.value = false
-        await refresh()
-      } else {
-        ElMessage.error(`选中项全部${verb}失败`)
-      }
-    } finally {
-      fm.submitting.value = false
-    }
+    if (fm.curFs.value?.id === id) await refresh()
   }
 
   // ── STRM 即时生成（仅云盘目录）──
@@ -385,11 +322,7 @@ export function useFileOps(fm: FileManager) {
     delOne,
     delBatch,
     cancelBatchDel,
-    openMoveCopy,
-    refreshMoveCopy,
-    moveCopyEnter,
-    moveCopyUp,
-    doMoveCopy,
+    ...useFileMoveCopy(fm),
     openStrm,
     doStrm,
     openCreate,

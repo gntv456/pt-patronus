@@ -24,7 +24,7 @@ vi.mock('@/api/agent', () => ({
     })),
     messages: vi.fn(async () => state.dbMessages),
   },
-  streamAgentChat: vi.fn(async (_m: string, _c: number | null, onEvent: (e: any) => void) => {
+  streamAgentChat: vi.fn(async (_m: string, _c: number | null, onEvent: (e: import('@/api/agent').AgentEvent) => void) => {
     // 非 2xx（「未启用」/「未配置 API key」预检）在会话帧之前就返回。
     if (state.behavior === 'httpThrow') throw new Error('AI 助手未启用，请先在「设置 → AI 助手」配置')
     onEvent({ event: 'conversation', data: { id: 7 } })
@@ -69,7 +69,7 @@ function withSetup() {
 
 // 界面上看得见的助手气泡（units 才是渲染分组，messages 只是原始行）。
 function assistantBubbles(ctx: ReturnType<typeof useAgentChat>) {
-  return ctx.units.value.filter((u) => u.data.kind === 'assistant').map((u) => (u.data as any).content as string)
+  return ctx.units.value.flatMap(({ data }) => data.kind === 'assistant' ? [data.content] : [])
 }
 
 const userTurn = { id: 11, conversation_id: 7, role: 'user', content: '把已做种的种子删掉', created_at: 't' }

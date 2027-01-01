@@ -4,9 +4,8 @@
 -->
 
 <script setup lang="ts">
-import { ref, computed, onMounted, defineAsyncComponent } from 'vue'
+import { ref, computed, onMounted, defineAsyncComponent, watch, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
-import { useQueryState } from '@/composables/useUrlState'
 import { useI18n } from 'vue-i18n'
 // 设置分区内嵌的 9 个重组件改为按需异步加载：进任意 tab 只下载该 tab 代码，
 // 避免首屏一次性解析全部（FileManager/FilterRules 等共 3000+ 行）。
@@ -29,7 +28,8 @@ import { useCookieCloud } from '@/composables/useCookieCloud'
 import { useSchedule } from '@/composables/useSchedule'
 import { useTgBot } from '@/composables/useTgBot'
 import { useLogs } from '@/composables/useLogs'
-import { useAdminTabs } from '@/composables/useAdminTabs'
+import { useSettingsDirectory } from '@/layouts/useSettingsDirectory'
+import CommandPalette from '@/components/CommandPalette.vue'
 const { initThemeVersion } = useGeneralSettings()
 const { notifCfg, loadNotif } = useNotification()
 const { oidcCfg, loadOIDC } = useOidc()
@@ -38,7 +38,8 @@ const { ccCfg, loadCookieCloud } = useCookieCloud()
 const { schedCfg, loadSchedule } = useSchedule()
 const { tgCfg, loadTgBot } = useTgBot()
 const { logs, loadLogs } = useLogs()
-const { canSeeTab, pickTab } = useAdminTabs()
+const { sections, panel, entries, canSeeTab } = useSettingsDirectory()
+const finding = ref(false)
 
 const { t } = useI18n()
 
@@ -49,134 +50,72 @@ onMounted(() => {
   initThemeVersion()
 })
 
-// P1 六分区：外层 section → 内层 activeTab（连接/媒体/通知/维护等嵌套）
+const servarrUrl = `${window.location.origin}/api/v3`
+const settingsRouter = useRouter()
 const settingsSection = ref('general')
-const activeTab = ref('general')
 const connectTab = ref('cloud')
 const mediaTab = ref('mediaquality')
 const notifyTab = ref('notification')
-const maintainTab = ref(pickTab('logs', 'backup'))
-const settingsRouter = useRouter()
-// 分区 / Tab 双向同步到 URL query：切 Tab 也回写，刷新与分享可恢复。
-const sectionQuery = useQueryState('section', 'general')
-const tabQuery = useQueryState('tab', 'general')
-
-function sectionForTab(name: string): string {
-  if (['cloud', 'trakt', 'files', 'oidc', 'llmgateway', 'cookiecloud', 'ocr', 'servarr'].includes(name))
-    return 'connect'
-  if (['mediaquality', 'subtitle', 'media-settings', 'filter-rules'].includes(name)) return 'media'
-  if (['logs', 'backup', 'doctor'].includes(name)) return 'maintain'
-  if (['notification', 'tgbot'].includes(name)) return 'notify'
-  if (name === 'schedule') return 'automation'
-  return 'general'
-}
-function defaultTabOf(s: string): string {
-  if (s === 'connect') return connectTab.value
-  if (s === 'media') return mediaTab.value
-  if (s === 'notify') return notifyTab.value
-  if (s === 'automation') return 'schedule'
-  if (s === 'maintain') return maintainTab.value
-  return 'general'
+const maintainTab = ref(canSeeTab('logs') ? 'logs' : 'backup')
+const nested: Record<string, typeof connectTab> = {
+  connect: connectTab,
+  media: mediaTab,
+  notify: notifyTab,
+  maintain: maintainTab,
 }
 
-// 原独立配置页 → 设置分区内嵌 Tab（C 类迁入完成）
-const settingsPageMap: Record<string, { section: string; tab: string }> = {
-  cloud: { section: 'connect', tab: 'cloud' },
-  trakt: { section: 'connect', tab: 'trakt' },
-  files: { section: 'connect', tab: 'files' },
-  mediaquality: { section: 'media', tab: 'mediaquality' },
-  subtitle: { section: 'media', tab: 'subtitle' },
-  'media-settings': { section: 'media', tab: 'media-settings' },
-  'filter-rules': { section: 'media', tab: 'filter-rules' },
-  backup: { section: 'maintain', tab: 'backup' },
-  doctor: { section: 'maintain', tab: 'doctor' },
+// 一次导航同时更新两级标签，保留其它参数；读取链接时不触发反向写入。
+function selectPanel(section: string, tab = nested[section]?.value ?? sections[section][0]) {
+  const { query } = settingsRouter.currentRoute.value
+  const next = { ...query, section, tab }
+  void settingsRouter.replace({ query: next })
 }
 
-function goPage(name: string) {
-  const m = settingsPageMap[name]
-  if (m) {
-    settingsSection.value = m.section
-    if (m.section === 'connect') connectTab.value = pickTab(m.tab, 'cloud')
-    else if (m.section === 'media') mediaTab.value = m.tab
-    else if (m.section === 'maintain') maintainTab.value = pickTab(m.tab, 'backup')
-    onTabChange(m.tab)
-    return
-  }
-  settingsRouter.push({ name })
-}
-
-function applySettingsQuery() {
-  const q = settingsRouter.currentRoute.value.query
-  const sec = typeof q.section === 'string' ? q.section : ''
-  const tab = typeof q.tab === 'string' ? q.tab : ''
-  if (sec) settingsSection.value = sec
-  if (tab) {
-    if (
-      sec === 'connect' ||
-      (!sec && ['cloud', 'trakt', 'files', 'oidc', 'llmgateway', 'cookiecloud', 'servarr'].includes(tab))
-    ) {
-      if (!sec) settingsSection.value = 'connect'
-      connectTab.value = pickTab(tab, 'cloud')
-    } else if (
-      sec === 'media' ||
-      (!sec && ['mediaquality', 'subtitle', 'media-settings', 'filter-rules'].includes(tab))
-    ) {
-      if (!sec) settingsSection.value = 'media'
-      mediaTab.value = tab
-    } else if (sec === 'maintain' || (!sec && ['logs', 'backup', 'doctor'].includes(tab))) {
-      if (!sec) settingsSection.value = 'maintain'
-      maintainTab.value = pickTab(tab, 'backup')
-    } else if (sec === 'notify') {
-      notifyTab.value = pickTab(tab, 'notification')
-    }
-    onTabChange(tab)
-  } else if (sec) {
-    onSectionChange(sec)
-  }
-}
-onMounted(() => {
-  applySettingsQuery()
-})
-
-function onTabChange(tab: string | number) {
-  const name = String(tab)
-  // admin-only 分区（日志/自检/OIDC/LLM 网关/TG bot）：非管理员不发必然 403 的读请求。
-  if (!canSeeTab(name)) return
-  if (name === 'logs' && !logs.value.length) loadLogs()
-  if (name === 'notification' && !notifCfg.value) loadNotif()
-  if (name === 'oidc' && !oidcCfg.value) loadOIDC()
-  if (name === 'llmgateway' && !gwCfg.value) loadLLMGateway()
-  if (name === 'cookiecloud' && !ccCfg.value) loadCookieCloud()
-  if (name === 'tgbot' && !tgCfg.value) loadTgBot()
-  if (name === 'schedule' && !schedCfg.value) loadSchedule()
-  tabQuery.value = name
-  sectionQuery.value = sectionForTab(name)
-}
-function onSectionChange(sec: string | number) {
-  const s = String(sec)
-  sectionQuery.value = s
-  tabQuery.value = defaultTabOf(s)
-  // 切入分区时触发该区默认子 Tab
-  if (s === 'connect') onTabChange(connectTab.value)
-  else if (s === 'media') onTabChange(mediaTab.value)
-  else if (s === 'notify') onTabChange(notifyTab.value)
-  else if (s === 'automation') onTabChange('schedule')
-  else if (s === 'maintain') onTabChange(maintainTab.value)
-  else if (s === 'general') onTabChange('general')
-}
+watch(
+  panel,
+  ({ section, name, about }, prev) => {
+    settingsSection.value = section
+    if (nested[section]) nested[section].value = name
+    if (about) void nextTick(() => document.getElementById('about')?.focus())
+    if (prev?.name === name) return
+    if (name === 'logs' && !logs.value.length) loadLogs()
+    if (name === 'notification' && !notifCfg.value) loadNotif()
+    if (name === 'oidc' && !oidcCfg.value) loadOIDC()
+    if (name === 'llmgateway' && !gwCfg.value) loadLLMGateway()
+    if (name === 'cookiecloud' && !ccCfg.value) loadCookieCloud()
+    if (name === 'tgbot' && !tgCfg.value) loadTgBot()
+    if (name === 'schedule' && !schedCfg.value) loadSchedule()
+  },
+  { immediate: true },
+)
 </script>
 
 <template>
   <div class="page">
-    <h2 class="title">{{ t('settings.title') }}</h2>
+    <div class="settings-title">
+      <h2 class="title">{{ t('settings.title') }}</h2>
+      <button type="button" class="find-settings" @click="finding = true">
+        <SptIcon name="search" :size="18" aria-hidden="true" />
+        {{ t('cpa.findSettings') }}
+      </button>
+    </div>
+    <CommandPalette v-model="finding" :items="entries" settings-only />
 
-    <el-tabs v-model="settingsSection" @tab-change="onSectionChange" class="solid-card tabs settings-sections">
+    <el-tabs
+      :model-value="settingsSection"
+      @update:model-value="selectPanel(String($event))"
+      class="solid-card tabs settings-sections"
+    >
       <el-tab-pane :label="t('settings.sections.general')" name="general">
         <GeneralPanel />
       </el-tab-pane>
 
       <el-tab-pane :label="t('settings.sections.connect')" name="connect">
-        <el-tabs v-model="connectTab" @tab-change="onTabChange" class="nested-tabs">
+        <el-tabs
+          :model-value="connectTab"
+          @update:model-value="selectPanel('connect', String($event))"
+          class="nested-tabs"
+        >
           <el-tab-pane :label="t('settings.connect.cloud')" name="cloud" lazy>
             <Cloud :embedded="true" />
           </el-tab-pane>
@@ -207,10 +146,10 @@ function onSectionChange(sec: string | number) {
                 <div class="ch-head">
                   <div class="row-title">{{ t('settings.servarr.accessInfo') }}</div>
                 </div>
-                <el-input class="mt8" readonly model-value="Radarr: http://<host>:8088/api/v3"
+                <el-input class="mt8" readonly :model-value="servarrUrl"
                   ><template #prepend>Radarr URL</template></el-input
                 >
-                <el-input class="mt8" readonly model-value="Sonarr: http://<host>:8088/api/v3"
+                <el-input class="mt8" readonly :model-value="servarrUrl"
                   ><template #prepend>Sonarr URL</template></el-input
                 >
                 <el-input class="mt8" readonly :model-value="apiKeyHint"
@@ -228,7 +167,7 @@ function onSectionChange(sec: string | number) {
         </el-tabs>
       </el-tab-pane>
       <el-tab-pane :label="t('settings.sections.media')" name="media">
-        <el-tabs v-model="mediaTab" @tab-change="onTabChange" class="nested-tabs">
+        <el-tabs :model-value="mediaTab" @update:model-value="selectPanel('media', String($event))" class="nested-tabs">
           <el-tab-pane :label="t('settings.media.mediaquality')" name="mediaquality" lazy>
             <MediaQuality :embedded="true" />
           </el-tab-pane>
@@ -252,7 +191,11 @@ function onSectionChange(sec: string | number) {
       </el-tab-pane>
 
       <el-tab-pane :label="t('settings.sections.notify')" name="notify">
-        <el-tabs v-model="notifyTab" @tab-change="onTabChange" class="nested-tabs">
+        <el-tabs
+          :model-value="notifyTab"
+          @update:model-value="selectPanel('notify', String($event))"
+          class="nested-tabs"
+        >
           <el-tab-pane :label="t('settings.notify.channels')" name="notification">
             <NotificationPanel />
           </el-tab-pane>
@@ -263,7 +206,11 @@ function onSectionChange(sec: string | number) {
       </el-tab-pane>
 
       <el-tab-pane :label="t('settings.sections.maintain')" name="maintain">
-        <el-tabs v-model="maintainTab" @tab-change="onTabChange" class="nested-tabs">
+        <el-tabs
+          :model-value="maintainTab"
+          @update:model-value="selectPanel('maintain', String($event))"
+          class="nested-tabs"
+        >
           <el-tab-pane v-if="canSeeTab('logs')" :label="t('settings.maintain.logs')" name="logs">
             <LogsPanel />
           </el-tab-pane>
@@ -284,6 +231,29 @@ function onSectionChange(sec: string | number) {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+}
+.settings-title,
+.find-settings {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.settings-title {
+  justify-content: space-between;
+}
+.find-settings {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  font: inherit;
+  min-height: 44px;
+  padding: 6px 12px;
+  background: var(--color-surface);
+  color: var(--pt-info-fg);
+  cursor: pointer;
+}
+.find-settings:hover {
+  background: var(--color-primary-soft);
 }
 .title {
   margin: 4px 0;
@@ -330,5 +300,55 @@ function onSectionChange(sec: string | number) {
 }
 .nested-tabs {
   margin-top: var(--space-2);
+}
+/* Settings only: wrap the two levels without changing embedded pages' own tabs. */
+:is(.settings-sections, .nested-tabs) > :deep(.el-tabs__header) {
+  .el-tabs__nav-wrap {
+    padding: 0;
+  }
+  .el-tabs__nav-prev,
+  .el-tabs__nav-next,
+  .el-tabs__active-bar {
+    display: none;
+  }
+  .el-tabs__nav {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 2px;
+    transform: none !important;
+  }
+  .el-tabs__item {
+    min-width: 44px;
+    max-width: 100%;
+    padding: 6px 12px;
+    height: auto;
+    min-height: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+    border-radius: var(--radius-control);
+  }
+  .el-tabs__item.is-active {
+    background: var(--color-primary-soft);
+    color: var(--pt-info-fg);
+    box-shadow: inset 0 -2px var(--color-primary);
+    font-weight: 600;
+  }
+}
+@media (max-width: 600px) {
+  .settings-sections > :deep(.el-tabs__header .el-tabs__nav) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .settings-sections > :deep(.el-tabs__header .el-tabs__item) {
+    padding-inline: 4px;
+    text-align: center;
+  }
+  .nested-tabs > :deep(.el-tabs__header .el-tabs__nav) {
+    justify-content: space-evenly;
+  }
+  .nested-tabs > :deep(.el-tabs__header .el-tabs__item) {
+    padding-inline: 8px;
+  }
 }
 </style>

@@ -68,8 +68,10 @@ function createInstance() {
 const sourceIssues = computed(() => marketSourceIssues(props.market))
 
 /** 「全部」视图的空态：读不出来要说读不出来，不能说成市场里没有插件。 */
-const emptyTitle = computed(() => (props.marketError ? t('plu.mk.readFail') : t('pms.noMarket')))
-const emptyDesc = computed(() => (props.marketError ? t('plu.mk.readFailWhy', { reason: props.marketError }) : ''))
+const emptyTitle = computed(() => {
+  if (props.marketError) return t('plu.mk.readFail')
+  return props.market?.plugins?.length ? t('plu.row.emptyFiltered') : t('pms.noMarket')
+})
 
 // 视图模式写回 URL query：刷新 / 分享 / 后退可恢复（skill: deep-linking）。
 const viewQuery = useQueryState('view', 'all')
@@ -115,11 +117,17 @@ watch(
 
     <!-- 视图切换：全部 / 收藏 / 榜单 -->
     <div class="cat-bar">
-      <button class="cat-pill" :class="{ active: marketView === 'all' }" @click="emit('update:marketView', 'all')">
+      <button
+        class="cat-pill"
+        :aria-pressed="marketView === 'all'"
+        :class="{ active: marketView === 'all' }"
+        @click="emit('update:marketView', 'all')"
+      >
         {{ t('pms.viewAll') }}
       </button>
       <button
         class="cat-pill"
+        :aria-pressed="marketView === 'favorites'"
         :class="{ active: marketView === 'favorites' }"
         @click="emit('update:marketView', 'favorites')"
       >
@@ -127,6 +135,7 @@ watch(
       </button>
       <button
         class="cat-pill"
+        :aria-pressed="marketView === 'charts'"
         :class="{ active: marketView === 'charts' }"
         @click="emit('update:marketView', 'charts')"
       >
@@ -184,13 +193,19 @@ watch(
     <!-- 全部视图 -->
     <template v-else>
       <div v-if="marketCategories.length" class="cat-bar">
-        <button class="cat-pill" :class="{ active: marketCategory === '' }" @click="emit('update:marketCategory', '')">
+        <button
+          class="cat-pill"
+          :aria-pressed="marketCategory === ''"
+          :class="{ active: marketCategory === '' }"
+          @click="emit('update:marketCategory', '')"
+        >
           {{ t('pms.viewAll') }} {{ (market?.plugins || []).length }}
         </button>
         <button
           v-for="c in marketCategories"
           :key="c"
           class="cat-pill"
+          :aria-pressed="marketCategory === c"
           :class="{ active: marketCategory === c }"
           @click="emit('update:marketCategory', c)"
         >
@@ -198,6 +213,10 @@ watch(
         </button>
       </div>
 
+      <div v-if="marketError && filteredMarketPlugins.length" class="market-src-warn market-stale" role="status">
+        <span>{{ t('plu.mk.stale', { reason: marketError }) }}</span>
+        <el-button :loading="loading" @click="emit('refresh')">{{ t('plu.mk.retry') }}</el-button>
+      </div>
       <div v-loading="loading" class="market-grid">
         <PluginMarketCard
           v-for="item in filteredMarketPlugins"
@@ -208,7 +227,7 @@ watch(
           @toggle-favorite="emit('toggleFavorite', $event)"
           @open-instances="emit('openInstances', $event)"
         />
-        <EmptyState v-if="!loading && !filteredMarketPlugins.length" :title="emptyTitle" :description="emptyDesc">
+        <EmptyState v-if="!loading && !filteredMarketPlugins.length" :title="emptyTitle" :description="marketError">
           <el-button v-if="marketError" size="small" @click="emit('refresh')">
             {{ t('plu.mk.retry') }}
           </el-button>

@@ -9,14 +9,16 @@ import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { haremApi, type HaremResult, type HaremOverview, type PrescriptionItem } from '@/api/harem'
 import { copyText } from '@/utils/clipboard'
-import EmptyState from '@/components/EmptyState.vue'
+import SiteResultsEmpty from '@/components/SiteResultsEmpty.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 import SiteFilterDialog from '@/components/SiteFilterDialog.vue'
 import SptIcon from '@/components/SptIcon.vue'
 import { friendlySiteError } from '@/utils/siteError'
 
 const { t } = useI18n()
 const data = ref<HaremResult | null>(null)
-const loading = ref(false)
+const loading = ref(true)
+const loadFailed = ref(false)
 const detail = ref<PrescriptionItem | null>(null)
 const exportText = ref('')
 const exportVisible = ref(false)
@@ -38,6 +40,7 @@ async function load(refresh = false) {
   const ctrl = new AbortController()
   abortCtrl = ctrl
   loading.value = true
+  loadFailed.value = false
   data.value = { overview: { ...EMPTY_OVERVIEW }, prescriptions: [] }
   try {
     await haremApi.allStream(
@@ -49,7 +52,9 @@ async function load(refresh = false) {
       ctrl.signal,
     )
   } catch (e: unknown) {
-    if ((e as Error).name !== 'AbortError') ElMessage.error((e as Error).message || t('harem.loadFailed'))
+    if (!ctrl.signal.aborted && (e as Error).name !== 'AbortError') {
+      loadFailed.value = true
+    }
   } finally {
     if (abortCtrl === ctrl) {
       loading.value = false
@@ -98,17 +103,21 @@ onUnmounted(() => abortCtrl?.abort())
 </script>
 
 <template>
-  <div class="page">
+  <div class="page site-results">
     <div class="head">
       <h2 class="title">{{ t('harem.title') }}</h2>
       <div class="head-tools">
-        <SiteFilterDialog v-model="selectedSiteIds" :sites="sites" :title="t('harem.siteFilterTitle')" />
-        <el-button @click="doExport">{{ t('harem.exportRx') }}</el-button>
+        <SiteFilterDialog v-if="sites.length || selectedSiteIds.length"
+          v-model="selectedSiteIds" :sites="sites" :title="t('harem.siteFilterTitle')" />
+        <el-button v-if="sites.length" @click="doExport">
+          {{ t('harem.exportRx') }}
+        </el-button>
         <el-button :loading="loading" @click="load(true)">{{ t('common.refresh') }}</el-button>
       </div>
     </div>
 
-    <div v-if="overview" class="summary solid-card">
+    <div v-if="overview && (sites.length || overview.total_sites)"
+      class="summary solid-card">
       <div class="tile">
         <span class="num">{{ overview.total_sites }}</span
         ><span class="lbl">{{ t('freeleech.tile.sites') }}</span>
@@ -194,12 +203,13 @@ onUnmounted(() => abortCtrl?.abort())
           </template>
         </el-table-column>
       </el-table>
-      <EmptyState
-        v-else-if="!loading"
-        :title="t('announcements.emptyTitle')"
-        :description="t('harem.emptyDesc')"
+      <LoadFailure v-else-if="loadFailed" :title="t('harem.loadFailed')"
+        @retry="load(true)" />
+      <SiteResultsEmpty v-else-if="!loading && !filteredPrescriptions.length"
+        :title="t('nextStep.harem')"
+        :filtered="!!selectedSiteIds.length" @reset="selectedSiteIds = []"
       />
-      <el-skeleton v-else :rows="5" animated />
+      <el-skeleton v-else-if="loading" :rows="5" animated />
     </div>
 
     <el-dialog v-model="exportVisible" :title="t('harem.rxTitle')" width="min(560px, 92vw)">

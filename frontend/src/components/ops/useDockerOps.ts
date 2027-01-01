@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 The PTPatronus Authors
 
+import { requestError } from '@/utils/requestError'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { dockerApi, type DockerImage, type DockerVolume, type DockerNetwork } from '@/api/docker'
+import { dockerApi, type DockerVolume, type DockerNetwork } from '@/api/docker'
 
 // OpsDocker 的扩展操作：拉取镜像、清理、卷/网络管理。
 // 从 OpsDocker.vue 抽出以控制文件行数（≤400 门禁）。
@@ -36,7 +37,8 @@ export function useDockerOps(refresh: () => void, mode: () => 'local' | 'remote'
         ElMessage.success(t('opusedockerops.k2'))
         refresh()
       } else ElMessage.error(res.error || t('opusedockerops.k3'))
-    } catch (e: any) {
+    } catch (reason: unknown) {
+      const e = requestError(reason)
       pullResult.value = e.message
       ElMessage.error(e.message)
     } finally {
@@ -59,8 +61,9 @@ export function useDockerOps(refresh: () => void, mode: () => 'local' | 'remote'
       const msg = space ? `已清理，释放 ${(Number(space) / 1073741824).toFixed(2)} GB` : '清理完成'
       ElMessage.success(msg)
       refresh()
-    } catch (e: any) {
-      if (e !== 'cancel') ElMessage.error(e.message)
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      if (reason !== 'cancel') ElMessage.error(e.message)
     }
   }
 
@@ -72,8 +75,9 @@ export function useDockerOps(refresh: () => void, mode: () => 'local' | 'remote'
       await dockerApi.localVolumeCreate(value)
       ElMessage.success(t('opusedockerops.k8'))
       refresh()
-    } catch (e: any) {
-      if (e !== 'cancel') ElMessage.error(e.message)
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      if (reason !== 'cancel') ElMessage.error(e.message)
     }
   }
 
@@ -83,8 +87,9 @@ export function useDockerOps(refresh: () => void, mode: () => 'local' | 'remote'
       await dockerApi.localVolumeRemove(v.Name)
       ElMessage.success(t('opusedockerops.k10'))
       refresh()
-    } catch (e: any) {
-      if (e !== 'cancel') ElMessage.error(e.message)
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      if (reason !== 'cancel') ElMessage.error(e.message)
     }
   }
 
@@ -96,8 +101,9 @@ export function useDockerOps(refresh: () => void, mode: () => 'local' | 'remote'
       await dockerApi.localNetworkCreate(value)
       ElMessage.success(t('opusedockerops.k13'))
       refresh()
-    } catch (e: any) {
-      if (e !== 'cancel') ElMessage.error(e.message)
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      if (reason !== 'cancel') ElMessage.error(e.message)
     }
   }
 
@@ -107,8 +113,9 @@ export function useDockerOps(refresh: () => void, mode: () => 'local' | 'remote'
       await dockerApi.localNetworkRemove(n.Name)
       ElMessage.success(t('opusedockerops.k14'))
       refresh()
-    } catch (e: any) {
-      if (e !== 'cancel') ElMessage.error(e.message)
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      if (reason !== 'cancel') ElMessage.error(e.message)
     }
   }
 
@@ -135,9 +142,10 @@ export function useDockerOps(refresh: () => void, mode: () => 'local' | 'remote'
       const fn = action === 'up' ? dockerApi.composeUp : dockerApi.composeDown
       const res = await fn(selectedTarget(), composePath.value.trim(), action === 'down')
       composeOutput.value = res.output || t('opsdocker.composeActionOk')
-    } catch (e: any) {
+    } catch (reason: unknown) {
+      const e = requestError(reason)
       // 失败已是 errcode 信封（compose_action_failed）：CLI 原文在 output 字段。
-      composeOutput.value = e?.response?.data?.output || e.message
+      composeOutput.value = e.output || e.message
     } finally {
       composeLoading.value = false
     }

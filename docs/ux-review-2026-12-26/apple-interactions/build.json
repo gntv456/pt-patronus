@@ -1,0 +1,13 @@
+{
+  "image": "ptp-ux-local:interact1226",
+  "id": "sha256:0607f708dcdfe455b7575843a935b224599f93bbb77d27ccac9e34b934f21fd5",
+  "productionGoFilesCompared": 835,
+  "distFilesCompared": 245,
+  "differences": 0,
+  "binarySHA256": "285e22072793b02557f2124733eda22bad3a436116d930bd0228a4e224f012d0",
+  "indexSHA256": "79b371436fed5152d0c3cba1985046f09810829b40d085ef54d8ed7c7ff448ca",
+  "oldImage": "ptp-ux-local:apple1226",
+  "oldId": "sha256:a1e162d79570e156a70ad1d8879ed427bdd33de8c0de1d4fef847df6c7f9a13b",
+  "runningId": "sha256:0607f708dcdfe455b7575843a935b224599f93bbb77d27ccac9e34b934f21fd5",
+  "containerBinarySHA256": "285e22072793b02557f2124733eda22bad3a436116d930bd0228a4e224f012d0"
+}

@@ -5,12 +5,12 @@
 // 从 Settings.vue 抽出：管理同步开关、服务器凭证、同步/推送操作。
 // mode：external=外部服务器（自建/公共 CookieCloud）；builtin=内置服务端（PTPatronus 自身
 // 充当服务器，浏览器扩展直接推到 PTPatronus，免单独部署容器）。
+import { requestError } from '@/utils/requestError'
 import { computed, ref } from 'vue'
 import { trackForm, markSaved } from '@/composables/useUnsavedGuard'
 import { i18n } from '@/i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { cookieCloudApi, type CookieCloudConfig, type CookieCloudConfigInput } from '@/api/cookiecloud'
-import { copyText } from '@/utils/clipboard'
 import { alertBox } from '@/utils/alertBox'
 
 const ccCfg = ref<CookieCloudConfig | null>(null)
@@ -107,8 +107,9 @@ async function syncCookieCloud() {
       `同步完成：更新 ${rep.updated} / 新增 ${rep.added} / 跳过 ${rep.skipped} / 推送 ${rep.pushed ?? 0}`,
     )
     await loadCookieCloud()
-  } catch (e: any) {
-    ElMessage.error(e?.response?.data?.error || e?.message || t('opusecookiecloud.k5'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.error || e.message || t('opusecookiecloud.k5'))
   } finally {
     ccSyncing.value = false
   }
@@ -120,8 +121,9 @@ async function pushCookieCloud() {
     const r = await cookieCloudApi.push()
     ElMessage.success(`推送完成：${r.report.pushed ?? 0} 个站点 host`)
     await loadCookieCloud()
-  } catch (e: any) {
-    ElMessage.error(e?.response?.data?.error || e?.message || t('opusecookiecloud.k6'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.error || e.message || t('opusecookiecloud.k6'))
   } finally {
     ccSyncing.value = false
   }

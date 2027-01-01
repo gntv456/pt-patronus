@@ -4,37 +4,47 @@ id: shareisland
 level_requirements:
     - id: 1
       name: User
-      privilege: 4下载槽
+      privilege: 4下载槽；可上传种子；可发起/满足 UPLOAD 请求
       ratio: 0.4
     - id: 2
       interval: P1M
-      name: ShareUser
-      privilege: 8下载槽
-      uploaded: 1TiB
+      name: Navigatore
+      privilege: 8下载槽；可上传种子；可发起/满足 UPLOAD 请求；可只读访问论坛私有 Tracker 区
+      ratio: 0.4
+      uploaded: 150GiB
     - id: 3
       interval: P2M
-      name: SuperUser
-      privilege: 10下载槽
-      uploaded: 5TiB
+      name: Corsaro
+      privilege: 16下载槽；可上传种子；可发送邀请；可发起/满足 UPLOAD 请求；可访问论坛私有 Tracker 区；可访问论坛官方邀请区
+      ratio: 0.4
+      uploaded: 500GiB
     - id: 4
       interval: P3M
-      name: ExtremeUser
-      privilege: 自动通过候选 无限下载槽
-      uploaded: 20TiB
+      name: Contrabbandiere
+      privilege: 24下载槽；可上传种子；可发送邀请；可发起/满足 UPLOAD 请求；可访问论坛私有 Tracker 区；可访问论坛官方邀请区
+      ratio: 0.4
+      uploaded: 1TiB
     - id: 5
       interval: P6M
-      name: InsaneUser
-      uploaded: 50TiB
+      name: Filibustiere
+      privilege: 无限下载槽；可上传种子；可发送邀请；可发起/满足 UPLOAD 请求；可访问论坛私有 Tracker 区；可访问论坛官方邀请区
+      ratio: 0.6
+      uploaded: 2TiB
+      uploads: 1
     - id: 6
-      interval: P12M
-      name: Veteran
-      uploaded: 100TiB
+      interval: P9M
+      name: Nostromo
+      privilege: 无限下载槽；可上传种子；可发送邀请；可发起/满足 UPLOAD 请求；可访问论坛私有 Tracker 区；可访问论坛官方邀请区；Global Freeleech
+      ratio: 0.8
+      uploaded: 5TiB
+      uploads: 5
     - id: 7
-      interval: P1M
-      name: ShareArchivist
-    - id: 8
-      interval: P3M
-      name: Seeder
+      interval: P1Y
+      name: Lupo di Mare
+      privilege: 无限下载槽；可上传种子；可发送邀请；可发起/满足 UPLOAD 请求；可访问论坛私有 Tracker 区；可访问论坛官方邀请区；Global Freeleech；免疫 H&R
+      ratio: 1
+      uploaded: 10TiB
+      uploads: 15
 name: ShareIsland
 schema: unit3d
 tags:

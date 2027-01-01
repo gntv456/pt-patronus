@@ -1,59 +1,90 @@
-# schema: unit3d。已接入通用/专用适配器，待真实站点校准。
+# bitporn - BitPorn（bitporn.eu，aka Malacka，匈牙利 3X 站）。2026-12-24 上游从
+# UNIT3D 迁移到自研 bpgo（Go 后端 + SvelteKit SPA），页面路由只剩前端挂载壳，
+# 改走 bitporn 专属适配器（backend/internal/site/schemas/bitporn.go）。
+# 鉴权双通道（二选一或都配）：
+#   1. API Token（推荐）：站点 Settings → API token（/me/settings）生成，填到站点
+#      的 API Key 列，走兼容接口（搜索可直接拿到免 Cookie 下载直链）；
+#   2. 浏览器会话 Cookie：完整导出登录态 cookie 填到 Cookie 列，走原生会话接口。
+# 两列都留空时按未登录处理（抓取会得到 401 未登录错误）。chain 会把两列打包成
+# {"token":"..","cookie":".."} JSON 单串传给适配器（BitPornCred 解包）。
+# 分类：引擎不支持按站点分类过滤（Search 的 category 仅 movie/tv/music 媒体类型，
+# 对成人站无意义），故不写 categories；站点分类由适配器静态映射为展示名。
+aka:
+    - Malacka
+description: BitPorn (Malacka) is a HUNGARIAN Private Torrent Tracker for 3X
 id: bitporn
-level_requirements:
+level_requirements:  # 与上游核对一致，勿动
     - id: 1
       name: User
-      privilege: 新用户默认等级；下载队列5个，可以发布种子
+      privilege: 新用户默认等级；下载、上传、聊天、求种
     - id: 2
       interval: P1M
       name: PowerUser
-      privilege: 下载队列10个，可以发布种子，可以寄出邀请
+      privilege: 可发送邀请
       uploaded: 1TiB
     - id: 3
       interval: P2M
       name: SuperUser
-      privilege: 下载队列20个，可以发布种子，可以寄出邀请
+      privilege: 专属等级图标，可发送邀请
       uploaded: 5TiB
     - id: 4
       interval: P3M
       name: ExtremeUser
-      privilege: 下载队列30个，直接发布种子，可以寄出邀请
+      privilege: 更多同时求种名额，直接发布种子，可发送邀请
       uploaded: 20TiB
     - id: 5
       interval: P6M
       name: InsaneUser
-      privilege: 下载队列40个，直接发布种子，可以寄出邀请
+      privilege: 可编辑种子，直接发布种子，可发送邀请
       uploaded: 50TiB
     - id: 6
       interval: P12M
       name: Veteran
-      privilege: 下载队列50个，全局免费，直接发布种子，可以寄出邀请，可以无视H&R
+      privilege: H&R 豁免，用户名特效，直接发布种子，可发送邀请
       uploaded: 100TiB
     - id: 7
       interval: P1M
       name: Seeder
-      privilege: 下载队列80个，直接发布种子，可以寄出邀请，可以无视H&R
+      privilege: 持有等级期间 H&R 豁免，自定义头衔
     - id: 8
       interval: P3M
       name: Archivist
-      privilege: 下载队列无限，全局免费，直接发布种子，可以寄出邀请，可以无视H&R
+      privilege: H&R 豁免，专属头像框，每季 1 枚全局 H&R 豁免令牌
     - id: 9
       interval: P3Y
-      name: Wizard
-      privilege: 下载队列无限，全局免费，直接发布种子，可以寄出邀请，可以无视H&R，双倍上传
+      name: BitPornMaster
+      name_aka:
+          - Wizard
+      privilege: H&R 豁免，双倍上传，专属皇冠徽章
       ratio: 20
+    - group_type: vip
+      id: 100
+      name: Supporter
+    - group_type: manager
+      id: 200
+      name: Uploader
+    - group_type: manager
+      id: 201
+      name: Advisor
+    - group_type: manager
+      id: 202
+      name: Trustee
+    - group_type: manager
+      id: 203
+      name: Torrent Moderator
+    - group_type: manager
+      id: 204
+      name: Moderator
+    - group_type: manager
+      id: 205
+      name: Administrator
+    - group_type: manager
+      id: 206
+      name: Owner
 name: BitPorn
-schema: unit3d
-selectors:
-    fields:
-        subtitle:
-            filters:
-                - args: " | "
-                  name: collapse_join
-            selectors:
-                - div.torrent-keywords-container
+schema: bitporn
 tags:
     - 成人
-timezone_offset: "+0200"
+timezone_offset: "+0000"
 urls:
     - https://bitporn.eu/

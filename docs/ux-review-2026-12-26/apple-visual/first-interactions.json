@@ -1,0 +1,12 @@
+[
+  {
+    "key": "320-en-US-light-2",
+    "height": 640,
+    "touch": true,
+    "checks": {},
+    "errors": [
+      "page.goto: Timeout 12000ms exceeded."
+    ],
+    "failed": []
+  }
+]

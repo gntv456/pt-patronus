@@ -4,22 +4,15 @@
 -->
 
 <script setup lang="ts">
+import { requestError } from '@/utils/requestError'
 import { ref, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { dockerApi } from '@/api/docker'
+import { dockerApi, type ComposeProject } from '@/api/docker'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 
-interface Project {
-  name: string
-  path: string
-  dir: string
-  file: string
-  content: string
-  host_dir: string
-}
-const projects = ref<Project[]>([])
+const projects = ref<ComposeProject[]>([])
 const loading = ref(false)
 const scanDir = ref('')
 const available = ref(false)
@@ -44,14 +37,15 @@ async function refresh() {
     scanDir.value = r.scan_dir
     available.value = r.available
     scanError.value = r.scan_error || ''
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     ElMessage.error(e.message)
   } finally {
     loading.value = false
   }
 }
 
-async function showDetail(p: Project) {
+async function showDetail(p: ComposeProject) {
   try {
     const r = await dockerApi.localProjectDetail(p.dir)
     detailContent.value = r.content
@@ -59,12 +53,13 @@ async function showDetail(p: Project) {
     detailDir.value = p.dir
     editing.value = false
     detailVisible.value = true
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     ElMessage.error(e.message)
   }
 }
 
-async function doAction(p: Project, action: 'up' | 'down' | 'restart' | 'pull') {
+async function doAction(p: ComposeProject, action: 'up' | 'down' | 'restart' | 'pull') {
   const labels = { up: t('cp.actUp'), down: t('cp.actDown'), restart: t('cp.actRestart'), pull: t('cp.actPull') }
   try {
     if (action === 'down') {
@@ -76,11 +71,12 @@ async function doAction(p: Project, action: 'up' | 'down' | 'restart' | 'pull') 
     const res = await dockerApi.localProjectAction(p.dir, action)
     outputText.value = res.output || t('dcl.ok')
     if (res.ok) ElMessage.success(t('cp.actionOk', { name: labels[action] }))
-  } catch (e: any) {
-    if (e !== 'cancel') {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    if (reason !== 'cancel') {
       // 失败已是 errcode 信封（compose_action_failed）：CLI 原文在
       // e.response.data.output 展示于输出面板；toast 交给 http 拦截器按 code 中文。
-      outputText.value = e?.response?.data?.output || e.message
+      outputText.value = e.output || e.message
       outputVisible.value = true
     }
   } finally {
@@ -103,7 +99,8 @@ async function saveProject() {
         outputVisible.value = true
       }
     }
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     ElMessage.error(e.message)
   } finally {
     saveLoading.value = false

@@ -4,6 +4,7 @@
 -->
 
 <script setup lang="ts">
+import { requestError } from '@/utils/requestError'
 import { useI18n } from 'vue-i18n'
 import { ref, computed, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -39,7 +40,8 @@ async function loadTables() {
       // 「? 不是 0 行」这句必须说：这一页上 0 只会被读成「数据没了」。
       ElMessage.error(res.error)
     }
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     tables.value = []
     ElMessage.error(e.message)
   } finally {
@@ -53,7 +55,8 @@ async function selectTable(name: string) {
   try {
     const res = await databaseApi.schema(name)
     columns.value = res.columns
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     columns.value = []
   }
   await runQuery()
@@ -64,7 +67,8 @@ async function runQuery() {
   querying.value = true
   try {
     queryResult.value = await databaseApi.query(sqlInput.value, queryLimit.value)
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     // 写 SQL 已在服务端一律拒绝（安全审计 P0-2）——直接展示后端码化错误。
     ElMessage.error(e.message)
   } finally {

@@ -18,7 +18,8 @@ import (
 	"github.com/hxpt/ptpatronus/internal/site"
 )
 
-// GenericJSON 是通用 JSON-API 适配器，服务命名 JSON schema（tnode/yemapt/f3nix/tbdev）。
+// GenericJSON 是通用 JSON-API 适配器，服务命名 JSON schema
+// （tnode/yemapt/f3nix/tbdev/fsm/stageabove）。
 // schema 参数化实例。选择器（JSON 点分路径）由 definition 驱动，走 site.ParseJSONSearch。
 // cookie 鉴权（bearer-token 站需 per-schema credential() 扩展，留 M6）。
 type GenericJSON struct {
@@ -39,6 +40,9 @@ func (g *GenericJSON) Search(ctx context.Context, def *site.SiteMetadata,
 	baseURL, cookie, keyword, category string, page int) ([]site.Torrent, error) {
 
 	def = site.EnsureDefaults(def)
+	if g.schema == "stageabove" {
+		return g.searchStageAbove(ctx, baseURL, cookie, keyword, page)
+	}
 	if def.ID == "sunnypt" {
 		return g.SearchSunnypt(ctx, def, baseURL, cookie, keyword, category, page)
 	}
@@ -168,6 +172,9 @@ func (g *GenericJSON) searchYemaPT(ctx context.Context, def *site.SiteMetadata, 
 func (g *GenericJSON) FetchUserInfo(ctx context.Context, def *site.SiteMetadata,
 	baseURL, cookie string) (*site.UserInfo, error) {
 	def = site.EnsureDefaults(def)
+	if g.schema == "stageabove" {
+		return g.fetchStageAboveUserInfo(ctx, baseURL, cookie)
+	}
 	if def.ID == "sunnypt" {
 		return g.FetchSunnyptUserInfo(ctx, def, baseURL, cookie)
 	}

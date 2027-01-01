@@ -26,6 +26,7 @@
 //
 // 同族：#260（REST 失败必须上屏）、#338/#362（原因不许在出口被丢）。这一条是**成功的数据
 // 被静默丢弃**，方向相反、症状更难认：接口全绿、统计正确、只有表格空。
+import SptIcon from '@/components/SptIcon.vue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createApp, h, nextTick } from 'vue'
 import { createI18n } from 'vue-i18n'
@@ -133,6 +134,7 @@ function mountDrawer(): void {
   app.use(ElementPlus)
   app.directive('a11y-button', a11yButton)
   mounted = app
+  app.component('SptIcon', SptIcon)
   app.mount(el)
 }
 

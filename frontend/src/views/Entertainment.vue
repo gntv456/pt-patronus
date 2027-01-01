@@ -35,6 +35,7 @@ import TangptLotteryGame from '@/components/TangptLotteryGame.vue'
 import HiloGame from '@/components/HiloGame.vue'
 import SimpleGameCard from '@/components/SimpleGameCard.vue'
 import EmptyState from '@/components/EmptyState.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 import SptIcon from '@/components/SptIcon.vue'
 import { useQueryStates } from '@/composables/useUrlState'
 
@@ -45,9 +46,14 @@ const currentSite = ref<number | undefined>()
 const games = ref<Game[]>([])
 const currentGame = ref<string | undefined>()
 const loading = ref(false)
-
+const loadError = ref('')
+const enabled = ref<boolean>()
 async function loadSites() {
+  loading.value = true
+  loadError.value = ''
   try {
+    enabled.value = await entertainmentApi.enabled()
+    if (!enabled.value) return
     sites.value = await entertainmentApi.sites()
     if (sites.value.length && currentSite.value === undefined) {
       // 总览页直达：?site=<id>&game=<id>（从 URL query 初始化，支持刷新 / 分享）
@@ -61,8 +67,9 @@ async function loadSites() {
       }
     }
   } catch (e: unknown) {
-    // 优先用后端给的原因（例如 ENTERTAINMENT_ENABLED=false 的 503 说明），泛化文案只兜底
-    ElMessage.error((e as Error).message || t('entertainment.loadSitesFailed'))
+    loadError.value = (e as Error).message || t('common.loadFailed')
+  } finally {
+    loading.value = false
   }
 }
 const pendingGame = ref<string | undefined>()
@@ -74,6 +81,7 @@ async function loadGames() {
   if (!currentSite.value) return
   const seq = ++gamesSeq
   loading.value = true
+  loadError.value = ''
   games.value = []
   try {
     const list = await entertainmentApi.games(currentSite.value)
@@ -85,7 +93,7 @@ async function loadGames() {
     pendingGame.value = undefined
   } catch (e: unknown) {
     if (seq !== gamesSeq) return
-    ElMessage.error((e as Error).message || t('entertainment.loadGamesFailed'))
+    loadError.value = (e as Error).message || t('common.loadFailed')
   } finally {
     if (seq === gamesSeq) loading.value = false
   }
@@ -128,16 +136,15 @@ watch(() => query.game.value, (v) => {
 })
 loadSites()
 </script>
-
 <template>
   <div class="page">
     <div class="head">
       <h2 class="title"><SptIcon name="gamepad" :size="22" aria-hidden="true" /> {{ t('entertainment.title') }}</h2>
-      <div class="selectors">
+      <div v-if="enabled" class="selectors">
         <el-select
           v-model="currentSite"
           :placeholder="t('entertainment.selectSite')"
-          style="width: 200px"
+          :aria-label="t('entertainment.selectSite')"
           popper-class="ent-site-dropdown"
         >
           <el-option v-for="s in sites" :key="s.id" :label="s.name" :value="s.id">
@@ -151,7 +158,7 @@ loadSites()
           v-if="games.length > 1"
           v-model="currentGame"
           :placeholder="t('entertainment.selectGame')"
-          style="width: 160px"
+          :aria-label="t('entertainment.selectGame')"
         >
           <el-option v-for="g in games" :key="g.id" :label="g.name" :value="g.id" />
         </el-select>
@@ -171,9 +178,16 @@ loadSites()
       >{{ g.name }}</button>
     </div>
 
-    <!-- 切游戏不强制重挂载：key 仅随站点变化，游戏组件可保留自身状态 -->
-    <div :key="currentSite" class="game-stage">
+    <!-- 相同组件承载不同玩法时，也要重置奖项、选择和上一局状态。 -->
+    <div :key="`${currentSite}:${currentGame}`" class="game-stage">
       <el-skeleton v-if="loading" :rows="8" animated class="game-skeleton" />
+      <EmptyState v-else-if="enabled === false"
+        :title="t('entertainment.disabled')"
+        :description="t('entertainment.disabledHint')" />
+      <LoadFailure v-else-if="loadError" :detail="loadError"
+        :title="currentSite ? t('entertainment.loadGamesFailed')
+          : t('entertainment.loadSitesFailed')"
+        @retry="currentSite ? loadGames() : loadSites()" />
       <template v-else>
       <!-- 富 UI 玩法（每个游戏独立组件） -->
       <ScratchCardGame v-if="richGame === 'cspt_scratch' && currentSite" :site-id="currentSite" />
@@ -318,7 +332,13 @@ loadSites()
 }
 .selectors {
   display: flex;
+  width: min(100%, 380px);
+  min-width: 0;
   gap: var(--sp-2);
+}
+.selectors .el-select {
+  min-width: 0;
+  flex: 1;
 }
 .opt-row {
   display: flex;
@@ -355,7 +375,8 @@ loadSites()
   gap: var(--space-2);
 }
 .quick-chip {
-  min-height: 24px;
+  min-height: 44px;
+  min-width: 44px;
   padding: 4px 10px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
@@ -378,52 +399,18 @@ loadSites()
   min-height: 320px;
   padding: var(--space-4);
 }
-.simple-card {
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--sp-3);
-  max-width: 360px;
-  margin: 0 auto;
-}
-.gname {
-  font-size: var(--fs-xl);
-  font-weight: 600;
-}
-.result {
-  width: 100%;
-  padding: 10px;
-  border-radius: var(--radius-md);
-  font-size: var(--fs-body);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
-  align-items: center;
-}
-.result.win {
-  background: var(--pt-success-bg);
-}
-.result.lose {
-  background: var(--pt-danger-bg);
-}
-.badge {
-  font-weight: 700;
-}
-.prize {
-  color: var(--pt-primary);
-  font-weight: 600;
-}
-.amount {
-  color: var(--pt-warn-fg);
-  font-weight: 600;
-}
-.msg {
-  width: 100%;
-}
-.empty {
-  padding: 50px;
-  text-align: center;
+@media (max-width: 768px) {
+  .quick-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 3px;
+  }
+  .quick-chip {
+    flex: none;
+  }
+  .selectors :deep(.el-select__wrapper) {
+    min-height: 44px;
+  }
 }
 </style>
 

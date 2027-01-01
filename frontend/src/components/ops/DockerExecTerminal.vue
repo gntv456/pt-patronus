@@ -4,6 +4,7 @@
 -->
 
 <script setup lang="ts">
+import { requestError } from '@/utils/requestError'
 import { useI18n } from 'vue-i18n'
 import { ref, watch, onBeforeUnmount, nextTick } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -50,7 +51,8 @@ watch(
       ws.onmessage = (ev) => term?.write(typeof ev.data === 'string' ? ev.data : new Uint8Array(ev.data))
       ws.onclose = () => term?.write('\r\n\x1b[33m[' + t('det.closed') + ']\x1b[0m\r\n')
       ws.onerror = () => term?.write('\r\n\x1b[31m[' + t('det.error') + ']\x1b[0m\r\n')
-    } catch (e: any) {
+    } catch (reason: unknown) {
+      const e = requestError(reason)
       ElMessage.error(e.message)
     }
   },

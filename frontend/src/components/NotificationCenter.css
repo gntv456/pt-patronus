@@ -8,6 +8,9 @@
   border: none;
   cursor: pointer;
   color: var(--color-text);
+  min-width: 36px;
+  min-height: 36px;
+  justify-content: center;
   padding: 6px 8px;
   border-radius: var(--radius-card);
   display: inline-flex;
@@ -66,7 +69,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 14px;
+  padding: 8px 12px;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
   border-bottom: 1px solid var(--color-border);
   background: var(--color-surface-2);
 }
@@ -80,17 +85,24 @@
   font-weight: 500;
 }
 .nc-action {
-  min-height: 24px;
+  min-width: 32px;
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--color-primary);
+  color: var(--pt-info-fg);
   font-size: var(--fs-xs);
 }
 .nc-action:hover {
-  color: var(--color-primary-hover);
+  color: var(--pt-info-fg);
+  text-decoration: underline;
 }
 .nc-actions {
+  flex-wrap: wrap;
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-3);
@@ -137,6 +149,7 @@
   cursor: pointer;
 }
 .nc-row {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -146,14 +159,16 @@
   font-size: var(--fs-body);
   font-weight: 600;
   color: var(--color-text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .nc-time {
   font-size: var(--fs-xs);
   color: var(--color-text-secondary);
   flex: none;
+}
+.nc-text,
+.nc-group-time {
+  display: block;
 }
 .nc-text {
   font-size: var(--fs-xs);
@@ -164,8 +179,8 @@
 }
 .nc-del {
   flex: none;
-  min-width: 24px;
-  min-height: 24px;
+  min-width: 28px;
+  min-height: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -203,7 +218,19 @@
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  padding: 12px 14px;
+  padding: 0 8px 0 12px;
+}
+.nc-group-toggle {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: var(--sp-2);
+  padding: 12px 0;
+  border: none;
+  background: none;
+  text-align: left;
+  font: inherit;
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease);
 }
@@ -274,8 +301,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   margin-top: 2px;
   border: none;
   border-radius: var(--radius-xs, 6px);
@@ -306,4 +333,39 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+@media (max-width: 720px) {
+  /* 以整个工具栏为锚，避免右边缘贴着铃铛使左半截跑出屏幕。 */
+  .nc {
+    position: static;
+  }
+  .nc-panel {
+    width: auto;
+    max-width: none;
+    left: 0;
+    right: 0;
+    max-height: min(70dvh, calc(100dvh - 96px));
+    overflow-y: auto;
+  }
+  .nc-group-items .nc-item {
+    padding-left: 12px;
+  }
+  .nc-actions {
+    justify-content: flex-end;
+    gap: var(--sp-2);
+  }
+  .nc-action {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 720px), (any-pointer: coarse) {
+  .nc-bell,
+  .nc-action,
+  .nc-group-read,
+  .nc-del,
+  .nc-body {
+    min-height: 44px;
+    min-width: 44px;
+  }
 }

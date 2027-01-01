@@ -2,21 +2,14 @@
 // Copyright (C) 2026 The PTPatronus Authors
 
 // Transfer（媒体整理）页面状态与操作 —— 从 Transfer.vue 抽出的核心逻辑。
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { i18n } from '@/i18n'
 import { useTransferRules } from './useTransferRules'
-import { useRoute } from 'vue-router'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { usePanelState } from '@/composables/usePanelState'
+import { ElMessage } from 'element-plus'
 import {
   transferApi,
-  type TransferHistory,
   type TransferConfig,
-  type TransferPendingItem,
-  type IdentifyWord,
-  type DirTag,
-  type SortRules,
-  type DirSyncTask,
-  type SharedRepo,
 } from '@/api/transfer'
 import { downloaderApi } from '@/api/downloader'
 import { useTransferOrganize, MODE_LABEL, RENAME_VARS, previewRename as previewRenameImpl } from './useTransferOrganize'
@@ -27,20 +20,17 @@ import { cloudApi, type CloudDrive } from '@/api/cloud'
 const t = (k: string) => i18n.global.t(k)
 
 export function useTransfer() {
-  const route = useRoute()
-  const allowedStatus = new Set(['success', 'failed', 'skipped'])
-  const qStatus = String(route.query.status || '')
-  const statusFilter = ref<'' | 'success' | 'failed' | 'skipped'>(
-    allowedStatus.has(qStatus) ? (qStatus as 'success' | 'failed' | 'skipped') : '',
-  )
-  /** view=pending 时展示真实待入库队列（来自 /transfer/summary?items=1） */
-  const viewMode = ref<'history' | 'pending'>(route.query.view === 'pending' ? 'pending' : 'history')
+  const statusFilter = usePanelState('status', '', [
+    '', 'success', 'failed', 'skipped',
+  ])
+  const viewMode = usePanelState('view', 'history', ['history', 'pending'])
   const organizing = ref(false)
 
   // 历史/待入库列表动作簇拆出 useTransferHistoryOps
   const {
     list,
     loading,
+    listFailed,
     pendingItems,
     pendingTotal,
     pendingEnabled,
@@ -272,11 +262,16 @@ export function useTransfer() {
     return previewRenameImpl(tpl, isTV)
   }
 
+  watch([viewMode, statusFilter], () => {
+    selectedRows.value = []
+    void load()
+  })
   onMounted(load)
 
   return {
     list,
     loading,
+    listFailed,
     statusFilter,
     viewMode,
     pendingItems,

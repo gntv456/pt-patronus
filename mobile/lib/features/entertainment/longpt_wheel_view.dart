@@ -34,6 +34,7 @@ class _LongPTWheelViewState extends State<LongPTWheelView>
   GameStats? _stats;
   List<GameRecord> _records = [];
   bool _spinning = false;
+  bool _loading = true;
   PlayResult? _result;
   int _mode = 1;
 
@@ -68,7 +69,7 @@ class _LongPTWheelViewState extends State<LongPTWheelView>
       if (mounted) entReadFailed(context, 'prizes', e);
     }
     await _refresh();
-    if (mounted) setState(() {});
+    if (mounted) setState(() => _loading = false);
   }
 
   Future<void> _refresh() async {
@@ -164,9 +165,24 @@ class _LongPTWheelViewState extends State<LongPTWheelView>
         const SizedBox(height: 12),
         _statsBar(),
         const SizedBox(height: 14),
-        _wheel(),
-        const SizedBox(height: 14),
-        _actions(),
+        if (_loading)
+          const Center(child: CircularProgressIndicator())
+        else if (_prizes.isEmpty) ...[
+          const Text('暂无可用奖品', textAlign: TextAlign.center),
+          Center(
+            child: TextButton(
+              onPressed: () {
+                setState(() => _loading = true);
+                _load();
+              },
+              child: const Text('重新加载'),
+            ),
+          ),
+        ] else ...[
+          _wheel(),
+          const SizedBox(height: 14),
+          _actions(),
+        ],
         if (_result != null && !_spinning) ...[const SizedBox(height: 12), _resultView()],
         if (_records.isNotEmpty) ...[const SizedBox(height: 14), _recordsView()],
       ],
@@ -239,8 +255,9 @@ class _LongPTWheelViewState extends State<LongPTWheelView>
               child: Center(
                 child: _spinning
                     ? const SizedBox(width: 26, height: 26, child: CircularProgressIndicator(color: Color(0xFF4D96FF), strokeWidth: 3))
-                    : Column(mainAxisSize: MainAxisSize.min, children: const [
-                        Text('🎲', style: TextStyle(fontSize: 22)),
+                    : Column(mainAxisSize: MainAxisSize.min, children: [
+                      if (MediaQuery.textScalerOf(context).scale(11) <= 13)
+                        const Text('🎲', style: TextStyle(fontSize: 22)),
                         Text('开始\n抽奖', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFF2563EB), fontWeight: FontWeight.w800, fontSize: 11, height: 1.2)),
                       ]),
               ),
@@ -321,7 +338,8 @@ class _WheelPainter extends CustomPainter {
     final cx = size.width / 2;
     final cy = size.height / 2;
     final R = size.width / 2 - 6;
-    final n = prizes.isNotEmpty ? prizes.length : 1;
+    if (prizes.isEmpty) return;
+    final n = prizes.length;
     final sector = 2 * math.pi / n;
     final paint = Paint()..style = PaintingStyle.fill;
     for (var i = 0; i < n; i++) {

@@ -10,8 +10,8 @@ import { computed, onMounted, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { saveptApi, type SaveptResult } from '@/api/savept'
 import type { SaveptSiteCard as SiteCardData } from '@/api/savept'
-import { buildSiteKeywords, getMpStatusMeta, getStatusMeta, siteTypeLabel } from '@/utils/savept'
 import SptIcon from '@/components/SptIcon.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 import SaveptHeader from '@/components/savept/SaveptHeader.vue'
 import SaveptNotices from '@/components/savept/SaveptNotices.vue'
 import SaveptSiteCard from '@/components/savept/SaveptSiteCard.vue'
@@ -24,6 +24,7 @@ const { t } = useI18n()
 const route = useRoute()
 const data = ref<SaveptResult | null>(null)
 const loading = ref(false)
+const loadError = ref('')
 const message = reactive({ show: false, type: 'info' as 'info' | 'success' | 'error', text: '' })
 const warning = ref('')
 const fetchedAt = ref('')
@@ -44,7 +45,7 @@ const {
   formatYearLabel,
   isUnknownYear,
   formatFetchedAt,
-} = useSaveptFilters(sites as any)
+} = useSaveptFilters(sites)
 
 const rootRef = ref<HTMLElement | null>(null)
 let scrollTarget: Window | HTMLElement = window
@@ -75,35 +76,38 @@ function pushMessage(text: string, type: 'info' | 'success' | 'error' = 'info') 
   )
 }
 
-async function load() {
+async function load(force = false) {
+  if (loading.value) return
   loading.value = true
+  loadError.value = ''
   try {
-    data.value = await saveptApi.get(false)
-    fetchedAt.value = formatFetchedAt(data.value.fetched_at)
-    warning.value = data.value.stale ? data.value.notice || '' : ''
-  } catch (e: unknown) {
-    pushMessage((e as Error).message || t('savept.loadFailed'), 'error')
-  } finally {
-    loading.value = false
-  }
-}
-
-async function refresh() {
-  loading.value = true
-  try {
-    data.value = await saveptApi.get(true)
-    fetchedAt.value = formatFetchedAt(data.value.fetched_at)
-    warning.value = data.value.stale ? data.value.notice || '' : ''
+    const result = await saveptApi.get(force, true)
+    if (result.catalog_only && data.value && !data.value.catalog_only) {
+      // 服务重启后即使后端已失去缓存，也保留当前页最后一次成功的快照。
+      loadError.value = t('savept.refreshFailed')
+      return
+    }
+    data.value = result
+    fetchedAt.value = result.fetched_at
+      ? formatFetchedAt(result.fetched_at) : ''
+    warning.value = result.catalog_only
+      ? t('savept.catalogOnly') : result.notice || ''
+    if (!force || result.catalog_only) return
     if (data.value.stale) {
       pushMessage(t('savept.refreshBlocked'), 'error')
     } else {
       pushMessage(t('savept.refreshed'), 'success')
     }
   } catch (e: unknown) {
-    pushMessage((e as Error).message || t('savept.refreshFailed'), 'error')
+    loadError.value = (e as Error).message ||
+      t(force ? 'savept.refreshFailed' : 'common.loadFailed')
   } finally {
     loading.value = false
   }
+}
+
+function refresh() {
+  return load(true)
 }
 
 // ── 滚动 / 返回顶部 ──
@@ -188,7 +192,12 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="rootRef" class="spt-root" v-loading="loading">
+    <div v-if="warning" class="spt-warning" role="status">
+      <SptIcon name="alert-triangle" :size="18" />
+      <span>{{ warning }}</span>
+    </div>
     <SaveptHeader
+      :catalog-only="data?.catalog_only"
       :summary="summary"
       :loading="loading"
       v-model:filters="filters"
@@ -201,7 +210,8 @@ onBeforeUnmount(() => {
 
     <SaveptAnnivCalendarDialog v-model:visible="annivCalendarVisible" :sites="sites" />
 
-    <SaveptNotices :alerts="data?.alerts ?? []" :sites="sites" />
+    <SaveptNotices v-if="data && !data.catalog_only"
+      :alerts="data.alerts ?? []" :sites="sites" />
 
     <!-- ═══ toast & 降级提示 ═══ -->
     <Transition name="spt-slide">
@@ -215,10 +225,9 @@ onBeforeUnmount(() => {
       </div>
     </Transition>
 
-    <div v-if="warning" class="spt-warning">
-      <SptIcon name="alert-triangle" :size="18" />
-      <span>{{ warning }}</span>
-    </div>
+    <LoadFailure v-if="loadError" :detail="loadError"
+      :title="data ? t('savept.refreshFailed') : t('savept.loadFailed')"
+      @retry="data ? refresh() : load()" />
 
     <!-- ═══ 站点列表（年份分组） ═══ -->
     <div v-for="group in groupedSites" :key="group.year" class="spt-year-group">
@@ -266,7 +275,8 @@ onBeforeUnmount(() => {
     <SaveptSiteDetail :card="detailCard" @close="detailCard = null" />
 
     <!-- 空状态 -->
-    <div v-if="!loading && !filteredSites.length" class="spt-empty">
+    <div v-if="!loadError && !loading && !filteredSites.length"
+      class="spt-empty">
       <SptIcon name="eye" :size="48" />
       <p>{{ sites.length ? t('savept.noMatch') : t('savept.empty') }}</p>
       <button v-if="sites.length" class="spt-pill" @click="clearFilters">{{ t('savept.clearFilters') }}</button>

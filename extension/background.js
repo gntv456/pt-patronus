@@ -7,6 +7,7 @@
 // 站点白名单动态注入（sitelist.js——内容脚本不再全局声明，只注入已配置站点）。
 // 服务端请求统一走 api.js 的 api() 封装（鉴权头 + 非 2xx 抛错），配置统一 getConfig()。
 import { addHistory, addFavorite } from './collection.js'
+import { addByUrl } from './downloads.js'
 import { api, getConfig, baseUrl } from './api.js'
 import { initAutosync, maybeSyncOnWake, syncNow } from './autosync.js'
 import { getSiteHosts, isSiteHost, canonicalHost } from './sitelist.js'
@@ -573,13 +574,7 @@ async function pushDownload(url) {
     }
     // PT 站种子常需站点 cookie：服务端按 URL 注册域反查站点凭据下载 .torrent，
     // 此处无需额外参数（Add 处理器 FindByDownloadURL 自动处理）。
-    await api(cfg, `/api/v1/downloaders/${dlId}/torrents`, {
-      method: 'POST',
-      body: JSON.stringify({
-        url,
-        tags: ['ptpatronus-extension'],
-      }),
-    })
+    await addByUrl(cfg, dlId, url)
     // 下载历史是本机可读的台账（设置页「下载历史」列它）：写失败不能 `.catch(() => {})` 吞掉
     // ——用户以为记上了，实际永久少一条且无从发现（#322 同族：有界面读者的丢弃必须出声）。
     // 但推送本身已经成功，也不能反过来把动作报成失败 ⇒ 动作回 ok，另带 history_error。

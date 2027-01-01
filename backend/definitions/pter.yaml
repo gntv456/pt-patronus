@@ -10,6 +10,8 @@ categories:
       name: 电视剧 (TV Series)
     - id: "403"
       name: 动画 (Animation)
+    - id: "419"
+      name: 短剧 (Short)
     - id: "405"
       name: 综艺 (TV Show)
     - id: "413"

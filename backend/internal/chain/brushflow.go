@@ -31,7 +31,7 @@ type BrushFlowChain struct {
 	dlCh      *DownloadChain
 	op        *oper.BrushFlowOper
 	notice    *notice.Service
-	filterEng *filter.Engine // 可空（未装配时 filterAndSort 回退硬过滤）
+	filterEng *filter.Engine // 只有未绑定规则组时才可空
 	hrList    hrFetchFunc    // H&R 列表取数（可空：刷流 H&R 保护，见 brushflow_hr.go）
 
 	// selectMu per-task 选种互斥（P1）：手动触发与 cron 并发时两者可同时读到旧 active
@@ -216,7 +216,10 @@ func (c *BrushFlowChain) RunSelect(ctx context.Context, taskID uint) error {
 	if err != nil {
 		return err
 	}
-	cand := c.filterAndSort(ctx, results, task)
+	cand, err := c.filterAndSort(ctx, results, task)
+	if err != nil {
+		return fmt.Errorf("刷流过滤失败，本轮未添加种子：%w", err)
+	}
 
 	added := 0
 	histFails := 0
@@ -391,10 +394,3 @@ func (c *BrushFlowChain) RunSweep(ctx context.Context, taskID uint) error {
 	c.noteTaskWrite(taskID, "clear last_error(sweep)", c.op.ClearTaskError(taskID, "sweep"))
 	return nil
 }
-
-// ---- 纯函数（bf 前缀避免与 chain 包其他工具冲突）----
-
-// bfMatchRule 返回非空原因=应删；空=不删。
-// 优先级：DeleteRuleExpr（布尔表达式）> DeleteLogic 组合基础条件。
-// DeleteLogic=or（默认）任一已配置条件命中即删；=and 则全部已配置条件都命中才删。
-// 全 0 / 空表达式 = 永不因规则删（体积淘汰仍可删）。

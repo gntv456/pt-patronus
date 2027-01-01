@@ -1,0 +1,11 @@
+# traxary - Traxary：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+
+aka:
+    - TRX
+dead: true
+description: Traxary 是一个 UNIT3D fork（traxary 平台）的私有 PT 站（站点已关闭）
+id: traxary
+name: Traxary
+schema: unit3d
+urls:
+    - https://beta.traxary.com/

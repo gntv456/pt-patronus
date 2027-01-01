@@ -58,7 +58,8 @@ describe('a11yButton 指令：交互式 span 键盘可达（组件层 C2）', ()
     const el = document.createElement('div')
     document.body.appendChild(el)
     createApp(Comp).mount(el)
-    const chip = el.querySelector<HTMLElement>('.quick-chip')!
+    const chip = el.querySelector<HTMLElement>('.quick-chip')
+    if (!chip) throw new Error('Missing test element: chip')
     expect(chip.getAttribute('role')).toBe('button')
     expect(chip.getAttribute('tabindex')).toBe('0')
     chip.dispatchEvent(
@@ -91,7 +92,8 @@ describe('EmptyState / TaskIndicator 语义（组件层 Medium）', () => {
     app.use(i18n())
     app.mount(el)
     await nextTick()
-    const bar = el.querySelector<HTMLElement>('[role="progressbar"]')!
+    const bar = el.querySelector<HTMLElement>('[role="progressbar"]')
+    if (!bar) throw new Error('Missing test element: bar')
     expect(bar).not.toBeNull()
     expect(bar.getAttribute('aria-valuemin')).toBe('0')
     expect(bar.getAttribute('aria-valuemax')).toBe('10')

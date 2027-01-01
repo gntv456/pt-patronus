@@ -38,9 +38,19 @@ export async function streamErr(res: Response): Promise<string> {
   return txt ? `${txt}${suffix}` : `${terr('apiErr.loadFailed', '加载失败')}${suffix}`
 }
 
+type StreamPayload = {
+  results?: unknown[]
+  list_error?: string
+  overview?: unknown
+  sources?: number
+  batches?: number
+  failed?: string[]
+  cached?: boolean
+}
+
 export async function streamSSE(
   url: string,
-  onEvent: (event: string, data: any) => void,
+  onEvent: (event: string, data: StreamPayload) => void,
   signal?: AbortSignal,
 ): Promise<void> {
   const token = localStorage.getItem('token') || ''
@@ -59,22 +69,33 @@ export async function streamSSE(
   const reader = resp.body.getReader()
   const dec = new TextDecoder()
   let buf = ''
-  for (;;) {
-    const { done, value } = await reader.read()
-    if (done) break
-    buf += dec.decode(value, { stream: true })
-    // SSE 帧以空行分隔
-    let boundary: RegExpMatchArray | null
-    while ((boundary = buf.match(/\r?\n\r?\n/)) && boundary.index !== undefined) {
-      const frame = buf.slice(0, boundary.index)
-      buf = buf.slice(boundary.index + boundary[0].length)
-      const ev = parseSSEFrame(frame)
-      if (ev) onEvent(ev.event, ev.data)
+  try {
+    for (;;) {
+      const { done, value } = await reader.read()
+      // 站点与媒体接口都以 done 帧结束；代理提前断流也可能是正常 EOF。
+      if (done) {
+        throw new Error(terr('apiErr.streamInterrupted', '连接中断，结果可能不完整，请重试'))
+      }
+      buf += dec.decode(value, { stream: true })
+      let boundary: RegExpMatchArray | null
+      while ((boundary = buf.match(/\r?\n\r?\n/)) && boundary.index !== undefined) {
+        const frame = buf.slice(0, boundary.index)
+        buf = buf.slice(boundary.index + boundary[0].length)
+        const ev = parseSSEFrame(frame)
+        if (!ev) continue
+        onEvent(ev.event, ev.data)
+        if (ev.event === 'done') return
+      }
     }
+  } finally {
+    void reader.cancel().catch(() => {})
+    reader.releaseLock()
   }
 }
 
-function parseSSEFrame(frame: string): { event: string; data: any } | null {
+function parseSSEFrame(frame: string): {
+  event: string; data: StreamPayload
+} | null {
   let event = 'message'
   const dataLines: string[] = []
   for (const line of frame.split(/\r?\n/)) {
@@ -86,6 +107,6 @@ function parseSSEFrame(frame: string): { event: string; data: any } | null {
   try {
     return { event, data: JSON.parse(raw) }
   } catch {
-    return null
+    throw new Error(terr('apiErr.streamInterrupted', '连接中断，结果可能不完整，请重试'))
   }
 }

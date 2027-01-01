@@ -1,0 +1,13 @@
+# bitbr - bitbr：NexusPHP 站，新增定义，走 NexusPHP 通用适配器，未做登录态实测。
+
+dead: true
+description: bitbr 是一个葡萄牙语综合类私有种子站点
+id: bitbr
+name: bitbr
+schema: nexusphp
+tags:
+    - 综合
+    - 成人
+timezone_offset: "-0300"
+urls:
+    - https://bitbr.cc/

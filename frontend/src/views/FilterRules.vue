@@ -6,11 +6,14 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import type { FilterRule, FilterRuleGroup, FilterTorrent } from '@/api/filter'
+import LoadFailure from '@/components/LoadFailure.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import FilterRuleDialogs from '@/components/FilterRuleDialogs.vue'
 import { useFilterRules } from '@/views/useFilterRules'
+import { useMobileViewport } from '@/composables/useMobileViewport'
 
 const { t } = useI18n()
+const { isMobileViewport } = useMobileViewport(760)
 
 const props = withDefaults(defineProps<{ embedded?: boolean }>(), { embedded: false })
 
@@ -18,9 +21,11 @@ const {
   activeTab,
   builtins,
   loadingBuiltins,
+  failedBuiltins,
   loadBuiltins,
   customs,
   loadingCustom,
+  failedCustom,
   loadCustom,
   showCustomForm,
   editingCustom,
@@ -32,6 +37,7 @@ const {
   deleteCustom,
   groups,
   loadingGroups,
+  failedGroups,
   loadGroups,
   showGroupForm,
   editingGroup,
@@ -66,7 +72,40 @@ const {
     <el-tabs v-model="activeTab" class="solid-card tabs">
       <!-- Tab1 内置规则 -->
       <el-tab-pane :label="t('filterrules.tab.builtin')" name="builtin">
-        <el-table :data="builtins" v-loading="loadingBuiltins" size="small" max-height="480" :empty-text="t('filterrules.noBuiltins')">
+        <LoadFailure
+          v-if="failedBuiltins"
+          :title="t('opusefilterrules.k1')"
+          @retry="loadBuiltins"
+        />
+        <div
+          v-else-if="isMobileViewport && (loadingBuiltins || builtins.length)"
+          class="rules-list"
+          v-loading="loadingBuiltins"
+        >
+          <details v-for="rule in builtins" :key="rule.id">
+            <summary>
+              {{ rule.name || rule.id }}
+              <small v-if="rule.name && rule.name !== rule.id">
+                {{ rule.id }}
+              </small>
+            </summary>
+            <dl>
+              <dt>{{ t('filterrules.col.includeFull') }}</dt>
+              <dd>
+                <code class="re">{{ rule.include?.join(' | ') || '—' }}</code>
+              </dd>
+              <dt>{{ t('filterrules.col.excludeFull') }}</dt>
+              <dd>
+                <code class="re">{{ rule.exclude?.join(' | ') || '—' }}</code>
+              </dd>
+              <dt>{{ t('filterrules.col.sizeMB') }}</dt>
+              <dd>{{ rule.size_range || '—' }}</dd>
+              <dt>{{ t('filterrules.col.minSeeders') }}</dt>
+              <dd>{{ rule.seeders || '—' }}</dd>
+            </dl>
+          </details>
+        </div>
+        <el-table v-else-if="loadingBuiltins || builtins.length" :data="builtins" v-loading="loadingBuiltins" size="small" max-height="480" :empty-text="t('filterrules.noBuiltins')">
           <el-table-column prop="id" label="ID" width="120" />
           <el-table-column prop="name" :label="t('rss.f.name')" min-width="140" show-overflow-tooltip />
           <el-table-column :label="t('filterrules.col.includeFull')" min-width="220">
@@ -87,7 +126,7 @@ const {
           </el-table-column>
         </el-table>
         <EmptyState
-          v-if="!loadingBuiltins && !builtins.length"
+          v-else
           :title="t('filterrules.noBuiltins')"
           :description="t('filterrules.noBuiltinsDesc')"
         />
@@ -100,7 +139,12 @@ const {
           <el-button size="small" type="primary" @click="openCreateCustom">{{ t('filterrules.newRule') }}</el-button>
           <el-button size="small" @click="loadCustom" :loading="loadingCustom">{{ t('common.refresh') }}</el-button>
         </div>
-        <el-table :data="customs" v-loading="loadingCustom" size="small" max-height="480" :empty-text="t('filterrules.noCustoms')">
+        <LoadFailure
+          v-if="failedCustom"
+          :title="t('opusefilterrules.k2')"
+          @retry="loadCustom"
+        />
+        <el-table v-else-if="loadingCustom || customs.length" :data="customs" v-loading="loadingCustom" size="small" max-height="480" :empty-text="t('filterrules.noCustoms')">
           <el-table-column prop="id" label="ID" width="120" />
           <el-table-column prop="name" :label="t('rss.f.name')" min-width="120" show-overflow-tooltip />
           <el-table-column :label="t('filterrules.col.include')" min-width="180">
@@ -132,7 +176,7 @@ const {
           </el-table-column>
         </el-table>
         <EmptyState
-          v-if="!loadingCustom && !customs.length"
+          v-else
           :title="t('filterrules.noCustoms')"
           :description="t('filterrules.noCustomsDesc')"
         />
@@ -145,7 +189,12 @@ const {
           <el-button size="small" type="primary" @click="openCreateGroup">{{ t('filterrules.newGroup') }}</el-button>
           <el-button size="small" @click="loadGroups" :loading="loadingGroups">{{ t('common.refresh') }}</el-button>
         </div>
-        <el-table :data="groups" v-loading="loadingGroups" size="small" max-height="480" :empty-text="t('filterrules.noGroups')">
+        <LoadFailure
+          v-if="failedGroups"
+          :title="t('opusefilterrules.k4')"
+          @retry="loadGroups"
+        />
+        <el-table v-else-if="loadingGroups || groups.length" :data="groups" v-loading="loadingGroups" size="small" max-height="480" :empty-text="t('filterrules.noGroups')">
           <el-table-column prop="name" :label="t('filterrules.col.groupName')" min-width="120" show-overflow-tooltip />
           <el-table-column :label="t('filterrules.col.ruleExpr')" min-width="240">
             <template #default="{ row }"
@@ -175,7 +224,7 @@ const {
           </el-table-column>
         </el-table>
         <EmptyState
-          v-if="!loadingGroups && !groups.length"
+          v-else
           :title="t('filterrules.noGroups')"
           :description="t('filterrules.noGroupsDesc')"
         />
@@ -283,119 +332,4 @@ const {
   </div>
 </template>
 
-<style scoped>
-.page {
-  padding: 16px;
-}
-.header {
-  margin-bottom: 12px;
-}
-.header h1 {
-  font-size: var(--fs-title);
-  margin: 0;
-}
-.sub {
-  font-size: var(--fs-xs);
-  opacity: 0.7;
-  margin: 4px 0 0;
-}
-.tabs {
-  padding: 12px;
-  border-radius: var(--radius-md);
-}
-.toolbar {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  margin-bottom: 10px;
-  flex-wrap: wrap;
-}
-.toolbar .tip {
-  flex: 1;
-  min-width: 200px;
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-}
-.tip {
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-}
-code.re {
-  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-  font-size: var(--fs-2xs);
-  background: var(--surface-hover, rgba(127, 127, 127, 0.15));
-  padding: 1px 6px;
-  border-radius: var(--radius-2xs);
-  word-break: break-all;
-}
-.blk-title {
-  margin: 0 0 6px;
-  font-size: var(--fs-lg);
-  font-weight: 600;
-}
-.test-panel,
-.bind-panel {
-  margin-top: 14px;
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-}
-.test-actions {
-  display: flex;
-}
-.test-result {
-  margin-top: 4px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
-}
-.tr-block {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-}
-.tr-label {
-  font-size: var(--fs-body);
-  font-weight: 600;
-}
-.levels {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-1);
-}
-.dropped {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-}
-.drop-item {
-  font-size: var(--fs-xs);
-  padding: 4px 8px;
-  border-radius: var(--radius-xs);
-  background: var(--pt-danger-bg);
-  color: var(--pt-danger-fg);
-}
-.muted {
-  color: var(--text-muted);
-  font-size: var(--fs-xs);
-}
-.page.embedded {
-  padding: 0;
-  max-width: none;
-}
-.page.embedded .embedded-title {
-  font-size: var(--fs-lg);
-  font-weight: 600;
-  margin: 0;
-}
-.page.embedded .embedded-sub {
-  margin-top: 0;
-  margin-bottom: 10px;
-  font-size: var(--fs-xs);
-}
-.page.embedded > .sub {
-  display: none;
-}
-</style>
+<style scoped src="./FilterRules.css"></style>

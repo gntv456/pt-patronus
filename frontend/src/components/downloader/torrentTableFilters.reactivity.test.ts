@@ -18,7 +18,7 @@
 // 典型 Vue 陷阱：把响应式数组按值传给 composable，而不是传 ref 或 getter。
 // 单跑下载器用例不复现（REST 先于组件初始化返回），跑过搜索用例后打开抽屉必现——纯时序。
 import { describe, expect, it } from 'vitest'
-import { nextTick, ref, type Ref } from 'vue'
+import { nextTick, ref } from 'vue'
 import type { Torrent } from '@/api/downloader'
 import { useTorrentTableFilters } from './torrentTableFilters'
 

@@ -4,49 +4,36 @@
 -->
 
 <script setup lang="ts">
-// 下一最佳行动卡：按工作台数据派生「当前最该做的一件事」，补齐中段引导断层
-// （空库 3 步向导完成即消失，之后没有「配下载器 → 配订阅」类引导）。
-// 单条展示 + 可关闭（localStorage 记忆，dismissed 不再打扰）；完成后自动切下一项。
-// 判据只用 Workbench 已有数据（零新接口）；「下载器在跑」以今日整理成功为信号。
+// 只根据实际缺少的配置给建议；今日无下载、无订阅命中并不代表尚未接入。
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import type { Workbench } from '@/api/dashboard'
 import SptIcon from '@/components/SptIcon.vue'
 
-const props = defineProps<{ wb: Workbench | null }>()
+const props = defineProps<{
+  wb: Workbench | null
+  siteCount?: number
+  downloaderCount?: number
+}>()
 const { t } = useI18n()
 const router = useRouter()
 
 const DISMISS_KEY = 'pt.nextAction.dismissed'
-
-interface Action {
-  key: 'sites' | 'downloaders' | 'subscriptions'
-  route: string
-  done: (wb: Workbench) => boolean
-}
-
-// 优先级从上到下：第一个未完成的就是「下一行动」。三步走完卡片自动消失。
-const ACTIONS: Action[] = [
-  { key: 'sites', route: '/sites', done: (w) => w.summary.sites_active > 0 },
-  {
-    key: 'downloaders',
-    route: '/downloaders',
-    done: (w) => w.summary.downloads_done > 0,
-  },
-  {
-    key: 'subscriptions',
-    route: '/subscriptions',
-    done: (w) => w.summary.subscriptions_new + w.summary.subscription_hits > 0,
-  },
-]
 
 const dismissed = ref(localStorage.getItem(DISMISS_KEY) === '1')
 
 const current = computed(() => {
   const wb = props.wb
   if (!wb || dismissed.value) return null
-  return ACTIONS.find((x) => !x.done(wb)) ?? null
+  if (props.siteCount === 0) return { key: 'sites', route: '/sites?create=1' }
+  if (props.siteCount && wb.summary.sites_active === 0) {
+    return { key: 'enable', route: '/sites' }
+  }
+  if (wb.summary.sites_active && props.downloaderCount === 0) {
+    return { key: 'downloaders', route: '/downloaders?create=1' }
+  }
+  return null
 })
 
 function dismiss() {
@@ -68,7 +55,7 @@ function dismiss() {
       <span class="na-desc">{{ t('wb.next.' + current.key) }}</span>
     </div>
     <el-button
-      size="small"
+      class="na-go"
       type="primary"
       plain
       @click="router.push(current.route)"
@@ -103,6 +90,7 @@ function dismiss() {
 }
 .na-body {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-2);
   min-width: 0;
@@ -117,15 +105,16 @@ function dismiss() {
 .na-desc {
   font-size: var(--fs-xs);
   color: var(--color-text-secondary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
+.na-go { min-height: 44px; }
 .na-close {
   border: 0;
   background: transparent;
   color: var(--color-text-muted);
   cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
   padding: 2px 6px;
   border-radius: var(--radius-control);
   font-size: var(--fs-xs);

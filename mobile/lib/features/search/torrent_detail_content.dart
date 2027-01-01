@@ -11,7 +11,7 @@ class _TorrentDetailContent extends StatefulWidget {
   final String siteName;
   final String detailUrl;
   final SearchTorrent torrent;
-  final VoidCallback onDownload;
+  final ValueChanged<String> onDownload;
 
   const _TorrentDetailContent({
     required this.siteId,
@@ -46,9 +46,7 @@ class _TorrentDetailContentState extends State<_TorrentDetailContent> {
     }
   }
 
-  Future<void> _copyLink() async {
-    final url = _detail?.downloadUrl ?? widget.torrent.downloadUrl;
-    if (url.isEmpty) return;
+  Future<void> _copyLink(String url) async {
     await Clipboard.setData(ClipboardData(text: url));
     if (mounted) {
       ScaffoldMessenger.of(
@@ -60,10 +58,7 @@ class _TorrentDetailContentState extends State<_TorrentDetailContent> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Padding(
-        padding: EdgeInsets.all(40),
-        child: PTLoadingView(),
-      );
+      return const Padding(padding: EdgeInsets.all(40), child: PTLoadingView());
     }
     if (_err != null) {
       return Padding(
@@ -156,16 +151,19 @@ class _TorrentDetailContentState extends State<_TorrentDetailContent> {
                 ],
               ),
               const SizedBox(height: 10),
-              Row(
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
                 children: [
                   FilledButton.icon(
-                    onPressed: dlUrl.isEmpty ? null : widget.onDownload,
+                    onPressed: dlUrl.isEmpty
+                        ? null
+                        : () => widget.onDownload(dlUrl),
                     icon: const Icon(Icons.download, size: 18),
                     label: const Text('下载'),
                   ),
-                  const SizedBox(width: 8),
                   OutlinedButton.icon(
-                    onPressed: dlUrl.isEmpty ? null : _copyLink,
+                    onPressed: dlUrl.isEmpty ? null : () => _copyLink(dlUrl),
                     icon: const Icon(Icons.copy, size: 16),
                     label: const Text('复制链接'),
                   ),

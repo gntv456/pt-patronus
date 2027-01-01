@@ -1,3 +1,4 @@
+# 2027-01-01 域名迁移：https://hdchina.org/ → https://hdwing.org/；旧地址保留在 legacy_urls。
 # schema: nexusphp。selectors/user_info 若未列出则由 EnsureDefaults 自填校准默认。
 # dead site retained; reference projects expose no executable user_info/search selectors beyond retained metadata.
 
@@ -65,4 +66,7 @@ tags:
     - 综合
 timezone_offset: "+0800"
 urls:
+    - https://hdwing.org/
+legacy_urls:
     - https://hdchina.org/
+    - https://hdchina.club/

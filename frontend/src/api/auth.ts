@@ -40,7 +40,9 @@ export const authApi = {
   // 本地密码登录（好学站点关闭后的主路径；首次登录自动建号，实例已有主人时拒绝第二账号）
   localLogin: (username: string, password: string) =>
     http
-      .post<LoginResult>('/auth/local/login', { username, password })
+      .post<LoginResult>(
+        '/auth/local/login', { username, password }, { _skipAuth: true },
+      )
       .then((r) => r.data),
 
   // 修改本地密码（guarded；需校验旧密码）
@@ -50,7 +52,7 @@ export const authApi = {
       new_password: newPassword,
     }),
 
-  demoLogin: () => http.post<LoginResult>('/auth/demo-login').then((r) => r.data),
+  demoLogin: () => http.post<LoginResult>('/auth/demo-login', null, { _skipAuth: true }).then((r) => r.data),
 
   // 登出（bump TokenVersion，使当前 token 失效）
   logout: () => http.post('/auth/logout'),

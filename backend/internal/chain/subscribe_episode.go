@@ -5,6 +5,7 @@ package chain
 
 import (
 	"encoding/json"
+	"fmt"
 	"strings"
 
 	"github.com/hxpt/ptpatronus/internal/transfer"
@@ -16,7 +17,20 @@ func loadEpisodePriority(s string) map[string]int {
 	if strings.TrimSpace(s) == "" {
 		return m
 	}
-	_ = json.Unmarshal([]byte(s), &m)
+	if err := json.Unmarshal([]byte(s), &m); err != nil || m == nil {
+		return map[string]int{}
+	}
+	// 旧版无季号的单集用 E05 作键。coverOf 统一将这类资源归入第一季，
+	// 合并时保留更高画质，避免升级后把已获取的集再下一遍。
+	for key, pri := range m {
+		if strings.HasPrefix(key, "E") {
+			first := "S01" + key
+			if cur, ok := m[first]; !ok || pri > cur {
+				m[first] = pri
+			}
+			delete(m, key)
+		}
+	}
 	return m
 }
 
@@ -71,7 +85,7 @@ func isSeasonPackTitle(title string) bool {
 	return pack
 }
 
-// interestedMovie 电影洗版门控（与 interestedEpisode 的「未记录过 → 放行首版」同语义）。
+// interestedMovie 电影洗版门控（与剧集的「未记录过 → 放行首版」同语义）。
 //   - pri>0：候选画质等级须严格优于已记录的最优 currentPriority；
 //   - pri<=0：没有画质信息（未配过滤规则组时 ranked 的 PriOrder 全为 0）——此时只有该订阅
 //     还没推过任何种子才放行首版建立基线。旧实现只有 `pri <= currentPriority → continue`，
@@ -83,50 +97,57 @@ func interestedMovie(currentPriority, pri int, hasBaseline bool) bool {
 	return pri > currentPriority
 }
 
-// interestedEpisode 报告候选（画质=pri）是否对该订阅的剧集进度有改善。
-//   - 单集 keys：任一集当前 PriOrder < pri（或该集首次出现）→ 感兴趣；
-//   - 整季包 seasonPack：从未见过任何集 OR pri 高于已见最弱集 → 感兴趣。
-func interestedEpisode(epPri map[string]int, keys []string, seasonPack bool, pri int) bool {
-	if len(keys) > 0 {
-		for _, k := range keys {
-			if cur, ok := epPri[k]; !ok || pri > cur {
-				return true
-			}
+// 整季包以 S01 为该季画质基线，单集和区间包用 S01E01 等键记录更高画质。
+// 不能用 pri > 0 判断是否推过：没配规则时首版的优先级就是 0。
+func (c torrentCover) improves(epPri map[string]int, pri int) bool {
+	season := fmt.Sprintf("S%02d", c.season)
+	if base, ok := epPri[season]; ok {
+		if c.pack {
+			return pri > base
 		}
-		return false
+		if pri <= base {
+			return false
+		}
 	}
-	if seasonPack {
-		if len(epPri) == 0 {
-			return true // 首次：整季包建立基线
-		}
-		for _, cur := range epPri {
+	if c.pack {
+		seen := false
+		for k, cur := range epPri {
+			if !strings.HasPrefix(k, season+"E") {
+				continue
+			}
+			seen = true
 			if pri > cur {
 				return true
 			}
 		}
-		return false
+		return !seen
+	}
+	for _, ep := range c.eps {
+		if cur, ok := epPri[fmt.Sprintf("%sE%02d", season, ep)]; !ok || pri > cur {
+			return true
+		}
 	}
 	return false
 }
 
-// updateEpisodePriority 按候选覆盖的集回填进度（取 max，单调不降）。
-func updateEpisodePriority(epPri map[string]int, keys []string, seasonPack bool, pri int) {
-	if len(keys) > 0 {
-		for _, k := range keys {
-			if cur, ok := epPri[k]; !ok || pri > cur {
+// 只更新当前季，且不降低已有的单集画质。
+func (c torrentCover) recordPriority(epPri map[string]int, pri int) {
+	season := fmt.Sprintf("S%02d", c.season)
+	if c.pack {
+		if base, ok := epPri[season]; !ok || pri > base {
+			epPri[season] = pri
+		}
+		for k, cur := range epPri {
+			if strings.HasPrefix(k, season+"E") && pri > cur {
 				epPri[k] = pri
 			}
 		}
 		return
 	}
-	if seasonPack {
-		if len(epPri) == 0 {
-			return // 未知集数，留待单集资源补全
-		}
-		for k, cur := range epPri {
-			if pri > cur {
-				epPri[k] = pri
-			}
+	for _, ep := range c.eps {
+		k := fmt.Sprintf("%sE%02d", season, ep)
+		if cur, ok := epPri[k]; !ok || pri > cur {
+			epPri[k] = pri
 		}
 	}
 }

@@ -16,7 +16,7 @@ import { configGroups } from './pluginsHelpers'
 import { defaultsFromSchema, schemaFields } from './pluginsHelpers'
 import * as cfg from './pluginConfigForm'
 
-type Form = Record<string, any>
+type Form = Record<string, unknown>
 type Args = Record<string, unknown>
 
 function t(k: string, args?: Args) {

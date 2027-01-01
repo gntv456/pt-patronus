@@ -1,3 +1,4 @@
+# 2027-01-01 域名迁移：https://www.hddolby.com/ → https://www.uhddolby.com/；旧地址保留在 legacy_urls。
 # hddolby - custom fields 按上游定义校准迁移; live smoke still recommended.
 
 aka:
@@ -29,6 +30,7 @@ description: 高清杜比
 id: hddolby
 legacy_urls:
     - https://hddolby.com/
+    - https://www.hddolby.com/
 level_requirements:
     - id: 1
       name: User
@@ -105,7 +107,7 @@ tags:
     - 影视
     - 综合
 urls:
-    - https://www.hddolby.com/
+    - https://www.uhddolby.com/
 user_info:
     path: index.php
     user_torrent_list_api: "/getusertorrentlistajax.php?userid={id}&type={type}"

@@ -19,6 +19,8 @@ categories:
       name: Sports(体育)
     - id: "409"
       name: MV(音乐视频)
+    - id: "415"
+      name: 有声书
     - id: "408"
       name: Others(其他)
 description: 原盘爱好者集散地

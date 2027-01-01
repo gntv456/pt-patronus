@@ -1,0 +1,17 @@
+# hqmusic - HQMusic：NexusPHP 站，新增定义，走 NexusPHP 通用适配器，未做登录态实测。
+
+categories:
+    - id: "1"
+      name: Music
+description: HQMusic 是一个越南音乐私有站点。
+id: hqmusic
+name: HQMusic
+schema: nexusphp
+selectors:
+    rows:
+        selectors:
+            - table.main > tbody > tr > td.embedded > table.torrents > tbody > tr:has(a[href^='download.php?id='])
+tags:
+    - 音乐
+urls:
+    - https://tracker.hqmusic.info/

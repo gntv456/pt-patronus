@@ -154,7 +154,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             } else {
               body = pages;
             }
-            // H1：窄屏（iPhone）固定 4 tab —— 概览 / 消息 / 站点 / 我的。
+            // 四个常用目的地和一个更多入口。其他页面归在更多，避免误标概览。
             // 每项都指向真实 navItems 索引；找不到时安全回落到仪表盘。
             const tabDefs =
                 <
@@ -185,9 +185,14 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                   ? null
                   : NavigationBar(
                       height: 64,
-                      selectedIndex: selectedTab < 0 ? 0 : selectedTab,
-                      onDestinationSelected: (i) =>
-                          _controller.select(tabIndices[i]),
+                      selectedIndex: selectedTab < 0 ? tabDefs.length : selectedTab,
+                      onDestinationSelected: (i) {
+                        if (i == tabDefs.length) {
+                          _controller.openDrawer();
+                        } else {
+                          _controller.select(tabIndices[i]);
+                        }
+                      },
                       destinations: [
                         for (final t in tabDefs)
                           NavigationDestination(
@@ -195,6 +200,10 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                             selectedIcon: Icon(t.$4),
                             label: t.$2,
                           ),
+                        const NavigationDestination(
+                          icon: Icon(Icons.more_horiz),
+                          label: '更多',
+                        ),
                       ],
                     ),
               // AI 助手页有底部输入框，左下通知 FAP 会遮挡输入框 → 该页隐藏

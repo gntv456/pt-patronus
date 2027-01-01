@@ -1,8 +1,10 @@
+# 站点已关停，标 dead：保留信息供展示，不参与抓取。
 # hdbao - 用户字段按上游定义校准迁移；建议 live smoke 复核。
 id: hdbao
 name: HDBao
 aka:
     - 红豆包
+dead: true
 description: HDBao 红豆包
 schema: nexusphp
 urls:

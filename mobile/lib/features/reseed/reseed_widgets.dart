@@ -6,11 +6,11 @@ part of 'package:ptpatronus/features/reseed/reseed_page.dart';
 
 extension on _ReseedPageState {
   // IYUU 配置状态徽标（原 header 内联，现并入标题区）。
-  Widget _iyuuBadge() {
+  Widget _iyuuBadge({bool compact = false}) {
     final on = _configured;
     final c = on ? PTColors.success : PTColors.warn;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      padding: EdgeInsets.symmetric(horizontal: compact ? 4 : 8, vertical: 3),
       decoration: BoxDecoration(
         color: c.withValues(alpha: 0.16),
         borderRadius: BorderRadius.circular(999),
@@ -18,18 +18,23 @@ extension on _ReseedPageState {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: 6,
-            height: 6,
-            decoration: BoxDecoration(color: c, shape: BoxShape.circle),
-          ),
-          const SizedBox(width: 5),
-          Text(
-            on ? 'IYUU 已配置' : 'IYUU 未配置',
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: c,
+          if (!compact) ...[
+            Container(
+              width: 6,
+              height: 6,
+              decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+            ),
+            const SizedBox(width: 5),
+          ],
+          Flexible(
+            child: Text(
+              compact ? (on ? '已配置' : '未配置') : (on ? 'IYUU 已配置' : 'IYUU 未配置'),
+              semanticsLabel: on ? 'IYUU 已配置' : 'IYUU 未配置',
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: c,
+              ),
             ),
           ),
         ],

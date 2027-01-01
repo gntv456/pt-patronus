@@ -4,15 +4,15 @@
 -->
 
 <script setup lang="ts">
+import { requestError } from '@/utils/requestError'
 import { useI18n } from 'vue-i18n'
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { procApi, type ProcRow, type NetConnRow } from '@/api/proc'
-import { monitorApi, type MonitorTarget } from '@/api/monitor'
+import { useOpsHosts } from './useOpsHosts'
+import OpsHostState from './OpsHostState.vue'
 
 const { t } = useI18n()
-const targets = ref<MonitorTarget[]>([])
-const selectedTarget = ref<number>(0)
 const loading = ref(false)
 const error = ref('')
 
@@ -28,7 +28,6 @@ const sortKey = ref<'cpu' | 'mem' | 'pid' | 'ppid'>('cpu')
 const connections = ref<NetConnRow[]>([])
 const netFilter = ref({ pid: '', name: '', port: '', state: '' })
 
-const sshTargets = computed(() => targets.value.filter((t) => t.type === 'host'))
 
 const stateLabel: Record<string, string> = {
   R: t('opsproc.st.R'),
@@ -76,14 +75,6 @@ const filteredConnections = computed(() => {
   return list
 })
 
-async function loadTargets() {
-  try {
-    targets.value = await monitorApi.list()
-    if (sshTargets.value.length && !selectedTarget.value) selectedTarget.value = sshTargets.value[0].id
-  } catch (e: any) {
-    error.value = e.message
-  }
-}
 
 async function refresh() {
   if (!selectedTarget.value) return
@@ -97,7 +88,8 @@ async function refresh() {
       const r = await procApi.connections(selectedTarget.value)
       connections.value = r.connections || []
     }
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     error.value = e.message
   } finally {
     loading.value = false
@@ -127,8 +119,9 @@ async function killProc(p: ProcRow) {
       ElMessage.success(t('opsproc.killSignalSent', { pid: p.pid }))
       refresh()
     } else ElMessage.error(res.error || t('opsproc.killFailed'))
-  } catch (e: any) {
-    if (e !== 'cancel') ElMessage.error(e.message)
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    if (reason !== 'cancel') ElMessage.error(e.message)
   }
 }
 
@@ -144,25 +137,24 @@ async function forceKill(p: ProcRow) {
       ElMessage.success(t('opsproc.forceKilled', { pid: p.pid }))
       refresh()
     } else ElMessage.error(res.error || t('opsproc.killFailed'))
-  } catch (e: any) {
-    if (e !== 'cancel') ElMessage.error(e.message)
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    if (reason !== 'cancel') ElMessage.error(e.message)
   }
 }
 
-onMounted(async () => {
-  await loadTargets()
-  if (selectedTarget.value) refresh()
-})
+const { selectedTarget, sshTargets, hostState, loadTargets } = useOpsHosts(refresh)
 </script>
 
 <template>
   <div class="ops-proc">
     <!-- 工具栏 -->
-    <div class="proc-toolbar solid-card">
+    <OpsHostState :state="hostState" @retry="loadTargets" />
+    <div v-if="sshTargets.length" class="proc-toolbar solid-card">
       <div class="toolbar-left">
         <label class="target-label">{{ t('opsproc.targetHost') }}</label>
         <el-select
-          v-model="selectedTarget"
+          v-model="selectedTarget" :aria-label="t('opsproc.targetHost')"
           :placeholder="t('opsproc.selectHost')"
           style="width: 200px"
           @change="refresh"
@@ -182,9 +174,6 @@ onMounted(async () => {
     </div>
 
     <div v-if="error" class="proc-error">{{ error }}</div>
-    <div v-if="!sshTargets.length" class="proc-empty solid-card">
-      {{ t('opsproc.noHostHint') }}
-    </div>
 
     <!-- 进程列表 -->
     <div v-if="view === 'process' && sshTargets.length" class="proc-table-wrap solid-card">

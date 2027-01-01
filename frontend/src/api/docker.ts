@@ -52,16 +52,32 @@ export interface DockerListResp {
   networks: DockerNetwork[]
 }
 
+export interface ComposeProject {
+  name: string
+  path: string
+  dir: string
+  file: string
+  content: string
+  host_dir: string
+}
+
 export interface DockerInspect {
   Id: string
   Name: string
-  State: Record<string, any>
-  Config: Record<string, any>
-  NetworkSettings: Record<string, any>
-  Mounts: Record<string, any>[]
-  HostConfig: Record<string, any>
+  State: Record<string, unknown>
+  Config: { Env?: string[]; Cmd?: string[]; Image?: string }
+  NetworkSettings: {
+    Networks?: Record<string, {
+      IPAddress?: string; Gateway?: string; MacAddress?: string
+    }>
+  }
+  Mounts: {
+    Type?: string; Source?: string; Destination?: string
+    Mode?: string; RW?: boolean
+  }[]
+  HostConfig: { RestartPolicy?: { Name?: string } }
   Created: string
-  [key: string]: any
+  [key: string]: unknown
 }
 
 // DockerOpsAck 容器操作类端点的统一应答（成功 ok=true；失败由拦截器抛错）。
@@ -219,7 +235,7 @@ export const dockerApi = {
   // === Compose 项目扫描（挂载宿主目录）===
   localProjects: () =>
     http
-      .get<{ projects: any[]; scan_dir: string; available: boolean; scan_error?: string }>(
+      .get<{ projects: ComposeProject[]; scan_dir: string; available: boolean; scan_error?: string }>(
         '/ops/docker/local/compose/projects',
       )
       .then((r) => r.data),

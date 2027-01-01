@@ -4,7 +4,8 @@
 -->
 
 <script setup lang="ts">
-import { Star, StarFilled, ArrowRight } from '@element-plus/icons-vue'
+import { nextTick, ref, watch, onMounted } from 'vue'
+import { Star, StarFilled, ArrowRight, Close } from '@element-plus/icons-vue'
 import GlassIcon from '@/components/GlassIcon.vue'
 import { navDesc, type NavItem, type NavGroup } from '@/layouts/navConfig'
 import type { NavBadge } from '@/api/navBadge'
@@ -13,6 +14,8 @@ import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
 const props = defineProps<{
+  current: string
+  isMobile: boolean
   navGroups: NavGroup[]
   sidebarCollapsed: boolean
   favoriteItems: (NavItem & { group: string })[]
@@ -33,6 +36,34 @@ const emit = defineEmits<{
   (e: 'closeMobileNav'): void
 }>()
 
+const drawer = ref<HTMLElement>()
+const closeButton = ref<HTMLButtonElement>()
+watch(mobileNavOpen, async (open) => {
+  if (!open) return
+  await nextTick()
+  closeButton.value?.focus({ preventScroll: true })
+  revealCurrent()
+})
+function revealCurrent() {
+  if (props.isMobile && !mobileNavOpen.value) return
+  drawer.value
+    ?.querySelector('[aria-current="page"]')
+    ?.scrollIntoView({ block: 'nearest' })
+}
+onMounted(revealCurrent)
+watch(() => props.current, revealCurrent, { flush: 'post' })
+function cycleFocus(event: KeyboardEvent) {
+  if (!mobileNavOpen.value || !drawer.value) return
+  const controls = drawer.value.querySelectorAll<HTMLElement>(
+    'button:not(:disabled),a[href]',
+  )
+  const first = controls[0]
+  const last = controls[controls.length - 1]
+  if (event.target === (event.shiftKey ? first : last)) {
+    event.preventDefault()
+    ;(event.shiftKey ? last : first)?.focus()
+  }
+}
 function isGroupCollapsed(title: string) {
   return !!props.collapsedGroups[title]
 }
@@ -65,13 +96,41 @@ function badgeTitle(b?: NavBadge): string {
 </script>
 
 <template>
-  <aside class="sidebar glass" :class="{ collapsed: sidebarCollapsed, 'mobile-open': mobileNavOpen }">
+  <aside
+    id="app-sidebar"
+    ref="drawer"
+    class="sidebar solid-card"
+    :class="{ collapsed: sidebarCollapsed, 'mobile-open': mobileNavOpen }"
+    :inert="isMobile && !mobileNavOpen"
+    :role="mobileNavOpen ? 'dialog' : undefined"
+    :aria-modal="mobileNavOpen || undefined"
+    :aria-label="t('ml.navigation')"
+    @keydown.tab="cycleFocus"
+    @keydown.esc="mobileNavOpen && emit('closeMobileNav')"
+  >
     <div class="brand">
-      <img src="/logo-mark.svg" alt="PTPatronus" class="logo" />
+      <img
+        src="/logo-mark.svg"
+        :alt="sidebarCollapsed ? 'PTPatronus' : ''"
+        class="logo"
+      />
       <span v-if="!sidebarCollapsed" class="brand-name">PTPatronus</span>
+      <button
+        v-if="isMobile"
+        ref="closeButton"
+        type="button"
+        class="close-drawer"
+        :aria-label="t('ml.closeNav')"
+        @click="emit('closeMobileNav')"
+      >
+        <el-icon><Close /></el-icon>
+      </button>
     </div>
-    <nav class="nav">
-      <div v-if="!sidebarCollapsed && favoriteItems.length" class="nav-group fav-group">
+    <nav class="nav" :aria-label="t('ml.navigation')">
+      <div
+        v-if="!sidebarCollapsed && favoriteItems.length"
+        class="nav-group fav-group"
+      >
         <div class="nav-group-title-row">
           <span class="nav-group-title">{{ t('nav.favorites') }}</span>
           <button
@@ -84,31 +143,56 @@ function badgeTitle(b?: NavBadge): string {
             {{ t('common.clear') }}
           </button>
         </div>
-        <router-link
+        <div
           v-for="item in favoriteItems"
           :key="'fav-' + item.name"
-          :to="{ name: item.name }"
-          class="nav-item glass-hover"
-          :title="t('nav.desc.' + item.name, navDesc[item.name] || item.label)"
-          :aria-current="$route.name === item.name ? 'page' : undefined"
-          @click="emit('closeMobileNav')"
+          class="nav-row"
         >
-          <GlassIcon :name="item.icon" :size="30" class="nav-icon" aria-hidden="true" />
-          <span class="nav-label">{{ t('nav.items.' + item.name, item.label) }}</span>
+          <router-link
+            :to="{ name: item.name }"
+            class="nav-item"
+            :aria-label="
+              sidebarCollapsed
+                ? t('nav.items.' + item.name, item.label)
+                : undefined
+            "
+            :title="
+              t('nav.desc.' + item.name, navDesc[item.name] || item.label)
+            "
+            :aria-current="current === item.name ? 'page' : undefined"
+            @click="emit('closeMobileNav')"
+          >
+            <GlassIcon
+              :name="item.icon"
+              :size="30"
+              class="nav-icon"
+              aria-hidden="true"
+            />
+            <span class="nav-label">{{
+              t('nav.items.' + item.name, item.label)
+            }}</span>
+          </router-link>
           <button
             type="button"
             class="fav-btn on"
             :title="t('nav.unfavorite')"
-            :aria-label="t('nav.unfavorite')"
+            :aria-label="
+              t('nav.unfavorite') +
+              ' · ' +
+              t('nav.items.' + item.name, item.label)
+            "
             @click="emit('onToggleFav', item.name, $event)"
           >
             <el-icon><StarFilled /></el-icon>
           </button>
-        </router-link>
+        </div>
       </div>
       <!-- 收藏空态提示（W3）：此前收藏为空时整组不渲染，新用户不知道有收藏功能。
            展示一次性的功能发现提示（有收藏后自动消失）。 -->
-      <div v-else-if="!sidebarCollapsed" class="nav-group fav-group fav-empty-hint">
+      <div
+        v-else-if="!sidebarCollapsed"
+        class="nav-group fav-group fav-empty-hint"
+      >
         <span class="fav-hint-text">{{ t('nav.favHint') }}</span>
       </div>
 
@@ -121,40 +205,66 @@ function badgeTitle(b?: NavBadge): string {
           @click="emit('toggleGroup', group.title)"
         >
           <span class="nav-group-title">{{ groupTitle(group) }}</span>
-          <el-icon class="group-chevron" :class="{ collapsed: isGroupCollapsed(group.title) }"><ArrowRight /></el-icon>
+          <el-icon
+            class="group-chevron"
+            :class="{ collapsed: isGroupCollapsed(group.title) }"
+            ><ArrowRight
+          /></el-icon>
         </button>
         <template v-if="sidebarCollapsed || !isGroupCollapsed(group.title)">
-          <router-link
-            v-for="item in group.items"
-            :key="item.name"
-            :to="{ name: item.name }"
-            class="nav-item glass-hover"
-            :title="t('nav.desc.' + item.name, navDesc[item.name] || item.label)"
-            :aria-current="$route.name === item.name ? 'page' : undefined"
-            @click="emit('closeMobileNav')"
-          >
-            <GlassIcon :name="item.icon" :size="30" class="nav-icon" aria-hidden="true" />
-            <span
-              v-if="noticeBadge(item.name) > 0"
-              class="nav-badge"
-              :class="{ 'nav-badge--urgent': noticeUnread && noticeUrgent }"
-              >{{ noticeBadge(item.name) > 999 ? '999+' : noticeBadge(item.name) }}</span
+          <div v-for="item in group.items" :key="item.name" class="nav-row">
+            <router-link
+              :to="{ name: item.name }"
+              class="nav-item"
+              :aria-label="
+                sidebarCollapsed
+                  ? t('nav.items.' + item.name, item.label)
+                  : undefined
+              "
+              :title="
+                t('nav.desc.' + item.name, navDesc[item.name] || item.label)
+              "
+              :aria-current="current === item.name ? 'page' : undefined"
+              @click="emit('closeMobileNav')"
             >
-            <span
-              v-else-if="actionBadge(item.name)"
-              class="nav-badge"
-              :class="`nav-badge--${actionBadge(item.name)!.tone}`"
-              :title="badgeTitle(actionBadge(item.name))"
-              >{{ badgeText(actionBadge(item.name)) }}</span
-            >
-            <span v-if="!sidebarCollapsed" class="nav-label">{{ t('nav.items.' + item.name, item.label) }}</span>
+              <GlassIcon
+                :name="item.icon"
+                :size="30"
+                class="nav-icon"
+                aria-hidden="true"
+              />
+              <span
+                v-if="noticeBadge(item.name) > 0"
+                class="nav-badge"
+                :class="{ 'nav-badge--urgent': noticeUnread && noticeUrgent }"
+                >{{
+                  noticeBadge(item.name) > 999 ? '999+' : noticeBadge(item.name)
+                }}</span
+              >
+              <span
+                v-else-if="actionBadge(item.name)"
+                class="nav-badge"
+                :class="`nav-badge--${actionBadge(item.name)!.tone}`"
+                :title="badgeTitle(actionBadge(item.name))"
+                >{{ badgeText(actionBadge(item.name)) }}</span
+              >
+              <span v-if="!sidebarCollapsed" class="nav-label">{{
+                t('nav.items.' + item.name, item.label)
+              }}</span>
+            </router-link>
             <button
               v-if="!sidebarCollapsed"
               type="button"
               class="fav-btn"
               :class="{ on: isFav(item.name) }"
-              :title="isFav(item.name) ? t('nav.unfavorite') : t('nav.favorite')"
-              :aria-label="isFav(item.name) ? t('nav.unfavorite') : t('nav.favorite')"
+              :title="
+                isFav(item.name) ? t('nav.unfavorite') : t('nav.favorite')
+              "
+              :aria-label="
+                (isFav(item.name) ? t('nav.unfavorite') : t('nav.favorite')) +
+                ' · ' +
+                t('nav.items.' + item.name, item.label)
+              "
               @click="emit('onToggleFav', item.name, $event)"
             >
               <el-icon>
@@ -162,10 +272,25 @@ function badgeTitle(b?: NavBadge): string {
                 <Star v-else />
               </el-icon>
             </button>
-          </router-link>
+          </div>
         </template>
       </div>
     </nav>
+    <div class="settings-dock">
+      <router-link
+        class="nav-item"
+        :to="{ name: 'settings' }"
+        :title="t('nav.top.settings')"
+        :aria-label="t('nav.top.settings')"
+        :aria-current="current === 'settings' ? 'page' : undefined"
+        @click="emit('closeMobileNav')"
+      >
+        <GlassIcon name="settings" :size="30" aria-hidden="true" />
+        <span v-if="!sidebarCollapsed" class="nav-label">
+          {{ t('nav.top.settings') }}
+        </span>
+      </router-link>
+    </div>
   </aside>
 </template>
 

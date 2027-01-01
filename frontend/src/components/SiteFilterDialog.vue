@@ -41,8 +41,13 @@ const filteredSites = computed(() => {
   const q = query.value.trim().toLowerCase()
   return q ? props.sites.filter((s) => s.name.toLowerCase().includes(q)) : props.sites
 })
-const isAllSelected = computed(() => count.value > 0 && props.modelValue.length === count.value)
-const isIndeterminate = computed(() => props.modelValue.length > 0 && props.modelValue.length < count.value)
+const isAllSelected = computed(() => {
+  const selected = new Set(props.modelValue)
+  return count.value > 0 && props.sites.every(s => selected.has(s.id))
+})
+const isIndeterminate = computed(() =>
+  props.modelValue.length > 0 && !isAllSelected.value,
+)
 
 function toggleAll(v: boolean | string | number) {
   emit('update:modelValue', v ? props.sites.map((s) => s.id) : [])
@@ -57,18 +62,26 @@ function goManage() {
 </script>
 
 <template>
-  <button type="button" class="scope-filter-btn" @click="visible = true">
+  <button type="button" class="scope-filter-btn" aria-haspopup="dialog"
+    :aria-expanded="visible" @click="query = ''; visible = true">
     <slot
       >{{ t('sfd.trigger') }}<el-icon><CaretBottom /></el-icon
     ></slot>
+    <strong v-if="modelValue.length" class="scope-count">
+      {{ modelValue.length }}
+    </strong>
   </button>
   <el-dialog v-model="visible" :title="title || t('sfd.title')" width="760px" append-to-body class="site-filter-dialog">
-    <div class="site-filter">
+    <div v-if="!count" class="site-filter-empty" role="status">
+      {{ t('nextStep.noScope') }}
+    </div>
+    <div v-else class="site-filter">
       <div class="site-filter-head">
         <span class="text-muted">{{ t('sfd.selected', { n: modelValue.length || t('sh.all'), total: count }) }}</span>
         <button type="button" class="link-btn" @click="toggleAll(false)">{{ t('common.clear') }}</button>
       </div>
-      <el-input v-model="query" :placeholder="t('sfd.searchPh')" clearable class="site-filter-search">
+      <el-input v-model="query" :aria-label="t('sfd.searchPh')"
+        :placeholder="t('sfd.searchPh')" clearable class="site-filter-search">
         <template #prefix
           ><el-icon><Search /></el-icon
         ></template>
@@ -85,7 +98,10 @@ function goManage() {
           s.name
         }}</el-checkbox>
       </el-checkbox-group>
-      <div v-if="!filteredSites.length" class="site-filter-empty text-muted">{{ t('sfd.noMatch') }}</div>
+      <div v-if="!filteredSites.length" class="site-filter-empty" role="status">
+        {{ t('sfd.noMatch') }}
+        <el-button @click="query = ''">{{ t('nextStep.clearSearch') }}</el-button>
+      </div>
     </div>
     <template #footer>
       <button type="button" class="site-filter-manage" @click="goManage">{{ t('sfd.goManage') }} →</button>
@@ -102,15 +118,15 @@ function goManage() {
   background: transparent;
   border: none;
   cursor: pointer;
-  /* HIG accessibility.md › Mobility：iOS 命中区 44×44pt。
-     实测该按钮只有 71×20，键盘/触屏都难命中；用负外边距保持视觉密度不变，
-     只把命中区撑到 44px。 */
-  padding: 12px 4px;
-  margin: -12px -4px;
   min-height: 44px;
-  box-sizing: border-box;
-  color: var(--pt-primary);
-  font-size: var(--fs-xs);
+  padding: 0 4px;
+  color: var(--pt-info-fg);
+  font-size: var(--fs-sm);
+}
+.scope-count {
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
 }
 .scope-filter-btn:hover {
   text-decoration: underline;
@@ -158,15 +174,19 @@ function goManage() {
 .site-filter-cell {
   margin-right: 0;
   min-width: 0;
-  height: 28px;
+  height: auto;
+  min-height: 32px;
 }
 .site-filter-cell :deep(.el-checkbox__label) {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
   font-size: var(--fs-body);
 }
 .site-filter-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
   padding: 24px 0;
   text-align: center;
   font-size: var(--fs-xs);
@@ -182,6 +202,14 @@ function goManage() {
   font-size: var(--fs-body);
   padding: 0;
   text-decoration: none;
+}
+@media (max-width: 760px), (pointer: coarse) {
+  .site-filter-grid { grid-template-columns: minmax(0, 1fr); max-height: 38dvh; }
+  .site-filter-cell, .site-filter-all, .site-filter-manage,
+  .site-filter .link-btn, .site-filter-empty .el-button {
+    min-height: 44px;
+    min-width: 44px;
+  }
 }
 .site-filter-manage:hover {
   text-decoration: underline;

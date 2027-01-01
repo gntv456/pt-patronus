@@ -18,7 +18,7 @@ const inputLabel = computed(() => t('plugins.inputJson'))
 const props = defineProps<{
   visible: boolean
   spec: PluginActionSpec | null
-  inputForm: Record<string, any>
+  inputForm: Record<string, unknown>
   inputText: string
   output: string
   running: boolean
@@ -27,7 +27,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   (e: 'update:visible', v: boolean): void
-  (e: 'update:inputForm', v: Record<string, any>): void
+  (e: 'update:inputForm', v: Record<string, unknown>): void
   (e: 'update:inputText', v: string): void
   (e: 'run'): void
 }>()

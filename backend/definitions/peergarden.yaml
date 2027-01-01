@@ -1,0 +1,10 @@
+# peergarden - PeerGarden：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+
+aka:
+    - PG
+description: PeerGarden 是 traxary 平台（UNIT3D fork）的私有 PT 站（适配待验证）
+id: peergarden
+name: PeerGarden
+schema: unit3d
+urls:
+    - https://peergarden.org/

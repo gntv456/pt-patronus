@@ -58,7 +58,8 @@ async function bet() {
   playing.value = true
   try {
     const redStr = [...selectedRed.value].sort((a, b) => a - b).join(',')
-    const blue = selectedBlue.value!
+    const blue = selectedBlue.value
+    if (blue === null) return
     let res: PlayResult
     if (props.game === 'crab_unionlotto') {
       res = await entertainmentApi.bet(props.siteId, props.game, {
@@ -84,14 +85,15 @@ async function bet() {
 
 onMounted(() => {
   refreshStats()
-  // 开奖信息（麒麟/织梦 Play 只读同步会带开奖时间）
+  quickPick()
+  // 只有织梦支持通过 Play 读取开奖时间。
+  if (props.game !== 'zmpt_lotto') return
   entertainmentApi
     .play(props.siteId, props.game)
     .then((r) => {
       if (r.success && r.message) nextPoolDraw.value = r.message
     })
     .catch(() => {})
-  quickPick()
 })
 </script>
 

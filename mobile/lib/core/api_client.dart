@@ -5,6 +5,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:ptpatronus/core/platform/platform_caps.dart'
     show isOhosPlatform;
@@ -103,7 +104,9 @@ class ApiClient {
   static final http.Client _sharedClient = IOClient(
     HttpClient()..connectionTimeout = const Duration(seconds: 15),
   );
-  http.Client _newClient() => _sharedClient;
+  @visibleForTesting
+  static http.Client? testClient;
+  http.Client _newClient() => testClient ?? _sharedClient;
   /// 常规请求 20s：原 60s 超时 × GET 重试一次 = 弱网下最长 ~2 分钟白屏转圈，
   /// 用户以为 App 死了。20s 足够局域网/常规 WAN；个别长任务端点各自放宽。
   static const _requestTimeout = Duration(seconds: 20);
@@ -115,10 +118,14 @@ class ApiClient {
     return _withRetry(() => _newClient().get(u, headers: headers).timeout(_requestTimeout));
   }
 
-  Future<http.Response> _post(Uri u, {Map<String, String>? headers, Object? body}) async {
+  Future<http.Response> _post(Uri u, {
+    Map<String, String>? headers,
+    Object? body,
+    Duration timeout = _requestTimeout,
+  }) async {
     final blocked = _insecureBlockedReason(u);
     if (blocked != null) throw ApiException(0, blocked, userMessage: blocked);
-    return _newClient().post(u, headers: headers, body: body).timeout(_requestTimeout);
+    return _newClient().post(u, headers: headers, body: body).timeout(timeout);
   }
 
   Future<http.Response> _put(Uri u, {Map<String, String>? headers, Object? body}) async {
@@ -177,8 +184,7 @@ class ApiClient {
   /// 长任务 POST（跨站签到/聚合搜索等分钟级动作）：用 60s 上限，不占用常规 20s。
   Future<Map<String, dynamic>> postLong(String path, Map<String, dynamic> body) =>
       _do(
-        () => _post(_u(path), headers: _headers, body: jsonEncode(body))
-            .timeout(_longTimeout),
+        () => _post(_u(path), headers: _headers, body: jsonEncode(body), timeout: _longTimeout),
         path: path,
       );
 

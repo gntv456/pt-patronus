@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+export const en = {
+  findSettings: 'Find a setting',
+  schedule: 'Scheduled tasks',
+  noSetting: 'No matching settings',
+  aria: 'Command palette',
+  placeholder: 'Pages, torrents or media',
+  recent: 'Recently visited',
+  about: 'About & browser extension',
+  market: 'Plugin market',
+  rss: 'RSS subscriptions',
+  torrentAction: 'Torrents',
+  mediaAction: 'Media',
+  noMatch: 'No matching pages',
+  torrents: 'Search torrents',
+  media: 'Search movies and TV',
+  select: 'Select',
+  open: 'Open',
+  toggle: 'Toggle',
+}
+
+export const zh = {
+  findSettings: '查找设置',
+  schedule: '定时任务',
+  noSetting: '没找到匹配的设置',
+  aria: '命令面板',
+  placeholder: '页面、种子或影视',
+  recent: '最近访问',
+  about: '关于与浏览器扩展',
+  market: '插件市场',
+  rss: 'RSS 订阅',
+  torrentAction: '搜种子',
+  mediaAction: '搜影视',
+  noMatch: '没找到匹配的页面',
+  torrents: '搜索种子',
+  media: '搜索影视',
+  select: '选择',
+  open: '打开',
+  toggle: '切换',
+}

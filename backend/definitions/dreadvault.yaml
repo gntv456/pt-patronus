@@ -1,0 +1,65 @@
+# dreadvault - DreadVault：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+# 该站启用了 Unit3D API 插件，列表走 JSON 接口；本项目按网页版抓取，未实测。
+# 站点自带的 userInfo 配置未迁移，抓取有偏差时按站校准。
+
+description: DreadVault 是一个专注恐怖题材的私有 PT 站，资源涵盖恐怖电影、剧集、电子书与原声带
+id: dreadvault
+level_requirements:
+    - id: 1
+      name: User
+      privilege: "DL slots: ∞; Upload Torrents"
+    - id: 2
+      interval: P1M
+      name: Wanderer
+      privilege: "DL slots: ∞; Upload Torrents; Send invite"
+      ratio: 0.4
+      uploaded: 1 TiB
+    - id: 3
+      interval: P2M
+      name: Survivor
+      privilege: "DL slots: ∞; Upload Torrents; Send invite; Torrent moderation bypass"
+      ratio: 0.4
+      uploaded: 5 TiB
+      uploads: 5
+    - id: 4
+      interval: P3M
+      name: Night Stalker
+      privilege: "DL slots: ∞; Upload Torrents; Send invite; Torrent moderation bypass"
+      ratio: 0.4
+      uploaded: 20 TiB
+      uploads: 20
+    - id: 5
+      interval: P6M
+      name: Grave Keeper
+      privilege: "DL slots: ∞; Upload Torrents; Send invite; Torrent moderation bypass"
+      ratio: 0.4
+      uploaded: 50 TiB
+      uploads: 50
+    - id: 6
+      interval: P1Y
+      name: Dreadborn
+      privilege: "DL slots: ∞; Upload Torrents; Send invite; Freeleech; Torrent moderation bypass"
+      ratio: 0.4
+      uploaded: 100 TiB
+      uploads: 100
+    - id: 7
+      interval: P1M
+      name: Shadow Walker
+      privilege: "DL slots: ∞; Upload Torrents; Send invite; Immune to automated HnR warnings; Torrent moderation bypass"
+      ratio: 0.4
+      uploads: 5
+    - id: 8
+      interval: P3M
+      name: Bloodbound
+      privilege: "DL slots: ∞; Upload Torrents; Send invite; Freeleech; Immune to automated HnR warnings; Torrent moderation bypass"
+      ratio: 0.4
+      uploads: 10
+name: DreadVault
+schema: unit3d
+tags:
+    - 恐怖
+    - 影视
+    - 电子书
+    - 音乐
+urls:
+    - https://dreadvault.org/

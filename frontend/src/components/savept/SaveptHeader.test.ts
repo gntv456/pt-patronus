@@ -84,7 +84,8 @@ describe('监护室头部：探测不明要能对上总数', () => {
     const texts = pills.map((p) => p.textContent?.trim())
     expect(texts).toContain('未知')
 
-    const pill = pills.find((p) => p.textContent?.trim() === '未知')!
+    const pill = pills.find((p) => p.textContent?.trim() === '未知')
+    if (!pill) throw new Error('Missing test element: pill')
     pill.click()
     await nextTick()
     expect(filters.status).toBe('未知')

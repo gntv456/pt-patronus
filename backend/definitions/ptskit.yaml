@@ -1,240 +1,176 @@
-# schema: nexusphp。selectors/user_info 若未列出则由 EnsureDefaults 自填校准默认。
+# ptskit - StageAbove（戏台之上，原拾刻）：站点 2026-12 由 NexusPHP 页面改为前后端分离，
+# 走 stageabove 适配器（/api/v1）。凭据只认个人 API Token（sta_ 开头），填到站点的 API Key；
+# 未做登录态实测。
 
 aka:
+    - 戏台之上
+    - PTSkit
     - 拾刻
 categories:
-    - id: "402"
-      name: 动态漫
-    - id: "405"
-      name: 动漫
-    - id: "404"
+    - id: "1"
       name: 短剧
-    - id: "401"
+    - id: "2"
+      name: 有声书
+    - id: "3"
       name: 电影
-description: 短的是时间 长的是热爱
+    - id: "4"
+      name: 剧集
+    - id: "5"
+      name: 动漫
+    - id: "6"
+      name: 漫画
+    - id: "7"
+      name: 游戏
+    - id: "8"
+      name: 音乐
+    - id: "9"
+      name: 体育
+    - id: "10"
+      name: 纪录片
+    - id: "11"
+      name: MV
+    - id: "12"
+      name: 其他
+description: 戏台之上
 id: ptskit
+legacy_urls:
+    - https://www.ptskit.com/
+    - https://www.ptskit.org/
+    - https://www.ptskit.net/
 level_requirements:
+    - id: 0
+      name: 布衣
+      name_aka:
+          - Peasant
+      privilege: 初始等级
     - id: 1
-      name: User
-      privilege: 新用户的默认级别。只能在每周六中午12点至每周日晚上11点59分发布种子。
+      name: 看客
+      name_aka:
+          - User
+      privilege: 注册即获得；可求种、候选、评论、使用集市。
     - downloaded: 50GB
       id: 2
       interval: P4W
-      name: Power User
-      privilege: 得到一个邀请名额；可以直接发布种子；可以查看NFO文档；可以查看用户列表；可以请求续种； 可以发送邀请； 可以查看排行榜；可以查看其它用户的种子历史(如果用户隐私等级未设置为"强")； 可以删除自己上传的字幕。
+      name: 熟客
+      name_aka:
+          - Power User
+      privilege: 可发布种子；首次升级奖励：永久邀请 × 1。
       ratio: 1.05
       seeding_bonus: 40000
     - downloaded: 120GB
       id: 3
       interval: P8W
-      name: Elite User
-      privilege: Elite User及以上用户封存账号后不会被删除。
+      name: 雅士
+      name_aka:
+          - Elite User
       ratio: 1.55
       seeding_bonus: 80000
     - downloaded: 300GB
       id: 4
       interval: P15W
-      name: Crazy User
-      privilege: 得到两个邀请名额；可以在做种/下载/发布的时候选择匿名模式。
+      name: 戏痴
+      name_aka:
+          - Crazy User
+      privilege: 首次升级奖励：永久邀请 × 2。
       ratio: 2.05
       seeding_bonus: 150000
     - downloaded: 500GB
       id: 5
       interval: P25W
-      name: Insane User
-      privilege: 可以查看普通日志。
+      name: 戏狂
+      name_aka:
+          - Insane User
       ratio: 2.55
       seeding_bonus: 250000
     - downloaded: 750GB
       id: 6
       interval: P40W
-      is_kept: true
-      name: Veteran User
-      privilege: 得到三个邀请名额；可以查看其它用户的评论、帖子历史。Veteran User及以上用户会永远保留账号。
+      name: 老票友
+      name_aka:
+          - Veteran User
+      privilege: 首次升级奖励：永久邀请 × 3。
       ratio: 3.05
       seeding_bonus: 400000
-    - downloaded: 1TB
+    - downloaded: 1024GB
       id: 7
       interval: P60W
-      is_kept: true
-      name: Extreme User
-      privilege: 可以更新过期的外部信息；可以查看Extreme User论坛。
+      name: 名票
+      name_aka:
+          - Extreme User
       ratio: 3.55
       seeding_bonus: 600000
-    - downloaded: 1.5TB
+    - downloaded: 1536GB
       id: 8
       interval: P80W
-      is_kept: true
-      name: Ultimate User
-      privilege: 得到五个邀请名额。
+      name: 名角
+      name_aka:
+          - Ultimate User
+      privilege: 首次升级奖励：永久邀请 × 5。
       ratio: 4.05
       seeding_bonus: 800000
-    - downloaded: 3TB
+    - downloaded: 3072GB
       id: 9
       interval: P100W
-      is_kept: true
-      name: Nexus Master
-      privilege: 得到十个邀请名额。
+      name: 台柱
+      name_aka:
+          - Stage Master
+          - Nexus Master
+      privilege: 首次升级奖励：永久邀请 × 10。
       ratio: 4.55
       seeding_bonus: 1000000
-name: PTSkit
-schema: nexusphp
+    - group_type: vip
+      id: 100
+      name: 贵宾
+      name_aka:
+          - VIP
+      privilege: 特殊等级，不参与自动升级；可使用资源界面、发送邀请。
+    - group_type: manager
+      id: 200
+      name: 养老族
+      name_aka:
+          - Retiree
+      privilege: 特殊等级，不参与自动升级。
+    - group_type: manager
+      id: 201
+      name: 发布员
+      name_aka:
+          - Uploader
+      privilege: 特殊等级，不参与自动升级；可发布官方区域。
+    - group_type: manager
+      id: 202
+      name: 组长
+      name_aka:
+          - Team Leader
+      privilege: 特殊等级，不参与自动升级。
+    - group_type: manager
+      id: 203
+      name: 总版主
+      name_aka:
+          - Moderator
+      privilege: 特殊等级，不参与自动升级。
+    - group_type: manager
+      id: 204
+      name: 管理员
+      name_aka:
+          - Administrator
+      privilege: 特殊等级，不参与自动升级。
+    - group_type: manager
+      id: 205
+      name: 系统管理员
+      name_aka:
+          - Sysop
+      privilege: 特殊等级，不参与自动升级。
+    - group_type: manager
+      id: 206
+      name: 站长
+      name_aka:
+          - Staff Lead
+      privilege: 特殊等级，不参与自动升级。
+name: StageAbove
+schema: stageabove
 tags:
     - 短剧
     - 成人
 timezone_offset: "+0800"
 urls:
-    - https://www.ptskit.org/
-user_info:
-    path: index.php
-    user_torrent_list_api: "/getusertorrentlistajax.php?userid={id}&type={type}"
-    fields:
-        id:
-            attr: href
-            filters:
-                - name: queryparam
-                  args: id
-            selectors:
-                - "#info_block a[href*='userdetails.php'][href*='id=']:first"
-                - "a[href*='userdetails.php'][class*='Name']:first"
-                - "a[href*='userdetails.php']:first"
-        name:
-            selectors:
-                - "#info_block a[href*='userdetails.php'][href*='id=']:first"
-                - "a[href*='userdetails.php'][class*='Name']:first"
-                - "a[href*='userdetails.php']:first"
-        uploaded:
-            filters:
-                - name: regexp
-                  args: '(?i)(?:上传量|上傳量|Uploaded)[\s\S]{0,160}?([\d.,]+\s*(?:[KMGTPE]i?B|Bytes|B))'
-                - name: parse_size
-            selectors:
-                - "#info_block"
-                - ".medium"
-                - "td.rowhead:contains('传输') + td"
-                - "td.rowhead:contains('傳送') + td"
-                - "td.rowhead:contains('Transfers') + td"
-        downloaded:
-            filters:
-                - name: regexp
-                  args: '(?i)(?:下载量|下載量|Downloaded)[\s\S]{0,160}?([\d.,]+\s*(?:[KMGTPE]i?B|Bytes|B))'
-                - name: parse_size
-            selectors:
-                - "#info_block"
-                - ".medium"
-                - "td.rowhead:contains('传输') + td"
-                - "td.rowhead:contains('傳送') + td"
-                - "td.rowhead:contains('Transfers') + td"
-        ratio:
-            filters:
-                - name: regexp
-                  args: '(?i)(?:分享率|Ratio)[\s\S]{0,120}?([\d.]+|无限|無限|Inf\.?|Infinity)'
-                - name: replace
-                  args: 无限:::9999
-                - name: replace
-                  args: 無限:::9999
-                - name: replace
-                  args: Infinity:::9999
-                - name: replace
-                  args: Inf.:::9999
-            selectors:
-                - "#info_block"
-                - ".medium"
-                - "td.rowhead:contains('传输') + td"
-        seeding:
-            filters:
-                - name: regexp
-                  args: '(?i)(?:当前活动|当前做种|Torrents seeding|Current activity)[^0-9]{0,120}(\d+)'
-            selectors:
-                - "#info_block"
-                - ".medium"
-        bonus:
-            filters:
-                - name: regexp
-                  args: '(?i)(?:魔力值|魔力|Karma Points)[\s\S]{0,120}?([\d.,]+)'
-                - name: parse_number
-            selectors:
-                - "td.rowhead:contains('魔力') + td"
-                - "td.rowhead:contains('Karma Points') + td"
-                - "td.rowfollow:contains('魔力')"
-                - "#info_block"
-                - ".medium"
-    detail_fields:
-        uploaded:
-            filters:
-                - name: regexp
-                  args: '(?i)(?:上传量|上傳量|Uploaded)[\s\S]{0,160}?([\d.,]+\s*(?:[KMGTPE]i?B|Bytes|B))'
-                - name: parse_size
-            selectors:
-                - "td.rowhead:contains('传输') + td"
-                - "td.rowhead:contains('傳送') + td"
-                - "td.rowhead:contains('Transfers') + td"
-        downloaded:
-            filters:
-                - name: regexp
-                  args: '(?i)(?:下载量|下載量|Downloaded)[\s\S]{0,160}?([\d.,]+\s*(?:[KMGTPE]i?B|Bytes|B))'
-                - name: parse_size
-            selectors:
-                - "td.rowhead:contains('传输') + td"
-                - "td.rowhead:contains('傳送') + td"
-                - "td.rowhead:contains('Transfers') + td"
-        ratio:
-            filters:
-                - name: regexp
-                  args: '(?i)(?:分享率|Ratio)[\s\S]{0,120}?([\d.]+|无限|無限|Inf\.?|Infinity)'
-                - name: replace
-                  args: 无限:::9999
-                - name: replace
-                  args: 無限:::9999
-                - name: replace
-                  args: Infinity:::9999
-                - name: replace
-                  args: Inf.:::9999
-            selectors:
-                - "td.rowhead:contains('传输') + td"
-        level:
-            attr: title
-            selectors:
-                - "td.rowhead:contains('等级') + td > img"
-                - "td.rowhead:contains('等級') + td > img"
-                - "td.rowhead:contains('Class') + td > img"
-        join_date:
-            filters:
-                - name: regexp
-                  args: '(\d{4}[-/]\d{1,2}[-/]\d{1,2})'
-            selectors:
-                - "td.rowhead:contains('加入日期') + td"
-                - "td.rowhead:contains('Join'):contains('date') + td"
-        bonus:
-            filters:
-                - name: parse_number
-            selectors:
-                - "td.rowhead:contains('魔力') + td"
-                - "td.rowhead:contains('Karma Points') + td"
-                - "td.rowfollow:contains('魔力')"
-        seeding_size:
-            filters:
-                - name: parse_size
-            selectors:
-                - "td.rowhead:contains('当前做种') + td"
-                - "td.rowhead:contains('目前做種') + td"
-                - "td.rowhead:contains('Current Seeding') + td"
-                - "td.rowhead:contains('Seeding Size') + td"
-    pages:
-        - path: mybonus.php
-          fields:
-              bonus_per_hour:
-                  filters:
-                      - name: regexp
-                        args: '(?i)(?:能获取|能獲取|currently\s+getting)[^0-9]{0,60}([\d.,]+\.?\d*)'
-                      - name: parse_number
-                  selectors:
-                      - "td.text:contains('你当前每小时能获取')"
-                      - "div:contains('你当前每小时能获取')"
-                      - "td:contains('你当前每小时能获取')"
-                      - "td.text:contains('你當前每小時能獲取')"
-                      - "div:contains('你當前每小時能獲取')"
-                      - "td:contains('你當前每小時能獲取')"
-                      - "div:contains('currently getting')"
-                      - "td:contains('currently getting')"
-                      - "td[rowspan]"
+    - https://www.stageabove.top/

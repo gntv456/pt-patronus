@@ -4,6 +4,7 @@
 -->
 
 <script setup lang="ts">
+import PushSetup from '@/components/search/PushSetup.vue'
 import { useI18n } from 'vue-i18n'
 import { formatTorrentSize } from '@/utils/torrentMeta'
 import { dlTypeLabel } from '@/composables/useSearchPush'
@@ -30,6 +31,7 @@ defineProps<{
   } | null
   downloaders: Downloader[]
   categories: string[]
+  listFailed: boolean
   loading: boolean
   pushedDlName: string
 }>()
@@ -45,6 +47,7 @@ const paused = defineModel<boolean>('paused', { default: false })
 
 const emit = defineEmits<{
   confirm: []
+  retry: []
   gotoDownloaderTasks: []
   close: []
 }>()
@@ -112,81 +115,95 @@ const emit = defineEmits<{
         </div>
       </div>
 
-      <div class="sf-push-fields">
-        <div class="sf-push-field">
-          <label>{{ t('spd.downloader') }}</label>
-          <el-select
-            v-model="selectedDl"
-            :placeholder="t('spd.dlPh')"
-            style="width: 100%">
-            <el-option
-              v-for="d in downloaders"
-              :key="d.id"
-              :label="
-                d.name +
-                (d.is_default ? t('spd.defaultSuffix') : '') +
-                ' · ' +
-                (dlTypeLabel[d.type] || d.type)
-              "
-              :value="d.id"
-            />
-          </el-select>
+      <PushSetup
+        v-if="!loading && !downloaders.length"
+        :failed="listFailed"
+        @retry="emit('retry')"
+      />
+      <template v-else-if="downloaders.length">
+        <div class="sf-push-fields">
+          <div class="sf-push-field">
+            <label>{{ t('spd.downloader') }}</label>
+            <el-select
+              v-model="selectedDl"
+              :aria-label="t('spd.downloader')"
+              :disabled="loading"
+              :placeholder="t('spd.dlPh')"
+              style="width: 100%">
+              <el-option
+                v-for="d in downloaders"
+                :key="d.id"
+                :label="
+                  d.name +
+                  (d.is_default ? t('spd.defaultSuffix') : '') +
+                  ' · ' +
+                  (dlTypeLabel[d.type] || d.type)
+                "
+                :value="d.id"
+              />
+            </el-select>
+          </div>
+          <div class="sf-push-field">
+            <label>{{ t('spd.saveDir') }}</label>
+            <el-select
+              v-model="selectedCategory"
+              :aria-label="t('spd.saveDir')"
+              :disabled="loading"
+              clearable
+              filterable
+              allow-create
+              default-first-option
+              :placeholder="t('spd.autoDir')"
+              style="width: 100%"
+            >
+              <el-option :label="t('spd.autoDir')" value="" />
+              <el-option v-for="c in categories" :key="c" :label="c" :value="c" />
+            </el-select>
+          </div>
         </div>
-        <div class="sf-push-field">
-          <label>{{ t('spd.saveDir') }}</label>
-          <el-select
-            v-model="selectedCategory"
-            clearable
-            filterable
-            allow-create
-            default-first-option
-            :placeholder="t('spd.autoDir')"
-            style="width: 100%"
+
+        <button
+          type="button"
+          class="sf-adv-toggle"
+          :aria-expanded="showAdvanced"
+          :disabled="loading"
+          @click="showAdvanced = !showAdvanced">
+          {{ showAdvanced ? t('spd.hideAdv') : t('spd.showAdv') }}
+        </button>
+        <div v-if="showAdvanced" class="sf-push-advanced">
+          <div class="sf-push-field">
+            <label>{{ t('spd.customPath') }}</label>
+            <el-input
+              v-model="savePath"
+              :aria-label="t('spd.customPath')"
+              :disabled="loading"
+              :placeholder="t('spd.pathPh')"
+              clearable
+              />
+          </div>
+          <div class="sf-push-field row">
+            <label>{{ t('spd.paused') }}</label>
+            <el-switch v-model="paused" :aria-label="t('spd.paused')" :disabled="loading" />
+          </div>
+        </div>
+
+        <div class="sf-push-actions primary">
+          <el-button
+            type="primary"
+            size="large"
+            class="sf-start-btn"
+            :disabled="selectedDl == null || !row?.download_url"
+            :loading="loading"
+            @click="emit('confirm')"
           >
-            <el-option :label="t('spd.autoDir')" value="" />
-            <el-option v-for="c in categories" :key="c" :label="c" :value="c" />
-          </el-select>
+            <SptIcon
+              name="download"
+              :size="16"
+              aria-hidden="true"
+              /> {{ t('spd.startDownload') }}
+          </el-button>
         </div>
-      </div>
-
-      <button
-        type="button"
-        class="sf-adv-toggle"
-        :aria-expanded="showAdvanced"
-        @click="showAdvanced = !showAdvanced">
-        {{ showAdvanced ? t('spd.hideAdv') : t('spd.showAdv') }}
-      </button>
-      <div v-if="showAdvanced" class="sf-push-advanced">
-        <div class="sf-push-field">
-          <label>{{ t('spd.customPath') }}</label>
-          <el-input
-            v-model="savePath"
-            :placeholder="t('spd.pathPh')"
-            clearable
-            />
-        </div>
-        <div class="sf-push-field row">
-          <label>{{ t('spd.paused') }}</label>
-          <el-switch v-model="paused" />
-        </div>
-      </div>
-
-      <div class="sf-push-actions primary">
-        <el-button
-          type="primary"
-          size="large"
-          class="sf-start-btn"
-          :disabled="selectedDl == null || !row?.download_url"
-          :loading="loading"
-          @click="emit('confirm')"
-        >
-          <SptIcon
-            name="download"
-            :size="16"
-            aria-hidden="true"
-            /> {{ t('spd.startDownload') }}
-        </el-button>
-      </div>
+      </template>
     </div>
   </el-dialog>
 </template>

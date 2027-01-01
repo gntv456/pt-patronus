@@ -1,0 +1,674 @@
+[
+  {
+    "width": 360,
+    "links": [
+      {
+        "path": "/dashboard",
+        "current": [
+          "/dashboard"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/dashboard"
+      },
+      {
+        "path": "/sites",
+        "current": [
+          "/sites"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/sites"
+      },
+      {
+        "path": "/search",
+        "current": [
+          "/search"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/search"
+      },
+      {
+        "path": "/subscriptions",
+        "current": [
+          "/subscriptions"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/subscriptions"
+      },
+      {
+        "path": "/downloaders",
+        "current": [
+          "/downloaders"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/downloaders"
+      },
+      {
+        "path": "/transfer",
+        "current": [
+          "/transfer"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/transfer"
+      },
+      {
+        "path": "/recommend",
+        "current": [
+          "/recommend"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/recommend"
+      },
+      {
+        "path": "/notices",
+        "current": [
+          "/notices"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/notices"
+      },
+      {
+        "path": "/messages",
+        "current": [
+          "/messages"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/messages"
+      },
+      {
+        "path": "/announcements",
+        "current": [
+          "/announcements"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/announcements"
+      },
+      {
+        "path": "/site-requests",
+        "current": [
+          "/site-requests"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/site-requests"
+      },
+      {
+        "path": "/rss",
+        "current": [
+          "/rss"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/rss"
+      },
+      {
+        "path": "/reseed",
+        "current": [
+          "/reseed"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/reseed"
+      },
+      {
+        "path": "/brushflow",
+        "current": [
+          "/brushflow"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/brushflow"
+      },
+      {
+        "path": "/assessment",
+        "current": [
+          "/assessment"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/assessment"
+      },
+      {
+        "path": "/freeleech",
+        "current": [
+          "/freeleech"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/freeleech"
+      },
+      {
+        "path": "/savept",
+        "current": [
+          "/savept"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/savept"
+      },
+      {
+        "path": "/adapter-health",
+        "current": [
+          "/adapter-health"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/adapter-health"
+      },
+      {
+        "path": "/contract",
+        "current": [
+          "/contract"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/contract"
+      },
+      {
+        "path": "/filter-rules",
+        "current": [
+          "/filter-rules"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/settings?section=media&tab=filter-rules"
+      },
+      {
+        "path": "/mediaserver",
+        "current": [
+          "/mediaserver"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/mediaserver"
+      },
+      {
+        "path": "/files",
+        "current": [
+          "/files"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/files"
+      },
+      {
+        "path": "/cloud",
+        "current": [
+          "/cloud"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/settings?section=connect&tab=cloud"
+      },
+      {
+        "path": "/subtitle",
+        "current": [
+          "/subtitle"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/settings?section=media&tab=subtitle"
+      },
+      {
+        "path": "/trakt",
+        "current": [
+          "/trakt"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/settings?section=connect&tab=trakt"
+      },
+      {
+        "path": "/mediaquality",
+        "current": [
+          "/mediaquality"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/settings?section=media&tab=mediaquality"
+      },
+      {
+        "path": "/workflow",
+        "current": [
+          "/workflow"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/workflow"
+      },
+      {
+        "path": "/plugins",
+        "current": [
+          "/plugins"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/plugins"
+      },
+      {
+        "path": "/nas-server",
+        "current": [
+          "/nas-server"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/nas-server"
+      },
+      {
+        "path": "/ops-center",
+        "current": [
+          "/ops-center"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/ops-center"
+      },
+      {
+        "path": "/backup",
+        "current": [
+          "/backup"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/settings?section=maintain&tab=backup"
+      },
+      {
+        "path": "/doctor",
+        "current": [
+          "/doctor"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/settings?section=maintain&tab=doctor"
+      },
+      {
+        "path": "/entertainment",
+        "current": [
+          "/entertainment"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/entertainment"
+      },
+      {
+        "path": "/medal-wall",
+        "current": [
+          "/medal-wall"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/medal-wall"
+      },
+      {
+        "path": "/harem",
+        "current": [
+          "/harem"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/harem"
+      },
+      {
+        "path": "/settings",
+        "current": [
+          "/settings"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/settings"
+      }
+    ],
+    "errors": [],
+    "checks": {
+      "inventory": true,
+      "pinPersists": true,
+      "collapsePersists": true,
+      "pinWorks": true
+    }
+  },
+  {
+    "width": 1360,
+    "links": [
+      {
+        "path": "/dashboard",
+        "current": [
+          "/dashboard"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/dashboard"
+      },
+      {
+        "path": "/sites",
+        "current": [
+          "/sites"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/sites"
+      },
+      {
+        "path": "/search",
+        "current": [
+          "/search"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/search"
+      },
+      {
+        "path": "/subscriptions",
+        "current": [
+          "/subscriptions"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/subscriptions"
+      },
+      {
+        "path": "/downloaders",
+        "current": [
+          "/downloaders"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/downloaders"
+      },
+      {
+        "path": "/transfer",
+        "current": [
+          "/transfer"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/transfer"
+      },
+      {
+        "path": "/recommend",
+        "current": [
+          "/recommend"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/recommend"
+      },
+      {
+        "path": "/notices",
+        "current": [
+          "/notices"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/notices"
+      },
+      {
+        "path": "/messages",
+        "current": [
+          "/messages"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/messages"
+      },
+      {
+        "path": "/announcements",
+        "current": [
+          "/announcements"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/announcements"
+      },
+      {
+        "path": "/site-requests",
+        "current": [
+          "/site-requests"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/site-requests"
+      },
+      {
+        "path": "/rss",
+        "current": [
+          "/rss"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/rss"
+      },
+      {
+        "path": "/reseed",
+        "current": [
+          "/reseed"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/reseed"
+      },
+      {
+        "path": "/brushflow",
+        "current": [
+          "/brushflow"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/brushflow"
+      },
+      {
+        "path": "/assessment",
+        "current": [
+          "/assessment"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/assessment"
+      },
+      {
+        "path": "/freeleech",
+        "current": [
+          "/freeleech"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/freeleech"
+      },
+      {
+        "path": "/savept",
+        "current": [
+          "/savept"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/savept"
+      },
+      {
+        "path": "/adapter-health",
+        "current": [
+          "/adapter-health"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/adapter-health"
+      },
+      {
+        "path": "/contract",
+        "current": [
+          "/contract"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/contract"
+      },
+      {
+        "path": "/filter-rules",
+        "current": [
+          "/filter-rules"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/settings?section=media&tab=filter-rules"
+      },
+      {
+        "path": "/mediaserver",
+        "current": [
+          "/mediaserver"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/mediaserver"
+      },
+      {
+        "path": "/files",
+        "current": [
+          "/files"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/files"
+      },
+      {
+        "path": "/cloud",
+        "current": [
+          "/cloud"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/settings?section=connect&tab=cloud"
+      },
+      {
+        "path": "/subtitle",
+        "current": [
+          "/subtitle"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/settings?section=media&tab=subtitle"
+      },
+      {
+        "path": "/trakt",
+        "current": [
+          "/trakt"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/settings?section=connect&tab=trakt"
+      },
+      {
+        "path": "/mediaquality",
+        "current": [
+          "/mediaquality"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/settings?section=media&tab=mediaquality"
+      },
+      {
+        "path": "/workflow",
+        "current": [
+          "/workflow"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/workflow"
+      },
+      {
+        "path": "/plugins",
+        "current": [
+          "/plugins"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/plugins"
+      },
+      {
+        "path": "/nas-server",
+        "current": [
+          "/nas-server"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/nas-server"
+      },
+      {
+        "path": "/ops-center",
+        "current": [
+          "/ops-center"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/ops-center"
+      },
+      {
+        "path": "/backup",
+        "current": [
+          "/backup"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/settings?section=maintain&tab=backup"
+      },
+      {
+        "path": "/doctor",
+        "current": [
+          "/doctor"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/settings?section=maintain&tab=doctor"
+      },
+      {
+        "path": "/entertainment",
+        "current": [
+          "/entertainment"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/entertainment"
+      },
+      {
+        "path": "/medal-wall",
+        "current": [
+          "/medal-wall"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/medal-wall"
+      },
+      {
+        "path": "/harem",
+        "current": [
+          "/harem"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/harem"
+      },
+      {
+        "path": "/settings",
+        "current": [
+          "/settings"
+        ],
+        "dismissed": true,
+        "visible": true,
+        "actual": "/settings"
+      }
+    ],
+    "errors": [],
+    "checks": {
+      "inventory": true,
+      "pinPersists": true,
+      "collapsePersists": true,
+      "pinWorks": true
+    }
+  }
+]

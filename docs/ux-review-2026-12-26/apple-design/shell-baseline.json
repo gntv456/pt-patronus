@@ -1,0 +1,1435 @@
+[
+  {
+    "key": "1360-dark-1",
+    "lang": "zh-CN",
+    "touch": false,
+    "checks": {
+      "appearance": true,
+      "motion": false,
+      "solidSurface": true,
+      "layout": true,
+      "topbar": true,
+      "firstScreen": true,
+      "star": false,
+      "panel": true,
+      "panelAction": true,
+      "dismissPanel": false
+    },
+    "errors": [],
+    "controls": [
+      [
+        "icon-btn",
+        32,
+        36,
+        289,
+        321
+      ],
+      [
+        "search-trigger",
+        154.21875,
+        37.9375,
+        333,
+        487.21875
+      ],
+      [
+        "nc-bell",
+        36,
+        32,
+        1127.75,
+        1163.75
+      ],
+      [
+        "ai-btn",
+        34,
+        32,
+        1175.75,
+        1209.75
+      ],
+      [
+        "user-trigger",
+        105.25,
+        32,
+        1221.75,
+        1327
+      ]
+    ],
+    "stepContentSize": 13.3,
+    "stepsVisible": 3,
+    "stepOverlap": false,
+    "overflow": 0,
+    "secondary": "rgb(154, 164, 178)",
+    "foreground": "rgb(230, 233, 239)",
+    "transition": "0.12s, 0.12s, 0.12s",
+    "blur": "none",
+    "dark": true,
+    "reduced": true,
+    "star": {
+      "w": 24,
+      "h": 24,
+      "opacity": "0",
+      "nested": true
+    },
+    "panel": {
+      "x": 823.75,
+      "y": 69.96875,
+      "width": 340,
+      "height": 144
+    },
+    "failed": [
+      "motion",
+      "star",
+      "dismissPanel"
+    ]
+  },
+  {
+    "key": "1360-dark-2-high",
+    "lang": "zh-CN",
+    "touch": false,
+    "checks": {
+      "appearance": true,
+      "motion": false,
+      "solidSurface": true,
+      "increasedContrast": false,
+      "layout": true,
+      "topbar": true,
+      "largerText": false,
+      "star": false,
+      "panel": true,
+      "panelAction": true,
+      "dismissPanel": false
+    },
+    "errors": [],
+    "controls": [
+      [
+        "icon-btn",
+        32,
+        36,
+        289,
+        321
+      ],
+      [
+        "search-trigger",
+        154.21875,
+        37.9375,
+        333,
+        487.21875
+      ],
+      [
+        "nc-bell",
+        36,
+        32,
+        1127.75,
+        1163.75
+      ],
+      [
+        "ai-btn",
+        34,
+        32,
+        1175.75,
+        1209.75
+      ],
+      [
+        "user-trigger",
+        105.25,
+        32,
+        1221.75,
+        1327
+      ]
+    ],
+    "stepContentSize": 13.3,
+    "stepsVisible": 3,
+    "stepOverlap": false,
+    "overflow": 0,
+    "secondary": "rgb(154, 164, 178)",
+    "foreground": "rgb(230, 233, 239)",
+    "transition": "0.12s, 0.12s, 0.12s",
+    "blur": "none",
+    "dark": true,
+    "reduced": true,
+    "star": {
+      "w": 24,
+      "h": 24,
+      "opacity": "0",
+      "nested": true
+    },
+    "panel": {
+      "x": 823.75,
+      "y": 69.96875,
+      "width": 340,
+      "height": 144
+    },
+    "failed": [
+      "motion",
+      "increasedContrast",
+      "largerText",
+      "star",
+      "dismissPanel"
+    ]
+  },
+  {
+    "key": "1360-light-1",
+    "lang": "zh-CN",
+    "touch": false,
+    "checks": {
+      "appearance": true,
+      "motion": false,
+      "solidSurface": true,
+      "layout": true,
+      "topbar": true,
+      "firstScreen": true,
+      "star": false,
+      "panel": true,
+      "panelAction": true,
+      "dismissPanel": false
+    },
+    "errors": [],
+    "controls": [
+      [
+        "icon-btn",
+        32,
+        36,
+        289,
+        321
+      ],
+      [
+        "search-trigger",
+        154.21875,
+        37.9375,
+        333,
+        487.21875
+      ],
+      [
+        "nc-bell",
+        36,
+        32,
+        1127.75,
+        1163.75
+      ],
+      [
+        "ai-btn",
+        34,
+        32,
+        1175.75,
+        1209.75
+      ],
+      [
+        "user-trigger",
+        105.25,
+        32,
+        1221.75,
+        1327
+      ]
+    ],
+    "stepContentSize": 13.3,
+    "stepsVisible": 3,
+    "stepOverlap": false,
+    "overflow": 0,
+    "secondary": "rgb(71, 85, 105)",
+    "foreground": "rgb(30, 41, 59)",
+    "transition": "0.12s, 0.12s, 0.12s",
+    "blur": "none",
+    "dark": false,
+    "reduced": true,
+    "star": {
+      "w": 24,
+      "h": 24,
+      "opacity": "0",
+      "nested": true
+    },
+    "panel": {
+      "x": 823.75,
+      "y": 69.96875,
+      "width": 340,
+      "height": 144
+    },
+    "failed": [
+      "motion",
+      "star",
+      "dismissPanel"
+    ]
+  },
+  {
+    "key": "1360-light-2-high",
+    "lang": "zh-CN",
+    "touch": false,
+    "checks": {
+      "appearance": true,
+      "motion": false,
+      "solidSurface": true,
+      "increasedContrast": true,
+      "layout": true,
+      "topbar": true,
+      "largerText": false,
+      "star": false,
+      "panel": true,
+      "panelAction": true,
+      "dismissPanel": false
+    },
+    "errors": [],
+    "controls": [
+      [
+        "icon-btn",
+        32,
+        36,
+        289,
+        321
+      ],
+      [
+        "search-trigger",
+        154.21875,
+        37.9375,
+        333,
+        487.21875
+      ],
+      [
+        "nc-bell",
+        36,
+        32,
+        1127.75,
+        1163.75
+      ],
+      [
+        "ai-btn",
+        34,
+        32,
+        1175.75,
+        1209.75
+      ],
+      [
+        "user-trigger",
+        105.25,
+        32,
+        1221.75,
+        1327
+      ]
+    ],
+    "stepContentSize": 13.3,
+    "stepsVisible": 3,
+    "stepOverlap": false,
+    "overflow": 0,
+    "secondary": "rgb(30, 41, 59)",
+    "foreground": "rgb(30, 41, 59)",
+    "transition": "0.12s, 0.12s, 0.12s",
+    "blur": "none",
+    "dark": false,
+    "reduced": true,
+    "star": {
+      "w": 24,
+      "h": 24,
+      "opacity": "0",
+      "nested": true
+    },
+    "panel": {
+      "x": 823.75,
+      "y": 69.96875,
+      "width": 340,
+      "height": 144
+    },
+    "failed": [
+      "motion",
+      "largerText",
+      "star",
+      "dismissPanel"
+    ]
+  },
+  {
+    "key": "320-dark-1",
+    "lang": "en-US",
+    "touch": true,
+    "checks": {
+      "appearance": true,
+      "motion": false,
+      "solidSurface": true,
+      "layout": true,
+      "topbar": false,
+      "closedTab": false,
+      "openFocus": false,
+      "wrapBack": true,
+      "wrapForward": false,
+      "star": false,
+      "dismissNav": false,
+      "panel": false,
+      "panelAction": true,
+      "dismissPanel": false
+    },
+    "errors": [],
+    "controls": [
+      [
+        "icon-btn",
+        32,
+        44,
+        19,
+        51
+      ],
+      [
+        "search-trigger",
+        18,
+        44,
+        63,
+        81
+      ],
+      [
+        "nc-bell",
+        36,
+        32,
+        125,
+        161
+      ],
+      [
+        "ai-btn",
+        32,
+        44,
+        173,
+        205
+      ],
+      [
+        "user-trigger",
+        85,
+        44,
+        217,
+        302
+      ]
+    ],
+    "stepContentSize": 13.3,
+    "stepsVisible": 2,
+    "stepOverlap": false,
+    "overflow": 0,
+    "secondary": "rgb(154, 164, 178)",
+    "foreground": "rgb(230, 233, 239)",
+    "transition": "0.12s, 0.12s, 0.12s",
+    "blur": "none",
+    "dark": true,
+    "reduced": true,
+    "tabX": -253,
+    "star": {
+      "w": 24,
+      "h": 44,
+      "opacity": "0",
+      "nested": true
+    },
+    "panel": {
+      "x": -127,
+      "y": 63,
+      "width": 288,
+      "height": 144
+    },
+    "failed": [
+      "motion",
+      "topbar",
+      "closedTab",
+      "openFocus",
+      "wrapForward",
+      "star",
+      "dismissNav",
+      "panel",
+      "dismissPanel"
+    ]
+  },
+  {
+    "key": "320-dark-2-high",
+    "lang": "en-US",
+    "touch": true,
+    "checks": {
+      "appearance": true,
+      "motion": false,
+      "solidSurface": true,
+      "increasedContrast": false,
+      "layout": true,
+      "topbar": false,
+      "largerText": false,
+      "closedTab": false,
+      "openFocus": false,
+      "wrapBack": true,
+      "wrapForward": false,
+      "star": false,
+      "dismissNav": false,
+      "panel": false,
+      "panelAction": true,
+      "dismissPanel": false
+    },
+    "errors": [],
+    "controls": [
+      [
+        "icon-btn",
+        32,
+        44,
+        19,
+        51
+      ],
+      [
+        "search-trigger",
+        18,
+        44,
+        63,
+        81
+      ],
+      [
+        "nc-bell",
+        36,
+        32,
+        125,
+        161
+      ],
+      [
+        "ai-btn",
+        32,
+        44,
+        173,
+        205
+      ],
+      [
+        "user-trigger",
+        85,
+        44,
+        217,
+        302
+      ]
+    ],
+    "stepContentSize": 13.3,
+    "stepsVisible": 2,
+    "stepOverlap": false,
+    "overflow": 0,
+    "secondary": "rgb(154, 164, 178)",
+    "foreground": "rgb(230, 233, 239)",
+    "transition": "0.12s, 0.12s, 0.12s",
+    "blur": "none",
+    "dark": true,
+    "reduced": true,
+    "tabX": -253,
+    "star": {
+      "w": 24,
+      "h": 44,
+      "opacity": "0",
+      "nested": true
+    },
+    "panel": {
+      "x": -127,
+      "y": 63,
+      "width": 288,
+      "height": 144
+    },
+    "failed": [
+      "motion",
+      "increasedContrast",
+      "topbar",
+      "largerText",
+      "closedTab",
+      "openFocus",
+      "wrapForward",
+      "star",
+      "dismissNav",
+      "panel",
+      "dismissPanel"
+    ]
+  },
+  {
+    "key": "320-light-1",
+    "lang": "en-US",
+    "touch": true,
+    "checks": {
+      "appearance": true,
+      "motion": false,
+      "solidSurface": true,
+      "layout": true,
+      "topbar": false,
+      "closedTab": false,
+      "openFocus": false,
+      "wrapBack": true,
+      "wrapForward": false,
+      "star": false,
+      "dismissNav": false,
+      "panel": false,
+      "panelAction": true,
+      "dismissPanel": false
+    },
+    "errors": [],
+    "controls": [
+      [
+        "icon-btn",
+        32,
+        44,
+        19,
+        51
+      ],
+      [
+        "search-trigger",
+        18,
+        44,
+        63,
+        81
+      ],
+      [
+        "nc-bell",
+        36,
+        32,
+        125,
+        161
+      ],
+      [
+        "ai-btn",
+        32,
+        44,
+        173,
+        205
+      ],
+      [
+        "user-trigger",
+        85,
+        44,
+        217,
+        302
+      ]
+    ],
+    "stepContentSize": 13.3,
+    "stepsVisible": 2,
+    "stepOverlap": false,
+    "overflow": 0,
+    "secondary": "rgb(71, 85, 105)",
+    "foreground": "rgb(30, 41, 59)",
+    "transition": "0.12s, 0.12s, 0.12s",
+    "blur": "none",
+    "dark": false,
+    "reduced": true,
+    "tabX": -253,
+    "star": {
+      "w": 24,
+      "h": 44,
+      "opacity": "0",
+      "nested": true
+    },
+    "panel": {
+      "x": -127,
+      "y": 63,
+      "width": 288,
+      "height": 144
+    },
+    "failed": [
+      "motion",
+      "topbar",
+      "closedTab",
+      "openFocus",
+      "wrapForward",
+      "star",
+      "dismissNav",
+      "panel",
+      "dismissPanel"
+    ]
+  },
+  {
+    "key": "320-light-2-high",
+    "lang": "en-US",
+    "touch": true,
+    "checks": {
+      "appearance": true,
+      "motion": false,
+      "solidSurface": true,
+      "increasedContrast": true,
+      "layout": true,
+      "topbar": false,
+      "largerText": false,
+      "closedTab": false,
+      "openFocus": false,
+      "wrapBack": true,
+      "wrapForward": false,
+      "star": false,
+      "dismissNav": false,
+      "panel": false,
+      "panelAction": true,
+      "dismissPanel": false
+    },
+    "errors": [],
+    "controls": [
+      [
+        "icon-btn",
+        32,
+        44,
+        19,
+        51
+      ],
+      [
+        "search-trigger",
+        18,
+        44,
+        63,
+        81
+      ],
+      [
+        "nc-bell",
+        36,
+        32,
+        125,
+        161
+      ],
+      [
+        "ai-btn",
+        32,
+        44,
+        173,
+        205
+      ],
+      [
+        "user-trigger",
+        85,
+        44,
+        217,
+        302
+      ]
+    ],
+    "stepContentSize": 13.3,
+    "stepsVisible": 2,
+    "stepOverlap": false,
+    "overflow": 0,
+    "secondary": "rgb(30, 41, 59)",
+    "foreground": "rgb(30, 41, 59)",
+    "transition": "0.12s, 0.12s, 0.12s",
+    "blur": "none",
+    "dark": false,
+    "reduced": true,
+    "tabX": -253,
+    "star": {
+      "w": 24,
+      "h": 44,
+      "opacity": "0",
+      "nested": true
+    },
+    "panel": {
+      "x": -127,
+      "y": 63,
+      "width": 288,
+      "height": 144
+    },
+    "failed": [
+      "motion",
+      "topbar",
+      "largerText",
+      "closedTab",
+      "openFocus",
+      "wrapForward",
+      "star",
+      "dismissNav",
+      "panel",
+      "dismissPanel"
+    ]
+  },
+  {
+    "key": "360-dark-1",
+    "lang": "zh-CN",
+    "touch": true,
+    "checks": {
+      "appearance": true,
+      "motion": false,
+      "solidSurface": true,
+      "layout": true,
+      "topbar": false,
+      "firstScreen": false,
+      "closedTab": false,
+      "openFocus": false,
+      "wrapBack": true,
+      "wrapForward": false,
+      "star": false,
+      "dismissNav": false,
+      "panel": false,
+      "panelAction": true,
+      "dismissPanel": false
+    },
+    "errors": [],
+    "controls": [
+      [
+        "icon-btn",
+        32,
+        44,
+        19,
+        51
+      ],
+      [
+        "search-trigger",
+        32,
+        44,
+        63,
+        95
+      ],
+      [
+        "nc-bell",
+        36,
+        32,
+        162,
+        198
+      ],
+      [
+        "ai-btn",
+        34,
+        44,
+        210,
+        244
+      ],
+      [
+        "user-trigger",
+        85,
+        44,
+        256,
+        341
+      ]
+    ],
+    "stepContentSize": 13.3,
+    "stepsVisible": 2,
+    "stepOverlap": false,
+    "overflow": 0,
+    "secondary": "rgb(154, 164, 178)",
+    "foreground": "rgb(230, 233, 239)",
+    "transition": "0.12s, 0.12s, 0.12s",
+    "blur": "none",
+    "dark": true,
+    "reduced": true,
+    "tabX": -253,
+    "star": {
+      "w": 24,
+      "h": 44,
+      "opacity": "0",
+      "nested": true
+    },
+    "panel": {
+      "x": -126,
+      "y": 63,
+      "width": 324,
+      "height": 144
+    },
+    "failed": [
+      "motion",
+      "topbar",
+      "firstScreen",
+      "closedTab",
+      "openFocus",
+      "wrapForward",
+      "star",
+      "dismissNav",
+      "panel",
+      "dismissPanel"
+    ]
+  },
+  {
+    "key": "360-dark-2-high",
+    "lang": "zh-CN",
+    "touch": true,
+    "checks": {
+      "appearance": true,
+      "motion": false,
+      "solidSurface": true,
+      "increasedContrast": false,
+      "layout": true,
+      "topbar": false,
+      "largerText": false,
+      "closedTab": false,
+      "openFocus": false,
+      "wrapBack": true,
+      "wrapForward": false,
+      "star": false,
+      "dismissNav": false,
+      "panel": false,
+      "panelAction": true,
+      "dismissPanel": false
+    },
+    "errors": [],
+    "controls": [
+      [
+        "icon-btn",
+        32,
+        44,
+        19,
+        51
+      ],
+      [
+        "search-trigger",
+        32,
+        44,
+        63,
+        95
+      ],
+      [
+        "nc-bell",
+        36,
+        32,
+        162,
+        198
+      ],
+      [
+        "ai-btn",
+        34,
+        44,
+        210,
+        244
+      ],
+      [
+        "user-trigger",
+        85,
+        44,
+        256,
+        341
+      ]
+    ],
+    "stepContentSize": 13.3,
+    "stepsVisible": 2,
+    "stepOverlap": false,
+    "overflow": 0,
+    "secondary": "rgb(154, 164, 178)",
+    "foreground": "rgb(230, 233, 239)",
+    "transition": "0.12s, 0.12s, 0.12s",
+    "blur": "none",
+    "dark": true,
+    "reduced": true,
+    "tabX": -253,
+    "star": {
+      "w": 24,
+      "h": 44,
+      "opacity": "0",
+      "nested": true
+    },
+    "panel": {
+      "x": -126,
+      "y": 63,
+      "width": 324,
+      "height": 144
+    },
+    "failed": [
+      "motion",
+      "increasedContrast",
+      "topbar",
+      "largerText",
+      "closedTab",
+      "openFocus",
+      "wrapForward",
+      "star",
+      "dismissNav",
+      "panel",
+      "dismissPanel"
+    ]
+  },
+  {
+    "key": "360-light-1",
+    "lang": "zh-CN",
+    "touch": true,
+    "checks": {
+      "appearance": true,
+      "motion": false,
+      "solidSurface": true,
+      "layout": true,
+      "topbar": false,
+      "firstScreen": false,
+      "closedTab": false,
+      "openFocus": false,
+      "wrapBack": true,
+      "wrapForward": false,
+      "star": false,
+      "dismissNav": false,
+      "panel": false,
+      "panelAction": true,
+      "dismissPanel": false
+    },
+    "errors": [],
+    "controls": [
+      [
+        "icon-btn",
+        32,
+        44,
+        19,
+        51
+      ],
+      [
+        "search-trigger",
+        32,
+        44,
+        63,
+        95
+      ],
+      [
+        "nc-bell",
+        36,
+        32,
+        162,
+        198
+      ],
+      [
+        "ai-btn",
+        34,
+        44,
+        210,
+        244
+      ],
+      [
+        "user-trigger",
+        85,
+        44,
+        256,
+        341
+      ]
+    ],
+    "stepContentSize": 13.3,
+    "stepsVisible": 2,
+    "stepOverlap": false,
+    "overflow": 0,
+    "secondary": "rgb(71, 85, 105)",
+    "foreground": "rgb(30, 41, 59)",
+    "transition": "0.12s, 0.12s, 0.12s",
+    "blur": "none",
+    "dark": false,
+    "reduced": true,
+    "tabX": -253,
+    "star": {
+      "w": 24,
+      "h": 44,
+      "opacity": "0",
+      "nested": true
+    },
+    "panel": {
+      "x": -126,
+      "y": 63,
+      "width": 324,
+      "height": 144
+    },
+    "failed": [
+      "motion",
+      "topbar",
+      "firstScreen",
+      "closedTab",
+      "openFocus",
+      "wrapForward",
+      "star",
+      "dismissNav",
+      "panel",
+      "dismissPanel"
+    ]
+  },
+  {
+    "key": "360-light-2-high",
+    "lang": "zh-CN",
+    "touch": true,
+    "checks": {
+      "appearance": true,
+      "motion": false,
+      "solidSurface": true,
+      "increasedContrast": true,
+      "layout": true,
+      "topbar": false,
+      "largerText": false,
+      "closedTab": false,
+      "openFocus": false,
+      "wrapBack": true,
+      "wrapForward": false,
+      "star": false,
+      "dismissNav": false,
+      "panel": false,
+      "panelAction": true,
+      "dismissPanel": false
+    },
+    "errors": [],
+    "controls": [
+      [
+        "icon-btn",
+        32,
+        44,
+        19,
+        51
+      ],
+      [
+        "search-trigger",
+        32,
+        44,
+        63,
+        95
+      ],
+      [
+        "nc-bell",
+        36,
+        32,
+        162,
+        198
+      ],
+      [
+        "ai-btn",
+        34,
+        44,
+        210,
+        244
+      ],
+      [
+        "user-trigger",
+        85,
+        44,
+        256,
+        341
+      ]
+    ],
+    "stepContentSize": 13.3,
+    "stepsVisible": 2,
+    "stepOverlap": false,
+    "overflow": 0,
+    "secondary": "rgb(30, 41, 59)",
+    "foreground": "rgb(30, 41, 59)",
+    "transition": "0.12s, 0.12s, 0.12s",
+    "blur": "none",
+    "dark": false,
+    "reduced": true,
+    "tabX": -253,
+    "star": {
+      "w": 24,
+      "h": 44,
+      "opacity": "0",
+      "nested": true
+    },
+    "panel": {
+      "x": -126,
+      "y": 63,
+      "width": 324,
+      "height": 144
+    },
+    "failed": [
+      "motion",
+      "topbar",
+      "largerText",
+      "closedTab",
+      "openFocus",
+      "wrapForward",
+      "star",
+      "dismissNav",
+      "panel",
+      "dismissPanel"
+    ]
+  },
+  {
+    "key": "390-dark-1",
+    "lang": "zh-CN",
+    "touch": true,
+    "checks": {
+      "appearance": true,
+      "motion": false,
+      "solidSurface": true,
+      "layout": true,
+      "topbar": false,
+      "firstScreen": false,
+      "closedTab": false,
+      "openFocus": false,
+      "wrapBack": true,
+      "wrapForward": false,
+      "star": false,
+      "dismissNav": false,
+      "panel": false,
+      "panelAction": true,
+      "dismissPanel": false
+    },
+    "errors": [],
+    "controls": [
+      [
+        "icon-btn",
+        32,
+        44,
+        19,
+        51
+      ],
+      [
+        "search-trigger",
+        32,
+        44,
+        63,
+        95
+      ],
+      [
+        "nc-bell",
+        36,
+        32,
+        192,
+        228
+      ],
+      [
+        "ai-btn",
+        34,
+        44,
+        240,
+        274
+      ],
+      [
+        "user-trigger",
+        85,
+        44,
+        286,
+        371
+      ]
+    ],
+    "stepContentSize": 13.3,
+    "stepsVisible": 2,
+    "stepOverlap": false,
+    "overflow": 0,
+    "secondary": "rgb(154, 164, 178)",
+    "foreground": "rgb(230, 233, 239)",
+    "transition": "0.12s, 0.12s, 0.12s",
+    "blur": "none",
+    "dark": true,
+    "reduced": true,
+    "tabX": -253,
+    "star": {
+      "w": 24,
+      "h": 44,
+      "opacity": "0",
+      "nested": true
+    },
+    "panel": {
+      "x": -112,
+      "y": 63,
+      "width": 340,
+      "height": 144
+    },
+    "failed": [
+      "motion",
+      "topbar",
+      "firstScreen",
+      "closedTab",
+      "openFocus",
+      "wrapForward",
+      "star",
+      "dismissNav",
+      "panel",
+      "dismissPanel"
+    ]
+  },
+  {
+    "key": "390-light-1",
+    "lang": "zh-CN",
+    "touch": true,
+    "checks": {
+      "appearance": true,
+      "motion": false,
+      "solidSurface": true,
+      "layout": true,
+      "topbar": false,
+      "firstScreen": false,
+      "closedTab": false,
+      "openFocus": false,
+      "wrapBack": true,
+      "wrapForward": false,
+      "star": false,
+      "dismissNav": false,
+      "panel": false,
+      "panelAction": true,
+      "dismissPanel": false
+    },
+    "errors": [],
+    "controls": [
+      [
+        "icon-btn",
+        32,
+        44,
+        19,
+        51
+      ],
+      [
+        "search-trigger",
+        32,
+        44,
+        63,
+        95
+      ],
+      [
+        "nc-bell",
+        36,
+        32,
+        192,
+        228
+      ],
+      [
+        "ai-btn",
+        34,
+        44,
+        240,
+        274
+      ],
+      [
+        "user-trigger",
+        85,
+        44,
+        286,
+        371
+      ]
+    ],
+    "stepContentSize": 13.3,
+    "stepsVisible": 2,
+    "stepOverlap": false,
+    "overflow": 0,
+    "secondary": "rgb(71, 85, 105)",
+    "foreground": "rgb(30, 41, 59)",
+    "transition": "0.12s, 0.12s, 0.12s",
+    "blur": "none",
+    "dark": false,
+    "reduced": true,
+    "tabX": -253,
+    "star": {
+      "w": 24,
+      "h": 44,
+      "opacity": "0",
+      "nested": true
+    },
+    "panel": {
+      "x": -112,
+      "y": 63,
+      "width": 340,
+      "height": 144
+    },
+    "failed": [
+      "motion",
+      "topbar",
+      "firstScreen",
+      "closedTab",
+      "openFocus",
+      "wrapForward",
+      "star",
+      "dismissNav",
+      "panel",
+      "dismissPanel"
+    ]
+  },
+  {
+    "key": "768-dark-1",
+    "lang": "en-US",
+    "touch": true,
+    "checks": {
+      "appearance": true,
+      "motion": false,
+      "solidSurface": true,
+      "layout": true,
+      "topbar": false,
+      "panel": true,
+      "panelAction": true,
+      "dismissPanel": false
+    },
+    "errors": [],
+    "controls": [
+      [
+        "icon-btn",
+        32,
+        36,
+        121,
+        153
+      ],
+      [
+        "search-trigger",
+        162.21875,
+        37.9375,
+        165,
+        327.21875
+      ],
+      [
+        "nc-bell",
+        36,
+        32,
+        535.75,
+        571.75
+      ],
+      [
+        "ai-btn",
+        34,
+        32,
+        583.75,
+        617.75
+      ],
+      [
+        "user-trigger",
+        105.25,
+        32,
+        629.75,
+        735
+      ]
+    ],
+    "stepContentSize": 13.3,
+    "stepsVisible": 3,
+    "stepOverlap": false,
+    "overflow": 0,
+    "secondary": "rgb(154, 164, 178)",
+    "foreground": "rgb(230, 233, 239)",
+    "transition": "0.12s, 0.12s, 0.12s",
+    "blur": "none",
+    "dark": true,
+    "reduced": true,
+    "panel": {
+      "x": 231.75,
+      "y": 69.96875,
+      "width": 340,
+      "height": 144
+    },
+    "failed": [
+      "motion",
+      "topbar",
+      "dismissPanel"
+    ]
+  },
+  {
+    "key": "768-light-1",
+    "lang": "en-US",
+    "touch": true,
+    "checks": {
+      "appearance": true,
+      "motion": false,
+      "solidSurface": true,
+      "layout": true,
+      "topbar": false,
+      "panel": true,
+      "panelAction": true,
+      "dismissPanel": false
+    },
+    "errors": [],
+    "controls": [
+      [
+        "icon-btn",
+        32,
+        36,
+        121,
+        153
+      ],
+      [
+        "search-trigger",
+        162.21875,
+        37.9375,
+        165,
+        327.21875
+      ],
+      [
+        "nc-bell",
+        36,
+        32,
+        535.75,
+        571.75
+      ],
+      [
+        "ai-btn",
+        34,
+        32,
+        583.75,
+        617.75
+      ],
+      [
+        "user-trigger",
+        105.25,
+        32,
+        629.75,
+        735
+      ]
+    ],
+    "stepContentSize": 13.3,
+    "stepsVisible": 3,
+    "stepOverlap": false,
+    "overflow": 0,
+    "secondary": "rgb(71, 85, 105)",
+    "foreground": "rgb(30, 41, 59)",
+    "transition": "0.12s, 0.12s, 0.12s",
+    "blur": "none",
+    "dark": false,
+    "reduced": true,
+    "panel": {
+      "x": 231.75,
+      "y": 69.96875,
+      "width": 340,
+      "height": 144
+    },
+    "failed": [
+      "motion",
+      "topbar",
+      "dismissPanel"
+    ]
+  }
+]

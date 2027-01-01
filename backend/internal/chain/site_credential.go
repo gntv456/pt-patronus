@@ -7,6 +7,8 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"regexp"
+	"strings"
 
 	"github.com/hxpt/ptpatronus/internal/core/module"
 	"github.com/hxpt/ptpatronus/internal/db/models"
@@ -179,10 +181,69 @@ func (c *SiteChain) credentialWithErr(s *models.Site, def *site.SiteMetadata) (s
 				"cookie":   cookie,
 			})
 			return string(b), nil
+		case "stageabove", "cbg":
+			// StageAbove（sta_ 开头）/ 藏宝阁 v2 API：都只有个人 API Token 一条鉴权
+			// 通道，存 APIKey 列。解不开必须报出来，不能悄悄退到 cookie 发匿名请求
+			// （同 #377 的空凭据形状）。
+			token, terr := c.sites.APIKey(s)
+			if terr != nil {
+				return "", siteCredUnreadable(s.Name, "APIKey", terr)
+			}
+			return token, nil
+		case "bitporn":
+			// BitPorn 自研 API：API Token 可选（Settings→API token）+ 浏览器会话
+			// Cookie 双通道，打包 JSON 单串供适配器 BitPornCred 拆。两者皆空不算
+			// 故障（是「没配置」，不是「解不开」，划界同 siteCookie）。
+			token, terr := c.sites.APIKey(s)
+			if terr != nil {
+				return "", siteCredUnreadable(s.Name, "APIKey", terr)
+			}
+			cookie, cerr := c.siteCookie(s)
+			if cerr != nil {
+				return "", cerr
+			}
+			if token == "" && cookie == "" {
+				return "", nil
+			}
+			b, _ := json.Marshal(map[string]string{"token": token, "cookie": cookie})
+			return string(b), nil
+		case "tbdev":
+			// MyAnonamouse（tbdev 通道）：站点规则 1.7 要求自动化只带 mam_id 会话
+			// Cookie，普通浏览器登录态对 API 无效。把粘贴内容归一成 mam_id=<值>
+			// 单键，避免整包浏览器 Cookie 发往 API；其余 tbdev 站不受影响。
+			if def.ID != "myanonamouse" {
+				return c.siteCookie(s)
+			}
+			cookie, cerr := c.siteCookie(s)
+			if cerr != nil {
+				return "", cerr
+			}
+			if cookie == "" {
+				return "", nil
+			}
+			return mamIDCookie(cookie), nil
 		}
 	}
 	return c.siteCookie(s)
 }
+
+// mamIDCookie 把用户粘贴的 mam_id 归一成 `mam_id=<值>` 单键 Cookie。容忍裸值、
+// 「mam_id=值」片段、带 Cookie: 头的整段（上游同款容错）；整段里找不到 mam_id
+// 时按「粘贴的就是裸值」处理，引号剥离，不透传其余键。
+func mamIDCookie(raw string) string {
+	v := strings.TrimSpace(raw)
+	v = mamCookiePrefixRe.ReplaceAllString(v, "")
+	if m := mamIDValueRe.FindStringSubmatch(v); m != nil {
+		v = strings.TrimSpace(m[1])
+	}
+	v = strings.Trim(v, `"'`)
+	return "mam_id=" + v
+}
+
+var (
+	mamCookiePrefixRe = regexp.MustCompile(`(?i)^cookie:\s*`)
+	mamIDValueRe      = regexp.MustCompile(`(?i)(?:^|;\s*)mam_id=([^;]+)`)
+)
 
 // passkey 取站点 passkey 并把解密失败变成可判别的错误。
 //

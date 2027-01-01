@@ -1,0 +1,13 @@
+{
+  "image": "ptp-ux-local:complete1226",
+  "id": "sha256:0b1270a04d06d89114f8f3f7eda5ef983727b63efedc38d09d64efda27cf82eb",
+  "productionGoFilesCompared": 835,
+  "distFilesCompared": 249,
+  "differences": 0,
+  "binarySHA256": "633508ec3ad41e178cdc8f8715572776ddbb0a74705ece82c4144739c6d9041f",
+  "indexSHA256": "ac0aa23e7eecc7955eea5fbd30fd134872c2f4e50c9c1dd4eda9d3e5aa9add76",
+  "oldImage": "ptp-ux-local:nav1226-final",
+  "oldId": "sha256:1abd78e79ab68f669c399f567b75e995b2dff7b1afb720d9571dd411ccbb6281",
+  "runningId": "sha256:0b1270a04d06d89114f8f3f7eda5ef983727b63efedc38d09d64efda27cf82eb",
+  "containerBinarySHA256": "633508ec3ad41e178cdc8f8715572776ddbb0a74705ece82c4144739c6d9041f"
+}

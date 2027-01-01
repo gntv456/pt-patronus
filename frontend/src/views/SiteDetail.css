@@ -75,9 +75,18 @@
   background: var(--pt-danger-bg);
   color: var(--pt-danger-fg);
 }
-.head-actions {
-  display: flex;
-  gap: var(--sp-2);
+.title-wrap > div:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .back,
+  .tab-body .el-button {
+    min-height: 44px;
+  }
+  .title-wrap {
+    flex-basis: 100%;
+  }
 }
 .grid {
   display: grid;

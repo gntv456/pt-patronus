@@ -4,22 +4,23 @@
 -->
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import LoadFailure from '@/components/LoadFailure.vue'
+import { requestError } from '@/utils/requestError'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useQueryState } from '@/composables/useUrlState'
-import { useFeedback } from '@/composables/useFeedback'
 import { ArrowLeft, Refresh } from '@element-plus/icons-vue'
 import { pluginApi, type PluginInfo } from '@/api/plugin'
 
 const route = useRoute()
 const router = useRouter()
 const { t, locale } = useI18n()
-const feedback = useFeedback()
 // 从插件列表带过来的 Tab 深链：进页面时写回，返回列表时带回。
 const tabQuery = useQueryState('tab', '')
 const plugin = ref<PluginInfo | null>(null)
 const html = ref('')
+const loadError = ref('')
 const loading = ref(false)
 const frame = ref<HTMLIFrameElement | null>(null)
 
@@ -142,33 +143,44 @@ async function handleBridgeMessage(event: MessageEvent) {
   }
 }
 
+let generation = 0
 async function load() {
+  const request = ++generation
   loading.value = true
   try {
-    plugin.value = await pluginApi.get(pluginId.value)
+    const info = await pluginApi.get(pluginId.value)
+    if (request !== generation) return
+    plugin.value = info
     if (!view.value) {
       html.value = ''
-      feedback.toast(t('apiErr.notFound'), 'warning')
+      loadError.value = t('apiErr.notFound')
       return
     }
     const [, source] = await Promise.all([
       pluginApi.assetTicket(pluginId.value),
       pluginApi.asset(pluginId.value, assetPath(view.value.path)),
     ])
+    if (request !== generation) return
     html.value = injectBridge(source, assetBaseURL(view.value.path))
-  } catch (e: unknown) {
-    html.value = ''
-    feedback.toast((e as Error).message || t('common.loadFailed'), 'error')
+    loadError.value = ''
+  } catch (reason: unknown) {
+    if (request !== generation) return
+    const err = requestError(reason)
+    loadError.value = err.userMessage || err.message || t('common.loadFailed')
   } finally {
-    loading.value = false
+    if (request === generation) loading.value = false
   }
 }
 
 onMounted(() => {
   window.addEventListener('message', handleBridgeMessage)
   if (!tabQuery.value) tabQuery.value = 'installed'
-  load()
 })
+watch([pluginId, viewId], () => {
+  html.value = ''
+  plugin.value = null
+  void load()
+}, { immediate: true })
 
 function goBack() {
   router.push({ name: 'plugins', query: { tab: tabQuery.value } })
@@ -190,7 +202,8 @@ onBeforeUnmount(() => window.removeEventListener('message', handleBridgeMessage)
         {{ t('common.refresh') }}</el-button>
     </div>
 
-    <div v-loading="loading" class="frame-shell">
+    <LoadFailure v-if="loadError && !loading" :title="t('common.loadFailed')" :detail="loadError" @retry="load" />
+    <div v-if="html || !loadError" v-loading="loading" class="frame-shell">
       <iframe
         v-if="html"
         :key="`${pluginId}:${viewId}:${html.length}`"
@@ -201,7 +214,7 @@ onBeforeUnmount(() => window.removeEventListener('message', handleBridgeMessage)
         sandbox="allow-scripts allow-forms allow-popups allow-modals"
         referrerpolicy="no-referrer"
       />
-      <el-empty v-else :description="t('common.noData')" />
+      <el-empty v-else-if="!loading" :description="t('common.noData')" />
     </div>
   </div>
 </template>

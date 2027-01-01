@@ -1,0 +1,18 @@
+# skipthecommercials - SkipTheCommercials：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+
+aka:
+    - STC
+description: SkipTheCommercials（STC）是一个专注于去除广告的影视资源私有站点（主要收录 TV 节目）。
+id: skipthecommercials
+name: SkipTheCommercials
+schema: unit3d
+selectors:
+    rows:
+        selectors:
+            - table.data-table > tbody > tr[data-torrent-id]
+            - div.torrent-search--list__results > table > tbody > tr
+            - div.table-responsive table > tbody > tr
+tags:
+    - 影视
+urls:
+    - https://skipthecommercials.xyz/

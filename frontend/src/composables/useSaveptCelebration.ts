@@ -23,9 +23,6 @@ let reducedMotionMQ: MediaQueryList | null = null
 function isCompact() {
   return typeof window !== 'undefined' && window.innerWidth <= 768
 }
-function loopDelay() {
-  return isCompact() ? 3600 : 2800
-}
 async function ensureFactory(): Promise<ConfettiFactory | null> {
   if (confettiFactory) return confettiFactory
   if (!confettiLoader) {
@@ -47,7 +44,8 @@ async function ensureFactory(): Promise<ConfettiFactory | null> {
   return confettiLoader
 }
 async function ensureInstance(key: string) {
-  if (celebrationInstances.has(key)) return celebrationInstances.get(key)!
+  const existing = celebrationInstances.get(key)
+  if (existing) return existing
   const canvas = celebrationCanvasRefs.get(key)
   if (!canvas || prefersReducedMotion.value) return null
   const factory = await ensureFactory()

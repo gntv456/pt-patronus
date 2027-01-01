@@ -1,0 +1,174 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+.card:has(.torrent-list) {
+  min-height: 0;
+  margin-top: var(--sp-3);
+}
+.torrent-row .t-title { font-size: 1rem; }
+.torrent-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.torrent-row { overflow-wrap: anywhere; }
+.torrent-row + .torrent-row {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+.torrent-meta,
+.torrent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.torrent-meta { margin-bottom: 8px; }
+.torrent-meta .site-tag { white-space: normal; }
+.torrent-actions { margin-top: 12px; }
+.torrent-actions .el-button {
+  flex: 1;
+  margin: 0;
+  min-height: 44px;
+}
+.card {
+  padding: 18px;
+  min-height: 200px;
+}
+.site-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--pt-primary-bg);
+  color: var(--pt-info-fg);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+.t-title {
+  font-weight: 600;
+  line-height: 1.4;
+}
+.t-sub {
+  margin-top: 2px;
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+}
+.t-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin-top: 3px;
+}
+.ttag {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: var(--radius-2xs);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.5;
+}
+.ttag.tone-res {
+  background: #7b1fa2;
+}
+.ttag.tone-src {
+  background: #8000ff;
+}
+.ttag.tone-codec {
+  background: #ff9800;
+}
+.ttag.tone-hdr {
+  background: #e91e63;
+}
+.ttag.tone-audio {
+  background: #00897b;
+}
+.ttag.tone-lang {
+  background: #5c6bc0;
+}
+.ttag.tone-misc {
+  background: #607d8b;
+}
+.ttag.promo {
+  background: var(--pt-success-fg);
+}
+.ttag.promo.tone-half {
+  background: #ff5722;
+}
+.ttag.promo.tone-double {
+  background: #9c27b0;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.num.up {
+  color: var(--pt-success-fg);
+  font-weight: 600;
+}
+.chip {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-muted);
+  font-size: var(--fs-2xs);
+  margin: 2px;
+}
+.chip.free {
+  background: var(--pt-success-bg);
+  color: var(--pt-success-fg);
+  font-weight: 600;
+}
+.fail-bar {
+  padding: 10px 16px;
+}
+.fail-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: var(--fs-md);
+  color: var(--text-strong);
+}
+.warn {
+  color: var(--pt-warn-fg);
+  font-weight: 600;
+}
+.caret {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.fail-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+.fail-list li {
+  font-size: var(--fs-body);
+  display: flex;
+  gap: var(--sp-2);
+}
+.row-cap {
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.stream-progress {
+  margin: 0 0 10px;
+  font-size: var(--fs-body);
+  line-height: 1.4;
+}
+:deep(.el-table),
+:deep(.el-table tr),
+:deep(.el-table td),
+:deep(.el-table th) {
+  background-color: transparent !important;
+}
+:deep(.el-table) {
+  --el-table-border-color: var(--color-border);
+}

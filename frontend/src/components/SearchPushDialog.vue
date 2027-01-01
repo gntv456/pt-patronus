@@ -9,6 +9,7 @@
  * 受控弹窗：v-model 控制显隐，业务状态由父组件/composable 管理。
  */
 import { formatTorrentSize } from '@/utils/torrentMeta'
+import PushSetup from '@/components/search/PushSetup.vue'
 import { useI18n } from 'vue-i18n'
 import { dlTypeLabel } from '@/composables/useSearchPush'
 import type { Downloader } from '@/api/downloader'
@@ -30,6 +31,7 @@ defineProps<{
   subtitle: string
   downloaders: Downloader[]
   categories: string[]
+  listFailed: boolean
   loading: boolean
   pushedDlName: string
 }>()
@@ -43,8 +45,8 @@ const paused = defineModel<boolean>('paused', { default: false })
 
 const emit = defineEmits<{
   confirm: []
+  retry: []
   gotoDownloaderTasks: []
-  gotoDownloaderConfig: []
   close: []
 }>()
 </script>
@@ -52,6 +54,7 @@ const emit = defineEmits<{
 <template>
   <el-dialog
     v-model="visible"
+    :title="t('spd.title')"
     width="min(520px, 94vw)"
     append-to-body
     align-center
@@ -76,7 +79,7 @@ const emit = defineEmits<{
       </div>
     </div>
 
-    <div v-else v-loading="loading" class="sp-body">
+    <div v-else v-loading="loading" :aria-busy="loading" class="sp-body">
       <div v-if="row" class="sp-meta">
         <div class="sp-t-title" :title="row.title">
           {{ row.title }}
@@ -93,67 +96,72 @@ const emit = defineEmits<{
         </div>
       </div>
 
-      <div class="sp-fields">
-        <div class="sp-field">
-          <label>{{ t('spd.downloader') }}</label>
-          <el-select v-model="selectedDl" :placeholder="t('spd.dlPh')" style="width: 100%">
-            <el-option
-              v-for="d in downloaders"
-              :key="d.id"
-              :label="d.name + (d.is_default ? t('spd.defaultSuffix') : '') + ' · ' + (dlTypeLabel[d.type] ?? d.type)"
-              :value="d.id"
-            />
-          </el-select>
+      <PushSetup
+        v-if="!loading && !downloaders.length"
+        :failed="listFailed"
+        @retry="emit('retry')"
+      />
+      <template v-else-if="downloaders.length">
+        <div class="sp-fields">
+          <div class="sp-field">
+            <label>{{ t('spd.downloader') }}</label>
+            <el-select
+              v-model="selectedDl" :aria-label="t('spd.downloader')"
+              :disabled="loading" :placeholder="t('spd.dlPh')"
+              style="width: 100%"
+            >
+              <el-option
+                v-for="d in downloaders"
+                :key="d.id"
+                :label="d.name + (d.is_default ? t('spd.defaultSuffix') : '') + ' · ' + (dlTypeLabel[d.type] ?? d.type)"
+                :value="d.id"
+              />
+            </el-select>
+          </div>
+          <div class="sp-field">
+            <label>{{ t('spd.saveDir') }}</label>
+            <el-select
+              v-model="selectedCategory"
+              :aria-label="t('spd.saveDir')"
+              :disabled="loading"
+              clearable
+              filterable
+              allow-create
+              default-first-option
+              :placeholder="t('spd.autoDir')"
+              style="width: 100%"
+            >
+              <el-option :label="t('spd.autoDir')" value="" />
+              <el-option v-for="c in categories" :key="c" :label="c" :value="c" />
+            </el-select>
+          </div>
         </div>
-        <div class="sp-field">
-          <label>{{ t('spd.saveDir') }}</label>
-          <el-select
-            v-model="selectedCategory"
-            clearable
-            filterable
-            allow-create
-            default-first-option
-            :placeholder="t('spd.autoDir')"
-            style="width: 100%"
-          >
-            <el-option :label="t('spd.autoDir')" value="" />
-            <el-option v-for="c in categories" :key="c" :label="c" :value="c" />
-          </el-select>
-        </div>
-      </div>
 
-      <button type="button" class="sp-adv-toggle" @click="showAdvanced = !showAdvanced">
-        {{ showAdvanced ? t('spd.hideAdv') : t('spd.showAdv') }}
-      </button>
-      <div v-if="showAdvanced" class="sp-advanced">
-        <div class="sp-field">
-          <label>{{ t('spd.customPath') }}</label>
-          <el-input v-model="savePath" :placeholder="t('spd.pathPh')" clearable />
+        <button type="button" class="sp-adv-toggle" :aria-expanded="showAdvanced" :disabled="loading" @click="showAdvanced = !showAdvanced">
+          {{ showAdvanced ? t('spd.hideAdv') : t('spd.showAdv') }}
+        </button>
+        <div v-if="showAdvanced" class="sp-advanced">
+          <div class="sp-field">
+            <label>{{ t('spd.customPath') }}</label>
+            <el-input v-model="savePath" :aria-label="t('spd.customPath')" :disabled="loading" :placeholder="t('spd.pathPh')" clearable />
+          </div>
+          <div class="sp-field row">
+            <label>{{ t('spd.paused') }}</label>
+            <el-switch v-model="paused" :aria-label="t('spd.paused')" :disabled="loading" />
+          </div>
         </div>
-        <div class="sp-field row">
-          <label>{{ t('spd.paused') }}</label>
-          <el-switch v-model="paused" />
-        </div>
-      </div>
 
-      <div v-if="!downloaders.length && !loading" class="sp-empty">
-        <div class="sp-empty-text">{{ t('spd.noDl') }}</div>
-        <div class="text-muted small">{{ t('spd.noDlHint') }}</div>
-        <el-button type="primary" plain size="small" style="margin-top: 10px" @click="emit('gotoDownloaderConfig')">
-          {{ t('spd.goConfig') }}
+        <el-button
+          type="primary"
+          size="large"
+          class="sp-start"
+          :loading="loading"
+          :disabled="!downloaders.length || selectedDl == null"
+          @click="emit('confirm')"
+        >
+          ⬇ {{ t('spd.startDownload') }}
         </el-button>
-      </div>
-
-      <el-button
-        type="primary"
-        size="large"
-        class="sp-start"
-        :loading="loading"
-        :disabled="!downloaders.length || selectedDl == null"
-        @click="emit('confirm')"
-      >
-        ⬇ {{ t('spd.startDownload') }}
-      </el-button>
+      </template>
     </div>
   </el-dialog>
 </template>
@@ -286,17 +294,6 @@ const emit = defineEmits<{
 .sp-start {
   width: 100%;
   font-weight: 700;
-}
-.sp-empty {
-  text-align: center;
-  padding: 16px 12px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-muted, rgba(0, 0, 0, 0.03));
-}
-.sp-empty-text {
-  font-size: var(--fs-md);
-  font-weight: 600;
-  margin-bottom: 4px;
 }
 .sp-ok p {
   margin: 0 0 8px;

@@ -1,0 +1,95 @@
+# samaritano - Samaritano：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+# 该站启用了 Unit3D API 插件，列表走 JSON 接口；本项目按网页版抓取，未实测。
+
+aka:
+    - SAM
+description: Samaritano is a BRAZILIAN Private Torrent Tracker for MOVIES / TV / GENERAL (UNIT3D)
+id: samaritano
+level_requirements:
+    - id: 1
+      name: Leech
+      privilege: 初始组；ratio 跌破 1.00 且 buffer 为负时会被降回该组
+    - id: 2
+      name: User
+      privilege: 3 下载槽、可上传种子、可发邀请
+      ratio: 0.4
+    - id: 3
+      interval: P1M
+      name: Habitante
+      privilege: 15 下载槽
+      ratio: 1
+      uploaded: 1TiB
+    - id: 4
+      interval: P4M
+      name: Benfeitor
+      privilege: 25 下载槽
+      ratio: 1
+      uploaded: 5TiB
+    - id: 5
+      interval: P5M
+      name: Protetor
+      privilege: 25 下载槽
+      ratio: 1.5
+      uploaded: 10TiB
+    - id: 6
+      interval: P6M
+      name: Sentinela
+      privilege: 30 下载槽
+      ratio: 1
+      uploaded: 25TiB
+    - id: 7
+      interval: P1Y
+      name: Bom-Samaritano
+      privilege: 60 下载槽、Freeleech
+      ratio: 1
+      uploaded: 50TiB
+    - id: 8
+      interval: P12M
+      name: Guardião
+      privilege: 80 下载槽、Freeleech、双倍上传、免 HnR 警告
+      ratio: 1
+      uploaded: 75TiB
+    - id: 9
+      interval: P1Y
+      name: Veterano
+      privilege: 无限下载槽、Freeleech、双倍上传、免 HnR 警告、可绕过种子审核
+      ratio: 1
+      uploaded: 100TiB
+    - id: 10
+      interval: P1M
+      name: Colaborador Junior
+      privilege: 40 下载槽
+      ratio: 1
+      uploaded: 5TiB
+      uploads: 50
+    - id: 11
+      interval: P6M
+      name: Colaborador Pleno
+      privilege: 50 下载槽、双倍上传
+      ratio: 1
+      uploaded: 10TiB
+      uploads: 150
+    - id: 12
+      interval: P12M
+      name: Colaborador Senior
+      privilege: 60 下载槽、Freeleech、双倍上传
+      ratio: 1
+      uploaded: 25TiB
+      uploads: 300
+    - id: 13
+      interval: P1M
+      name: Cultivador
+      privilege: 无限下载槽、Freeleech、双倍上传、免 HnR 警告、可绕过种子审核
+      ratio: 1
+      uploaded: 200TiB
+    - id: 14
+      interval: P1M
+      name: Arquivista
+      privilege: 无限下载槽、Freeleech、双倍上传、免 HnR 警告、可绕过种子审核
+      ratio: 1
+name: Samaritano
+schema: unit3d
+tags:
+    - 综合
+urls:
+    - https://samaritano.cc/

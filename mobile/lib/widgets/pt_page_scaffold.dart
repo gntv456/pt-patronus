@@ -133,7 +133,13 @@ class PTPageScaffold extends StatelessWidget {
           ],
         ),
         floatingActionButton: floatingActionButton,
-        floatingActionButtonLocation: floatingActionButtonLocation,
+        // 主壳右下角已有搜索/通知，子页面的新增、上传、回顶放在另一侧。
+        floatingActionButtonLocation:
+            floatingActionButtonLocation ??
+            (floatingActionButton != null &&
+                    HomeShellScope.maybeOf(context) != null
+                ? FloatingActionButtonLocation.startFloat
+                : null),
       ),
     );
   }

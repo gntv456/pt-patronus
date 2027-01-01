@@ -4,7 +4,7 @@
 -->
 
 <script setup lang="ts">
-import { computed, nextTick } from 'vue'
+import { computed, nextTick, watch } from 'vue'
 import { useQueryState } from '@/composables/useUrlState'
 import { useI18n } from 'vue-i18n'
 import OpsMonitor from '@/components/ops/OpsMonitor.vue'
@@ -28,6 +28,13 @@ const activeTab = computed<Tab>({
     tabQuery.value = v
   },
 })
+watch(activeTab, key => {
+  void nextTick(() => {
+    document.getElementById(`ops-${key}`)?.scrollIntoView?.({
+      block: 'nearest', inline: 'nearest',
+    })
+  })
+}, { immediate: true })
 // 方向键在标签间移动焦点（tablist 键盘可达）。
 function stepTab(dir: -1 | 1) {
   const i = VALID_TABS.indexOf(activeTab.value)
@@ -87,6 +94,8 @@ const tabs = computed(() => [
         type="button"
         class="ops-tab"
         :data-key="tab.key"
+        :id="`ops-${tab.key}`"
+        aria-controls="ops-panel"
         role="tab"
         :aria-selected="activeTab === tab.key"
         :aria-label="tab.label"
@@ -101,7 +110,8 @@ const tabs = computed(() => [
       </button>
     </nav>
 
-    <main class="ops-content">
+    <section class="ops-content" role="tabpanel"
+      :aria-labelledby="`ops-${activeTab}`" id="ops-panel">
       <KeepAlive>
         <OpsMonitor v-if="activeTab === 'monitor'" />
         <FileManager v-else-if="activeTab === 'files'" :embedded="true" />
@@ -112,7 +122,7 @@ const tabs = computed(() => [
         <OpsSsh v-else-if="activeTab === 'ssh'" />
         <OpsTerminal v-else-if="activeTab === 'terminal'" />
       </KeepAlive>
-    </main>
+    </section>
   </div>
 </template>
 
@@ -182,21 +192,41 @@ const tabs = computed(() => [
   flex: 1;
 }
 
-@media (max-width: 760px) {
-  .ops-tab-label {
-    /* 窄屏不隐藏文字：保留可见短标签（超长截断），完整名称仍由 aria-label 提供（审查 H3）。 */
-    max-width: 72px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: var(--fs-xs);
+@media (max-width: 1100px) {
+  .ops-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 4px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    align-items: stretch;
   }
   .ops-tab {
-    padding: 8px 10px;
     min-height: 44px;
+    padding: 6px 2px;
+    justify-content: center;
+    white-space: normal;
+    color: var(--color-text-secondary);
   }
-  .ops-tab-ico {
-    width: 20px;
-    height: 20px;
+  .ops-tab.active { color: var(--color-on-accent); }
+  .ops-tab-label { line-height: 1.25; overflow-wrap: anywhere; }
+}
+@media (max-width: 560px) {
+  .ops-tab { flex-direction: column; font-size: var(--fs-xs); }
+  .ops-tab-ico { width: 18px; height: 18px; }
+}
+@media (max-width: 900px) {
+  .ops-center { padding-inline: 0; }
+  .ops-content :deep(:is(.disk-toolbar, .proc-toolbar, .ssh-toolbar,
+    .term-toolbar)),
+  .ops-content :deep(:is(.toolbar-left, .toolbar-right)) {
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    min-width: 0;
+    max-width: 100%;
   }
+  .ops-content :deep(.toolbar-left .el-select) { max-width: 100%; }
+  .ops-content :deep(.el-button + .el-button) { margin-inline-start: 0; }
 }
 </style>

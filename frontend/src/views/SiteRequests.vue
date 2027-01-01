@@ -4,7 +4,7 @@
 -->
 
 <template>
-  <div class="page">
+  <div class="page site-results">
     <div class="head">
       <div>
         <h2 class="title">{{ t('siterequests.title') }}</h2>
@@ -79,11 +79,11 @@
           </el-table>
         </div>
       </template>
-      <EmptyState
-        v-else-if="!loading"
-        
+      <LoadFailure v-else-if="loadFailed" :title="t('siterequests.loadFailed')"
+        @retry="load" />
+      <SiteResultsEmpty v-else-if="!loading && !groups.length"
         :title="t('siterequests.emptyTitle')"
-        :description="t('siterequests.emptyDesc')"
+        :site-count="siteCount"
       />
     </div>
   </div>
@@ -92,15 +92,17 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ElMessage } from 'element-plus'
 import { siteApi, type SiteRequestResult } from '@/api/site'
-import EmptyState from '@/components/EmptyState.vue'
+import SiteResultsEmpty from '@/components/SiteResultsEmpty.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 import { friendlySiteError } from '@/utils/siteError'
 
 const { t } = useI18n()
 
 // 站点求种请求：跨站聚合展示。低频查看，无缓存现取。
-const loading = ref(false)
+const loading = ref(true)
+const loadFailed = ref(false)
+const siteCount = ref<number>()
 const filled = ref(false)
 const results = ref<SiteRequestResult[]>([])
 // 基地址映射：detail_url 是相对路径，跳转时按站点拼绝对地址（从 site.list 取 base_url）。
@@ -118,18 +120,17 @@ function absUrl(g: SiteRequestResult, href: string) {
 
 async function load() {
   loading.value = true
+  loadFailed.value = false
   try {
     const [rs, sites] = await Promise.all([
       siteApi.siteRequests(filled.value),
-      siteApi.list().catch(() => []),
+      siteApi.list().catch(() => undefined),
     ])
-    for (const s of sites) baseURLs.value[s.id] = s.base_url
+    siteCount.value = sites?.length
+    for (const s of sites ?? []) baseURLs.value[s.id] = s.base_url
     results.value = rs
-  } catch (e: unknown) {
-    ElMessage.error(
-      friendlySiteError((e as Error).message) ||
-        t('siterequests.loadFailed'),
-    )
+  } catch {
+    loadFailed.value = true
   } finally {
     loading.value = false
   }

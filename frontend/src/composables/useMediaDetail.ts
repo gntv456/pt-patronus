@@ -16,6 +16,11 @@ export function useMediaDetail() {
   const detail = ref<MediaInfo | null>(null)
   const loading = ref(false)
   const error = ref('')
+  const missingLink = computed(() =>
+    [route.query.source, route.query.id].some(
+      v => typeof v !== 'string' || !v.trim(),
+    ),
+  )
   const subscribing = ref(false)
   const moreKind = ref<'cast' | 'recommendations' | null>(null)
 
@@ -38,22 +43,25 @@ export function useMediaDetail() {
   const celLoading = ref(false)
   const celProfile = ref<CelebrityProfile | null>(null)
 
+  let request = 0
   async function load() {
+    const current = ++request
     const source = route.query.source as string
     const id = route.query.id as string
-    if (!source || !id) {
-      error.value = '缺少 source/id'
-      return
-    }
     moreKind.value = null
-    loading.value = true
+    detail.value = null
     error.value = ''
+    loading.value = !missingLink.value
+    if (missingLink.value) return
     try {
-      detail.value = await mediaApi.detail(source, id)
+      const result = await mediaApi.detail(source, id)
+      if (current === request) detail.value = result
     } catch (e: unknown) {
-      error.value = (e as Error).message || '加载失败'
+      if (current === request) {
+        error.value = (e as Error).message || t('mediadetail.loadError')
+      }
     } finally {
-      loading.value = false
+      if (current === request) loading.value = false
     }
   }
 
@@ -118,6 +126,7 @@ export function useMediaDetail() {
     detail,
     loading,
     error,
+    missingLink,
     subscribing,
     moreKind,
     CAST_PREVIEW_LIMIT,

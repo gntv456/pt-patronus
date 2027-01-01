@@ -1,0 +1,106 @@
+# 0dayfiles - 0DayFiles：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+# 站点自带的 userInfo 配置未迁移，抓取有偏差时按站校准。
+
+aka:
+    - 0DF
+description: 0DayFiles is a private torrent tracker for movies, TV, music, games, software, books and more.
+id: 0dayfiles
+level_requirements:
+    - id: 0
+      name: Leech
+      privilege: Ratio below 0.40; new downloads are restricted
+    - id: 1
+      name: User
+      ratio: 0.4
+    - id: 2
+      interval: P1M
+      name: PowerUser
+      ratio: 0.4
+      uploaded: 1TiB
+    - id: 3
+      interval: P2M
+      name: SuperUser
+      ratio: 0.4
+      uploaded: 5TiB
+    - id: 4
+      interval: P3M
+      name: ExtremeUser
+      privilege: Trusted uploads
+      ratio: 0.4
+      uploaded: 20TiB
+    - id: 5
+      interval: P6M
+      name: InsaneUser
+      privilege: Trusted uploads
+      ratio: 0.4
+      uploaded: 50TiB
+    - id: 6
+      interval: P1Y
+      name: Veteran
+      privilege: Freeleech
+      ratio: 0.4
+      uploaded: 100TiB
+    - id: 7
+      interval: P1M
+      name: Seeder
+      privilege: Trusted uploads; immune to Hit & Run
+      ratio: 0.4
+    - id: 8
+      interval: P3M
+      name: Archivist
+      privilege: Trusted uploads; Freeleech; immune to Hit & Run
+      ratio: 0.4
+    - group_type: vip
+      id: 100
+      name: Trustee
+      privilege: Trusted uploads; Freeleech; immune to Hit & Run
+    - group_type: vip
+      id: 101
+      name: Internal
+      privilege: Trusted uploads; Freeleech; immune to Hit & Run
+    - group_type: manager
+      id: 200
+      name: Uploader
+      privilege: Trusted uploads; Freeleech; immune to Hit & Run
+    - group_type: manager
+      id: 201
+      name: Editor
+      privilege: Trusted uploads; Freeleech; immune to Hit & Run
+    - group_type: manager
+      id: 202
+      name: Torrent Moderator
+      privilege: Editor privileges and torrent moderation tools
+    - group_type: manager
+      id: 203
+      name: Moderator
+      privilege: Trusted uploads; Freeleech; immune to Hit & Run; moderation tools
+    - group_type: manager
+      id: 204
+      name: Administrator
+      privilege: Administrator tools
+    - group_type: manager
+      id: 205
+      name: Owner
+      privilege: Full site access
+    - group_type: manager
+      id: 206
+      name: Bot
+      privilege: Trusted uploads; Freeleech; immune to Hit & Run; full posting tools
+name: 0DayFiles
+schema: unit3d
+selectors:
+    rows:
+        selectors:
+            - table.data-table > tbody > tr
+            - div.torrent-search--list__results > table > tbody > tr
+            - div.table-responsive table > tbody > tr
+tags:
+    - 影视
+    - 音乐
+    - 游戏
+    - 软件
+    - 综合
+    - 成人
+timezone_offset: "+0000"
+urls:
+    - https://0dayfiles.net/

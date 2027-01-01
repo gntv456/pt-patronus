@@ -1047,13 +1047,17 @@ func TestGenericHTMLFetchPornoLabUserInfoFromMigratedProcess(t *testing.T) {
 
 func TestGenericHTMLFetchMyAnonamouseUserInfoFromMigratedProcess(t *testing.T) {
 	u := fetchGenericProcessUserInfo(t, "myanonamouse", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		switch r.URL.Path {
-		case "/jsonLoad.php":
-			if r.URL.RawQuery != "snatch_summary&notif" {
-				t.Fatalf("query = %q, want snatch_summary&notif", r.URL.RawQuery)
-			}
-			w.Header().Set("Content-Type", "application/json")
-			_, _ = w.Write([]byte(`{
+		if r.URL.Path != "/jsonLoad.php" {
+			http.NotFound(w, r)
+			return
+		}
+		if r.URL.RawQuery != "snatch_summary&notif" {
+			t.Fatalf("query = %q, want snatch_summary&notif", r.URL.RawQuery)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		// 上游 v2 契约：聚合数据嵌在 snatch_summary 子对象下；不再抓 HTML 资料页，
+		// join/true_* 等第二页字段随页面下线一并移除（见 myanonamouse.yaml 头注）。
+		_, _ = w.Write([]byte(`{
   "uid": 101,
   "username": "mam-user",
   "ratio": "2.75",
@@ -1062,27 +1066,18 @@ func TestGenericHTMLFetchMyAnonamouseUserInfoFromMigratedProcess(t *testing.T) {
   "downloaded_bytes": 549755813888,
   "classname": "Power User",
   "update": 1715040000,
-  "seedUnsat": {"count": 2, "size": 1073741824},
-  "seedHnr": {"count": 1, "size": 536870912},
-  "sSat": {"count": 3, "size": 2147483648},
-  "upAct": {"count": 4, "size": 3221225472},
-  "upInact": {"count": 5, "size": 4294967296}
+  "snatch_summary": {
+    "seedUnsat": {"count": 2, "size": 1073741824},
+    "seedHnr": {"count": 1, "size": 536870912},
+    "sSat": {"count": 3, "size": 2147483648},
+    "upAct": {"count": 4, "size": 3221225472},
+    "upInact": {"count": 5, "size": 4294967296}
+  }
 }`))
-		case "/u/101":
-			_, _ = w.Write([]byte(`<table>
-<tr><td class="rowhead">Join date</td><td>2024-05-06 (joined)</td></tr>
-<tr><td class="rowhead">Points earning</td><td>Your seeds are worth 12.5 per hour</td></tr>
-<tr><td class="rowhead">Real Uploaded</td><td>3.00 TiB</td></tr>
-<tr><td class="rowhead">Real Downloaded</td><td>768 GiB</td></tr>
-<tr><td class="rowhead">Real share ratio</td><td>4.0</td></tr>
-</table>`))
-		default:
-			http.NotFound(w, r)
-		}
 	}))
 
-	if u.ID != "101" || u.Name != "mam-user" || u.Level != "Power User" || u.JoinDate != "2024-05-06" {
-		t.Fatalf("identity = id %q name %q level %q join %q", u.ID, u.Name, u.Level, u.JoinDate)
+	if u.ID != "101" || u.Name != "mam-user" || u.Level != "Power User" {
+		t.Fatalf("identity = id %q name %q level %q", u.ID, u.Name, u.Level)
 	}
 	if u.LastAccessAt != "2024-05-07" {
 		t.Fatalf("last_access_at = %q, want 2024-05-07", u.LastAccessAt)
@@ -1090,11 +1085,8 @@ func TestGenericHTMLFetchMyAnonamouseUserInfoFromMigratedProcess(t *testing.T) {
 	if u.Uploaded != 2*(1<<40) || u.Downloaded != 512*(1<<30) || u.SeedingSize != int64(6.5*float64(1<<30)) {
 		t.Fatalf("sizes = uploaded %d downloaded %d seeding_size %d", u.Uploaded, u.Downloaded, u.SeedingSize)
 	}
-	if u.TrueUploaded != 3*(1<<40) || u.TrueDownloaded != 768*(1<<30) || u.TrueRatio != 4 {
-		t.Fatalf("true traffic = uploaded %d downloaded %d ratio %g", u.TrueUploaded, u.TrueDownloaded, u.TrueRatio)
-	}
-	if u.Ratio != 2.75 || u.Seeding != 10 || u.Uploads != 9 || u.Bonus != 9876.5 || u.BonusPerHour != 12.5 {
-		t.Fatalf("stats = ratio %g seeding %d uploads %d bonus %g bph %g", u.Ratio, u.Seeding, u.Uploads, u.Bonus, u.BonusPerHour)
+	if u.Ratio != 2.75 || u.Seeding != 10 || u.Uploads != 9 || u.Bonus != 9876.5 {
+		t.Fatalf("stats = ratio %g seeding %d uploads %d bonus %g", u.Ratio, u.Seeding, u.Uploads, u.Bonus)
 	}
 }
 

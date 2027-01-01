@@ -50,6 +50,22 @@ onMounted(() => {
 })
 onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
 
+// WebKit 默认 Tab 会跳过链接。仅在通知已打开时把前进焦点交给首个操作，
+// 后续 Tab 仍可离开此非模态面板。
+function focusPanelAction(event: KeyboardEvent) {
+  if (!open.value) return
+  const first = boxRef.value?.querySelector<HTMLElement>('.nc-actions a')
+  if (!first) return
+  event.preventDefault()
+  first.focus()
+}
+
+function dismissPanel() {
+  if (!open.value) return
+  open.value = false
+  boxRef.value?.querySelector<HTMLButtonElement>('.nc-bell')?.focus()
+}
+
 function onDocClick(e: MouseEvent) {
   if (open.value && boxRef.value && !boxRef.value.contains(e.target as Node)) open.value = false
 }
@@ -72,9 +88,7 @@ async function readAll() {
   })
   if (!ok) return
   // 服务端无「恢复未读」接口：撤销在本次会话内回填本地状态，刷新后以服务端为准。
-  const snapshot = new Map<number, boolean>(
-    notices.value.map((n): [number, boolean] => [n.id, n.read]),
-  )
+  const snapshot = new Map<number, boolean>(notices.value.map((n): [number, boolean] => [n.id, n.read]))
   await readAllApi()
   feedback.undo(t('notices.allReadOk'), () => {
     notices.value.forEach((n) => {
@@ -148,8 +162,9 @@ interface Group {
 const grouped = computed<Group[]>(() => {
   const map = new Map<NoticeSource, Notice[]>()
   for (const n of notices.value) {
-    if (!map.has(n.source)) map.set(n.source, [])
-    map.get(n.source)!.push(n)
+    const group = map.get(n.source)
+    if (group) group.push(n)
+    else map.set(n.source, [n])
   }
   const out: Group[] = []
   for (const [source, items] of map) {
@@ -215,17 +230,27 @@ function onGroupLeave(el: Element) {
 </script>
 
 <template>
-  <div ref="boxRef" class="nc">
+  <div ref="boxRef" class="nc" @keydown.esc="dismissPanel">
     <button
       class="nc-bell"
       :class="{ 'nc-bell--has': unread > 0, 'nc-bell--urgent': urgentUnread > 0 }"
       :title="
-        urgentUnread ? t('nc.urgentN', { n: urgentUnread }) : unread ? t('nc.unreadN', { n: unread }) : t('notices.title')
+        urgentUnread
+          ? t('nc.urgentN', { n: urgentUnread })
+          : unread
+            ? t('nc.unreadN', { n: unread })
+            : t('notices.title')
       "
       :aria-label="
-        urgentUnread ? t('nc.urgentN', { n: urgentUnread }) : unread ? t('nc.unreadN', { n: unread }) : t('notices.title')
+        urgentUnread
+          ? t('nc.urgentN', { n: urgentUnread })
+          : unread
+            ? t('nc.unreadN', { n: unread })
+            : t('notices.title')
       "
       :aria-expanded="open"
+      :aria-controls="open ? 'notice-popover' : undefined"
+      @keydown.tab.exact="focusPanelAction"
       @click.stop="open = !open"
     >
       <span class="nc-bell-ic">
@@ -235,7 +260,7 @@ function onGroupLeave(el: Element) {
     </button>
 
     <Transition name="nc-slide">
-      <div v-if="open" class="nc-panel solid-card">
+      <div v-if="open" id="notice-popover" class="nc-panel solid-card" role="region" :aria-label="t('notices.title')">
         <div class="nc-head">
           <span class="nc-title"
             >{{ t('notices.title') }}
@@ -260,30 +285,35 @@ function onGroupLeave(el: Element) {
           </div>
           <div v-for="g in grouped" :key="g.source" class="nc-group-wrap">
             <!-- 组头：折叠时显示彩色图标 + 类型名 + 未读 pill 徽标 + 最新时间 -->
-            <div
-              v-a11y-button
-              class="nc-group"
-              :class="{ 'nc-group--unread': g.unreadCount > 0 }"
-              @click="toggleGroup(g.source)"
-            >
-              <span class="nc-group-ic" :style="{ color: meta(g.source).color, background: 'var(--color-surface-2)' }">
-                <SptIcon :name="meta(g.source).icon" :size="18" />
-              </span>
-              <div class="nc-group-body">
-                <div class="nc-row">
-                  <span class="nc-group-name"
-                    >{{ meta(g.source).label }}<span class="nc-count"> · {{ g.items.length }}</span></span
-                  >
-                  <span v-if="g.unreadCount > 0" class="nc-unread-pill">{{ g.unreadCount }}</span>
-                </div>
-                <div class="nc-text">
-                  {{ g.unreadCount > 0 ? t('nc.nUnread', { n: g.unreadCount }) : '' }}{{ g.latest.title }}
-                </div>
-                <div class="nc-time nc-group-time">{{ relTime(g.latest.created_at) }}</div>
-              </div>
-              <span class="nc-chevron" :class="{ 'nc-chevron--open': isGroupExpanded(g.source) }">
-                <SptIcon name="chevron-down" :size="14" />
-              </span>
+            <div class="nc-group" :class="{ 'nc-group--unread': g.unreadCount > 0 }">
+              <button
+                type="button"
+                class="nc-group-toggle"
+                :aria-expanded="isGroupExpanded(g.source)"
+                @click="toggleGroup(g.source)"
+              >
+                <span
+                  class="nc-group-ic"
+                  :style="{ color: meta(g.source).color, background: 'var(--color-surface-2)' }"
+                >
+                  <SptIcon :name="meta(g.source).icon" :size="18" />
+                </span>
+                <span class="nc-group-body">
+                  <span class="nc-row">
+                    <span class="nc-group-name"
+                      >{{ meta(g.source).label }}<span class="nc-count"> · {{ g.items.length }}</span></span
+                    >
+                    <span v-if="g.unreadCount > 0" class="nc-unread-pill">{{ g.unreadCount }}</span>
+                  </span>
+                  <span class="nc-text">
+                    {{ g.unreadCount > 0 ? t('nc.nUnread', { n: g.unreadCount }) : '' }}{{ g.latest.title }}
+                  </span>
+                  <span class="nc-time nc-group-time">{{ relTime(g.latest.created_at) }}</span>
+                </span>
+                <span class="nc-chevron" :class="{ 'nc-chevron--open': isGroupExpanded(g.source) }">
+                  <SptIcon name="chevron-down" :size="14" />
+                </span>
+              </button>
               <button
                 v-if="g.unreadCount > 0"
                 class="nc-group-read"
@@ -317,7 +347,12 @@ function onGroupLeave(el: Element) {
                     </div>
                     <div v-if="n.body" class="nc-text">{{ n.body }}</div>
                   </div>
-                  <button class="nc-del" :title="t('common.delete')" :aria-label="t('common.delete')" @click.stop="removeOne(n)">
+                  <button
+                    class="nc-del"
+                    :title="t('common.delete')"
+                    :aria-label="t('common.delete')"
+                    @click.stop="removeOne(n)"
+                  >
                     <SptIcon name="trash" :size="14" />
                   </button>
                 </div>

@@ -6,6 +6,7 @@
 // tr/ut/dl 没有 StatsCacher（组件内注释自己写着），WS 永远不会推这台的实时帧 ⇒
 // REST 是唯一来源；下载器连不上时屏幕上只剩「暂无数据」+ 顶栏一直「连接中」，
 // 用户以为这台没种子。这里在真组件里跑前后 A/B：横幅有没有出现、文案是不是后端原文。
+import SptIcon from '@/components/SptIcon.vue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createApp, h, nextTick } from 'vue'
 import { createI18n } from 'vue-i18n'
@@ -122,6 +123,7 @@ function mountDrawer(): void {
   app.use(ElementPlus)
   app.directive('a11y-button', a11yButton)
   mounted = app
+  app.component('SptIcon', SptIcon)
   app.mount(el)
 }
 
@@ -206,5 +208,9 @@ describe('种子抽屉：REST 兜底读不出来时必须上屏', () => {
     expect(txt).toContain('运行状态读不出来')
     expect(txt).toContain('transmission 会话已失效')
     expect(txt).not.toContain('种子清单读不出来')
+    state.statsFail = ''
+    clickRefresh()
+    await flush()
+    expect(screenText()).not.toContain('运行状态读不出来')
   })
 })

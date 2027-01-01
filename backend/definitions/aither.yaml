@@ -6,6 +6,7 @@ level_requirements:
     - id: 1
       name: Phobos
       privilege: 4下载槽
+      ratio: 0.4
     - id: 2
       interval: P1M
       name: Harmonia

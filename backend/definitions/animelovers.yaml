@@ -1,7 +1,9 @@
+# 站点已关停，标 dead：保留信息供展示，不参与抓取。
 # schema: unit3d。通用适配器和定义级 mock 已覆盖搜索、用户信息与做种体积；真实站点仍建议 live smoke。
 
 aka:
     - 动漫爱好者
+dead: true
 id: animelovers
 level_requirements:
     - id: 1

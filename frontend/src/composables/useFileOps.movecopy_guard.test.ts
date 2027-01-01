@@ -36,12 +36,25 @@ function fakeFm(mode: 'move' | 'copy') {
     moveCopyVisible: { value: true },
     submitting: { value: false },
     refresh: vi.fn().mockResolvedValue(undefined),
-  } as never
+  } as unknown as Parameters<typeof useFileOps>[0]
 }
 
 describe('doMoveCopy：目标目录读不到时不当作「没有同名项」', () => {
   beforeEach(() => {
     for (const m of [filesMock, moveMock, copyMock, confirmMock, msg.error, msg.success]) m.mockReset()
+  })
+
+  it('预检中切换目标，不能写入未检查的目录；重复提交不发第二个请求', async () => {
+    const fm = fakeFm('copy')
+    filesMock.mockResolvedValue([])
+    const ops = useFileOps(fm)
+    const pending = ops.doMoveCopy()
+    const second = ops.doMoveCopy()
+    fm.moveCopyPath.value = '/unchecked/'
+    await Promise.all([pending, second])
+    expect(filesMock).toHaveBeenCalledTimes(1)
+    expect(copyMock).not.toHaveBeenCalled()
+    expect(fm.submitting.value).toBe(false)
   })
 
   it('预检失败 ⇒ 弹「无法确认」确认，取消就一个字节都不动', async () => {

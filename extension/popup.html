@@ -104,6 +104,12 @@
 
     /* —— 拖放快捷条 —— */
     .dragbar { margin: 6px 12px 0; padding: 6px 9px; display: flex; gap: 8px; align-items: center; font-size: 0.75rem; border-color: var(--accent); }
+    .torrent-detail[open] {
+      position: fixed; inset: 0; display: flex; align-items: flex-end;
+      max-width: none; max-height: none; width: 100%; height: 100%;
+      margin: 0; padding: 0; border: none; background: rgba(0,0,0,.45);
+    }
+    .torrent-detail::backdrop { background: transparent; }
 
     /* ============ 底部：4 个导航 + 1 个独立签到 CTA ============ */
     .tabbar-wrap {

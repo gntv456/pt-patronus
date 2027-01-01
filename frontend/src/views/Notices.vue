@@ -66,8 +66,9 @@ const grouped = computed<Group[]>(() => {
   const pool = onlyUnread.value ? notices.value.filter((n) => !n.read) : notices.value
   const map = new Map<NoticeSource, Notice[]>()
   for (const n of pool) {
-    if (!map.has(n.source)) map.set(n.source, [])
-    map.get(n.source)!.push(n)
+    const group = map.get(n.source)
+    if (group) group.push(n)
+    else map.set(n.source, [n])
   }
   const out: Group[] = []
   for (const [source, items] of map) {

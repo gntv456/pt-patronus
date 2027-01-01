@@ -63,21 +63,17 @@ func (c *SiteChain) FetchTorrentFile(ctx context.Context, s *models.Site, downlo
 		return nil, "", ErrDelegatedToDownloader
 	}
 	def := c.defFor(s)
-	// sunnypt:下载走 Bearer 直连 api.sunnypt.top(主站 cookie 会话层对后端不可用,须用 accessToken)。
-	if def != nil && def.ID == "sunnypt" {
-		cred, cerr := c.credentialWithErr(s, def)
-		if cerr != nil {
-			return nil, "", cerr
+	// API 直连下载分流（sunnypt/piggo/stageabove/cbg/bitporn）：这些站下载接口只认
+	// Token/签名会话/专用会话 Cookie，下载器直连拿不到，后端带凭据拉取。表见
+	// site_torrent_apidl.go —— 本文件顶 400 行门禁，新站分流一律进表，不再内联。
+	if def != nil {
+		if fn := apiTorrentFetcherFor(def); fn != nil {
+			cred, cerr := c.credentialWithErr(s, def)
+			if cerr != nil {
+				return nil, "", cerr
+			}
+			return fn(ctx, c, s.BaseURL, downloadURL, cred)
 		}
-		return c.fetchSunnyptTorrentFile(ctx, downloadURL, cred)
-	}
-	// piggo：下载走「签名会话 POST download-link 换直链」（同 sunnypt 的 API 直连模式）。
-	if def != nil && def.Schema == "piggo" {
-		cred, cerr := c.credentialWithErr(s, def)
-		if cerr != nil {
-			return nil, "", cerr
-		}
-		return c.fetchPiggoTorrentFile(ctx, downloadURL, cred)
 	}
 	// schema 分流：mteam/rousi 的 download URL 自带临时 token/passkey，下载器可直连；
 	// 且 mteam 用 cookie 下载反致错（M-Team 站规：涉及解析地址的不使用 Cookie 下载种子，否则会出错）。

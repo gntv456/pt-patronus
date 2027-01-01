@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 The PTPatronus Authors
 
+import { requestError } from '@/utils/requestError'
 import { ref, onBeforeUnmount } from 'vue'
 import { i18n } from '@/i18n'
 import {
@@ -29,8 +30,9 @@ export function useMediaServerOps() {
     libsLoading.value = true
     try {
       libs.value = await mediaServerApi.libraries(s.id)
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('opusemediaserverops.k1'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('opusemediaserverops.k1'))
     } finally {
       libsLoading.value = false
     }
@@ -50,8 +52,9 @@ export function useMediaServerOps() {
       } else {
         ElMessage.success(`已触发全库扫描（${res?.scanned ?? 0} 个库）`)
       }
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('opusemediaserverops.k3'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('opusemediaserverops.k3'))
     }
   }
 
@@ -64,8 +67,9 @@ export function useMediaServerOps() {
         return
       }
       ElMessage.success(`已刷新：${lib.name}`)
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('opusemediaserverops.k5'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('opusemediaserverops.k5'))
     }
   }
 
@@ -79,8 +83,9 @@ export function useMediaServerOps() {
     try {
       const blob = await mediaServerApi.coverBlob(libsServer.value.id, lib.id)
       coverURL.value = URL.createObjectURL(blob)
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('opusemediaserverops.k6'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('opusemediaserverops.k6'))
     } finally {
       coverLoading.value = false
     }
@@ -103,8 +108,9 @@ export function useMediaServerOps() {
     reportLoading.value = true
     try {
       report.value = await mediaServerApi.playbackReport(s.id, reportDays.value)
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('opusemediaserverops.k7'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('opusemediaserverops.k7'))
     } finally {
       reportLoading.value = false
     }
@@ -115,8 +121,9 @@ export function useMediaServerOps() {
     reportLoading.value = true
     try {
       report.value = await mediaServerApi.playbackReport(libsServer.value.id, reportDays.value)
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('opusemediaserverops.k7'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('opusemediaserverops.k7'))
     } finally {
       reportLoading.value = false
     }
@@ -136,8 +143,9 @@ export function useMediaServerOps() {
     try {
       libs.value = await mediaServerApi.libraries(s.id)
       if (libs.value.length) dupLib.value = libs.value[0].id
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('opusemediaserverops.k1'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('opusemediaserverops.k1'))
     }
   }
 
@@ -146,8 +154,9 @@ export function useMediaServerOps() {
     dupLoading.value = true
     try {
       dupGroups.value = await mediaServerApi.duplicates(libsServer.value.id, dupLib.value)
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('opusemediaserverops.k8'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('opusemediaserverops.k8'))
     } finally {
       dupLoading.value = false
     }

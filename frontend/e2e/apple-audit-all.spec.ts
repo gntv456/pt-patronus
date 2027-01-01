@@ -206,6 +206,12 @@ test('全界面 HIG 运行时审查', async ({ page }) => {
     unstable?: boolean
   }[] = []
   const consoleErrors: string[] = []
+  const httpErrors: { route: string; status: number; path: string }[] = []
+  page.on('response', (res) => {
+    if (res.status() < 400) return
+    const path = new URL(res.url()).pathname
+    httpErrors.push({ route: new URL(page.url()).pathname, status: res.status(), path })
+  })
   const unstableRoutes: string[] = []
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text().slice(0, 200)) })
 
@@ -332,13 +338,21 @@ test('全界面 HIG 运行时审查', async ({ page }) => {
     return merged
   }
 
+  // Vite 首次编译较慢时，固定延时可能只采到空 HTML。必须等目标路由正文出现。
+  async function visit(route: string) {
+    await page.goto(`/${route}`, { waitUntil: 'domcontentloaded' })
+    await page.waitForFunction((path) =>
+      location.pathname === path &&
+      !!document.querySelector<HTMLElement>('main#main-content')?.innerText.trim(),
+      `/${route}`, { timeout: 15000 })
+  }
+
   for (const scheme of ['light', 'dark'] as const) {
     for (const route of ROUTES) {
       await page.emulateMedia({ colorScheme: scheme })
-      await page.goto(`/${route}`, { waitUntil: 'domcontentloaded' }).catch(() => {})
+      await visit(route)
       // 等首屏骨架屏撤除：骨架屏是纯白/纯灰遮罩，固定 sleep 会在数据到达前
       // 截到遮罩，把「白字压在自己的实色按钮上」误判成「白字压在白底上」。
-      await page.waitForTimeout(800)
       await page
         .waitForFunction(
           () => !document.querySelector('.pt-shimmer, .skeleton, [data-skeleton], .el-skeleton__item'),
@@ -357,7 +371,7 @@ test('全界面 HIG 运行时审查', async ({ page }) => {
         try {
           const cands = await page.evaluate(COLLECT)
           const got = await auditScrolled(cands)
-          if (!got.navigated) data = got
+          if (!got.navigated && got.textCount && got.interCount) data = got
         } catch (e) {
           // 跳转也可能正好发生在第一轮收集时（不只在滚动取证里）。
           // 只吞「页面跳走了」这一类；其余错误照旧抛，别掩盖真实问题。
@@ -367,7 +381,7 @@ test('全界面 HIG 运行时审查', async ({ page }) => {
         // 整页重载会把页面带到别处（实测是 Vite 客户端在 HMR
         // 连接断开重连后执行 location.reload()）。重试前必须回到目标路由，
         // 否则量的是重载后停下来的那一页，结果张冠李戴。
-        await page.goto(`/${route}`, { waitUntil: 'domcontentloaded' }).catch(() => {})
+        await visit(route)
         await page.waitForTimeout(800)
         await page
           .waitForFunction(
@@ -391,7 +405,7 @@ test('全界面 HIG 运行时审查', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const narrow = []
   for (const route of ROUTES) {
-    await page.goto(`/${route}`, { waitUntil: 'domcontentloaded' }).catch(() => {})
+    await visit(route)
     await page.waitForTimeout(900)
     // 同 auditScrolled：页面若在此时跳走，量到的是新页面，不能算这一条的结果。
     const o = await page
@@ -409,7 +423,7 @@ test('全界面 HIG 运行时审查', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
   const reducedMotion = []
   for (const route of ROUTES) {
-    await page.goto(`/${route}`, { waitUntil: 'domcontentloaded' }).catch(() => {})
+    await visit(route)
     await page.waitForTimeout(900)
     const offenders = await page
       .evaluate(() => {
@@ -427,9 +441,10 @@ test('全界面 HIG 运行时审查', async ({ page }) => {
     else if (offenders.length) reducedMotion.push({ route, offenders })
   }
 
-  mkdirSync(join(here, '..', '..', 'docs', 'apple-review'), { recursive: true })
-  writeFileSync(join(here, '..', '..', 'docs', 'apple-review', 'runtime-audit.json'),
-    JSON.stringify({ results, narrow, reducedMotion, consoleErrors, unstableRoutes }, null, 2))
+  const out = process.env.E2E_AUDIT_DIR || join(here, '..', '..', 'docs', 'apple-review')
+  mkdirSync(out, { recursive: true })
+  writeFileSync(join(out, 'runtime-audit.json'),
+    JSON.stringify({ results, narrow, reducedMotion, consoleErrors, httpErrors, unstableRoutes }, null, 2))
 
   const sum = { pages: results.length, lowContrast: 0, disabledLowContrast: 0, tinyTargets: 0, unnamed: 0, overflow: 0 }
   for (const r of results) {

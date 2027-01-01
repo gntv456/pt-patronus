@@ -2,14 +2,12 @@
   SPDX-License-Identifier: AGPL-3.0-or-later
   Copyright (C) 2026 The PTPatronus Authors
 -->
-
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { ref, computed, nextTick, watch } from 'vue'
 import SptIcon from '@/components/SptIcon.vue'
-import { useQueryState } from '@/composables/useUrlState'
 import { useFeedback } from '@/composables/useFeedback'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import DeviceCard from '@/components/monitor/DeviceCard.vue'
 import DeviceForm from '@/components/monitor/DeviceForm.vue'
 import DeviceDetail from '@/components/monitor/DeviceDetail.vue'
@@ -45,9 +43,9 @@ import { useDeploy } from './useDeploy'
 import { useDeviceCrud } from './useDeviceCrud'
 import { useNasLoader } from './useNasLoader'
 import { useNasPolling } from './useNasPolling'
+import { useCreateOnArrival } from '@/composables/useCreateOnArrival'
 import { useNasNav } from './useNasNav'
 // 在线终端抽屉已自管理 WebSocket（useTerminal 不再需要）
-
 const { t, locale } = useI18n()
 const auth = useAuthStore()
 const router = useRouter()
@@ -58,35 +56,36 @@ const latestMap = ref<Record<number, Metrics | null>>({})
 const alerts = ref<MonitorAlert[]>([])
 const activeTab = ref<MonitorTab>('host')
 const activeWorkspace = ref<Workspace>('asset')
-
-// 工作区 / Tab 写回 URL query：15s 轮询与刷新后不丢状态（skill: deep-linking）。
-const wsQuery = useQueryState('ws', 'asset')
-const tabQuery = useQueryState('tab', 'host')
-const VALID_WS: Workspace[] = ['asset', 'execute', 'monitor', 'deploy']
-const VALID_TABS = tabs.map((x) => x.name) as MonitorTab[]
-if (VALID_WS.includes(wsQuery.value as Workspace)) activeWorkspace.value = wsQuery.value as Workspace
-if (VALID_TABS.includes(tabQuery.value as MonitorTab)) activeTab.value = tabQuery.value as MonitorTab
-watch(activeWorkspace, (v) => {
-  if (wsQuery.value !== v) wsQuery.value = v
+// Workspace and pane belong to one navigation; never overwrite one with the other.
+const route = useRoute()
+const groups: Record<string, MonitorTab[]> = {
+  asset: ['host', 'nas', 'camera'],
+  monitor: ['http', 'tcp', 'process', 'script'],
+}
+function readPanel(): { workspace: Workspace; tab: MonitorTab } {
+  const { ws, tab } = route.query
+  const workspace = ws === 'monitor' || ws === 'execute' || ws === 'deploy'
+    ? ws : 'asset'
+  const choices = groups[workspace] ?? groups.asset
+  return { workspace, tab: choices.find(v => v === tab) ?? choices[0] }
+}
+watch(readPanel, ({ workspace, tab }) => {
+  activeWorkspace.value = workspace
+  activeTab.value = tab
+}, { immediate: true })
+watch([activeWorkspace, activeTab], ([ws, tab]) => {
+  const current = readPanel()
+  if (ws === current.workspace && tab === current.tab) return
+  const query = { ...route.query }
+  if (ws === 'asset') delete query.ws
+  else query.ws = ws
+  if (!groups[ws] || tab === 'host') delete query.tab
+  else query.tab = tab
+  void router.replace({ query })
 })
-watch(activeTab, (v) => {
-  if (tabQuery.value !== v) tabQuery.value = v
-})
-watch(
-  () => wsQuery.value,
-  (v) => {
-    if (VALID_WS.includes(v as Workspace) && v !== activeWorkspace.value) activeWorkspace.value = v as Workspace
-  },
-)
-watch(
-  () => tabQuery.value,
-  (v) => {
-    if (VALID_TABS.includes(v as MonitorTab) && v !== activeTab.value) activeTab.value = v as MonitorTab
-  },
-)
-
 // 卡片列表多选 + 批量删除（把执行面板已有的「全选」推广到资产/监控卡片）。
 const selectedIds = ref<number[]>([])
+watch([activeWorkspace, activeTab], () => { selectedIds.value = [] })
 const feedback = useFeedback()
 function toggleSelect(id: number) {
   const i = selectedIds.value.indexOf(id)
@@ -116,17 +115,14 @@ async function batchRemove() {
     await loadAll()
   }
 }
-
 function go(name: string) {
   router.push({ name })
 }
-
 // 工作区切换/终端/导航拆出 useNasNav
 const { terminalVisible, terminalTarget, openTerminal, setWorkspace, focusExecPanel, openMonitorTab } = useNasNav(
   activeWorkspace,
   activeTab,
 )
-
 const {
   credentials,
   credentialVisible,
@@ -224,12 +220,10 @@ const cappedText = computed(() =>
   t('nas.alertsCapped', { shown: alerts.value.length, total: alertsTotal.value }),
 )
 // 资产/监控两组 Tab 只按工作区切换，不各自维护一份可见列表。
-const TAB_GROUPS: Record<string, string[]> = {
-  asset: ['host', 'nas', 'camera'],
-  monitor: ['http', 'tcp', 'process', 'script'],
-}
 const visibleTabs = computed(() =>
-  tabs.filter((t) => TAB_GROUPS[activeWorkspace.value].includes(t.name)),
+  tabs.filter((item) => (groups[activeWorkspace.value] ?? []).includes(item.name)).map(item => ({
+    ...item, label: item.name === 'nas' ? 'NAS' : t(`deviceform.type.${item.name}`),
+  })),
 )
 const {
   formVisible,
@@ -256,7 +250,12 @@ const {
   onClearAlerts,
 } = useDeviceCrud(auth, { activeWorkspace, activeTab, credentials, reload: loadAll, setWorkspace })
 
-// 15s 轮询(隐藏暂停/可见恢复)拆出 useNasPolling
+const startWithSsh = ref(false)
+useCreateOnArrival(() => {
+  startWithSsh.value = true
+  openAddAsset()
+})
+watch(formVisible, visible => { if (!visible) startWithSsh.value = false })
 useNasPolling(loadAll, 15000, loadCommandHistory)
 </script>
 
@@ -316,6 +315,7 @@ useNasPolling(loadAll, 15000, loadCommandHistory)
       @credentials="openCredentialCenter"
       @configs="openConfigCenter"
       @monitor="openMonitorTab"
+      @alerts="alertVisible = true"
     />
 
     <NasExecPanel
@@ -364,24 +364,24 @@ useNasPolling(loadAll, 15000, loadCommandHistory)
             :model-value="filtered.length > 0 && selectedIds.length === filtered.length"
             :indeterminate="selectedIds.length > 0 && selectedIds.length < filtered.length"
             @change="toggleSelectAll"
-            >全选</el-checkbox
+            >{{ t('nas.selectAll') }}</el-checkbox
           >
-          <span v-if="selectedIds.length" class="cb-count">已选 {{ selectedIds.length }} 项</span>
+          <span v-if="selectedIds.length" class="cb-count">{{ t('nas.selectedCount', { n: selectedIds.length }) }}</span>
           <el-button v-if="selectedIds.length" size="small" type="danger" plain @click="batchRemove">{{
             t('common.remove')
           }}</el-button>
         </div>
         <div v-if="filtered.length" class="card-grid">
-          <div v-for="t in filtered" :key="t.id" class="card-select-item">
+          <div v-for="device in filtered" :key="device.id" class="card-select-item">
             <el-checkbox
               class="card-select-cb"
-              :model-value="selectedIds.includes(t.id)"
-              :aria-label="'选择 ' + t.name"
-              @change="toggleSelect(t.id)"
+              :model-value="selectedIds.includes(device.id)"
+              :aria-label="t('nas.selectDevice', { name: device.name })"
+              @change="toggleSelect(device.id)"
             />
             <DeviceCard
-              :target="t"
-              :metrics="latestMap[t.id]"
+              :target="device"
+              :metrics="latestMap[device.id]"
               @edit="openEdit"
               @detail="onDetail"
               @probe="onProbe"
@@ -394,8 +394,7 @@ useNasPolling(loadAll, 15000, loadCommandHistory)
         <div v-else class="empty-state solid-card">
           <p style="margin-bottom: 8px"><SptIcon name="inbox" :size="40" aria-hidden="true" /></p>
           <p>
-            {{ t('transfer.noRecords') }}{{ tab.label
-            }}{{ activeWorkspace === 'monitor' ? t('nas.monitorItem') : t('nas.device') }}
+            {{ t('nas.emptyGroup', { type: tab.label }) }}
           </p>
           <el-button
             type="primary"
@@ -420,6 +419,7 @@ useNasPolling(loadAll, 15000, loadCommandHistory)
       v-model:visible="formVisible"
       :target="editing"
       :default-type="formDefaultType"
+      :start-with-ssh="startWithSsh"
       :credentials="credentials"
       @submit="onSubmit"
     />

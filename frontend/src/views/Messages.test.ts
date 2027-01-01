@@ -5,6 +5,8 @@
 // 渲染层回归：消息页要把「平台没适配私信」和「这站没私信」画成两样东西。
 // 背景：后端原先只给 Messages:[]，未接线（站点定义没开 messages capability）的站与
 // 抓到空信箱的站在界面上同形，用户会以为站点私信被清空了。
+import { a11yButton } from '@/directives/a11yButton'
+import { createTestRouter } from '@/test-setup/router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createApp, nextTick } from 'vue'
 import { createI18n } from 'vue-i18n'
@@ -49,6 +51,8 @@ async function mount(): Promise<HTMLElement> {
   const app = createApp(Messages)
   app.use(i18n)
   app.use(ElementPlus)
+  app.directive('a11y-button', a11yButton)
+  app.use(createTestRouter())
   app.mount(el)
   await nextTick()
   await Promise.resolve()

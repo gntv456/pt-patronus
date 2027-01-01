@@ -23,6 +23,8 @@ categories:
       name: 有声书 / Audiobook
     - id: "425"
       name: 软件 / Software
+    - id: "426"
+      name: 游戏 / Games
 description: 为爱启航，造就梦想！
 id: zmpt
 level_requirements:

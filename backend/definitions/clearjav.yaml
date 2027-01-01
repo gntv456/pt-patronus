@@ -1,32 +1,52 @@
 # schema: unit3d。已接入通用/专用适配器，待真实站点校准。
 id: clearjav
 level_requirements:
+    - id: 0
+      name: Mosaic
+      privilege: "Ratio under 0.40: can't download until it is back"
+    - id: 1
+      name: Shirouto
+      name_aka:
+          - Member
+      privilege: Where everyone starts
+      ratio: 0.4
+    - id: 2
+      name: Debut / Stasher
+      name_aka:
+          - Debut
+          - Stasher
+      privilege: Download refund
+      ratio: 0.4
     - id: 3
-      name: User
-      privilege: 基础用户权限
-    - id: 11
-      interval: P30D
-      name: PowerUser
+      name: Kikaku / Hoarder
+      name_aka:
+          - Kikaku
+          - Hoarder
+      privilege: BON +10% from seeding
       ratio: 0.4
-      uploaded: 1TB
-    - id: 12
-      interval: P60D
-      name: SuperUser
+    - id: 4
+      is_kept: true
+      name: Tantai / Datahoarder
+      name_aka:
+          - Tantai
+          - Datahoarder
+      privilege: Trusted (with 25 approved uploads); never disabled for inactivity
       ratio: 0.4
-      uploaded: 5TB
-    - id: 13
-      interval: P90D
-      name: ExtremeUser
+    - id: 5
+      is_kept: true
+      name: Senzoku / Curator
+      name_aka:
+          - Senzoku
+          - Curator
+      privilege: H&R immune
       ratio: 0.4
-      uploaded: 20TB
-    - id: 14
-      interval: P180D
-      name: InsaneUser
-      ratio: 0.4
-      uploaded: 50TB
-    - id: 17
-      interval: P30D
-      name: Seeder
+    - id: 6
+      is_kept: true
+      name: Legend / Archivist
+      name_aka:
+          - Legend
+          - Archivist
+      privilege: Freeleech
       ratio: 0.4
 name: ClearJAV
 schema: unit3d

@@ -344,7 +344,8 @@ onBeforeUnmount(() => {
   </div>
 </template>
 
-<style scoped src="../../views/nas-shared/opsDocker.css">
+<style src="../../views/nas-shared/opsDocker.css"></style>
+<style scoped>
 .docker-hint-box {
   padding: 12px 16px;
   margin: 8px 0;

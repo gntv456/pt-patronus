@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 The PTPatronus Authors
 
-import { ref, computed, type Ref } from 'vue'
+import { ref, computed } from 'vue'
 import { i18n } from '@/i18n'
 import { useWorkflowEditorRun } from './useWorkflowEditorRun'
 import { useRouter, useRoute } from 'vue-router'
@@ -13,15 +13,18 @@ import {
   type GraphEdge,
   type WorkflowRun,
   type WorkflowTemplate,
-  type ParamField,
 } from '@/api/workflow'
 
 export interface WfNodeData {
   type: string
   name: string
-  params: Record<string, any>
+  params: Record<string, unknown>
   info?: NodeInfo
   branch: boolean
+}
+
+function triggerMode(value: unknown) {
+  return value === 'event' || value === 'timer' ? value : 'manual'
 }
 
 const tr = (k: string) => i18n.global.t(k)
@@ -169,6 +172,8 @@ export function useWorkflowEditor(flowId: string) {
 
   // 调色板拖拽 → 画布
   // —— 保存/运行（拆至 useWorkflowEditorRun.ts）——
+  const runResult = ref<WorkflowRun | null>(null)
+  const showResult = ref(false)
   const { buildInput, save, run } = useWorkflowEditorRun({
     name,
     description,
@@ -183,8 +188,8 @@ export function useWorkflowEditor(flowId: string) {
     toObject,
     router,
     wfId,
-    markDirty,
-    load,
+    runResult,
+    showResult,
     workflowApi,
   })
 
@@ -218,8 +223,6 @@ export function useWorkflowEditor(flowId: string) {
   // 保存
 
   // 运行
-  const runResult = ref<WorkflowRun | null>(null)
-  const showResult = ref(false)
 
   // 历史
   const history = ref<WorkflowRun[]>([])
@@ -283,7 +286,7 @@ export function useWorkflowEditor(flowId: string) {
   function applyTemplate(t: WorkflowTemplate) {
     name.value = t.name
     description.value = t.description
-    triggerType.value = (t.trigger_type as any) || 'manual'
+    triggerType.value = triggerMode(t.trigger_type)
     timer.value = t.timer || '*/30 * * * *'
     eventType.value = t.event_type || ''
     eventConditions.value = [...(t.event_conditions || [])]
@@ -314,7 +317,7 @@ export function useWorkflowEditor(flowId: string) {
         const data = JSON.parse(String(reader.result))
         name.value = data.name || ''
         description.value = data.description || ''
-        triggerType.value = (data.trigger_type as any) || 'manual'
+        triggerType.value = triggerMode(data.trigger_type)
         timer.value = data.timer || '*/30 * * * *'
         eventType.value = data.event_type || ''
         eventConditions.value = [...(data.event_conditions || [])]

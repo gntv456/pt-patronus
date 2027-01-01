@@ -63,7 +63,7 @@ function imgUrl(t: FileEntry | null, id: number): string {
     :model-value="editVisible"
     @update:model-value="emit('update:editVisible', $event)"
     :title="t('fme.editTitle')"
-    width="70%"
+    width="min(940px, 96vw)"
     top="5vh"
     destroy-on-close
   >
@@ -76,13 +76,18 @@ function imgUrl(t: FileEntry | null, id: number): string {
         :model-value="editContent"
         @update:model-value="emit('update:editContent', $event)"
         type="textarea"
+        :aria-label="editTarget?.name"
         :autosize="{ minRows: 18, maxRows: 30 }"
         class="edit-area"
       />
     </div>
     <template #footer>
-      <el-button @click="emit('update:editVisible', false)">{{ t('common.cancel') }}</el-button>
-      <el-button type="primary" :loading="editLoading" @click="emit('save')">{{ t('common.save') }}</el-button>
+      <el-button @click="emit('update:editVisible', false)">{{
+        t('common.cancel')
+      }}</el-button>
+      <el-button type="primary" :loading="editLoading" @click="emit('save')">{{
+        t('common.save')
+      }}</el-button>
     </template>
   </el-dialog>
 
@@ -93,7 +98,7 @@ function imgUrl(t: FileEntry | null, id: number): string {
     :title="t('fme.archiveTitle')"
     width="420px"
   >
-    <el-form label-width="80px">
+    <el-form class="stacked-fields" label-width="80px">
       <el-form-item :label="t('fme.src')">
         <span>{{ archiveTarget?.name }}</span>
       </el-form-item>
@@ -110,13 +115,21 @@ function imgUrl(t: FileEntry | null, id: number): string {
         <el-input
           :model-value="archiveName"
           @update:model-value="emit('update:archiveName', $event)"
-          placeholder="archive.tar.gz"
-        />
+          placeholder="archive"
+        >
+          <template #append>{{
+            archiveFmt === 'zip' ? '.zip' : '.tar.gz'
+          }}</template>
+        </el-input>
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="emit('update:archiveVisible', false)">{{ t('common.cancel') }}</el-button>
-      <el-button type="primary" :loading="archiveLoading" @click="emit('archive')">{{ t('fme.archiveGo') }}</el-button>
+      <el-button @click="emit('update:archiveVisible', false)">{{
+        t('common.cancel')
+      }}</el-button>
+      <el-button type="primary" :loading="archiveLoading" @click="emit('archive')">{{
+        t('fme.archiveGo')
+      }}</el-button>
     </template>
   </el-dialog>
 
@@ -127,7 +140,7 @@ function imgUrl(t: FileEntry | null, id: number): string {
     :title="t('fme.chmodTitle')"
     width="400px"
   >
-    <el-form label-width="80px">
+    <el-form class="stacked-fields" label-width="80px">
       <el-form-item :label="t('fme.file')">
         <span>{{ chmodTarget?.name }}</span>
       </el-form-item>
@@ -149,8 +162,12 @@ function imgUrl(t: FileEntry | null, id: number): string {
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="emit('update:chmodVisible', false)">{{ t('common.cancel') }}</el-button>
-      <el-button type="primary" :loading="chmodLoading" @click="emit('chmod')">{{ t('fme.modify') }}</el-button>
+      <el-button @click="emit('update:chmodVisible', false)">{{
+        t('common.cancel')
+      }}</el-button>
+      <el-button type="primary" :loading="chmodLoading" @click="emit('chmod')">{{
+        t('fme.modify')
+      }}</el-button>
     </template>
   </el-dialog>
 
@@ -159,7 +176,7 @@ function imgUrl(t: FileEntry | null, id: number): string {
     :model-value="previewVisible"
     @update:model-value="emit('update:previewVisible', $event)"
     :title="t('fme.previewTitle', { name: previewTarget?.name ?? '' })"
-    width="70%"
+    width="min(940px, 96vw)"
     top="5vh"
     destroy-on-close
   >

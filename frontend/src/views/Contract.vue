@@ -4,6 +4,7 @@
 -->
 
 <script setup lang="ts">
+import { requestError } from '@/utils/requestError'
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
@@ -40,8 +41,9 @@ async function load() {
     const [rs, ss] = await Promise.all([contractApi.list(), siteApi.list()])
     rules.value = rs
     sites.value = ss.map((s) => ({ id: s.id, name: s.name, base_url: s.base_url }))
-  } catch (e: any) {
-    ElMessage.error(e?.userMessage || e?.message || t('common.loadFailed'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.userMessage || e.message || t('common.loadFailed'))
   } finally {
     loading.value = false
   }
@@ -88,8 +90,9 @@ async function save() {
     ElMessage.success(t('common.saved'))
     showForm.value = false
     await load()
-  } catch (e: any) {
-    ElMessage.error(e?.userMessage || e?.message || t('common.saveFailed'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.userMessage || e.message || t('common.saveFailed'))
   }
 }
 
@@ -103,11 +106,12 @@ async function remove(r: ContractRule) {
   }
   try {
     await contractApi.remove(r.id)
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     // 从前这里没有兜底：删除失败（404「规则已被别人删掉」/400「ID 不合法」/500）会逃出
     // async 的点击回调进未处理 Promise——既不报失败也不报成功，那一行还留在列表里，
     // 看起来就是「删除点了没反应」。
-    ElMessage.error(e?.userMessage || e?.message || t('common.deleteFailed'))
+    ElMessage.error(e.userMessage || e.message || t('common.deleteFailed'))
     await load() // 让列表回到库里的真值：可能它其实已经被别人删了
     return
   }
@@ -118,10 +122,11 @@ async function remove(r: ContractRule) {
 async function toggle(r: ContractRule, val: boolean) {
   try {
     await contractApi.upsert({ ...r, enabled: val })
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     // 开关的显示值已经被拨过去了：写不进去就要按库里的真值拉回来，
     // 否则界面留着「已启用」的幻影，而 cron 其实根本不会检查这条规则。
-    ElMessage.error(e?.userMessage || e?.message || t('common.saveFailed'))
+    ElMessage.error(e.userMessage || e.message || t('common.saveFailed'))
     await load()
     return
   }
@@ -133,8 +138,9 @@ async function check(r: ContractRule) {
     const res = await contractApi.check(r.id)
     results.value[r.id] = res
     await load()
-  } catch (e: any) {
-    ElMessage.error(e?.userMessage || e?.message || t('contract.checkFailed'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.userMessage || e.message || t('contract.checkFailed'))
   }
 }
 

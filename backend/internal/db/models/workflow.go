@@ -122,7 +122,7 @@ type BrushFlowTask struct {
 	MaxSeeders   int    `json:"max_seeders"`                    // 做种人数上限，0=不限
 	FreeOnly     bool   `gorm:"default:false" json:"free_only"` // 仅免费种
 	Paused       bool   `gorm:"default:false" json:"paused"`    // 加入时暂停(手动放行)
-	FilterGroups string `gorm:"size:255" json:"filter_groups"`  // 绑定规则组（| 分隔，空=用体积/做种/Free 硬过滤）
+	FilterGroups string `gorm:"size:255" json:"filter_groups"`  // 附加规则组（| 分隔，体积/做种/Free 限制始终生效）
 	// 删除规则（满足任一即删；全 0 = 永不自动删）
 	DeleteRatio     float64 `json:"delete_ratio"`                         // 分享率达此值删，0=不限
 	DeleteSeedHours float64 `json:"delete_seed_hours"`                    // 做种时长达此值删，0=不限

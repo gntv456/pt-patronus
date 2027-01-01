@@ -5,7 +5,6 @@ import { ref, computed, watch, type Ref } from 'vue'
 import { i18n } from '@/i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { monitorApi, parseMetrics, type MonitorTarget, type Metrics, type MetricSnapshot } from '@/api/monitor'
-import { fmtSpeed } from '@/utils/format'
 import {
   SERVICE_TYPES,
   formatSwap,

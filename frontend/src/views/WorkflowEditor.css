@@ -153,3 +153,18 @@
   color: var(--pt-info-fg);
   margin-left: 6px;
 }
+
+@media (max-width: 900px) {
+  .editor { height: auto; }
+  .toolbar { flex-wrap: wrap; padding: var(--sp-2); }
+  .toolbar .el-button { margin: 0; min-height: 44px; flex: 1 0 auto; }
+  .t-title { flex: 1 1 54%; }
+  .spacer { display: none; }
+  .body { flex-direction: column; }
+  .palette, .config { width: 100%; box-sizing: border-box; }
+  .palette { max-height: 28vh; }
+  .cat-item { min-height: 44px; cursor: pointer; }
+  .canvas-wrap { min-height: 48vh; }
+  .canvas-wrap :deep(.vue-flow) { height: 48vh; }
+  .canvas-wrap :deep(.vue-flow__minimap) { display: none; }
+}

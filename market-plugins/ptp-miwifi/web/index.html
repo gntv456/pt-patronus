@@ -9,8 +9,8 @@
       body { margin: 0; padding: 16px; background: #0f172a; color: #e2e8f0; }
       h2 { margin: 0 0 4px; font-size: 18px; }
       .sub { color: #94a3b8; font-size: 12px; margin-bottom: 14px; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
-      .card { background: rgba(30,41,59,.92); border: 1px solid rgba(148,163,184,.2); border-radius: 12px; padding: 14px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 12px; }
+      .card { min-width: 0; overflow-wrap: anywhere; background: rgba(30,41,59,.92); border: 1px solid rgba(148,163,184,.2); border-radius: 12px; padding: 14px; }
       .name { font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
       .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
       .ok { background: #064e3b; color: #6ee7b7; }
@@ -25,19 +25,19 @@
       .dev .top, .pf .top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
       .dev .meta, .pf .meta { color: #94a3b8; margin-top: 2px; }
       .err { color: #fca5a5; font-size: 12px; margin-top: 6px; }
-      .muted { color: #64748b; font-size: 12px; }
+      .muted { color: #94a3b8; font-size: 12px; overflow-wrap: anywhere; }
       .actions, .dev-actions, .pf-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
       .dev-actions, .pf-actions { margin: 6px 0 0; }
       button, .btn { background: #1e293b; color: #e2e8f0; border: 1px solid rgba(148,163,184,.25); border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 12px; }
       button:hover { background: #334155; }
       button.danger { border-color: rgba(248,113,113,.4); color: #fecaca; }
       button.okbtn { border-color: rgba(52,211,153,.35); color: #a7f3d0; }
-      .ssid { display: inline-flex; align-items: center; gap: 6px; background: rgba(56,189,248,.12); color: #7dd3fc; border-radius: 8px; padding: 4px 8px; margin: 2px 4px 2px 0; font-size: 12px; }
+      .ssid { display: inline-flex; max-width: 100%; box-sizing: border-box; align-items: center; gap: 6px; background: rgba(56,189,248,.12); color: #7dd3fc; border-radius: 8px; padding: 4px 8px; margin: 2px 4px 2px 0; font-size: 12px; }
       .ssid button { padding: 2px 6px; font-size: 11px; }
-      .form { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+      .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
       .form input, .form select { width: 100%; box-sizing: border-box; background: #0f172a; color: #e2e8f0; border: 1px solid rgba(148,163,184,.25); border-radius: 8px; padding: 6px 8px; font-size: 12px; }
       .form .full { grid-column: 1 / -1; }
-      .toast { position: fixed; right: 16px; bottom: 16px; background: #1e293b; border: 1px solid rgba(148,163,184,.3); padding: 10px 12px; border-radius: 10px; font-size: 12px; max-width: 320px; display: none; z-index: 20; }
+      .toast { position: fixed; right: 16px; bottom: 16px; background: #1e293b; border: 1px solid rgba(148,163,184,.3); padding: 10px 12px; border-radius: 10px; font-size: 12px; box-sizing: border-box; max-width: min(320px, calc(100% - 32px)); overflow-wrap: anywhere; display: none; z-index: 20; }
     </style>
   </head>
   <body>
@@ -50,13 +50,13 @@
       <button id="btnReboot" class="danger" type="button">重启主路由</button>
     </div>
     <div id="root" class="muted">连接宿主中…</div>
-    <div id="toast" class="toast"></div>
+    <div id="toast" class="toast" role="status"></div>
     <script>
-      function fmt(v) { return v == null || v === '' ? '-' : String(v); }
+      function fmt(v) { return v == null || v === '' ? '-' : esc(v); }
       function pct(v) {
         if (v == null || v === '') return '-';
         var n = Number(v);
-        if (isNaN(n)) return String(v);
+        if (isNaN(n)) return esc(v);
         if (n <= 1) n = n * 100;
         return n.toFixed(1) + '%';
       }
@@ -87,36 +87,37 @@
         if (res && res.ok === false) throw new Error(res.error || 'action failed');
         return res && res.output ? res.output : res;
       }
-      async function kick(mac, name) {
+      async function kick(router, mac, name) {
         if (!confirm('确认限制该设备上网？\n' + (name || mac))) return;
         try {
-          await call('device_authority', { mac: mac, kick: true });
+          await call('device_authority', { router_url: router, mac: mac, kick: true });
           toast('已限制 ' + (name || mac));
           tick();
         } catch (e) { toast('失败：' + (e && e.message ? e.message : e)); }
       }
-      async function allow(mac, name) {
+      async function allow(router, mac, name) {
         try {
-          await call('device_authority', { mac: mac, allow: true });
+          await call('device_authority', { router_url: router, mac: mac, allow: true });
           toast('已恢复 ' + (name || mac));
           tick();
         } catch (e) { toast('失败：' + (e && e.message ? e.message : e)); }
       }
-      async function toggleWifi(index, on, ssid) {
+      async function toggleWifi(router, index, on, ssid) {
         var next = (on === 0 || on === '0' || on === false) ? 1 : 0;
         var tip = next ? '开启' : '关闭';
         if (!confirm(tip + ' Wi-Fi：' + (ssid || ('#' + index)) + ' ?')) return;
         try {
-          await call('wifi_set', { wifi_index: index, on: next });
+          await call('wifi_set', { router_url: router, wifi_index: index, on: next });
           toast('已请求' + tip + ' ' + (ssid || index));
           setTimeout(tick, 1200);
         } catch (e) { toast('失败：' + (e && e.message ? e.message : e)); }
       }
-      async function deletePort(rule) {
+      async function deletePort(router, rule) {
         var tip = (rule.name || '') + ' ' + (rule.sport || '') + ' -> ' + (rule.ip || '') + ':' + (rule.dport || '');
         if (!confirm('删除端口映射？\n' + tip)) return;
         try {
-          await call('port_forward', {
+          var out = await call('port_forward', {
+            router_url: router,
             op: 'delete',
             fwid: rule.fwid,
             name: rule.name,
@@ -125,12 +126,13 @@
             dport: rule.dport,
             protocol: rule.protocol
           });
-          toast('已删除映射');
+          toast('已删除映射' + (out.rules_error ? '；' + out.rules_error : ''));
           tick();
         } catch (e) { toast('删除失败：' + (e && e.message ? e.message : e)); }
       }
       async function addPort(form) {
         var payload = {
+          router_url: form.closest('[data-router]').dataset.router,
           op: 'add',
           name: form.name.value.trim() || 'ptp',
           ip: form.ip.value.trim(),
@@ -143,13 +145,19 @@
           toast('请填写目标 IP 与外部端口');
           return;
         }
+        var submit = form.querySelector('[type="submit"]');
+        if (submit.disabled) return;
+        submit.disabled = true;
         try {
-          await call('port_forward', payload);
-          toast('已添加 ' + payload.sport + ' -> ' + payload.ip + ':' + payload.dport);
+          var out = await call('port_forward', payload);
+          toast('已添加 ' + payload.sport + ' -> ' + payload.ip + ':' + payload.dport +
+            (out.rules_error ? '；' + out.rules_error : ''));
           form.reset();
+          delete form.dataset.editing;
           form.protocol.value = 'tcp';
           tick();
         } catch (e) { toast('添加失败：' + (e && e.message ? e.message : e)); }
+        finally { submit.disabled = false; }
       }
       function renderPorts(it) {
         var rules = it.port_forwards || [];
@@ -160,17 +168,17 @@
             '<div class="pf-actions"><button type="button" class="danger" data-del-port="' + esc(JSON.stringify(r)) + '">删除</button></div></div>';
         }).join('') || '<div class="muted">暂无端口映射</div>';
         if (it.port_forwards_error) {
-          list = '<div class="err">端口映射: ' + esc(it.port_forwards_error) + '</div>' + list;
+          list = '<div class="err">端口映射: ' + esc(it.port_forwards_error) + '</div>';
         }
         var form = '<form class="form" data-port-form="1">' +
-          '<input name="name" placeholder="名称(可选)" />' +
-          '<select name="protocol"><option value="tcp">TCP</option><option value="udp">UDP</option><option value="tcp+udp">TCP+UDP</option></select>' +
-          '<input name="sport" placeholder="外部端口 sport" required />' +
-          '<input name="dport" placeholder="内部端口 dport(可空=同外部)" />' +
-          '<input class="full" name="ip" placeholder="内网目标 IP 例如 192.168.31.20" required />' +
+          '<input name="name" aria-label="映射名称" placeholder="名称(可选)" />' +
+          '<select name="protocol" aria-label="协议"><option value="tcp">TCP</option><option value="udp">UDP</option><option value="tcp+udp">TCP+UDP</option></select>' +
+          '<input name="sport" aria-label="外部端口" placeholder="外部端口" required />' +
+          '<input name="dport" aria-label="内部端口" placeholder="内部端口(默认同外部)" />' +
+          '<input class="full" name="ip" aria-label="内网目标 IP" placeholder="内网目标 IP 例如 192.168.31.20" required />' +
           '<button class="full okbtn" type="submit">添加端口映射</button>' +
           '</form>';
-        return '<div class="section"><h3>端口映射 (' + rules.length + ')</h3>' + list + form + '</div>';
+        return '<div class="section"><h3>端口映射' + (it.port_forwards_error ? '' : ' (' + rules.length + ')') + '</h3>' + list + form + '</div>';
       }
       function renderRouter(it) {
         var st = it.system || {};
@@ -198,7 +206,7 @@
         var body = it.error
           ? '<div class="err">' + esc(it.error) + '</div>'
           : '<div class="row"><span>地址</span><span>' + esc(it.base_url) + '</span></div>' +
-            '<div class="row"><span>CPU</span><span>' + fmt(st.cpu_load) + (st.cpu_cores ? ' / ' + st.cpu_cores + '核' : '') + '</span></div>' +
+            '<div class="row"><span>CPU</span><span>' + fmt(st.cpu_load) + (st.cpu_cores ? ' / ' + esc(st.cpu_cores) + '核' : '') + '</span></div>' +
             '<div class="row"><span>内存</span><span>' + pct(st.mem_usage) + '</span></div>' +
             '<div class="row"><span>运行时长</span><span>' + fmt(st.uptime) + '</span></div>' +
             '<div class="row"><span>在线设备</span><span>' + fmt(it.online != null ? it.online : st.online) + '</span></div>' +
@@ -213,49 +221,72 @@
             '<div class="section"><h3>Wi-Fi</h3>' + wifiHtml + '</div>' +
             '<div class="section"><h3>在线设备</h3>' + devHtml + '</div>' +
             renderPorts(it);
-        return '<div class="card" data-router="' + esc(it.name) + '"><div class="name"><span>' + esc(it.name) + '</span>' +
+        return '<div class="card" data-router="' + esc(it.base_url) + '"><div class="name"><span>' + esc(it.name) + '</span>' +
           '<span class="badge ' + statusClass + '">' + statusText + '</span></div>' + body + '</div>';
       }
       function bind(root) {
+        var router = root.dataset.router;
         root.querySelectorAll('[data-kick]').forEach(function(btn){
-          btn.onclick = function(){ kick(btn.getAttribute('data-kick'), btn.getAttribute('data-dname')); };
+          btn.onclick = function(){ kick(router, btn.getAttribute('data-kick'), btn.getAttribute('data-dname')); };
         });
         root.querySelectorAll('[data-allow]').forEach(function(btn){
-          btn.onclick = function(){ allow(btn.getAttribute('data-allow'), btn.getAttribute('data-dname')); };
+          btn.onclick = function(){ allow(router, btn.getAttribute('data-allow'), btn.getAttribute('data-dname')); };
         });
         root.querySelectorAll('[data-wifi-index]').forEach(function(btn){
           btn.onclick = function(){
-            toggleWifi(btn.getAttribute('data-wifi-index'), btn.getAttribute('data-wifi-on'), btn.getAttribute('data-wifi-ssid'));
+            toggleWifi(router, btn.getAttribute('data-wifi-index'), btn.getAttribute('data-wifi-on'), btn.getAttribute('data-wifi-ssid'));
           };
         });
         root.querySelectorAll('[data-del-port]').forEach(function(btn){
           btn.onclick = function(){
-            try { deletePort(JSON.parse(btn.getAttribute('data-del-port'))); }
+            try { deletePort(router, JSON.parse(btn.getAttribute('data-del-port'))); }
             catch (e) { toast('规则解析失败'); }
           };
         });
         root.querySelectorAll('form[data-port-form]').forEach(function(form){
+          form.oninput = function(){ form.dataset.editing = '1'; };
           form.onsubmit = function(ev){ ev.preventDefault(); addPort(form); };
         });
       }
+      var latestRequest = 0;
+      var refreshing = false;
       async function tick() {
+        var request = ++latestRequest;
+        refreshing = true;
         var root = document.getElementById('root');
         var ts = document.getElementById('ts');
         ts.textContent = new Date().toLocaleTimeString();
         try {
           var out = await call('dashboard');
+          if (request !== latestRequest) return;
           var routers = (out && out.routers) || [];
           if (!routers.length) {
             root.className = 'muted';
             root.textContent = '无路由器数据。请在插件设置填写 base_url 与 password。';
             return;
           }
+          var drafts = new Map();
+          root.querySelectorAll('form[data-editing]').forEach(function(form) {
+            drafts.set(form.closest('[data-router]').dataset.router, form);
+          });
           root.className = 'grid';
           root.innerHTML = routers.map(renderRouter).join('');
-          bind(root);
+          root.querySelectorAll('[data-router]').forEach(function(card) {
+            var draft = drafts.get(card.dataset.router);
+            var blank = card.querySelector('form[data-port-form]');
+            if (draft && blank) blank.replaceWith(draft);
+            bind(card);
+          });
         } catch (e) {
+          if (request !== latestRequest) return;
+          if (root.querySelector('form[data-editing]')) {
+            toast('刷新失败：' + (e && e.message ? e.message : e));
+            return;
+          }
           root.className = 'muted';
           root.textContent = '加载失败：' + (e && e.message ? e.message : e);
+        } finally {
+          if (request === latestRequest) refreshing = false;
         }
       }
       document.getElementById('btnRefresh').onclick = function () { tick(); };
@@ -285,7 +316,9 @@
         }
       };
       tick();
-      setInterval(tick, 15000);
+      setInterval(function() {
+        if (!refreshing && !document.hidden && !document.querySelector('form:focus-within')) tick();
+      }, 15000);
     </script>
   </body>
 </html>

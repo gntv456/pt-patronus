@@ -27,13 +27,14 @@ export interface PaletteItem {
   desc?: string
   /** 自定义动作；无则 router.push({ name }) */
   action?: () => void
-  /** true = 侧栏已有此入口；空查询时隐藏，仅输入查询时参与 fuzzy */
+  /** 仅在用户搜索或最近访问过时显示 */
   sidebar?: boolean
 }
 
 const props = defineProps<{
   modelValue: boolean
   items: PaletteItem[]
+  settingsOnly?: boolean
   recent?: string[]
 }>()
 
@@ -41,11 +42,33 @@ const emit = defineEmits<{
   'update:modelValue': [boolean]
 }>()
 
+const placeholder = computed(() => t(props.settingsOnly ? 'cpa.findSettings' : 'cpa.placeholder'))
 const router = useRouter()
 const query = ref('')
 const active = ref(0)
 const inputRef = ref<HTMLInputElement | null>(null)
-let lastFocused: HTMLElement | null = null
+const dialog = ref<HTMLDialogElement>()
+const list = ref<HTMLElement>()
+let followSelection = false
+
+function revealSelection() {
+  if (followSelection) list.value?.querySelector('.active')?.scrollIntoView({ block: 'nearest' })
+}
+
+function stopFollowing() {
+  followSelection = false
+}
+
+// 字号、换行或视口改变时，第一次滚动后的选项位置可能已经过期。
+watch(list, (el, _, onCleanup) => {
+  followSelection = false
+  if (!el || typeof ResizeObserver === 'undefined') return
+  const observer = new ResizeObserver(revealSelection)
+  observer.observe(el)
+  const options = el.querySelector('ul')
+  if (options) observer.observe(options)
+  onCleanup(() => observer.disconnect())
+})
 
 const open = computed({
   get: () => props.modelValue,
@@ -83,7 +106,10 @@ function itemScore(item: PaletteItem, q: string): number {
     return 1
   }
   let best = score(item.label, q)
-  best = Math.max(best, score(item.name, q))
+  // Internal IDs can contain unrelated subsequences (e.g. SSH in settings-schedule).
+  if (item.name.toLowerCase().includes(q.trim().toLowerCase())) {
+    best = Math.max(best, score(item.name, q))
+  }
   if (item.group) best = Math.max(best, score(item.group, q) * 0.4)
   if (item.desc) best = Math.max(best, score(item.desc, q) * 0.5)
   for (const a of item.aliases || []) {
@@ -96,7 +122,7 @@ const filtered = computed(() => {
   const q = query.value
   const empty = !q.trim()
   const scored = props.items
-    .filter((it) => (empty ? !it.sidebar : true))
+    .filter((it) => !empty || !it.sidebar || props.recent?.includes(it.name))
     .map((it) => ({ it, sc: itemScore(it, q) }))
     .filter((x) => x.sc > 0)
     .sort((a, b) => b.sc - a.sc)
@@ -107,295 +133,228 @@ const filtered = computed(() => {
 const activeOptionId = computed(() => (filtered.value.length ? `cp-option-${active.value}` : undefined))
 
 watch(filtered, () => {
+  followSelection = false
   active.value = 0
+  if (list.value) list.value.scrollTop = 0
 })
 
-watch(
-  () => props.modelValue,
-  async (v) => {
-    if (v) {
-      lastFocused = document.activeElement as HTMLElement | null
-      query.value = ''
-      active.value = 0
-      await nextTick()
-      inputRef.value?.focus()
-    } else {
-      // 关闭后把焦点归还触发者（deep-linking / focus-return）。
-      lastFocused?.focus?.()
-      lastFocused = null
-    }
-  },
-)
+watch(open, async (visible) => {
+  if (!visible) {
+    dialog.value?.close()
+    return
+  }
+  query.value = ''
+  active.value = 0
+  await nextTick()
+  if (!open.value) return
+  dialog.value?.showModal()
+  inputRef.value?.focus()
+})
+
+function description(item: PaletteItem) {
+  if (!query.value.trim() && props.recent?.includes(item.name)) return t('cpa.recent')
+  const prefix = `${item.label} · `
+  const detail = item.desc?.startsWith(prefix)
+    ? item.desc.slice(prefix.length)
+    : item.desc
+  return [item.sidebar && item.group, detail].filter(Boolean).join(' · ')
+}
 
 function close() {
   open.value = false
 }
 
-function run(item: PaletteItem) {
-  close()
-  if (item.action) {
-    item.action()
-    return
-  }
-  // 命中媒体/种子类关键词时带 query 跳搜索；普通菜单项直达
-  if (item.name === 'search' && query.value.trim()) {
-    router.push({ name: 'search', query: { q: query.value.trim(), keyword: query.value.trim() } })
-    return
-  }
-  router.push({ name: item.name })
+function clear() {
+  query.value = ''
+  inputRef.value?.focus()
 }
 
-function onKeydown(e: KeyboardEvent) {
-  if (!open.value) return
+function search(mode: 'media' | 'torrent' = 'torrent') {
+  const keyword = query.value.trim()
+  if (props.settingsOnly || !keyword) return
+  close()
+  router.push({ name: 'search', query: { q: keyword, keyword, mode } })
+}
+
+function run(item: PaletteItem) {
+  close()
+  if (item.action) item.action()
+  else router.push({ name: item.name })
+}
+
+// WebKit 在候选词确认时可能先结束 composition，再发送键码 229。
+function composing(e: KeyboardEvent) {
+  return e.isComposing || e.keyCode === 229
+}
+
+async function onKeydown(e: KeyboardEvent) {
+  if (composing(e)) return
+  if (e.key === 'Tab') {
+    const controls = dialog.value?.querySelectorAll<HTMLElement>('input,button')
+    if (!controls?.length) return
+    const index = Array.from(controls).indexOf(e.target as HTMLElement)
+    const n = controls.length
+    e.preventDefault()
+    controls[(index + (e.shiftKey ? -1 : 1) + n) % n]?.focus()
+    return
+  }
   if (e.key === 'Escape') {
     e.preventDefault()
     close()
     return
   }
-  if (e.key === 'ArrowDown') {
-    e.preventDefault()
-    if (filtered.value.length) active.value = (active.value + 1) % filtered.value.length
-    return
-  }
-  if (e.key === 'ArrowUp') {
-    e.preventDefault()
-    if (filtered.value.length) active.value = (active.value - 1 + filtered.value.length) % filtered.value.length
-    return
-  }
-  if (e.key === 'Tab') {
-    // 面板内仅输入框可聚焦：Tab 不逃出 dialog（简化焦点陷阱）。
-    e.preventDefault()
-    inputRef.value?.focus()
-    return
-  }
+  if (e.target !== inputRef.value) return
+  const n = filtered.value.length
   if (e.key === 'Enter') {
     e.preventDefault()
-    const it = filtered.value[active.value]
-    if (it) run(it)
-    else if (query.value.trim()) {
-      // 无菜单命中 → 跳搜索工作台
-      close()
-      router.push({ name: 'search', query: { q: query.value.trim(), keyword: query.value.trim() } })
-    }
+    const item = filtered.value[active.value]
+    if (item) run(item)
+    else search()
+  } else if (n && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+    e.preventDefault()
+    followSelection = true
+    active.value = (active.value + (e.key === 'ArrowDown' ? 1 : -1) + n) % n
+    await nextTick()
+    revealSelection()
   }
 }
 
 function onGlobalKey(e: KeyboardEvent) {
-  // ⌘K / Ctrl+K 切换
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-    e.preventDefault()
-    open.value = !open.value
+  if (props.settingsOnly) return
+  if (e.defaultPrevented || composing(e) || e.altKey || e.shiftKey) return
+  if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'k') return
+  e.preventDefault()
+  // 保留正在编辑的表单及确认框的焦点和 Escape 行为。
+  if (!open.value) {
+    const modals = document.querySelectorAll('[aria-modal="true"],dialog[open]')
+    if (Array.from(modals).some(el => el.getClientRects().length)) return
   }
+  if (!e.repeat) open.value = !open.value
 }
 
-onMounted(() => {
-  window.addEventListener('keydown', onGlobalKey)
-  window.addEventListener('keydown', onKeydown)
-})
-onUnmounted(() => {
-  window.removeEventListener('keydown', onGlobalKey)
-  window.removeEventListener('keydown', onKeydown)
-})
+onMounted(() => window.addEventListener('keydown', onGlobalKey))
+onUnmounted(() => window.removeEventListener('keydown', onGlobalKey))
 </script>
 
 <template>
   <Teleport to="body">
-    <div v-if="open" class="cp-backdrop" @click.self="close">
-      <div class="cp-panel solid-card" role="dialog" aria-modal="true" :aria-label="t('cpa.aria')" @click.stop>
+    <dialog
+      v-if="open"
+      ref="dialog"
+      class="cp-backdrop"
+      :aria-label="settingsOnly ? placeholder : t('cpa.aria')"
+      @click.self="close"
+      @cancel.prevent="close"
+      @keydown="onKeydown"
+    >
+      <div class="cp-panel">
         <div class="cp-input-row">
-          <SptIcon name="search" :size="18" class="cp-search-icon" aria-hidden="true" />
-          <input
-            ref="inputRef"
-            v-model="query"
-            class="cp-input"
-            type="search"
-            role="combobox"
-            aria-controls="cp-list"
-            :aria-expanded="true"
-            :aria-activedescendant="activeOptionId"
-            :placeholder="t('cpa.placeholder')"
-            autocomplete="off"
-            spellcheck="false"
-          />
-          <kbd class="cp-kbd">Esc</kbd>
+          <div class="cp-field">
+            <SptIcon name="search" :size="19" aria-hidden="true" />
+            <input
+              ref="inputRef"
+              v-model="query"
+              class="cp-input"
+              type="text"
+              inputmode="search"
+              enterkeyhint="search"
+              role="combobox"
+              aria-controls="cp-list"
+              aria-autocomplete="list"
+              :aria-expanded="!!filtered.length"
+              :aria-activedescendant="activeOptionId"
+              :aria-label="placeholder"
+              :placeholder="placeholder"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button
+              v-if="query"
+              class="cp-clear"
+              type="button"
+              :aria-label="t('common.clear')"
+              @click="clear"
+            >
+              <SptIcon name="x" :size="18" aria-hidden="true" />
+            </button>
+          </div>
+          <button type="button" class="cp-close" @click="close">
+            {{ t('common.cancel') }}
+          </button>
         </div>
-        <ul id="cp-list" class="cp-list" role="listbox" :aria-activedescendant="activeOptionId">
-          <li
-            v-for="(item, i) in filtered"
-            :id="'cp-option-' + i"
-            :key="item.name + item.label"
-            class="cp-item"
-            :class="{ active: i === active }"
-            role="option"
-            :aria-selected="i === active"
-            @mouseenter="active = i"
-            @click="run(item)"
-          >
-            <GlassIcon v-if="item.icon" :name="item.icon" :size="28" class="cp-icon" aria-hidden="true" />
-            <span v-else class="cp-icon-fallback"><SptIcon name="arrow-right" :size="16" aria-hidden="true" /></span>
-            <div class="cp-meta">
-              <div class="cp-label">{{ item.label }}</div>
-              <div v-if="item.group || item.desc" class="cp-sub">
-                <span v-if="item.group">{{ item.group }}</span>
-                <span v-if="item.group && item.desc"> · </span>
-                <span v-if="item.desc">{{ item.desc }}</span>
+        <div v-if="!settingsOnly && query.trim() && filtered.length" class="cp-scopes">
+          <button type="button" :aria-label="t('cpa.torrents')" @click="search()">
+            <SptIcon name="search" :size="16" aria-hidden="true" />
+            {{ t('cpa.torrentAction') }}
+          </button>
+          <button type="button" :aria-label="t('cpa.media')" @click="search('media')">
+            <SptIcon name="film" :size="16" aria-hidden="true" />
+            {{ t('cpa.mediaAction') }}
+          </button>
+        </div>
+        <div
+          ref="list"
+          class="cp-list"
+          @pointerdown="stopFollowing"
+          @mousemove="stopFollowing"
+          @wheel.passive="stopFollowing"
+        >
+          <ul id="cp-list" role="listbox" :aria-label="settingsOnly ? placeholder : t('cpa.aria')">
+            <li
+              v-for="(item, i) in filtered"
+              :id="'cp-option-' + i"
+              :key="item.name"
+              class="cp-item"
+              :class="{ active: i === active }"
+              role="option"
+              :aria-selected="i === active"
+              @mousemove="active = i"
+              @click="run(item)"
+            >
+              <GlassIcon
+                v-if="item.icon"
+                :name="item.icon"
+                :size="28"
+                class="cp-icon"
+                aria-hidden="true"
+              />
+              <div class="cp-meta">
+                <div class="cp-label">{{ item.label }}</div>
+                <div v-if="item.desc || item.group" class="cp-sub">
+                  {{ description(item) }}
+                </div>
               </div>
-            </div>
-            <span class="cp-hint"><SptIcon name="arrow-right" :size="14" aria-hidden="true" /></span>
-          </li>
-          <li v-if="!filtered.length" class="cp-empty">
-            {{ t('cpa.noMatchPre') }}{{ query }}{{ t('cpa.noMatchPost') }}
-          </li>
-        </ul>
+              <SptIcon name="chevron-right" :size="16" aria-hidden="true" />
+            </li>
+          </ul>
+          <div v-if="settingsOnly && !filtered.length" class="cp-empty">
+            <p role="status">{{ t('cpa.noSetting') }}</p>
+          </div>
+          <div v-else-if="!filtered.length" class="cp-empty">
+            <p role="status">{{ t('cpa.noMatch') }}</p>
+            <button type="button" @click="search()">
+              <SptIcon name="search" :size="18" aria-hidden="true" />
+              {{ t('cpa.torrents') }}
+            </button>
+            <button type="button" @click="search('media')">
+              <SptIcon name="film" :size="18" aria-hidden="true" />
+              {{ t('cpa.media') }}
+            </button>
+          </div>
+        </div>
         <div class="cp-footer">
-          <span><kbd>↑↓</kbd> {{ t('cpa.select') }}</span>
-          <span><kbd><SptIcon name="arrow-right" :size="12" aria-hidden="true" /></kbd> {{ t('cpa.open') }}</span>
+          <span v-if="filtered.length"><kbd>↑↓</kbd> {{ t('cpa.select') }}</span>
+          <span v-if="!settingsOnly || filtered.length">
+            <kbd>Enter</kbd> {{ t(filtered.length ? 'cpa.open' : 'cpa.torrents') }}
+          </span>
           <span><kbd>Esc</kbd> {{ t('common.close') }}</span>
-          <span class="cp-foot-right"><kbd>{{ shortcutKey }}</kbd> {{ t('cpa.toggle') }}</span>
+          <span v-if="!settingsOnly" class="cp-foot-right">
+            <kbd>{{ shortcutKey }}</kbd> {{ t('cpa.toggle') }}
+          </span>
         </div>
       </div>
-    </div>
+    </dialog>
   </Teleport>
 </template>
 
-<style scoped>
-.cp-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-overlay);
-  background: color-mix(in srgb, var(--color-text) 42%, transparent);
-  display: flex;
-  justify-content: center;
-  padding-top: 15vh;
-}
-.cp-panel {
-  width: min(640px, 90vw);
-  max-height: min(70vh, 560px);
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--radius-panel);
-  overflow: hidden;
-  box-shadow: var(--shadow-popover);
-}
-.cp-input-row {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--color-border);
-}
-.cp-search-icon {
-  color: var(--color-text-secondary);
-}
-.cp-input {
-  flex: 1;
-  border: none;
-  background: transparent;
-  font-size: var(--fs-lg);
-  color: var(--color-text);
-}
-.cp-input::placeholder {
-  color: var(--color-text-muted);
-}
-.cp-kbd {
-  font-family: inherit;
-  font-size: var(--fs-xs);
-  padding: 2px 6px;
-  border-radius: var(--radius-control);
-  background: var(--color-surface-2);
-  color: var(--color-text-secondary);
-  border: 1px solid var(--color-border);
-}
-.cp-list {
-  list-style: none;
-  margin: 0;
-  padding: 8px;
-  overflow-y: auto;
-  flex: 1;
-  min-height: 120px;
-}
-.cp-item {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  padding: 10px 12px;
-  border-radius: var(--radius-control);
-  cursor: pointer;
-  color: var(--color-text);
-}
-.cp-item.active {
-  background: var(--color-primary-soft);
-  color: var(--pt-info-fg);
-}
-.cp-item.active::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 6px;
-  bottom: 6px;
-  width: 2px;
-  border-radius: 0 2px 2px 0;
-  background: var(--color-primary);
-}
-.cp-icon {
-  flex-shrink: 0;
-}
-.cp-icon-fallback {
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  color: var(--color-text-muted);
-}
-.cp-meta {
-  flex: 1;
-  min-width: 0;
-}
-.cp-label {
-  font-weight: 600;
-  font-size: var(--fs-md);
-}
-.cp-sub {
-  font-size: var(--fs-xs);
-  color: var(--color-text-secondary);
-  margin-top: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.cp-hint {
-  color: var(--color-text-muted);
-  font-size: var(--fs-xs);
-}
-.cp-empty {
-  padding: 24px 12px;
-  text-align: center;
-  color: var(--color-text-secondary);
-  font-size: var(--fs-body);
-}
-.cp-footer {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  padding: 8px 14px;
-  font-size: var(--fs-xs);
-  color: var(--color-text-secondary);
-  border-top: 1px solid var(--color-border);
-}
-.cp-footer kbd {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: inherit;
-  font-size: var(--fs-xs);
-  padding: 1px 4px;
-  border-radius: var(--radius-control);
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-border);
-  color: var(--color-text-secondary);
-}
-.cp-foot-right {
-  margin-left: auto;
-}
-</style>
+<style scoped src="./CommandPalette.css"></style>

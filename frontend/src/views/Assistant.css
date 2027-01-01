@@ -154,6 +154,7 @@
 }
 .input {
   flex: 1;
+  min-width: 0;
   resize: none;
   padding: 10px;
   border-radius: var(--radius-control);
@@ -255,4 +256,20 @@
 }
 .input:focus-visible {
   box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+@media (max-width: 720px) {
+  .layout {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    max-height: min(30dvh, 220px);
+  }
+  .side-head {
+    flex-wrap: wrap;
+    gap: var(--sp-1);
+  }
+  .chat {
+    min-height: 260px;
+  }
 }

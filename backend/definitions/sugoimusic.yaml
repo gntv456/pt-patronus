@@ -1,7 +1,9 @@
+# 站点已关停，标 dead：保留信息供展示，不参与抓取。
 # schema: gazelle_jsonapi。标准 Gazelle JSON API 用户字段已由通用适配器和定义回归覆盖；真实站点仍建议 live smoke。
 
 aka:
     - SM
+dead: true
 description: 'SugoiMusic is a private tracker focused on Asian music: music, concerts, PVs, variety & drama shows, Blu-ray/DVDs, and pictures.'
 id: sugoimusic
 level_requirements:

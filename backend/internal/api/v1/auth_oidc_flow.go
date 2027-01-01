@@ -134,6 +134,7 @@ func (h *AuthHandler) OIDCCallback(c *gin.Context) {
 		return
 	}
 	audit(c, "oidc_callback", "ok", slog.String("sub", ui.Sub), slog.String("user", username))
+	h.setAuthCookie(c, token) // 与本地登录一致；覆盖上次已失效的浏览器会话。
 	// 302 回前端：用 fragment(#oidc_token=) 传递短 TTL JWT。fragment 不进服务器访问日志、
 	// 不随 Referrer 头外泄、不留在浏览器历史的 query 串里，比 query 更安全（仍建议生产走 HTTPS）。
 	c.Redirect(http.StatusFound, h.oidcFrontendURL("oidc_token", token))

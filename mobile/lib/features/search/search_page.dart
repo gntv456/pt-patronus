@@ -9,7 +9,6 @@ import 'package:ptpatronus/api/search.dart';
 import 'package:ptpatronus/api/site.dart';
 import 'package:ptpatronus/api/seedbrowse.dart';
 import 'package:ptpatronus/api/downloader.dart';
-import 'package:ptpatronus/core/responsive.dart';
 import 'package:ptpatronus/theme/glass.dart';
 import 'package:ptpatronus/widgets/adaptive.dart';
 import 'package:ptpatronus/widgets/media_poster.dart';
@@ -37,15 +36,15 @@ class SearchPage extends StatefulWidget {
   const SearchPage({super.key, this.initialKeyword});
 
   /// 命令面板等在 IndexedStack 保活页上注入的待搜关键词。
-  static final ValueNotifier<String?> pendingKeyword =
-      ValueNotifier<String?>(null);
+  static final ValueNotifier<String?> pendingKeyword = ValueNotifier<String?>(
+    null,
+  );
 
   @override
   State<SearchPage> createState() => _SearchPageState();
 }
 
 class _SearchPageState extends State<SearchPage> with SearchOpsMixin {
-
   @override
   void _toast(String m) {
     if (!mounted) return;
@@ -93,20 +92,18 @@ class _SearchPageState extends State<SearchPage> with SearchOpsMixin {
     super.dispose();
   }
 
+  void _pushTorrent(_TR tr) {
+    if (tr.t.downloadUrl.isEmpty && tr.t.detailUrl.isNotEmpty) {
+      _openDetail(tr);
+    } else {
+      _download(tr.t);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return PTPageScaffold(
-      title: '',
-      trailing: [
-        SegmentedButton<SearchMode>(
-          segments: const [
-            ButtonSegment(value: SearchMode.torrent, label: Text('种子')),
-            ButtonSegment(value: SearchMode.media, label: Text('影视')),
-          ],
-          selected: {_mode},
-          onSelectionChanged: (s) => _switchMode(s.first),
-        ),
-      ],
+      title: '搜索',
       actions: [
         if (_mode == SearchMode.media)
           PTBarAction(
@@ -122,20 +119,18 @@ class _SearchPageState extends State<SearchPage> with SearchOpsMixin {
       siteFilter: _mode == SearchMode.torrent && _sites.isNotEmpty
           ? PTSiteFilterConfig(
               selected: _selectedSiteIds,
-              onChanged: (v) {
-                setState(() => _selectedSiteIds = v);
-                if (_searched) _search(); // 改筛选后自动重搜
-              },
+              onChanged: (v) => _updateFilters(() => _selectedSiteIds = v),
               options: _sites
-                  .map((s) => PTFilterOption<Object?>(value: s.id, label: s.name))
+                  .map(
+                    (s) => PTFilterOption<Object?>(value: s.id, label: s.name),
+                  )
                   .toList(),
             )
           : null,
-      filterOnClearAll: () => setState(() {
+      filterOnClearAll: () => _updateFilters(() {
         if (_mode == SearchMode.torrent) {
           _category = '';
           _selectedSiteIds = [];
-          if (_searched) _search();
         } else {
           _year = '';
         }
@@ -145,19 +140,42 @@ class _SearchPageState extends State<SearchPage> with SearchOpsMixin {
       search: PTSearchConfig(
         controller: _ctrl,
         onSubmitted: (_) => _search(),
-        onChanged: (_) {},
+        onChanged: _onKeywordChanged,
         hintText: _mode == SearchMode.torrent ? '搜索种子…' : '搜索影视（电影 / 剧集）',
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (_loading) const LinearProgressIndicator(minHeight: 2),
-          Expanded(
-            child: _mode == SearchMode.torrent ? _torrentArea : _mediaArea,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            child: Center(
+              child: SegmentedButton<SearchMode>(
+                segments: const [
+                  ButtonSegment(value: SearchMode.torrent, label: Text('种子')),
+                  ButtonSegment(value: SearchMode.media, label: Text('影视')),
+                ],
+                selected: {_mode},
+                onSelectionChanged: (s) => _switchMode(s.first),
+              ),
+            ),
           ),
+          if (_loading) const LinearProgressIndicator(minHeight: 2),
+          Expanded(child: _resultArea),
         ],
       ),
     );
+  }
+
+  Widget get _resultArea {
+    if (_loading) return const Center(child: Text('正在搜索…'));
+    if (_error != null) {
+      return PTEmptyState(
+        icon: Icons.error_outline,
+        text: _error!,
+        onRetry: _search,
+      );
+    }
+    return _mode == SearchMode.torrent ? _torrentArea : _mediaArea;
   }
 
   // —— 种子结果区 ——
@@ -165,27 +183,36 @@ class _SearchPageState extends State<SearchPage> with SearchOpsMixin {
     final rows = _rows;
     final failed = _failed;
     if (rows.isEmpty && failed.isEmpty) {
-      if (_error != null) {
-        return PTEmptyState(
-          icon: Icons.error_outline,
-          text: _error!,
-          onRetry: _search,
-        );
-      }
       return _searched
           ? PTEmptyState(
               icon: Icons.search_off,
               text: '无结果',
-              description: '请先在「站点」添加并登录站点',
+              description: _results.isEmpty && _sites.isEmpty
+                  ? '请先在「站点」添加并启用站点'
+                  : '试试其他关键词，或放宽站点和分类筛选',
             )
           : PTEmptyState(icon: Icons.search, text: '输入关键词跨站搜索');
+    }
+    if (rows.isEmpty) {
+      return ListView(
+        children: [
+          _scopeBar(0, _results.length, failed.length),
+          _failBar(failed),
+          PTEmptyState(
+            embedded: true,
+            icon: Icons.error_outline,
+            text: failed.length == _results.length ? '所有站点搜索失败' : '其余站点未找到结果',
+            onRetry: _search,
+          ),
+        ],
+      );
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _scopeBar(rows.length, _results.length, failed.length),
         if (failed.isNotEmpty) _failBar(failed),
-        if (isWideScreen(context) && rows.isNotEmpty) _sortControl(),
+        _sortControl(),
         Expanded(
           child: PTAdaptiveTable<_TR>(
             items: rows,
@@ -199,7 +226,10 @@ class _SearchPageState extends State<SearchPage> with SearchOpsMixin {
               PTColumn<_TR>(
                 label: '标题',
                 flex: 4,
-                cell: (_, tr) => _torrentTitleCell(tr),
+                cell: (_, tr) => InkWell(
+                  onTap: () => _openDetail(tr),
+                  child: _torrentTitleCell(tr),
+                ),
               ),
               PTColumn<_TR>(
                 label: '大小',
@@ -216,7 +246,9 @@ class _SearchPageState extends State<SearchPage> with SearchOpsMixin {
                   '${tr.t.seeders}',
                   style: TextStyle(
                     fontSize: PTFs.xs,
-                    color: tr.t.seeders > 0 ? PTColors.success : context.dimText,
+                    color: tr.t.seeders > 0
+                        ? PTColors.success
+                        : context.dimText,
                   ),
                 ),
               ),
@@ -256,7 +288,10 @@ class _SearchPageState extends State<SearchPage> with SearchOpsMixin {
                       )
                     : Text(
                         '—',
-                        style: TextStyle(color: context.dimText, fontSize: PTFs.xs),
+                        style: TextStyle(
+                          color: context.dimText,
+                          fontSize: PTFs.xs,
+                        ),
                       ),
               ),
               PTColumn<_TR>(
@@ -272,7 +307,7 @@ class _SearchPageState extends State<SearchPage> with SearchOpsMixin {
                     size: 20,
                   ),
                   tooltip: '推送下载',
-                  onPressed: () => _download(tr.t),
+                  onPressed: () => _pushTorrent(tr),
                 ),
               ),
             ],
@@ -313,7 +348,7 @@ class _SearchPageState extends State<SearchPage> with SearchOpsMixin {
                       color: PTColors.primary,
                     ),
                     tooltip: '推送下载',
-                    onPressed: () => _download(tr.t),
+                    onPressed: () => _pushTorrent(tr),
                   ),
                 ],
               ),

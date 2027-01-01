@@ -1,0 +1,82 @@
+[
+  {
+    "path": "/sites/1?tab=assessment",
+    "tab": "assessment",
+    "width": 360,
+    "errors": [],
+    "http": [],
+    "loadingCount": 0,
+    "title": "Site details · PTPatronus",
+    "location": "/sites/1?tab=assessment",
+    "textLength": 212,
+    "mainCount": 1,
+    "selected": [
+      "tab-assessment"
+    ],
+    "alert": false,
+    "controls": 9,
+    "overflow": 0,
+    "clipped": 0,
+    "image": "70-360.jpg"
+  },
+  {
+    "path": "/sites/1?tab=assessment",
+    "tab": "assessment",
+    "width": 1360,
+    "errors": [],
+    "http": [],
+    "loadingCount": 0,
+    "title": "站点详情 · PTPatronus",
+    "location": "/sites/1?tab=assessment",
+    "textLength": 78,
+    "mainCount": 1,
+    "selected": [
+      "tab-assessment"
+    ],
+    "alert": false,
+    "controls": 9,
+    "overflow": 0,
+    "clipped": 0,
+    "image": "70-1360.jpg"
+  },
+  {
+    "path": "/sites/1?tab=reseed",
+    "tab": "reseed",
+    "width": 360,
+    "errors": [],
+    "http": [],
+    "loadingCount": 0,
+    "title": "Site details · PTPatronus",
+    "location": "/sites/1?tab=reseed",
+    "textLength": 142,
+    "mainCount": 1,
+    "selected": [
+      "tab-reseed"
+    ],
+    "alert": false,
+    "controls": 8,
+    "overflow": 0,
+    "clipped": 0,
+    "image": "72-360.jpg"
+  },
+  {
+    "path": "/sites/1?tab=reseed",
+    "tab": "reseed",
+    "width": 1360,
+    "errors": [],
+    "http": [],
+    "loadingCount": 0,
+    "title": "站点详情 · PTPatronus",
+    "location": "/sites/1?tab=reseed",
+    "textLength": 81,
+    "mainCount": 1,
+    "selected": [
+      "tab-reseed"
+    ],
+    "alert": false,
+    "controls": 8,
+    "overflow": 0,
+    "clipped": 0,
+    "image": "72-1360.jpg"
+  }
+]

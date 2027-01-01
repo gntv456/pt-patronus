@@ -64,6 +64,9 @@ export interface BrushflowOpResult {
   error?: string
 }
 
+// 手动选种和扫删在服务端最多执行十分钟。提前报错会诱使用户重复触发同一任务。
+const operationTimeout = 610_000
+
 export const brushflowApi = {
   list: () => http.get<{ tasks: BrushFlowTask[] }>('/brushflow').then((r) => r.data.tasks ?? []),
   get: (id: number) => http.get<BrushFlowTask>(`/brushflow/${id}`).then((r) => r.data),
@@ -72,12 +75,16 @@ export const brushflowApi = {
   remove: (id: number) => http.delete(`/brushflow/${id}`).then((r) => r.data),
   /** 手动选种/扫删：后端在 200 里带 {ok,error}，失败时抛错让调用方展示 error */
   select: (id: number) =>
-    http.post<BrushflowOpResult>(`/brushflow/${id}/select`).then((r) => {
+    http.post<BrushflowOpResult>(`/brushflow/${id}/select`, null, {
+      timeout: operationTimeout,
+    }).then((r) => {
       if (r.data && r.data.ok === false) throw new Error(r.data.error || 'select failed')
       return r.data
     }),
   sweep: (id: number) =>
-    http.post<BrushflowOpResult>(`/brushflow/${id}/sweep`).then((r) => {
+    http.post<BrushflowOpResult>(`/brushflow/${id}/sweep`, null, {
+      timeout: operationTimeout,
+    }).then((r) => {
       if (r.data && r.data.ok === false) throw new Error(r.data.error || 'sweep failed')
       return r.data
     }),

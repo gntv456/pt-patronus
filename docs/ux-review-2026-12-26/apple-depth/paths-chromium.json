@@ -1,0 +1,56 @@
+[
+  {
+    "width": 360,
+    "passed": [
+      "redirect /",
+      "redirect /old-unknown-page",
+      "jump rules",
+      "jump records",
+      "jump tasks",
+      "jump custom",
+      "jump group",
+      "assistant settings",
+      "assistant tools",
+      "assistant stats",
+      "empty selection blocked",
+      "no false empty",
+      "folder error disables action",
+      "specific folder",
+      "cancel does not organize",
+      "rule failure distinct",
+      "rule retry succeeds",
+      "out-of-order",
+      "conflicting tab",
+      "visible alert close"
+    ],
+    "failed": [],
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "passed": [
+      "redirect /",
+      "redirect /old-unknown-page",
+      "jump rules",
+      "jump records",
+      "jump tasks",
+      "jump custom",
+      "jump group",
+      "assistant settings",
+      "assistant tools",
+      "assistant stats",
+      "empty selection blocked",
+      "no false empty",
+      "folder error disables action",
+      "specific folder",
+      "cancel does not organize",
+      "rule failure distinct",
+      "rule retry succeeds",
+      "out-of-order",
+      "conflicting tab",
+      "visible alert close"
+    ],
+    "failed": [],
+    "errors": []
+  }
+]

@@ -1,0 +1,108 @@
+[
+  {
+    "width": 360,
+    "section": "gobang",
+    "tabs": [
+      "STANDARD",
+      "HARD",
+      "NIGHTMARE"
+    ],
+    "errors": []
+  },
+  {
+    "width": 360,
+    "section": "torrent",
+    "tabs": [
+      "overview",
+      "peers",
+      "files",
+      "trackers"
+    ],
+    "errors": [],
+    "dismissed": true
+  },
+  {
+    "width": 360,
+    "section": "docker",
+    "tabs": [
+      "info",
+      "network",
+      "storage",
+      "env",
+      "logs",
+      "terminal",
+      "raw"
+    ],
+    "errors": [],
+    "icons": [
+      22,
+      22,
+      22,
+      22,
+      22,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "dismissed": true,
+    "logs": true,
+    "selectAll": true,
+    "cancelled": true
+  },
+  {
+    "width": 1360,
+    "section": "gobang",
+    "tabs": [
+      "STANDARD",
+      "HARD",
+      "NIGHTMARE"
+    ],
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "section": "torrent",
+    "tabs": [
+      "overview",
+      "peers",
+      "files",
+      "trackers"
+    ],
+    "errors": [],
+    "dismissed": true
+  },
+  {
+    "width": 1360,
+    "section": "docker",
+    "tabs": [
+      "info",
+      "network",
+      "storage",
+      "env",
+      "logs",
+      "terminal",
+      "raw"
+    ],
+    "errors": [],
+    "icons": [
+      22,
+      22,
+      22,
+      22,
+      22,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "dismissed": true,
+    "logs": true,
+    "selectAll": true,
+    "cancelled": true
+  }
+]

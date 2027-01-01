@@ -33,6 +33,7 @@ const filters = defineModel<{
 }>('filters', { required: true })
 
 const props = defineProps<{
+  catalogOnly?: boolean
   summary: SaveptResult['summary'] | undefined
   loading: boolean
   sites: SaveptSiteCard[]
@@ -114,14 +115,18 @@ onBeforeUnmount(() => document.removeEventListener('click', handleDocumentClick)
         <div class="spt-pulse-icon"><SptIcon name="heart-pulse" :size="22" /></div>
         <div>
           <h1 class="spt-header__title">{{ t('sh.title') }}</h1>
-          <p class="spt-header__desc">{{ t('sh.desc') }}</p>
+          <p class="spt-header__desc">
+            {{ t(catalogOnly ? 'sh.offline' : 'sh.desc') }}
+          </p>
         </div>
       </div>
 
-      <div class="spt-vitals">
+      <div v-if="summary" class="spt-vitals">
         <div class="spt-vital spt-vital--total">
           <span class="spt-vital__value">{{ summary?.total ?? 0 }}</span>
-          <span class="spt-vital__label">{{ t('sh.watching') }}</span>
+          <span class="spt-vital__label">
+            {{ t(catalogOnly ? 'sh.listed' : 'sh.watching') }}
+          </span>
         </div>
         <div class="spt-vital__divider" />
         <div class="spt-vital spt-vital--healthy">
@@ -158,7 +163,7 @@ onBeforeUnmount(() => document.removeEventListener('click', handleDocumentClick)
       </div>
 
       <div class="spt-header__actions">
-        <span class="spt-meta-pill">
+        <span v-if="summary" class="spt-meta-pill">
           <SptIcon name="globe" :size="14" />
           {{ summary?.internal ?? 0 }}/{{ summary?.external ?? 0 }} {{ t('sh.intExt') }}
         </span>

@@ -8,6 +8,7 @@ import TransferConfigDialog from '@/components/transfer/TransferConfigDialog.vue
 import TransferMoreDialogs from '@/components/transfer/TransferMoreDialogs.vue'
 import { useI18n } from 'vue-i18n'
 import MediaPoster from '@/components/MediaPoster.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import { Delete, Plus } from '@element-plus/icons-vue'
 import { useTransfer } from './useTransfer'
@@ -18,6 +19,7 @@ const { t } = useI18n()
 const {
   list,
   loading,
+  listFailed,
   statusFilter,
   viewMode,
   pendingItems,
@@ -126,37 +128,44 @@ function fmtTime(v?: string | number) {
         <p class="sub">{{ t('transfer.subtitle') }}</p>
       </div>
       <div class="actions">
-        <el-radio-group v-model="viewMode" size="small" @change="load">
-          <el-radio-button value="history">{{ t('transfer.view.history') }}</el-radio-button>
-          <el-radio-button value="pending">{{ t('transfer.view.pending') }}</el-radio-button>
+        <el-button type="primary" @click="openOrganize">{{
+          t('transfer.organize')
+        }}</el-button>
+        <el-button size="small" @click="sweep">{{ t('transfer.sweep') }}</el-button>
+        <el-button size="small" @click="openConfig">{{ t('transfer.config') }}</el-button>
+        <el-button size="small" @click="openDirwatch">{{ t('transfer.dirwatch') }}</el-button>
+      </div>
+    </header>
+
+    <div class="card solid-card">
+      <div class="actions list-actions">
+        <el-radio-group v-model="viewMode">
+          <el-radio-button
+            value="history">{{ t('transfer.view.history') }}</el-radio-button>
+          <el-radio-button
+            value="pending">{{ t('transfer.view.pending') }}</el-radio-button>
         </el-radio-group>
-        <el-select
-          v-model="statusFilter"
-          size="small"
-          style="width: 110px"
-          :disabled="viewMode === 'pending'"
-          @change="load"
-        >
+        <el-select v-if="viewMode === 'history'" v-model="statusFilter"
+          :aria-label="t('cloud.status')" :placeholder="t('assessment.filter.all')"
+          class="status-filter">
           <el-option :label="t('assessment.filter.all')" value="" />
           <el-option :label="t('transfer.st.success')" value="success" />
           <el-option :label="t('transfer.st.failed')" value="failed" />
           <el-option :label="t('transfer.st.skipped')" value="skipped" />
         </el-select>
-        <el-button size="small" @click="load" :loading="loading">{{ t('common.refresh') }}</el-button>
-        <el-button size="small" @click="sweep">{{ t('transfer.sweep') }}</el-button>
-        <el-button size="small" type="primary" @click="openOrganize">{{ t('transfer.organize') }}</el-button>
-        <el-button size="small" @click="openConfig">{{ t('transfer.config') }}</el-button>
-        <el-button size="small" @click="openDirwatch">{{ t('transfer.dirwatch') }}</el-button>
-        <el-button size="small" type="danger" plain :disabled="!selectedRows.length" @click="batchDeleteRows">
+        <el-button @click="load"
+          :loading="loading">{{ t('common.refresh') }}</el-button>
+        <el-button v-if="viewMode === 'history' && selectedRows.length && !listFailed"
+          type="danger" plain @click="batchDeleteRows">
           {{ t('transfer.batchDelete') }}{{ selectedRows.length ? `(${selectedRows.length})` : '' }}
         </el-button>
-        <el-button size="small" type="danger" plain @click="clearFailed">
+        <el-button v-if="viewMode === 'history' && !listFailed && (list.length || statusFilter === 'failed')"
+          type="danger" plain @click="clearFailed">
           {{ t('transfer.clearFailed') }}</el-button>
       </div>
-    </header>
-
-    <div class="card solid-card">
-      <div v-if="viewMode === 'pending'" v-loading="loading" :aria-busy="loading" class="pending-panel">
+      <LoadFailure v-if="listFailed"
+        :title="t('common.loadFailed')" @retry="load" />
+      <div v-else-if="viewMode === 'pending'" v-loading="loading" :aria-busy="loading" class="pending-panel">
         <el-alert
           v-if="!pendingEnabled"
           type="warning"
@@ -190,8 +199,9 @@ function fmtTime(v?: string | number) {
         </el-table>
       </div>
 
-      <div v-show="viewMode === 'history'">
+      <div v-else-if="loading || list.length">
         <el-table
+          :key="statusFilter"
           :data="filtered"
           v-loading="loading"
           :aria-busy="loading"
@@ -199,7 +209,7 @@ function fmtTime(v?: string | number) {
           row-key="id"
           @selection-change="handleSelectionChange"
         >
-          <el-table-column type="selection" width="36" :reserve-selection="true" fixed="left" />
+          <el-table-column type="selection" width="36" fixed="left" />
           <el-table-column :label="t('transfer.col.media')" min-width="220">
             <template #default="{ row }">
               <div class="media-cell">
@@ -265,6 +275,8 @@ function fmtTime(v?: string | number) {
           </template>
         </el-table>
       </div>
+      <EmptyState v-else
+        :title="t('transfer.noRecords')" :description="t('transfer.noRecordsSub')" />
     </div>
 
     <TransferConfigDialog

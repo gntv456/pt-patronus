@@ -27,6 +27,7 @@ mixin SearchOpsMixin on State<SearchPage> {
   List<int> _selectedSiteIds = []; // 种子搜索站点筛选，空=全部启用站
   bool _loading = false;
   bool _searched = false;
+  int _requestId = 0;
   String? _error; // 搜索失败文案（非空时列表区显示可重试错误态——审计 P1）
   String _category = '';
 
@@ -36,44 +37,72 @@ mixin SearchOpsMixin on State<SearchPage> {
   Future<void> _loadSites() async {
     try {
       final list = await SiteApi().list();
-      if (mounted) setState(() => _sites = list.where((s) => s.isActive).toList());
+      if (mounted) {
+        setState(() => _sites = list.where((s) => s.isActive).toList());
+      }
     } catch (_) {}
   }
 
   Future<void> _search() async {
+    if (!mounted) return;
     final kw = _ctrl.text.trim();
     if (kw.isEmpty) return;
+    // 结果可以直接推送下载。切换关键词/模式后旧请求不得再写回列表。
+    final id = ++_requestId;
     setState(() {
+      _resetResults();
       _loading = true;
-      _error = null;
     });
     try {
       if (_mode == SearchMode.torrent) {
-        _results = await SearchApi().search(kw, category: _category, siteIds: _selectedSiteIds);
+        final results = await SearchApi().search(
+          kw,
+          category: _category,
+          siteIds: _selectedSiteIds,
+        );
+        if (!mounted || id != _requestId) return;
+        _results = results;
       } else {
         final year = int.tryParse(_year) ?? 0;
-        _mediaResults = await MediaApi().search(kw, year);
+        final results = await MediaApi().search(kw, year);
+        if (!mounted || id != _requestId) return;
+        _mediaResults = results;
       }
-      _searched = true;
     } catch (e) {
-      // 失败也置 _searched + _error：让列表区显示可重试错误态，而非停在初始引导（审计 P1）
-      _error = _mode == SearchMode.torrent
-          ? '搜索失败：$e'
-          : '影视搜索失败（请先在「媒体源设置」配置 TMDB/豆瓣）';
-      setState(() => _searched = true);
-    } finally {
-      if (mounted) setState(() => _loading = false);
+      if (!mounted || id != _requestId) return;
+      _error = _mode == SearchMode.torrent ? '搜索失败：$e' : '影视搜索失败：$e';
     }
+    setState(() {
+      _loading = false;
+      _searched = true;
+    });
+  }
+
+  void _resetResults() {
+    _results = [];
+    _mediaResults = [];
+    _searched = false;
+    _loading = false;
+    _showFails = false;
+    _error = null;
+  }
+
+  void _onKeywordChanged(String _) {
+    _requestId++;
+    setState(_resetResults);
+  }
+
+  void _updateFilters(VoidCallback update) {
+    setState(update);
+    if (_searched || _loading) _search();
   }
 
   void _switchMode(SearchMode m) {
     if (_mode == m) return;
     setState(() {
+      _requestId++;
       _mode = m;
-      _results = [];
-      _mediaResults = [];
-      _searched = false;
-      _error = null;
+      _resetResults();
     });
   }
 
@@ -85,7 +114,8 @@ mixin SearchOpsMixin on State<SearchPage> {
           label: '分类',
           selected: _category,
           isDefault: _category.isEmpty,
-          onChanged: (v) => setState(() => _category = (v as String?) ?? ''),
+          onChanged: (v) =>
+              _updateFilters(() => _category = (v as String?) ?? ''),
           options: const [
             PTFilterOption<Object?>(value: '', label: '全部'),
             PTFilterOption<Object?>(value: 'movie', label: '电影'),
@@ -100,7 +130,7 @@ mixin SearchOpsMixin on State<SearchPage> {
         label: '年份',
         selected: _year,
         isDefault: _year.isEmpty,
-        onChanged: (v) => setState(() => _year = (v as String?) ?? ''),
+        onChanged: (v) => _updateFilters(() => _year = (v as String?) ?? ''),
         options: _yearOptions,
       ),
     ];
@@ -124,15 +154,16 @@ mixin SearchOpsMixin on State<SearchPage> {
                     size: 18,
                   ),
                   const SizedBox(width: 6),
-                  Text(
-                    '${failed.length} 个站点搜索失败',
-                    style: TextStyle(
-                      color: PTColors.warn,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 13,
+                  Expanded(
+                    child: Text(
+                      '${failed.length} 个站点搜索失败',
+                      style: TextStyle(
+                        color: PTColors.warn,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 13,
+                      ),
                     ),
                   ),
-                  const Spacer(),
                   Icon(
                     _showFails ? Icons.expand_less : Icons.expand_more,
                     color: context.dimText,
@@ -141,37 +172,20 @@ mixin SearchOpsMixin on State<SearchPage> {
               ),
             ),
             if (_showFails)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Column(
-                  children: failed
-                      .map(
-                        (s) => Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 3),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                '${s.siteName}：',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 12,
-                                ),
-                              ),
-                              Expanded(
-                                child: Text(
-                                  s.error,
-                                  style: const TextStyle(
-                                    color: Colors.redAccent,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      )
-                      .toList(),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxHeight: 150),
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  primary: false,
+                  padding: const EdgeInsets.only(top: 4),
+                  itemCount: failed.length,
+                  itemBuilder: (_, i) => Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    child: Text(
+                      '${failed[i].siteName}：${failed[i].error}',
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                  ),
                 ),
               ),
           ],
@@ -210,9 +224,10 @@ mixin SearchOpsMixin on State<SearchPage> {
     );
   }
 
-  Future<void> _download(SearchTorrent t) async {
-    if (t.downloadUrl.isEmpty) {
-      _toast('该站点暂不支持直接下载（如馒头，需后续 genDlToken）');
+  Future<void> _download(SearchTorrent t, {String? downloadUrl}) async {
+    final url = downloadUrl ?? t.downloadUrl;
+    if (url.isEmpty) {
+      _toast('该资源暂无可用下载链接');
       return;
     }
     List<Downloader> ds;
@@ -255,9 +270,9 @@ mixin SearchOpsMixin on State<SearchPage> {
         ],
       ),
     );
-    if (picked == null) return;
+    if (!mounted || picked == null) return;
     try {
-      await DownloaderApi().addTorrent(picked.id, t.downloadUrl);
+      await DownloaderApi().addTorrent(picked.id, url);
       _toast('已推送到 ${picked.name}');
     } catch (e) {
       _toast('失败：$e');

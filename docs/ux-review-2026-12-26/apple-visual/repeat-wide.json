@@ -1,0 +1,14 @@
+[
+  {
+    "width": 1360,
+    "lang": "en-US",
+    "errors": [
+      [
+        "return",
+        "page.goto: Timeout 6000ms exceeded. Call log: \u001b[2m  - navigating to \"http://127.0.0.1:18497/media-detail\", waiting until \"load\"\u001b[22m"
+      ]
+    ],
+    "checks": [],
+    "targets": []
+  }
+]

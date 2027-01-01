@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 The PTPatronus Authors
 
-import { ref, computed, type Ref } from 'vue'
+import { requestError } from '@/utils/requestError'
+import { ref, type Ref } from 'vue'
 import { i18n } from '@/i18n'
 import {
   siteApi,
@@ -163,8 +164,9 @@ export function useSitesActions(
       ElMessage.success(t('common.deleted'))
       await reload()
       await operationsMatrixReload()
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('common.deleteFailed'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('common.deleteFailed'))
     }
   }
 
@@ -177,8 +179,9 @@ export function useSitesActions(
     let preview: BatchDeletePreview
     try {
       preview = await siteApi.batchDeletePreview(ids)
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('opusesitesactions.k7'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('opusesitesactions.k7'))
       return
     }
     const drift =
@@ -206,8 +209,9 @@ export function useSitesActions(
       }
       await reload()
       await operationsMatrixReload()
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('opusesitesactions.k7'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('opusesitesactions.k7'))
     }
   }
 

@@ -5,6 +5,7 @@
 // 渲染层回归：辅种候选列表后端单次最多返回 500 条。表头原先只写 tasks.length，
 // 1300 条候选会被渲染成「候选任务（500）」——部分被当成全部。
 // 后端现在同时给出 total/truncated，这里验前端确实把真实条数说出来。
+import SptIcon from '@/components/SptIcon.vue'
 import { describe, expect, it, vi } from 'vitest'
 import { createApp } from 'vue'
 import { createI18n } from 'vue-i18n'
@@ -63,6 +64,7 @@ async function mountWith(payload: { tasks: Record<string, unknown>[]; total: num
   const app = createApp(Reseed)
   app.use(i18n)
   app.use(ElementPlus)
+  app.component('SptIcon', SptIcon)
   app.mount(el)
   await vi.waitFor(() => {
     if (!el.textContent?.includes('候选任务')) throw new Error('候选表头未渲染')

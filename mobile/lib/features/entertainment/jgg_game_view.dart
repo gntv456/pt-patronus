@@ -226,21 +226,22 @@ class _JggGameViewState extends State<JggGameView> {
         ),
       );
 
-  Widget _grid(bool busy) => Column(
-        children: _layout.map((row) {
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Row(
-              children: row.map((pos) {
-                if (pos == -1) {
-                  return Expanded(child: AspectRatio(aspectRatio: 1, child: _centerBtn(busy)));
-                }
-                return Expanded(child: AspectRatio(aspectRatio: 1, child: Padding(padding: const EdgeInsets.only(right: 8), child: _cell(pos))));
-              }).toList(),
-            ),
-          );
-        }).toList(),
-      );
+  Widget _grid(bool busy) {
+    final scaler = MediaQuery.textScalerOf(context);
+    final minHeight = scaler.scale(26) * 1.5 + scaler.scale(12) * 3 + 8;
+    return Column(children: [
+      for (final row in _layout)
+        Padding(padding: const EdgeInsets.only(bottom: 8), child: Row(children: [
+          for (final pos in row)
+            Expanded(child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: minHeight),
+              child: AspectRatio(aspectRatio: 1, child: pos == -1
+                  ? _centerBtn(busy)
+                  : Padding(padding: const EdgeInsets.only(right: 8), child: _cell(pos))),
+            )),
+        ])),
+    ]);
+  }
 
   Widget _centerBtn(bool busy) => GestureDetector(
         onTap: busy ? null : _spin,
@@ -281,7 +282,6 @@ class _JggGameViewState extends State<JggGameView> {
     );
   }
 
-  // 连抽按钮：2×2，emoji 档位。
   Widget _bulkActions(bool busy) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -343,7 +343,6 @@ class _JggGameViewState extends State<JggGameView> {
     );
   }
 
-  // 抽奖历史。
   Widget _historyView() => Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(

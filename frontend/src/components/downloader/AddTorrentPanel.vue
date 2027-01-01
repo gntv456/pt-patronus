@@ -52,23 +52,30 @@ function ok(r: DownloaderResult, msg: string): boolean {
 }
 
 async function submit() {
+  if (loading.value) return
+  const id = props.downloader.id
+  let n = 0
   const ul = kbToBytes(upLimit.value)
   const dl = kbToBytes(dlLimit.value)
-  const common = { category: category.value, tags: tags.value, save_path: savePath.value, paused: paused.value }
+  const common = {
+    category: category.value, tags: [...tags.value],
+    save_path: savePath.value, paused: paused.value,
+  }
   loading.value = true
   try {
     if (mode.value === 'url') {
-      if (!url.value) {
+      const link = url.value.trim()
+      if (!link) {
         ElMessage.warning(t('atp.urlRequired'))
         return
       }
-      const r = await downloaderApi.add(props.downloader.id, url.value, {
+      const r = await downloaderApi.add(id, link, {
         ...common,
         upload_limit: ul,
         download_limit: dl,
       })
       if (ok(r, t('common.added'))) {
-        url.value = ''
+        if (url.value.trim() === link) url.value = ''
         emit('added')
       }
     } else {
@@ -76,33 +83,32 @@ async function submit() {
         ElMessage.warning(t('atp.pickFile'))
         return
       }
-      let n = 0
-      for (const f of files.value) {
+      for (const f of [...files.value]) {
         const form = new FormData()
         form.append('file', f)
-        if (category.value) form.append('category', category.value)
-        if (savePath.value) form.append('save_path', savePath.value)
-        if (tags.value.length) form.append('tags', tags.value.join(','))
-        if (paused.value) form.append('paused', 'true')
+        if (common.category) form.append('category', common.category)
+        if (common.save_path) form.append('save_path', common.save_path)
+        if (common.tags.length) form.append('tags', common.tags.join(','))
+        if (common.paused) form.append('paused', 'true')
         if (ul) form.append('upload_limit', String(ul))
         if (dl) form.append('download_limit', String(dl))
-        const r = await downloaderApi.upload(props.downloader.id, form)
-        if (r.ok) n++
-        else {
+        const r = await downloaderApi.upload(id, form)
+        if (!r.ok) {
           ElMessage.warning(r.error || t('common.failed'))
           break
         }
-      }
-      if (n) {
-        ElMessage.success(t('atp.addedN', { n }))
-        files.value = []
-        emit('added')
+        n++
+        files.value = files.value.filter((item) => item !== f)
       }
     }
   } catch (e: unknown) {
     ElMessage.error((e as Error).message || t('common.requestFailed'))
   } finally {
     loading.value = false
+    if (n) {
+      ElMessage.success(t('atp.addedN', { n }))
+      emit('added')
+    }
   }
 }
 
@@ -149,7 +155,9 @@ function removeFile(i: number) {
       <div v-for="(f, i) in files" :key="f.name + i" class="file-item">
         <span class="fname">{{ f.name }}</span>
         <span class="fsize text-muted">{{ (f.size / 1024).toFixed(0) }} KB</span>
-        <el-button text size="small" @click="removeFile(i)">{{ t('common.remove') }}</el-button>
+        <el-button text size="small" :disabled="loading" @click="removeFile(i)">
+          {{ t('common.remove') }}
+        </el-button>
       </div>
     </div>
 

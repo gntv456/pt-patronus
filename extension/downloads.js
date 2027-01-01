@@ -13,9 +13,28 @@ export async function listDownloaders(cfg) {
   return body.downloaders || []
 }
 
-export async function listTorrents(cfg, dlId) {
-  const body = await api(cfg, `/api/v1/downloaders/${dlId}/torrents?limit=500`).catch((e) => ({ error: e.message }))
-  return { torrents: body.torrents || [], total: body.total || 0, error: body.error || '' }
+export async function listTorrents(cfg, dlId, offset = 0) {
+  const query = offset ? `&offset=${offset}` : ''
+  const body = await api(cfg, `/api/v1/downloaders/${dlId}/torrents?limit=500${query}`).catch((e) => ({ error: e.message }))
+  const torrents = body.torrents || []
+  return { torrents, total: body.total ?? torrents.length, error: body.error || '' }
+}
+
+// 「全部」需先读完所有页。若读取中断或任务集合发生变化，不对部分清单执行写操作。
+export async function listAllTorrents(cfg, dlId) {
+  const first = await listTorrents(cfg, dlId)
+  if (first.error) return first
+  const items = [...first.torrents]
+  while (items.length < first.total) {
+    const next = await listTorrents(cfg, dlId, items.length)
+    if (next.error) return next
+    if (!next.torrents.length || next.total !== first.total) break
+    items.push(...next.torrents)
+  }
+  if (items.length !== first.total || new Set(items.map(t => t.hash)).size !== items.length || items.some(t => !t.hash)) {
+    return { torrents: [], error: '任务清单有变化，请刷新后重试' }
+  }
+  return { torrents: items, total: items.length, error: '' }
 }
 
 // globalStats 下载器全局统计（含 free_space 剩余空间；协议不暴露时为 0）。
@@ -24,15 +43,18 @@ export async function globalStats(cfg, dlId) {
 }
 
 async function op(cfg, dlId, action, payload) {
-  return api(cfg, `/api/v1/downloaders/${dlId}/${action}`, {
+  const result = await api(cfg, `/api/v1/downloaders/${dlId}/${action}`, {
     method: 'POST',
     body: JSON.stringify(payload),
   })
+  // 下载器协议错误也会返回 HTTP 200；只有 ok 才能记入下载历史、清空输入框。
+  if (result?.ok !== true) throw new Error(result?.error || result?.message || '下载器未确认操作成功')
+  return result
 }
 
-// pause/resume/remove 按后端契约：hash 数组（单任务包装成 [hash]）。
-export const pauseTorrent = (cfg, dlId, hash) => op(cfg, dlId, 'pause', { hashes: [hash] })
-export const resumeTorrent = (cfg, dlId, hash) => op(cfg, dlId, 'resume', { hashes: [hash] })
+// 批量和单条都使用服务端的 hashes 数组，不逐条发请求。
+export const pauseTorrent = (cfg, dlId, hash) => op(cfg, dlId, 'pause', { hashes: [].concat(hash) })
+export const resumeTorrent = (cfg, dlId, hash) => op(cfg, dlId, 'resume', { hashes: [].concat(hash) })
 export const removeTorrent = (cfg, dlId, hash) => op(cfg, dlId, 'remove', { hashes: [hash] })
 
 // addByUrl 添加下载（种子链接/磁力；服务端按 URL 注册域反查站点凭据取 .torrent）。

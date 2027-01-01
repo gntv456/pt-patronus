@@ -7,26 +7,20 @@
 import { useI18n } from 'vue-i18n'
 import { ref, watch } from 'vue'
 import { downloaderApi, type Tracker } from '@/api/downloader'
+import { useTorrentList } from './useTorrentList'
 
 const { t } = useI18n()
 const props = defineProps<{ downloaderId: number; hash: string }>()
-const trackers = ref<Tracker[]>([])
+const { rows: trackers, loading, error, load } = useTorrentList<Tracker>(async () => {
+  const r = await downloaderApi.trackers(props.downloaderId, props.hash)
+  return { ...r, data: r.trackers }
+})
 const newUrl = ref('')
 const trackerError = ref('')
-const loading = ref(false)
-
-async function load() {
-  loading.value = true
-  try {
-    const r = await downloaderApi.trackers(props.downloaderId, props.hash)
-    trackers.value = r.trackers ?? []
-  } catch (e: unknown) {
-    ElMessage.warning((e as Error).message || t('common.loadFailed'))
-  } finally {
-    loading.value = false
-  }
-}
-watch(() => props.hash, load, { immediate: true })
+watch([() => props.downloaderId, () => props.hash], () => {
+  newUrl.value = trackerError.value = ''
+  load()
+}, { immediate: true })
 
 async function add() {
   trackerError.value = ''
@@ -39,23 +33,21 @@ async function add() {
     trackerError.value = t('td.trackerUrlFormat')
     return
   }
-  const r = await downloaderApi.addTrackers(props.downloaderId, props.hash, [newUrl.value.trim()])
-  if (r.ok) {
-    ElMessage.success(t('common.added'))
-    newUrl.value = ''
-    load()
-  } else {
-    ElMessage.warning(r.error || t('common.failed'))
-  }
+  await update(v, true)
 }
 
-async function remove(url: string) {
-  const r = await downloaderApi.removeTrackers(props.downloaderId, props.hash, [url])
-  if (r.ok) {
-    ElMessage.success(t('common.removed'))
+async function update(url: string, adding: boolean) {
+  const { downloaderId, hash } = props
+  try {
+    const fn = adding ? downloaderApi.addTrackers : downloaderApi.removeTrackers
+    const r = await fn(downloaderId, hash, [url])
+    if (!r.ok) return ElMessage.warning(r.error || t('common.failed'))
+    ElMessage.success(adding ? t('common.added') : t('common.removed'))
+    if (props.downloaderId !== downloaderId || props.hash !== hash) return
+    if (adding && newUrl.value.trim() === url) newUrl.value = ''
     load()
-  } else {
-    ElMessage.warning(r.error || t('common.failed'))
+  } catch (e) {
+    ElMessage.error((e as Error).message || t('common.requestFailed'))
   }
 }
 </script>
@@ -81,9 +73,12 @@ async function remove(url: string) {
     </div>
     <div v-for="(tr, i) in trackers" :key="tr.url + i" class="trow">
       <span class="turl" :title="tr.url">{{ tr.url }}</span>
-      <el-button text size="small" type="danger" @click="remove(tr.url)">{{ t('common.remove') }}</el-button>
+      <el-button text size="small" type="danger" @click="update(tr.url, false)">{{ t('common.remove') }}</el-button>
     </div>
-    <div v-if="!trackers.length && !loading" class="empty text-muted">{{ t('td.noTrackers') }}</div>
+    <div v-if="error" class="empty" role="alert">
+      {{ error }} <el-button text @click="load">{{ t('common.refresh') }}</el-button>
+    </div>
+    <div v-else-if="!trackers.length && !loading" class="empty text-muted">{{ t('td.noTrackers') }}</div>
   </div>
 </template>
 

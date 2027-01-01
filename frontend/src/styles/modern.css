@@ -594,10 +594,20 @@ html { scroll-padding-top: var(--header-height); }
 .pt-badge--success,
 .pt-badge--danger,
 .pt-badge--warn,
-  .el-button--primary:not(.is-plain):not(.is-disabled),
-  .el-button--success:not(.is-plain):not(.is-disabled),
-  .el-button--danger:not(.is-plain):not(.is-disabled) {
+  .el-button--primary:not(.is-plain,.is-link,.is-text,.is-disabled),
+  .el-button--success:not(.is-plain,.is-link,.is-text,.is-disabled),
+  .el-button--danger:not(.is-plain,.is-link,.is-text,.is-disabled) {
   color: var(--color-on-accent) !important;
+}
+/* A transparent action needs a foreground paired with the surface. */
+.el-button--primary:is(.is-link, .is-text):not(.is-disabled) {
+  color: var(--pt-info-fg) !important;
+}
+.el-button--danger:is(.is-link, .is-text):not(.is-disabled) {
+  color: var(--pt-danger-fg) !important;
+}
+.el-button--success:is(.is-link, .is-text):not(.is-disabled) {
+  color: var(--pt-success-fg) !important;
 }
 .pt-btn:active { transform: none !important; }
 .pt-btn { border-radius: var(--radius-control) !important; }
@@ -757,8 +767,9 @@ body.classic-ui .pt-btn--primary { background: linear-gradient(135deg, #6c5ce7, 
  * 系统开启「增加对比度」时加深边框与弱化文字；Windows 强制颜色模式下
  * 用系统色重画边框与焦点环，避免自定义色被覆盖后不可见。 */
 @media (prefers-contrast: more) {
-  :root {
-    --color-border: var(--color-border-strong);
+  :root,
+  :root.dark {
+    --color-border: var(--color-text-muted) !important;
     --color-text-secondary: var(--color-text);
     --color-text-muted: var(--color-text-secondary);
   }
@@ -775,8 +786,21 @@ body.classic-ui .pt-btn--primary { background: linear-gradient(135deg, #6c5ce7, 
   }
 }
 
+@media (prefers-reduced-transparency: reduce) {
+  body.classic-ui .glass,
+  body.classic-ui .glass-bar {
+    background: var(--color-surface) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  :root {
+    --dur-fast: 0ms !important;
+    --dur-base: 0ms !important;
+    --dur-slow: 0ms !important;
+  }
+  :root *, :root *::before, :root *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

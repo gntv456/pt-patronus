@@ -1,0 +1,898 @@
+[
+  {
+    "file": "frontend/src/components/CelebrityDialog.vue",
+    "line": 22,
+    "tag": "el-dialog",
+    "label": "profile?.name || t('cel.title')",
+    "key": "visible",
+    "width": "560px",
+    "id": 0
+  },
+  {
+    "file": "frontend/src/components/FileManagerDialogs.vue",
+    "line": 98,
+    "tag": "el-dialog",
+    "label": "editingId ? t('fmd.editStorage') : t('fmd.addStorage')",
+    "key": "storageDialog",
+    "width": "460",
+    "id": 3
+  },
+  {
+    "file": "frontend/src/components/FileManagerDialogs.vue",
+    "line": 109,
+    "tag": "el-radio-group",
+    "key": "form.type",
+    "id": 4
+  },
+  {
+    "file": "frontend/src/components/FileManagerDialogs.vue",
+    "line": 180,
+    "tag": "el-dialog",
+    "label": "t('filemanager.newFolder')",
+    "key": "mkdirVisible",
+    "width": "360",
+    "id": 5
+  },
+  {
+    "file": "frontend/src/components/FileManagerDialogs.vue",
+    "line": 196,
+    "tag": "el-dialog",
+    "label": "t('fmd.rename')",
+    "key": "renameVisible",
+    "width": "360",
+    "id": 6
+  },
+  {
+    "file": "frontend/src/components/FileManagerDialogs.vue",
+    "line": 205,
+    "tag": "el-dialog",
+    "label": "moveCopyMode === 'move' ? t('fmd.moveTo') : t('fmd.copyTo')",
+    "key": "moveCopyVisible",
+    "width": "560",
+    "id": 7
+  },
+  {
+    "file": "frontend/src/components/FileManagerDialogs.vue",
+    "line": 234,
+    "tag": "el-dialog",
+    "label": "t('fmd.genStrm')",
+    "key": "strmVisible",
+    "width": "480",
+    "id": 8
+  },
+  {
+    "file": "frontend/src/components/FileManagerExtraDialogs.vue",
+    "line": 62,
+    "tag": "el-dialog",
+    "label": "t('fme.editTitle')",
+    "key": "editVisible",
+    "width": "min(940px, 96vw)",
+    "id": 9
+  },
+  {
+    "file": "frontend/src/components/FileManagerExtraDialogs.vue",
+    "line": 95,
+    "tag": "el-dialog",
+    "label": "t('fme.archiveTitle')",
+    "key": "archiveVisible",
+    "width": "420px",
+    "id": 10
+  },
+  {
+    "file": "frontend/src/components/FileManagerExtraDialogs.vue",
+    "line": 106,
+    "tag": "el-radio-group",
+    "key": "archiveFmt",
+    "id": 11
+  },
+  {
+    "file": "frontend/src/components/FileManagerExtraDialogs.vue",
+    "line": 137,
+    "tag": "el-dialog",
+    "label": "t('fme.chmodTitle')",
+    "key": "chmodVisible",
+    "width": "400px",
+    "id": 12
+  },
+  {
+    "file": "frontend/src/components/FileManagerExtraDialogs.vue",
+    "line": 175,
+    "tag": "el-dialog",
+    "label": "t('fme.previewTitle', { name: previewTarget?.name ?? '' })",
+    "key": "previewVisible",
+    "width": "min(940px, 96vw)",
+    "id": 13
+  },
+  {
+    "file": "frontend/src/components/ReseedMissingDialog.vue",
+    "line": 24,
+    "tag": "el-dialog",
+    "label": "t('rmd.title')",
+    "key": "visible",
+    "width": "640px",
+    "id": 18
+  },
+  {
+    "file": "frontend/src/components/SearchPushDialog.vue",
+    "line": 55,
+    "tag": "el-dialog",
+    "key": "visible",
+    "width": "min(520px, 94vw)",
+    "id": 19
+  },
+  {
+    "file": "frontend/src/components/SiteFilterDialog.vue",
+    "line": 65,
+    "tag": "el-dialog",
+    "label": "title || t('sfd.title')",
+    "key": "visible",
+    "width": "760px",
+    "id": 20
+  },
+  {
+    "file": "frontend/src/components/SiteTorrentFindDialog.vue",
+    "line": 130,
+    "tag": "el-dialog",
+    "label": "t('stfd.title', { name: title })",
+    "key": "visible",
+    "width": "min(1560px, 98vw)",
+    "id": 21
+  },
+  {
+    "file": "frontend/src/components/TorrentDetailDrawer.vue",
+    "line": 43,
+    "tag": "el-drawer",
+    "label": "t('tddr.title')",
+    "key": "visible",
+    "width": "50%",
+    "id": 22
+  },
+  {
+    "file": "frontend/src/components/brushflow/BrushFlowFormDialog.vue",
+    "line": 70,
+    "tag": "el-dialog",
+    "label": "editing ? t('brushflow.editTitle') : t('brushflow.newTitle')",
+    "key": "visible",
+    "width": "640px",
+    "id": 23
+  },
+  {
+    "file": "frontend/src/components/brushflow/BrushFlowFormDialog.vue",
+    "line": 133,
+    "tag": "el-collapse-item",
+    "key": "del",
+    "id": 24
+  },
+  {
+    "file": "frontend/src/components/brushflow/BrushFlowFormDialog.vue",
+    "line": 140,
+    "tag": "el-radio-group",
+    "key": "form.delete_logic",
+    "id": 25
+  },
+  {
+    "file": "frontend/src/components/brushflow/BrushFlowFormDialog.vue",
+    "line": 198,
+    "tag": "el-collapse-item",
+    "key": "conc",
+    "id": 26
+  },
+  {
+    "file": "frontend/src/components/cloud/CloudDialogs.vue",
+    "line": 79,
+    "tag": "el-dialog",
+    "label": "t('cloud.authTitle')",
+    "key": "showAuth115",
+    "width": "480px",
+    "id": 27
+  },
+  {
+    "file": "frontend/src/components/dashboard/DashboardExportDialog.vue",
+    "line": 133,
+    "tag": "el-dialog",
+    "label": "t('ded.title')",
+    "key": "modelValue",
+    "width": "560px",
+    "id": 36
+  },
+  {
+    "file": "frontend/src/components/dashboard/DashboardExportDialog.vue",
+    "line": 144,
+    "tag": "el-radio-group",
+    "key": "config.theme",
+    "id": 37
+  },
+  {
+    "file": "frontend/src/components/dashboard/DashboardQuickTools.vue",
+    "line": 167,
+    "tag": "el-radio-group",
+    "key": "aesBits",
+    "width": "small",
+    "id": 38
+  },
+  {
+    "file": "frontend/src/components/dashboard/DashboardWidgets.vue",
+    "line": 136,
+    "tag": "el-dialog",
+    "label": "t('dwg.customizeTitle')",
+    "key": "customizeOpen",
+    "width": "480px",
+    "id": 39
+  },
+  {
+    "file": "frontend/src/components/downloader/AddTorrentPanel.vue",
+    "line": 120,
+    "tag": "el-radio-group",
+    "key": "mode",
+    "width": "small",
+    "id": 40
+  },
+  {
+    "file": "frontend/src/components/downloader/TorrentDrawer.vue",
+    "line": 273,
+    "tag": "el-dialog",
+    "label": "dialogTitle",
+    "key": "dialogOpen",
+    "width": "480",
+    "id": 48
+  },
+  {
+    "file": "frontend/src/components/downloader/TorrentDrawer.vue",
+    "line": 369,
+    "tag": "el-dialog",
+    "label": "t('tw.catManage')",
+    "key": "catManageVisible",
+    "width": "480",
+    "id": 49
+  },
+  {
+    "file": "frontend/src/components/downloader/TorrentTable.vue",
+    "line": 354,
+    "tag": "el-dialog",
+    "label": "t('tt.moreActions')",
+    "key": "actionVisible",
+    "width": "420",
+    "id": 50
+  },
+  {
+    "file": "frontend/src/components/mediaserver/MediaServerDialogs.vue",
+    "line": 53,
+    "tag": "el-dialog",
+    "label": "t('mediaserver.healthTitle')",
+    "key": "showHealth",
+    "width": "860px",
+    "id": 51
+  },
+  {
+    "file": "frontend/src/components/mediaserver/MediaServerDialogs.vue",
+    "line": 175,
+    "tag": "el-dialog",
+    "label": "editing ? t('mediaserver.editTitle') : t('mediaserver.addTitle')",
+    "key": "showForm",
+    "width": "560px",
+    "id": 52
+  },
+  {
+    "file": "frontend/src/components/mediaserver/MediaServerReportDialog.vue",
+    "line": 32,
+    "tag": "el-dialog",
+    "label": "t('mediaserver.reportTitle', { name: serverName })",
+    "key": "showReport",
+    "width": "820px",
+    "id": 53
+  },
+  {
+    "file": "frontend/src/components/monitor/AgentManager.vue",
+    "line": 107,
+    "tag": "el-dialog",
+    "label": "t('am.title')",
+    "key": "visible",
+    "width": "760px",
+    "id": 54
+  },
+  {
+    "file": "frontend/src/components/monitor/DeviceDetail.vue",
+    "line": 54,
+    "tag": "el-drawer",
+    "key": "visible",
+    "width": "min(900px, 94vw)",
+    "id": 55
+  },
+  {
+    "file": "frontend/src/components/monitor/DeviceForm.vue",
+    "line": 175,
+    "tag": "el-dialog",
+    "label": "isEdit ? t('deviceform.edit') : t('deviceform.add')",
+    "key": "visible",
+    "width": "480px",
+    "id": 56
+  },
+  {
+    "file": "frontend/src/components/nas/NasConfigDrawer.vue",
+    "line": 110,
+    "tag": "el-radio-group",
+    "key": "form.format",
+    "id": 60
+  },
+  {
+    "file": "frontend/src/components/nas/NasHelpDialog.vue",
+    "line": 15,
+    "tag": "el-dialog",
+    "label": "t('nh.title')",
+    "key": "visible",
+    "width": "620px",
+    "id": 64
+  },
+  {
+    "file": "frontend/src/components/nas/NasTerminalDrawer.vue",
+    "line": 231,
+    "tag": "el-drawer",
+    "label": "target ? ti('ntd.titleWith', { name: target.name }) : ti('ntd.title')",
+    "key": "visible",
+    "width": "min(860px, 96vw)",
+    "id": 65
+  },
+  {
+    "file": "frontend/src/components/ops/ComposeProjects.vue",
+    "line": 158,
+    "tag": "el-drawer",
+    "label": "t('cp.projectTitle', { name: detailName })",
+    "key": "detailVisible",
+    "width": "60%",
+    "id": 66
+  },
+  {
+    "file": "frontend/src/components/ops/ComposeProjects.vue",
+    "line": 173,
+    "tag": "el-drawer",
+    "label": "t('cp.outputTitle')",
+    "key": "outputVisible",
+    "width": "50%",
+    "id": 67
+  },
+  {
+    "file": "frontend/src/components/ops/DockerAppStore.vue",
+    "line": 121,
+    "tag": "el-dialog",
+    "label": "t('das.title')",
+    "key": "visible",
+    "width": "940px",
+    "id": 68
+  },
+  {
+    "file": "frontend/src/components/ops/DockerComposeLocal.vue",
+    "line": 150,
+    "tag": "el-dialog",
+    "label": "t('dcl.title')",
+    "key": "visible",
+    "width": "820px",
+    "id": 69
+  },
+  {
+    "file": "frontend/src/components/ops/DockerComposeLocal.vue",
+    "line": 247,
+    "tag": "el-drawer",
+    "label": "t('dcl.tplTitle')",
+    "key": "templateDrawer",
+    "width": "480px",
+    "id": 70
+  },
+  {
+    "file": "frontend/src/components/ops/DockerCreateDialog.vue",
+    "line": 103,
+    "tag": "el-dialog",
+    "label": "t('dw.title')",
+    "key": "visible",
+    "width": "560px",
+    "id": 71
+  },
+  {
+    "file": "frontend/src/components/ops/DockerCreateWizard.vue",
+    "line": 201,
+    "tag": "el-dialog",
+    "label": "t('dw.title')",
+    "key": "visible",
+    "width": "720px",
+    "id": 72
+  },
+  {
+    "file": "frontend/src/components/ops/DockerCreateWizard.vue",
+    "line": 210,
+    "tag": "el-steps",
+    "id": 73
+  },
+  {
+    "file": "frontend/src/components/ops/DockerExecTerminal.vue",
+    "line": 71,
+    "tag": "el-drawer",
+    "label": "t('det.title', { name: container })",
+    "key": "visible",
+    "width": "70%",
+    "id": 83
+  },
+  {
+    "file": "frontend/src/components/ops/OpsDisk.vue",
+    "line": 333,
+    "tag": "el-dialog",
+    "label": "t('opsdisk.partAndMount')",
+    "key": "partDialog",
+    "width": "480px",
+    "id": 84
+  },
+  {
+    "file": "frontend/src/components/ops/OpsDisk.vue",
+    "line": 340,
+    "tag": "el-radio-group",
+    "key": "partForm.fstype",
+    "id": 85
+  },
+  {
+    "file": "frontend/src/components/ops/OpsDisk.vue",
+    "line": 366,
+    "tag": "el-dialog",
+    "label": "t('opsdisk.mountTitle')",
+    "key": "mountDialog",
+    "width": "420px",
+    "id": 86
+  },
+  {
+    "file": "frontend/src/components/ops/OpsDockerLogDialogs.vue",
+    "line": 42,
+    "tag": "el-dialog",
+    "label": "t('opsdocker.composeDeploy')",
+    "key": "composeVisible",
+    "width": "500px",
+    "id": 88
+  },
+  {
+    "file": "frontend/src/components/ops/OpsDockerLogDialogs.vue",
+    "line": 58,
+    "tag": "el-dialog",
+    "label": "t('opsdocker.pullImage')",
+    "key": "pullDialog",
+    "width": "500px",
+    "id": 89
+  },
+  {
+    "file": "frontend/src/components/ops/OpsSsh.vue",
+    "line": 297,
+    "tag": "el-dialog",
+    "label": "t('ssh.cfgTitle')",
+    "key": "configVisible",
+    "width": "440px",
+    "id": 90
+  },
+  {
+    "file": "frontend/src/components/ops/OpsTerminal.vue",
+    "line": 286,
+    "tag": "el-dialog",
+    "label": "t('ot.quickCmds')",
+    "key": "cmdDialogVisible",
+    "width": "500px",
+    "id": 91
+  },
+  {
+    "file": "frontend/src/components/ops/OpsTerminal.vue",
+    "line": 303,
+    "tag": "el-dialog",
+    "label": "t('ot.termConfig')",
+    "key": "configVisible",
+    "width": "400px",
+    "id": 92
+  },
+  {
+    "file": "frontend/src/components/ops/OpsTerminal.vue",
+    "line": 309,
+    "tag": "el-radio-group",
+    "key": "termConfig.theme",
+    "id": 93
+  },
+  {
+    "file": "frontend/src/components/plugins/PluginActionDialog.vue",
+    "line": 33,
+    "tag": "el-dialog",
+    "label": "t('pa2.title', { name: spec?.label || '' })",
+    "key": "visible",
+    "width": "640px",
+    "id": 94
+  },
+  {
+    "file": "frontend/src/components/savept/SaveptAnnivCalendarDialog.vue",
+    "line": 110,
+    "tag": "el-dialog",
+    "label": "t('sac.title')",
+    "key": "visible",
+    "width": "620px",
+    "id": 95
+  },
+  {
+    "file": "frontend/src/components/savept/SaveptSiteDetail.vue",
+    "line": 114,
+    "tag": "div",
+    "role": "dialog",
+    "label": "t('ssc.dTitle')",
+    "id": 96
+  },
+  {
+    "file": "frontend/src/components/search/TorrentFindMoreDialog.vue",
+    "line": 33,
+    "tag": "el-dialog",
+    "label": "t('tfd.otherSources')",
+    "key": "visible",
+    "width": "min(420px, 92vw)",
+    "id": 97
+  },
+  {
+    "file": "frontend/src/components/search/TorrentPushDialog.vue",
+    "line": 57,
+    "tag": "el-dialog",
+    "label": "t('spd.title')",
+    "key": "visible",
+    "width": "min(520px, 94vw)",
+    "id": 98
+  },
+  {
+    "file": "frontend/src/components/settings/CookieCloudPanel.vue",
+    "line": 50,
+    "tag": "el-radio-group",
+    "key": "ccForm.mode",
+    "id": 99
+  },
+  {
+    "file": "frontend/src/components/settings/GeneralPanel.vue",
+    "line": 64,
+    "tag": "el-radio-group",
+    "key": "normalized().theme",
+    "width": "small",
+    "id": 100
+  },
+  {
+    "file": "frontend/src/components/settings/GeneralPanel.vue",
+    "line": 210,
+    "tag": "el-dialog",
+    "label": "t('gp.newVersion', { v: updateInfo?.latestVersion ?? '' })",
+    "key": "updateDlgVisible",
+    "width": "560px",
+    "id": 101
+  },
+  {
+    "file": "frontend/src/components/settings/GeneralPanel.vue",
+    "line": 259,
+    "tag": "el-dialog",
+    "label": "t('gp.help')",
+    "key": "helpVisible",
+    "width": "560px",
+    "id": 102
+  },
+  {
+    "file": "frontend/src/components/settings/NotificationChannelsMore.vue",
+    "line": 285,
+    "tag": "el-dialog",
+    "label": "t('notif.qrTitle')",
+    "key": "wxQrVisible",
+    "width": "320px",
+    "id": 103
+  },
+  {
+    "file": "frontend/src/components/settings/TgBotAuthMode.vue",
+    "line": 52,
+    "tag": "el-radio-group",
+    "key": "modelValue",
+    "width": "small",
+    "id": 104
+  },
+  {
+    "file": "frontend/src/components/sites/SiteMatrixHistoryDialog.vue",
+    "line": 52,
+    "tag": "el-dialog",
+    "label": "t('smh.title', { name: siteName })",
+    "key": "visible",
+    "width": "780px",
+    "id": 105
+  },
+  {
+    "file": "frontend/src/components/sites/SitesRecordsDrawer.vue",
+    "line": 25,
+    "tag": "el-drawer",
+    "label": "t('sites.records')",
+    "key": "modelValue",
+    "width": "600",
+    "id": 106
+  },
+  {
+    "file": "frontend/src/components/transfer/TransferMoreDialogs.vue",
+    "line": 90,
+    "tag": "el-dialog",
+    "label": "t('transfer.dirSyncTitle')",
+    "key": "showDirSync",
+    "width": "760px",
+    "id": 109
+  },
+  {
+    "file": "frontend/src/components/transfer/TransferMoreDialogs.vue",
+    "line": 153,
+    "tag": "el-dialog",
+    "label": "t('transfer.tagsTitle')",
+    "key": "showTags",
+    "width": "720px",
+    "id": 110
+  },
+  {
+    "file": "frontend/src/components/transfer/TransferMoreDialogs.vue",
+    "line": 217,
+    "tag": "el-dialog",
+    "label": "t('transfer.identifyTitle')",
+    "key": "showIdentify",
+    "width": "720px",
+    "id": 111
+  },
+  {
+    "file": "frontend/src/components/transfer/TransferMoreDialogs.vue",
+    "line": 295,
+    "tag": "el-dialog",
+    "label": "t('transfer.categoriesTitle')",
+    "key": "showCategories",
+    "width": "640px",
+    "id": 112
+  },
+  {
+    "file": "frontend/src/components/transfer/TransferMoreDialogs.vue",
+    "line": 353,
+    "tag": "el-radio-group",
+    "key": "selHash",
+    "id": 115
+  },
+  {
+    "file": "frontend/src/layouts/AppSidebar.vue",
+    "line": 99,
+    "tag": "aside",
+    "role": "mobileNavOpen ? 'dialog' : undefined",
+    "label": "t('ml.navigation')",
+    "key": "app-sidebar",
+    "id": 116
+  },
+  {
+    "file": "frontend/src/views/BrushFlow.vue",
+    "line": 362,
+    "tag": "el-dialog",
+    "label": "t('brushflow.seedsTitle', { name: seedsTask })",
+    "key": "showSeeds",
+    "width": "min(640px, 92vw)",
+    "id": 122
+  },
+  {
+    "file": "frontend/src/views/Contract.vue",
+    "line": 242,
+    "tag": "el-dialog",
+    "label": "editing ? t('contract.editTitle') : t('contract.newTitle')",
+    "key": "showForm",
+    "width": "min(480px, 92vw)",
+    "id": 124
+  },
+  {
+    "file": "frontend/src/views/Downloaders.vue",
+    "line": 359,
+    "tag": "el-radio-group",
+    "key": "form.type",
+    "id": 126
+  },
+  {
+    "file": "frontend/src/views/Harem.vue",
+    "line": 205,
+    "tag": "el-dialog",
+    "label": "t('harem.rxTitle')",
+    "key": "exportVisible",
+    "width": "min(560px, 92vw)",
+    "id": 131
+  },
+  {
+    "file": "frontend/src/views/Harem.vue",
+    "line": 213,
+    "tag": "el-dialog",
+    "label": "detail ? detail.site_name + ' ' + t('harem.members') : ''",
+    "key": "!!detail",
+    "width": "min(640px, 92vw)",
+    "id": 132
+  },
+  {
+    "file": "frontend/src/views/MedalWall.vue",
+    "line": 257,
+    "tag": "el-drawer",
+    "label": "detail?.name || t('medalwall.detailTitle')",
+    "key": "drawer",
+    "width": "min(380px, 92vw)",
+    "id": 133
+  },
+  {
+    "file": "frontend/src/views/MediaDetail.vue",
+    "line": 226,
+    "tag": "el-dialog",
+    "label": "moreTitle",
+    "key": "moreVisible",
+    "width": "min(960px, calc(100% - 32px))",
+    "id": 134
+  },
+  {
+    "file": "frontend/src/views/MediaServer.vue",
+    "line": 309,
+    "tag": "el-dialog",
+    "label": "t('mediaserver.libsTitle', { name: libsServer?.name ?? '' })",
+    "key": "showLibs",
+    "width": "720px",
+    "id": 135
+  },
+  {
+    "file": "frontend/src/views/MediaServer.vue",
+    "line": 348,
+    "tag": "el-dialog",
+    "label": "t('mediaserver.dupTitle', { name: libsServer?.name ?? '' })",
+    "key": "showDup",
+    "width": "820px",
+    "id": 136
+  },
+  {
+    "file": "frontend/src/views/Messages.vue",
+    "line": 222,
+    "tag": "el-drawer",
+    "label": "detail?.title || ''",
+    "key": "!!detail",
+    "width": "min(480px, 92vw)",
+    "id": 137
+  },
+  {
+    "file": "frontend/src/views/Messages.vue",
+    "line": 245,
+    "tag": "el-dialog",
+    "label": "t('messages.replyTitle')",
+    "key": "replyVisible",
+    "width": "500",
+    "id": 138
+  },
+  {
+    "file": "frontend/src/views/NasServer.vue",
+    "line": 486,
+    "tag": "el-dialog",
+    "label": "previewTarget?.name + ' · ' + t('nas.liveView')",
+    "key": "previewVisible",
+    "width": "640px",
+    "id": 141
+  },
+  {
+    "file": "frontend/src/views/PluginActionDialog.vue",
+    "line": 37,
+    "tag": "el-dialog",
+    "label": "t('pa2.title', { name: spec?.label || '' })",
+    "key": "visible",
+    "width": "min(640px, 94vw)",
+    "id": 145
+  },
+  {
+    "file": "frontend/src/views/PluginAuditDialog.vue",
+    "line": 54,
+    "tag": "el-dialog",
+    "label": "t('pad.title', { name: target?.name || '' })",
+    "key": "visible",
+    "width": "min(980px, 94vw)",
+    "id": 146
+  },
+  {
+    "file": "frontend/src/views/PluginConfigDialog.vue",
+    "line": 107,
+    "tag": "el-dialog",
+    "label": "dialogTitle",
+    "key": "visible",
+    "width": "min(680px, 94vw)",
+    "id": 147
+  },
+  {
+    "file": "frontend/src/views/PluginConfigDialog.vue",
+    "line": 124,
+    "tag": "el-collapse-item",
+    "key": "g.name",
+    "loop": "g in sections",
+    "id": 148
+  },
+  {
+    "file": "frontend/src/views/PluginLogsDialog.vue",
+    "line": 49,
+    "tag": "el-dialog",
+    "label": "t('pld.title')",
+    "key": "visible",
+    "width": "min(900px, 94vw)",
+    "id": 149
+  },
+  {
+    "file": "frontend/src/views/PluginMarketSection.vue",
+    "line": 240,
+    "tag": "el-dialog",
+    "label": "t('pms.instTitle', { id: instancePluginId })",
+    "key": "instancesVisible",
+    "width": "560px",
+    "id": 150
+  },
+  {
+    "file": "frontend/src/views/PluginMarketSection.vue",
+    "line": 314,
+    "tag": "el-dialog",
+    "label": "t('pms.srcTitle')",
+    "key": "marketSourceVisible",
+    "width": "560px",
+    "id": 151
+  },
+  {
+    "file": "frontend/src/views/PluginTrustDialog.vue",
+    "line": 66,
+    "tag": "el-dialog",
+    "label": "labels.title",
+    "key": "visible",
+    "width": "560px",
+    "id": 152
+  },
+  {
+    "file": "frontend/src/views/Reseed.vue",
+    "line": 204,
+    "tag": "el-radio-group",
+    "key": "statusFilter",
+    "width": "small",
+    "id": 156
+  },
+  {
+    "file": "frontend/src/views/Rss.vue",
+    "line": 361,
+    "tag": "el-drawer",
+    "label": "t('rss.itemsTitle', { name: itemsTitle })",
+    "key": "showItems",
+    "width": "min(720px, calc(100% - 32px))",
+    "id": 158
+  },
+  {
+    "file": "frontend/src/views/Search.vue",
+    "line": 215,
+    "tag": "el-segmented",
+    "key": "mode",
+    "id": 159
+  },
+  {
+    "file": "frontend/src/views/Subtitle.vue",
+    "line": 207,
+    "tag": "el-dialog",
+    "label": "t('subtitle.sourcesCfg')",
+    "key": "showConfig",
+    "width": "560px",
+    "id": 199
+  },
+  {
+    "file": "frontend/src/views/Trakt.vue",
+    "line": 212,
+    "tag": "el-dialog",
+    "label": "t('trakt.configTitle')",
+    "key": "showConfig",
+    "width": "min(520px, calc(100% - 32px))",
+    "id": 200
+  },
+  {
+    "file": "frontend/src/views/Transfer.vue",
+    "line": 142,
+    "tag": "el-radio-group",
+    "key": "viewMode",
+    "id": 201
+  },
+  {
+    "file": "frontend/src/views/WorkflowEditor.vue",
+    "line": 314,
+    "tag": "el-dialog",
+    "label": "t('wfe.resultTitle')",
+    "key": "showResult",
+    "width": "640px",
+    "id": 204
+  },
+  {
+    "file": "frontend/src/views/WorkflowEditor.vue",
+    "line": 335,
+    "tag": "el-dialog",
+    "label": "t('wfe.historyTitle')",
+    "key": "showHistory",
+    "width": "560px",
+    "id": 205
+  }
+]

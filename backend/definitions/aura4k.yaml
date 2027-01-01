@@ -1,6 +1,8 @@
+# 站点已关停，标 dead：保留信息供展示，不参与抓取。
 # schema: unit3d。已由本项目运行时 schema adapter 支持。
 aka:
     - A4K
+dead: true
 id: aura4k
 level_requirements:
     - name: Leech

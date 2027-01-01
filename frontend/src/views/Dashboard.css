@@ -89,17 +89,6 @@
     box-shadow var(--dur-base) var(--ease),
     border-color var(--dur-base) var(--ease);
 }
-.load-error {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-3);
-  padding: var(--sp-3) var(--sp-4);
-  margin-bottom: var(--sp-3);
-}
-.load-error .le-msg {
-  color: var(--text-strong);
-}
 
 /* —— 仪表盘新增区布局 —— */
 .zone {
@@ -181,89 +170,103 @@
   }
 }
 .onboarding-wizard {
-  padding: 32px 28px;
-  margin-bottom: 16px;
-  text-align: center;
+  padding: clamp(16px, 3vw, 36px);
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.ob-header, .ob-steps {
+  max-width: 960px;
+  margin-inline: auto;
 }
 .ob-header h2 {
   margin: 0 0 6px;
-  font-size: var(--fs-title);
+  font-size: 1.5rem;
   font-weight: 700;
+  line-height: 1.25;
 }
-.ob-header p {
-  margin: 0 0 24px;
-  color: var(--text-muted);
-  font-size: var(--fs-md);
+.ob-header p, .ob-body p {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin: 0;
 }
 .ob-steps {
-  display: flex;
-  gap: var(--sp-5);
-  flex-wrap: wrap;
-  justify-content: center;
-  max-width: 800px;
-  margin: 0 auto;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block: 28px 0;
+  gap: 24px;
+  padding: 0;
 }
 .ob-step {
-  flex: 1;
-  min-width: 200px;
-  max-width: 260px;
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--sp-2);
-  padding: 20px 16px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--glass-border);
-  background: var(--surface-muted); /* 明暗自适应：暗色下自动转白色薄层 */
+  gap: var(--sp-3);
+}
+.ob-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 40px;
+  right: -16px;
+  height: 2px;
+  background: var(--color-border-strong);
 }
 .ob-num {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-control);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--fs-xl);
-  font-weight: 700;
-  color: var(--pt-info-fg);
-  background: var(--color-primary-soft);
-  border: 1px solid var(--color-border-strong);
-  font-variant-numeric: tabular-nums;
-}
-.ob-body {
-  text-align: center;
-}
-.ob-body h4 {
-  margin: 0 0 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
   font-size: var(--fs-lg);
   font-weight: 600;
+  background: var(--color-surface-2);
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
 }
-.ob-body p {
-  margin: 0 0 12px;
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-  line-height: 1.5;
+.ob-step:first-child .ob-num {
+  background: var(--color-primary);
+  color: var(--color-on-accent);
 }
-/* 引导步骤里的按钮由 router-link 包着：链接默认是行内元素，盒子只有文字行高
-   （实测 19px），手指点在按钮边缘会落空。让链接成为块级、由里面的按钮撑满，
-   可点区域就等于按钮本身（HIG 44pt 命中区）。 */
+.ob-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  gap: var(--sp-1);
+}
+.ob-body h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.ob-body p { margin-bottom: var(--sp-2); }
 .ob-body > a {
+  margin-top: auto;
   display: inline-flex;
   min-height: 44px;
-  align-items: center;
-  justify-content: center;
+  height: auto;
+  max-width: 100%;
+  line-height: 1.35;
+  font-size: 0.875rem;
+  white-space: normal;
+  text-align: center;
   text-decoration: none;
 }
-.ob-body > a > .el-button {
-  min-height: 44px;
-}
-@media (max-width: 768px) {
+@container (max-width: 40rem) {
   .ob-steps {
-    flex-direction: column;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 20px;
+    gap: 20px;
   }
-  .ob-step {
-    max-width: 100%;
+  .ob-step { flex-direction: row; }
+  .ob-step:not(:last-child)::after {
+    inset: 40px auto -12px 15px;
+    width: 2px;
+    height: auto;
   }
 }
 /* 装饰性 staggered 入场动画已移除（去 AI 感） */

@@ -8,11 +8,12 @@
 /* eslint-disable vue/no-mutating-props */
 // DeviceForm 的告警阈值字段组（服务器/NAS）。后端 monitor.detect 逐条评估这五项，
 // 此前界面无入口 ⇒ 告警永远按内置默认（90/90/90/75/离线开）且改不动。
+import type { useDeviceOpsConfig } from '@/composables/useDeviceOpsConfig'
 import { useI18n } from 'vue-i18n'
 
 defineProps<{
-  form: Record<string, any>
-  thresholdCfg: Record<string, any>
+  form: import('@/api/monitor').TargetInput
+  thresholdCfg: ReturnType<typeof useDeviceOpsConfig>['thresholdCfg']['value']
 }>()
 
 const { t } = useI18n()

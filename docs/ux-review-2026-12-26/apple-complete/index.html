@@ -1,0 +1,222 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PTPatronus · 页面验收</title>
+<style>
+:root{color-scheme:light dark;--base:#f5f5f7;--card:white;--ink:#1d1d1f;--sub:#53565c;--accent:#005ab4;--line:#d9dbe2}
+@media(prefers-color-scheme:dark){:root{--base:#101113;--card:#1e2024;--ink:#f2f2f7;--sub:#b9bcc6;--accent:#88c3ff;--line:#45484f}}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:32px 20px 56px;max-width:1110px;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--base);color:var(--ink)}h1,h2,p,figure{margin:0}h1{font-size:clamp(32px,5vw,48px);line-height:1.2;letter-spacing:-.04em;margin:14px 0 12px}h2{font-size:24px}small,p{color:var(--sub)}a{color:var(--accent);text-underline-offset:3px}header,section{margin-bottom:28px}header,nav,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav a{display:inline-flex;align-items:center;min-height:44px}section{border-radius:22px;background:var(--card);padding:24px}.compare{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px}button,input,select{font:inherit;min-height:44px;border-radius:10px;color:inherit;padding:6px 14px;border:1px solid var(--line);background:var(--card)}
+button{cursor:pointer;text-align:left;border-color:transparent}button[aria-pressed=true]{color:white;background:#005ebd}button:hover{border-color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.choices{display:grid;margin-top:16px;gap:2px}
+.preview{background:#e2e8f0;border-radius:12px;overflow:hidden;display:block}img{width:100%;max-height:700px;display:block;object-fit:contain}figcaption{margin-top:12px}.tools{margin:18px 0}.tools input{min-width:0;flex:1}.row{display:grid;grid-template-columns:84px minmax(0,1fr) 190px;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.row[hidden]{display:none}.row small{display:block}.row a{display:block;min-height:44px}.row span:last-child{font-size:14px;color:var(--sub)}
+@media(max-width:720px){body{padding:16px 10px 40px}section{padding:15px;border-radius:16px}.compare{display:block}.choices{display:flex;flex-wrap:wrap;margin-bottom:14px}.row{grid-template-columns:60px minmax(0,1fr);gap:4px}.row span:last-child{grid-column:2}input{flex-basis:100%}.tools input{flex-basis:100%}}
+</style><header><strong>PTPatronus　<small>1.03.35</small></strong><nav><a href="#browse">逐页查验</a><a href="runtime-audit.json">测量数据</a><a href="../apple-complete.md">技术报告</a></nav></header>
+<main><small>2026 年 12 月 26 日　/　本机与 Docker</small><h1>页面与交互验收</h1><p>75 个 Web 地址 · 44 个娱乐入口 · 65 个移动界面 · 15 个扩展分区 · 3 个插件</p><br>
+<section class="compare"><div><h2>前后对照</h2><p>点击图片查看原始尺寸。</p><div class="choices"><button aria-pressed="true">云盘</button><button aria-pressed="false">站点详情</button><button aria-pressed="false">监控</button><button aria-pressed="false">媒体整理</button><button aria-pressed="false">订阅</button><button aria-pressed="false">过滤规则</button><button aria-pressed="false">RSS 表单</button><button aria-pressed="false">助手</button><button aria-pressed="false">容器</button><button aria-pressed="false">娱乐</button></div></div><figure><a class="preview" href="cloud.png"><img src="cloud.png" alt="云盘前后对照"></a><figcaption aria-live="polite"></figcaption></figure></section>
+<section id="browse"><h2>逐页查验</h2><p>点击名称打开记录。娱乐、扩展和移动端使用本地样本；两处 WebView 只验证外框。</p>
+<div class="tools"><input type="search" placeholder="搜索页面、路径或文件名" aria-label="搜索验收记录"><select aria-label="平台"><option value="">全部平台</option><option>Web</option><option>娱乐</option><option>Flutter</option><option>扩展</option><option>插件</option></select><output aria-live="polite"></output></div><div class="row" data-group="Web"><span>Web</span><a href="pages.md">适配器健康<small>/adapter-health</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">公告<small>/announcements</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">考核<small>/assessment</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">AI 助手<small>/assistant</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/backup</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">刷流<small>/brushflow</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/cloud</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">保种契约<small>/contract</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">仪表盘<small>/dashboard</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/doctor</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">下载器<small>/downloaders</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">娱乐<small>/entertainment</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">娱乐总览<small>/entertainment/overview</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">文件<small>/files</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/filter-rules</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">站免<small>/freeleech</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">后宫<small>/harem</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">登录<small>/login</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">勋章墙<small>/medal-wall</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">媒体详情<small>/media-detail</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/media-settings</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/mediaquality</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">媒体服务器<small>/mediaserver</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">消息<small>/messages</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">NAS<small>/nas-server</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">通知中心<small>/notices</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">运维<small>/ops-center</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">运维<small>/ops-center?tab=database</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">运维<small>/ops-center?tab=disk</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">运维<small>/ops-center?tab=docker</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">运维<small>/ops-center?tab=files</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">运维<small>/ops-center?tab=process</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">运维<small>/ops-center?tab=ssh</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">运维<small>/ops-center?tab=terminal</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">插件<small>/plugins</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">插件<small>/plugins?tab=market</small></a><span>市场离线 · 重试可见</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">插件页面<small>/plugins/view/review/summary</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">推荐<small>/recommend</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">辅种<small>/reseed</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">RSS<small>/rss</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">监护室<small>/savept</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">搜索<small>/search</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/settings</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/settings?section=automation&amp;tab=schedule</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/settings?section=connect&amp;tab=cloud</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/settings?section=connect&amp;tab=cookiecloud</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/settings?section=connect&amp;tab=files</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/settings?section=connect&amp;tab=llmgateway</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/settings?section=connect&amp;tab=ocr</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/settings?section=connect&amp;tab=oidc</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/settings?section=connect&amp;tab=servarr</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/settings?section=connect&amp;tab=trakt</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/settings?section=maintain&amp;tab=backup</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/settings?section=maintain&amp;tab=doctor</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/settings?section=maintain&amp;tab=logs</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/settings?section=media&amp;tab=filter-rules</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/settings?section=media&amp;tab=media-settings</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/settings?section=media&amp;tab=mediaquality</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/settings?section=media&amp;tab=subtitle</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/settings?section=notify&amp;tab=notification</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/settings?section=notify&amp;tab=tgbot</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">求种<small>/site-requests</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">站点<small>/sites</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">站点详情<small>/sites/1</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">站点详情<small>/sites/1?tab=assessment</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">站点详情<small>/sites/1?tab=brushflow</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">站点详情<small>/sites/1?tab=freeleech</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">站点详情<small>/sites/1?tab=reseed</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">站点详情<small>/sites/1?tab=savept</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">订阅<small>/subscriptions</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/subtitle</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">系统设置<small>/trakt</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">整理<small>/transfer</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">工作流<small>/workflow</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="Web"><span>Web</span><a href="pages.md">工作流编辑器<small>/workflow-editor</small></a><span>双浏览器 · 4 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">cspt_scratch<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">jgg<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">magic_scratch<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">medal_synthesis<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">longpt_wheel<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">longpt_daily<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">longpt_medal<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">novahd_scratch<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">novahd_lucky<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">ourbits_bet<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">panda_flip<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">pting_gobang<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">panda_friendtrade<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">siqi_fishing<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">13city_wheel<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">13city_dice<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">cbg_wheel<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">cbg_slot<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">hdvideo_hilo<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">tangpt_lottery<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">ub_wheel<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">luckydraw_wheel<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">march_wheel<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">hxpt_redpacket<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">hhan_lucky_wheel<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">cbg_sicbo<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">ubits_redpacket<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">crab_fastthree<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">tangpt_slot<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">hdvideo_slots<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">hdvideo_bigsmall<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">hxpt_bigsmall<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">panda_bigsmall<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">tangpt_bigsmall<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">audiences_blackjack<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">nxp_blackjack<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">opencd_blackjack<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">hdvideo_blackjack<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">magic_farm<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">siqi_plant<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">dubhe_stardust<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">zmpt_lotto<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">crab_unionlotto<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="娱乐"><span>娱乐</span><a href="views-chromium.json">generic_sample<small>/entertainment</small></a><span>离线样本 · 6 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">AccountPage<small>account_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">AdapterHealthPage<small>adapter_health_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">AnnouncementsPage<small>announcements_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">AssessmentPage<small>assessment_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">AssistantPage<small>assistant_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">BackupPage<small>backup_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">BrushFlowPage<small>brushflow_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">CloudPage<small>cloud_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">ContractPage<small>contract_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">DashboardPage<small>dashboard_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">DoctorPage<small>doctor_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">DownloadersPage<small>downloaders_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">BetGameView<small>bet_game_view.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">BigSmallView<small>bigsmall_view.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">BlackjackGameView<small>blackjack_game_view.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">CardSynthView<small>card_synth_view.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">CsptScratchView<small>cspt_scratch_view.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">EntertainmentPage<small>entertainment_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">EventBetView<small>event_bet_view.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">JggGameView<small>jgg_game_view.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">LongPTDailyView<small>longpt_daily_view.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">LongPTMedalView<small>longpt_medal_view.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">LongPTWheelView<small>longpt_wheel_view.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">MagicFarmView<small>magic_farm_view.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">MagicScratchView<small>magic_scratch_view.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">NovaHDLuckyView<small>novahd_lucky_view.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">NovaHDScratchView<small>novahd_scratch_view.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">PandaFlipView<small>panda_flip_view.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">SpinnerGameView<small>spinner_game_view.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">FileManagePage<small>file_manage_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">FilterRulesPage<small>filter_rules_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">FreeleechPage<small>freeleech_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">HaremPage<small>harem_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">HomeShell<small>home_shell.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">LoginPage<small>login_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">ServerConfigPage<small>server_config_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">MedalWallPage<small>medal_wall_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">MediaDetailPage<small>media_detail_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">MediaSettingsPage<small>media_settings_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">MediaQualityPage<small>media_quality_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">MediaServerPage<small>media_server_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">MessagesPage<small>messages_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">InAppWebViewPage<small>inapp_webview_page.dart</small></a><span>外框 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">MonitorDetailPage<small>monitor_detail_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">MonitorPage<small>monitor_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">NoticePage<small>notice_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">NotificationSettingsPage<small>notification_settings_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">OpsPage<small>ops_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">PluginPage<small>plugin_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">RecommendPage<small>recommend_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">ReseedPage<small>reseed_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">RssPage<small>rss_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">SaveptPage<small>savept_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">SearchPage<small>search_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">SiteRequestsPage<small>site_requests_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">SitesPage<small>sites_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">SubscriptionsPage<small>subscriptions_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">SubtitlePage<small>subtitle_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">LogsPage<small>logs_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">SystemSettingsPage<small>system_settings_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">TraktPage<small>trakt_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">TransferPage<small>transfer_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">WebViewLoginPage<small>webview_login_page.dart</small></a><span>外框 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">WorkflowEditorPage<small>workflow_editor_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="Flutter"><span>Flutter</span><a href="mobile.md">WorkflowListPage<small>workflow_list_page.dart</small></a><span>布局 · 4 组通过</span></div>
+<div class="row" data-group="扩展"><span>扩展</span><a href="extension.json">home<small>popup.html</small></a><span>点击与键盘通过</span></div>
+<div class="row" data-group="扩展"><span>扩展</span><a href="extension.json">search<small>popup.html</small></a><span>点击与键盘通过</span></div>
+<div class="row" data-group="扩展"><span>扩展</span><a href="extension.json">dl<small>popup.html</small></a><span>点击与键盘通过</span></div>
+<div class="row" data-group="扩展"><span>扩展</span><a href="extension.json">quick<small>popup.html</small></a><span>点击与键盘通过</span></div>
+<div class="row" data-group="扩展"><span>扩展</span><a href="extension.json">account<small>options.html</small></a><span>点击与键盘通过</span></div>
+<div class="row" data-group="扩展"><span>扩展</span><a href="extension.json">stats<small>options.html</small></a><span>点击与键盘通过</span></div>
+<div class="row" data-group="扩展"><span>扩展</span><a href="extension.json">cookies<small>options.html</small></a><span>点击与键盘通过</span></div>
+<div class="row" data-group="扩展"><span>扩展</span><a href="extension.json">downloads<small>options.html</small></a><span>点击与键盘通过</span></div>
+<div class="row" data-group="扩展"><span>扩展</span><a href="extension.json">collection<small>options.html</small></a><span>点击与键盘通过</span></div>
+<div class="row" data-group="扩展"><span>扩展</span><a href="extension.json">totp<small>options.html</small></a><span>点击与键盘通过</span></div>
+<div class="row" data-group="扩展"><span>扩展</span><a href="extension.json">creds<small>options.html</small></a><span>点击与键盘通过</span></div>
+<div class="row" data-group="扩展"><span>扩展</span><a href="extension.json">plugins<small>options.html</small></a><span>点击与键盘通过</span></div>
+<div class="row" data-group="扩展"><span>扩展</span><a href="extension.json">ai<small>options.html</small></a><span>点击与键盘通过</span></div>
+<div class="row" data-group="扩展"><span>扩展</span><a href="extension.json">sync<small>options.html</small></a><span>点击与键盘通过</span></div>
+<div class="row" data-group="扩展"><span>扩展</span><a href="extension.json">about<small>options.html</small></a><span>点击与键盘通过</span></div>
+<div class="row" data-group="插件"><span>插件</span><a href="plugins.json">CloudDrive2<small>market-plugins/ptp-cd2-assistant</small></a><span>3 种宽度通过</span></div>
+<div class="row" data-group="插件"><span>插件</span><a href="plugins.json">小米路由器<small>market-plugins/ptp-miwifi</small></a><span>3 种宽度通过</span></div>
+<div class="row" data-group="插件"><span>插件</span><a href="plugins.json">External Demo<small>examples/plugins/external-http-demo</small></a><span>3 种宽度通过</span></div>
+</section></main><footer><p>验证范围：Chromium 与 Playwright WebKit；未接入手机、真实站点或下载设备。<a href="SHA256SUMS">证据校验清单</a></p></footer>
+<script>const shots=[["cloud", "云盘", "网盘、规则、记录和队列全部可见，默认进入网盘。"], ["site", "站点详情", "六个分区都在视口内，考核操作跟随考核标签。"], ["monitor", "监控", "进入监控就有当前分区，告警入口直接打开历史。"], ["transfer", "媒体整理", "操作随列表切换，窄屏按钮高度从 24 增至 44 像素。"], ["subscriptions", "订阅", "失效链接有默认落点，媒体与 RSS 操作分开。"], ["rules", "过滤规则", "重复空状态合并成一个，创建入口就在说明旁。"], ["rss", "RSS 表单", "最小值与最大值分行排列，避免英文窄屏裁切。"], ["assistant", "助手", "未配置工具时仍能查看配置、权限和统计。"], ["docker", "容器", "恢复工作区样式，操作图标收回到 16 像素。"], ["flip", "娱乐", "快捷入口横向滚动，当前内容回到首屏。"]];
+const one=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const buttons=all('button'),items=all('.row');function pick(i){buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const [src,label,desc]=shots[i];one('img').src=one('.preview').href=src+'.png';one('img').alt=label+'前后对照';one('figcaption').textContent=desc}
+buttons.forEach((b,i)=>b.onclick=()=>pick(i));pick(0);
+function filter(){const key=one('input').value.toLowerCase().trim(),group=one('select').value;let count=0;for(const el of items){el.hidden=(group&&el.dataset.group!==group)||!el.textContent.toLowerCase().includes(key);if(!el.hidden)count++}one('output').textContent=count+' 条记录'}
+one('input').oninput=one('select').onchange=filter;filter()</script></html>

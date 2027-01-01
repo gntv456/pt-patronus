@@ -12,10 +12,13 @@ import SiteFavicon from '@/components/SiteFavicon.vue'
 import { useDashboardData } from '@/composables/useDashboardData'
 import { useDashboardActions } from '@/composables/useDashboardActions'
 import SptIcon from '@/components/SptIcon.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 
 const { t } = useI18n()
 const {
   trendLoading,
+  trendError,
+  loadTrend,
   trendDays,
   trendMode,
   initialLoading,
@@ -92,6 +95,8 @@ const { dashboardActions, totalIssueCount, showAction } = useDashboardActions()
         </span>
       </div>
       <el-skeleton v-if="trendLoading" :rows="6" animated class="trend-sk" />
+      <LoadFailure v-else-if="trendError" :title="t('dashboard.trendFailed')"
+        :detail="trendError" @retry="loadTrend" />
       <DashboardTrendChart v-else :days="trendDaysAxis" :series="trendSeries" :unit="trendUnit" />
     </section>
 

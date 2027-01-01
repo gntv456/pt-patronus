@@ -1,0 +1,19 @@
+# polishtorrent - PolishTorrent：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+
+aka:
+    - PTT
+description: PolishTorrent（PTT）是一个波兰私有站点，提供电影/剧集资源。
+id: polishtorrent
+name: PolishTorrent
+schema: unit3d
+selectors:
+    rows:
+        selectors:
+            - table.data-table > tbody > tr
+            - div.torrent-search--list__results > table > tbody > tr
+            - div.table-responsive table > tbody > tr
+tags:
+    - 影视
+    - 综合
+urls:
+    - https://polishtorrent.top/

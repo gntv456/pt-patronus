@@ -35,22 +35,14 @@ const loadError = ref('')
 
 // 各 Tab 的懒加载数据与状态抽出为 composable（useSiteDetailTabs）。
 const {
-  assess,
-  assessLoading,
-  assessFailed,
-  fl,
-  flLoading,
-  flFailed,
+  assess, assessLoading, assessFailed,
+  fl, flLoading, flFailed,
   contract,
   contractCheck,
   contractLoading,
   contractFailed,
-  bfTasks,
-  bfLoading,
-  bfFailed,
-  saveptCard,
-  saveptLoading,
-  saveptFailed,
+  bfTasks, bfLoading, bfFailed,
+  saveptCard, saveptLoading, saveptFailed, saveptNotice,
   reseedHint,
   reseedLoading,
   clearTabState,
@@ -183,8 +175,8 @@ watch(
         <div>
           <h2 class="title">{{ site.name }}</h2>
           <div class="sub">
-            <a :href="site.base_url" target="_blank" rel="noopener">{{ site.base_url }}</a>
-            <span class="dot">·</span>
+            <a v-if="site.base_url" :href="site.base_url" target="_blank" rel="noopener">{{ site.base_url }}</a>
+            <span v-if="site.base_url" class="dot">·</span>
             <span :class="['pill', site.is_active ? 'on' : 'off']">{{
               site.is_active ? t('common.enabled') : t('sitedetail.disabled')
             }}</span>
@@ -204,12 +196,6 @@ watch(
             </template>
           </div>
         </div>
-      </div>
-      <div v-if="site" class="head-actions">
-        <el-button size="small" @click="goGlobal('assessment')">{{ t('sitedetail.globalAssess') }}</el-button>
-        <el-button size="small" type="primary" plain @click="backToList()">{{
-          t('sitedetail.backList')
-        }}</el-button>
       </div>
     </div>
 
@@ -251,11 +237,11 @@ watch(
               ><span class="v">{{ stat?.bonus != null ? Math.round(stat.bonus) : '—' }}</span>
             </div>
           </div>
-          <p class="hint text-muted">{{ t('sitedetail.drillHint') }}</p>
         </el-tab-pane>
 
         <el-tab-pane :label="t('sitedetail.tabAssessment')" name="assessment" lazy>
           <div v-loading="assessLoading || contractLoading" class="tab-body">
+            <el-button @click="goGlobal('assessment')">{{ t('sitedetail.globalAssess') }}</el-button>
             <div v-if="assess" class="card solid-card">
               <div class="row-between">
                 <h3>{{ t('sitedetail.assess') }}</h3>
@@ -380,14 +366,22 @@ watch(
               <h3>{{ t('sitedetail.saveptRoom') }}</h3>
               <el-button size="small" @click="goGlobal('savept')">{{ t('sitedetail.globalSavept') }}</el-button>
             </div>
+            <div v-if="!saveptLoading && (saveptFailed || saveptNotice)"
+              class="card solid-card" role="status">
+              {{ saveptFailed ? t('common.loadFailed') : t(saveptNotice) }}
+              <el-button size="small" @click="loadTab('savept')">
+                {{ t('common.retry') }}
+              </el-button>
+            </div>
             <div v-if="saveptCard" class="card solid-card">
               <p>
                 <b>{{ saveptCard.name }}</b> · {{ saveptCard.status_text || saveptCard.status }}
               </p>
               <p class="text-muted">{{ saveptCard.duration_text || saveptCard.year }}</p>
             </div>
-            <div v-else class="card solid-card text-muted">
-              {{ saveptFailed ? t('common.loadFailed') : t('sitedetail.noSavept') }}
+            <div v-else-if="!saveptLoading && !saveptFailed && !saveptNotice"
+              class="card solid-card text-muted">
+              {{ t('sitedetail.noSavept') }}
             </div>
           </div>
         </el-tab-pane>

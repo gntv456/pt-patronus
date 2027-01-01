@@ -26,10 +26,9 @@ import { translateErrcode, errcodeI18n } from './errcodeI18n'
 // 查不到就回落后端原文（那是不该被加工的唯一线索）。
 
 // 用自定义 adapter 注入伪响应（与 http.test.ts 同法，不引新依赖）。
-function rejectWithEnvelope(status: number, data: any) {
-  const e: any = new Error('err')
-  e.response = { status, data }
-  http.defaults.adapter = (() => Promise.reject(e)) as any
+function rejectWithEnvelope(status: number, data: unknown) {
+  const e = Object.assign(new Error('err'), { response: { status, data } })
+  http.defaults.adapter = () => Promise.reject(e)
 }
 
 describe('后端错误码的 i18n 映射（#355）', () => {

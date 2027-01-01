@@ -14,7 +14,7 @@ export interface GraphNode {
   id: string
   type: string // 节点类型键 → /workflows/actions 目录
   name: string
-  params: Record<string, any>
+  params: Record<string, unknown>
   position: Position
 }
 
@@ -53,7 +53,7 @@ export interface Workflow {
 
 export interface ParamOption {
   label: string
-  value: any
+  value: string | number | boolean
 }
 
 export interface ParamField {
@@ -62,7 +62,7 @@ export interface ParamField {
   type: 'text' | 'number' | 'select' | 'textarea' | 'switch' | 'kv' | 'site_select' | 'downloader_select'
   options?: ParamOption[]
   required?: boolean
-  default?: any
+  default?: unknown
   help?: string
 }
 
@@ -72,7 +72,7 @@ export interface NodeInfo {
   category: string
   description: string
   icon: string
-  default_params: Record<string, any>
+  default_params: Record<string, unknown>
   param_schema: ParamField[]
 }
 

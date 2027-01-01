@@ -72,8 +72,10 @@ async function initAccentPalette() {
       dot.addEventListener('click', async () => {
         await saveAccent(p.value)
         applyAccent(p.value)
-        for (const d of host.querySelectorAll('.accent-dot')) d.classList.remove('on')
-        dot.classList.add('on')
+        for (const d of host.querySelectorAll('.accent-dot')) {
+          d.classList.toggle('on', d === dot)
+          d.setAttribute('aria-pressed', String(d === dot))
+        }
         // 服务端同步：Web/其他设备随之跟随（离线时本地已生效，静默失败）。
         try {
           const cfg = await getConfig()
@@ -879,8 +881,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       const { user } = await localLogin(server, { username, password })
       $('localPass').value = ''
       feedback('登录成功')
-      btn.disabled = false; btn.textContent = '登 录'
+      btn.disabled = false; btn.textContent = '登录'
       showSession(user, true)
+      downloadsPage.reset()
+      for (const k of Object.keys(loadOnce)) delete loadOnce[k]
       // 登录即同步站点白名单（收权核心：内容脚本只注入服务器已登记的站点）。
       // 静默失败——白名单可随时在「站点白名单」卡片手动同步/增删。
       try {
@@ -889,17 +893,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         const hosts = await syncFromServer(cfgNow, api)
         feedback(`站点白名单已同步（${hosts.length} 站）`)
       } catch { /* 白名单同步失败不阻断登录 */ }
-      // 登录态变化后重置懒加载标记，允许各工具页重新拉数据
-      for (const k of Object.keys(loadOnce)) delete loadOnce[k]
     } catch (e) {
       feedback(`失败：${e.message}`)
       btn.disabled = false
-      btn.textContent = '登 录'
+      btn.textContent = '登录'
     }
   }
 
   $('logout').onclick = async () => {
     await clearSession()
+    downloadsPage.reset()
+    for (const k of Object.keys(loadOnce)) delete loadOnce[k]
     showSession(null, false)
     feedback('已退出登录')
   }
@@ -1147,7 +1151,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <div style="display:flex; gap:4px; flex:none">
           <button class="subtle" data-name="${esc(f.title || '')}" title="跨站找同种（辅种）">找同种</button>
           ${kind === 'fav'
-            ? `<button class="subtle ok" data-url="${esc(f.url)}">推送</button><button class="subtle danger" data-url="${esc(f.url)}" data-delfav="1" title="删除收藏" aria-label="删除收藏">删除</button>`
+            ? `<button class="subtle ok" data-url="${esc(f.url)}">推送</button><button class="subtle danger" data-delfav="${esc(f.url)}" title="删除收藏" aria-label="删除收藏">删除</button>`
             : `<button class="subtle ok" data-url="${esc(f.url)}">重推</button>`}
         </div>
       </div>`).join('')
@@ -1200,13 +1204,27 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // 收藏/历史行内操作（找同种/推送/删除）
   document.addEventListener('click', async (ev) => {
-    const seedBtn = ev.target.closest('#page-collection button[data-name]')
-    if (seedBtn && seedBtn.dataset.name) {
-      showReseedLayer(seedBtn.dataset.name)
+    const del = ev.target.closest('#page-collection button[data-delfav]')
+    if (del) {
+      del.disabled = true
+      try {
+        await removeFavorite(del.dataset.delfav)
+        if (colTab === 'fav') await renderFav()
+      } catch (e) {
+        del.disabled = false
+        feedback(`删除收藏失败：${e.message}`, 'err')
+      }
       return
     }
-    const push = ev.target.closest('#page-collection button[data-url]')
-    if (!push) return
+    const seedBtn = ev.target.closest('#page-collection button[data-name]')
+    if (seedBtn) {
+      const name = seedBtn.dataset.name.trim() || prompt('此记录没有标题，请输入要查找的种子名称')?.trim()
+      if (name) showReseedLayer(name)
+      return
+    }
+    const push = ev.target.closest('#page-collection button[data-url], #reseedLayer button[data-url]')
+    if (!push || !push.dataset.url) return
+    const label = push.textContent
     push.disabled = true
     try {
       const r = await chrome.runtime.sendMessage({ type: 'ptp-push-download', url: push.dataset.url })
@@ -1216,48 +1234,44 @@ document.addEventListener('DOMContentLoaded', async () => {
       push.textContent = pushResultLabel({ ok: false, error: (e && e.message) || String(e) }, '已推送')
       push.disabled = false
     }
-    if (push.dataset.delfav) {
-      await removeFavorite(push.dataset.url)
-      renderFav()
-      return
-    }
     setTimeout(() => {
       push.disabled = false
-      push.textContent = push.classList.contains('danger') ? '删除' : push.classList.contains('ok') && colTab === 'his' ? '重推' : '推送'
+      push.textContent = label
     }, 2500)
   })
 
-  // 找同种覆盖层：临时 div（沿用原 history_page 交互语义）
+  // 关闭按钮独立于加载、空结果、失败状态；关闭后的迟到响应只写入原弹窗。
   async function showReseedLayer(name) {
     const cfgR = await getConfig()
     if (!isConfigured(cfgR)) {
       $('colList').insertAdjacentHTML('afterbegin', '<p class="empty err">请先在「账号与登录」页登录，再使用跨站找同种</p>')
       return
     }
-    let layer = document.getElementById('reseedLayer')
-    if (!layer) {
-      layer = document.createElement('div')
-      layer.id = 'reseedLayer'
-      layer.className = 'glass'
-      layer.style.cssText = 'position:fixed; inset:56px 16px 16px; z-index:20; overflow-y:auto; background:var(--bg-raised)'
-      document.body.appendChild(layer)
-    }
-    layer.style.display = ''
-    layer.innerHTML = '<p class="empty">跨站搜索同种中…（逐站评分，约 10-30s）</p>'
+    const layer = document.createElement('dialog')
+    layer.id = 'reseedLayer'
+    layer.className = 'glass'
+    layer.setAttribute('aria-label', '找同种')
+    layer.style.cssText = 'width:min(920px, calc(100% - 32px)); max-height:85vh; padding:0; background:var(--bg-raised); color:var(--ink)'
+    layer.innerHTML = `
+      <div style="display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--bg-raised)">
+        <b style="flex:1; overflow-wrap:anywhere">「${esc(name.slice(0, 40))}」的同种候选</b>
+        <button class="btn-ghost" id="reseedClose">关闭</button>
+      </div>
+      <div role="status"><p class="empty">跨站查找中…</p></div>`
+    const results = layer.querySelector('[role="status"]')
+    layer.querySelector('#reseedClose').onclick = () => layer.close()
+    layer.onclose = () => layer.remove()
+    document.body.appendChild(layer)
+    layer.showModal()
     try {
       const { findReseed } = await import('./downloads.js')
       const cands = await findReseed(cfgR, name)
       if (!cands.length) {
-        layer.innerHTML = '<p class="empty">未找到同种候选（评分 ≥60 才收录；换个更准的名称试试）</p>'
+        results.innerHTML = '<p class="empty">未找到同种候选（评分 ≥60 才收录；换个更准的名称试试）</p>'
         return
       }
-      layer.innerHTML = `
-        <div style="display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--bg-raised)">
-          <b style="font-size:12.5px">「${esc(name.slice(0, 40))}」的同种候选 ${cands.length} 条</b>
-          <span class="hint">分数 ≥60 = 名称/大小/ID 指纹匹配</span>
-          <span style="flex:1"></span>
-          <button class="btn-ghost" id="reseedClose">关闭</button>
-        </div>
+      results.innerHTML = `
+        <p class="hint">共 ${cands.length} 条，最多显示 50 条。按名称匹配，推送前请核对文件。</p>
         ${cands.slice(0, 50).map((c) => `
         <div style="display:flex; align-items:center; gap:10px; padding:7px 14px; border-bottom:1px solid var(--border)">
           <div style="flex:1; min-width:0">
@@ -1265,13 +1279,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             <div class="num" style="color:var(--ink-3); font-size:12px; margin-top:1px">${esc(c.site_name)} · 匹配 ${c.score} 分${c.torrent?.size ? ' · ' + esc(c.torrent.size) : ''}${c.torrent?.seeders != null ? ' · 做种 ' + c.torrent.seeders : ''}</div>
           </div>
           <div style="display:flex; gap:4px; flex:none">
-            <button class="subtle ok" data-url="${esc(c.torrent?.download_url || '')}">辅种</button>
-            <a class="btn-ghost" href="${esc(c.torrent?.detail_url || '#')}" target="_blank" style="text-decoration:none; padding:3px 8px; font-size:12px">详情</a>
+            <button class="subtle ok" data-url="${esc(c.torrent?.download_url || '')}" ${c.torrent?.download_url ? '' : 'disabled'}>${c.torrent?.download_url ? '推送下载' : '无下载链接'}</button>
+            ${/^https?:\/\//i.test(c.torrent?.detail_url) ? `<a class="btn-ghost" href="${esc(c.torrent.detail_url)}" target="_blank" rel="noopener noreferrer">详情</a>` : ''}
           </div>
         </div>`).join('')}`
-      $('reseedClose').onclick = () => { layer.style.display = 'none' }
     } catch (e) {
-      layer.innerHTML = `<p class="empty err">查找失败：${esc(e.message)}</p>`
+      results.innerHTML = `<p class="empty err">查找失败：${esc(e.message)}</p>`
     }
   }
 

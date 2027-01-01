@@ -6,6 +6,7 @@
 // PUT 收 omdb_api_key、rebuild 用它建源），但「媒体源设置」页没有任何输入框，
 // 前端类型里连那两个字段都没声明 ⇒ 评分聚合的第四源在界面上永远开不了。
 // 这里挂真组件，确认：分组渲染出来了 + 点「保存」真的把 omdb_api_key 发出去。
+import { ElSkeleton } from 'element-plus'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createApp, h } from 'vue'
 import { createI18n } from 'vue-i18n'
@@ -13,7 +14,7 @@ import zhCN from '@/i18n/locales/zh-CN'
 
 import MediaSettings from './MediaSettings.vue'
 
-const cfg = vi.hoisted(() => ({ state: { omdbConfigured: true }, setCalls: [] as any[] }))
+const cfg = vi.hoisted(() => ({ state: { omdbConfigured: true }, setCalls: [] as { omdb_api_key?: string }[] }))
 const setCalls = cfg.setCalls
 vi.mock('@/api/media', () => ({
   mediaConfigApi: {
@@ -31,7 +32,7 @@ vi.mock('@/api/media', () => ({
         omdb_api_key: cfg.state.omdbConfigured ? 'omdb****abcd' : '',
         omdb_api_key_configured: cfg.state.omdbConfigured,
       }),
-    set: (cfg: any) => {
+    set: (cfg: { omdb_api_key?: string }) => {
       setCalls.push(cfg)
       return Promise.resolve({ ok: true })
     },
@@ -43,9 +44,9 @@ vi.mock('vue-router', () => ({ useRouter: () => ({ push: () => undefined }) }))
 const elButton = {
   name: 'el-button',
   inheritAttrs: false, // 否则 attrs 里的 onClick 还会透传一次，点一下等于点两下
-  setup(_p: unknown, ctx: { slots: Record<string, ((...args: any[]) => any) | undefined>; attrs: any }) {
+  setup(_p: unknown, ctx: import('vue').SetupContext) {
     return () =>
-      h('button', { onClick: (e: any) => ctx.attrs.onClick?.(e) }, ctx.slots.default ? ctx.slots.default() : null)
+      h('button', { onClick: (e: MouseEvent) => { if (typeof ctx.attrs.onClick === 'function') ctx.attrs.onClick(e) } }, ctx.slots.default?.() ?? [])
   },
 }
 // v-model 桩：把 modelValue 接成 input.value，用户输入回写 onUpdate:modelValue
@@ -54,13 +55,13 @@ const elInput = {
   inheritAttrs: false,
   props: ['modelValue'],
   emits: ['update:modelValue'],
-  setup(props: any, ctx: { attrs: any; emit: (name: string, ...args: any[]) => void }) {
+  setup(props: { modelValue?: unknown }, ctx: import('vue').SetupContext) {
     // 声明了 emits 之后 onUpdate:modelValue 不在 attrs 里，必须走 ctx.emit
     return () =>
       h('input', {
         value: props.modelValue ?? '',
         placeholder: ctx.attrs.placeholder ?? '',
-        onInput: (e: any) => ctx.emit('update:modelValue', e.target.value),
+        onInput: (e: Event) => ctx.emit('update:modelValue', (e.target as HTMLInputElement).value),
       })
   },
 }
@@ -74,6 +75,7 @@ async function mountPage(): Promise<HTMLElement> {
   app.use(createI18n({ legacy: false, locale: 'zh-CN', messages: { 'zh-CN': zhCN } }))
   app.component('el-button', elButton)
   app.component('el-input', elInput)
+  app.component('el-skeleton', ElSkeleton)
   app.mount(host)
   apps.push(app)
   for (let i = 0; i < 8; i++) await new Promise((r) => setTimeout(r, 0))
@@ -81,7 +83,7 @@ async function mountPage(): Promise<HTMLElement> {
 }
 
 afterEach(() => {
-  while (apps.length) apps.pop()!.unmount()
+  while (apps.length) apps.pop()?.unmount()
   setCalls.length = 0
   document.body.textContent = ''
 })

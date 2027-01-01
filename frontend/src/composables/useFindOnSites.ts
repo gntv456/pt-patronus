@@ -15,6 +15,8 @@ export function useFindOnSites() {
   const findTitle = ref('')
   const findPoster = ref('')
   const findResults = ref<SiteSearchResult[]>([])
+  const findError = ref('')
+  let lastMedia: MediaInfo | undefined
 
   // Abort in-flight stream when reopening or closing the dialog.
   let findAbort: AbortController | null = null
@@ -26,6 +28,8 @@ export function useFindOnSites() {
 
     findVisible.value = true
     findLoading.value = true
+    findError.value = ''
+    lastMedia = m
     findTitle.value = m.title
     findPoster.value = m.poster_url || ''
     findResults.value = []
@@ -44,8 +48,8 @@ export function useFindOnSites() {
         ctrl.signal,
       )
     } catch (e: unknown) {
-      if ((e as Error).name !== 'AbortError') {
-        ElMessage.error((e as Error).message || t('opusefindonsites.k1'))
+      if (findAbort === ctrl && (e as Error).name !== 'AbortError') {
+        findError.value = (e as Error).message || t('search.searchFailed')
       }
     } finally {
       if (findAbort === ctrl) {
@@ -60,11 +64,12 @@ export function useFindOnSites() {
     findAbort?.abort()
     findAbort = null
     findLoading.value = false
+    lastMedia = undefined
   }
 
-  function abortFind() {
-    findAbort?.abort()
+  function retryFind() {
+    if (lastMedia && !findLoading.value) void findOnSites(lastMedia)
   }
 
-  return { findVisible, findLoading, findTitle, findPoster, findResults, findOnSites, closeFindDialog, abortFind }
+  return { findVisible, findLoading, findTitle, findPoster, findResults, findError, findOnSites, closeFindDialog, retryFind }
 }

@@ -4,6 +4,7 @@
 -->
 
 <script setup lang="ts">
+import { requestError } from '@/utils/requestError'
 import { useI18n } from 'vue-i18n'
 import { ref, onMounted, onBeforeUnmount, computed } from 'vue'
 import { systemApi, type SystemMetrics } from '@/api/system'
@@ -64,7 +65,8 @@ async function refresh() {
     history.value.push(m)
     if (history.value.length > maxHistory) history.value.shift()
     error.value = ''
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     error.value = e.message || t('opsmonitor.collectFailed')
   } finally {
     loading.value = false

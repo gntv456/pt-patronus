@@ -5,7 +5,7 @@ import { http } from './http'
 
 export interface PluginOption {
   label: string
-  value: any
+  value: string | number | boolean
 }
 
 export interface PluginConfigField {
@@ -13,7 +13,7 @@ export interface PluginConfigField {
   label: string
   type: 'text' | 'textarea' | 'switch' | 'select' | 'number' | 'password' | 'multiselect'
   required?: boolean
-  default?: any
+  default?: unknown
   options?: PluginOption[]
   help?: string
   /** 分组名，用于配置表单分区渲染（订阅/网络/通知/定时 等）；留空归入默认组。 */
@@ -29,7 +29,7 @@ export interface PluginScheduleSpec {
   cron: string
   /** 非空时从前端 config[此键] 读 cron 覆盖；配置为空串则该条调度停用。 */
   cron_config_key?: string
-  input?: Record<string, any>
+  input?: Record<string, unknown>
 }
 
 export interface PluginEventSpec {
@@ -128,7 +128,7 @@ export interface PluginInfo {
   runtime_status?: PluginRuntimeStatus
   enabled: boolean
   installed: boolean
-  config: Record<string, any>
+  config: Record<string, unknown>
   last_error?: string
   last_event_at?: string
   created_at: string
@@ -156,7 +156,7 @@ export interface PluginLog {
   level: string
   event: string
   message: string
-  data?: Record<string, any>
+  data?: Record<string, unknown>
   created_at: string
 }
 
@@ -284,11 +284,11 @@ export const pluginApi = {
   enable: (id: string, acceptedPermissions: string[] = []) =>
     http.post(`/plugins/${id}/enable`, { accepted_permissions: acceptedPermissions }).then((r) => r.data),
   disable: (id: string) => http.post(`/plugins/${id}/disable`).then((r) => r.data),
-  saveConfig: (id: string, config: Record<string, any>) =>
+  saveConfig: (id: string, config: Record<string, unknown>) =>
     http.put<PluginInfo>(`/plugins/${id}/config`, { config }).then((r) => r.data),
-  action: (id: string, action: string, input: Record<string, any>) =>
+  action: (id: string, action: string, input: Record<string, unknown>) =>
     http
-      .post<{ ok: boolean; output: Record<string, any> }>(`/plugins/${id}/action`, { action, input })
+      .post<{ ok: boolean; output: Record<string, unknown> }>(`/plugins/${id}/action`, { action, input })
       .then((r) => r.data),
   logsPage: (pluginId = '', limit = 100) =>
     http
@@ -303,7 +303,7 @@ export const pluginApi = {
         truncated: r.data.truncated ?? true,
       })),
   logs: (pluginId = '', limit = 100) => pluginApi.logsPage(pluginId, limit).then((p) => p.logs),
-  publishEvent: (type = 'plugin.test', data: Record<string, any> = { source: 'web' }) =>
+  publishEvent: (type = 'plugin.test', data: Record<string, unknown> = { source: 'web' }) =>
     http.post('/plugins/events', { type, data }).then((r) => r.data),
   market: (source = '') => http.get<PluginMarketIndex>('/plugins/market', { params: { source } }).then((r) => r.data),
   // ---- 市场运营层（百鸟朝凤/百宝袋/分神/天序） ----
@@ -380,8 +380,8 @@ export const pluginApi = {
       })
       .then((r) => r.data),
   assetTicket: (id: string) => http.post<PluginAssetTicket>(`/plugins/${id}/assets/ticket`).then((r) => r.data),
-  bridge: (id: string, method: string, params: Record<string, any> = {}) =>
+  bridge: (id: string, method: string, params: Record<string, unknown> = {}) =>
     http
-      .post<{ ok: boolean; result: Record<string, any> }>(`/plugins/${id}/bridge`, { method, params })
+      .post<{ ok: boolean; result: Record<string, unknown> }>(`/plugins/${id}/bridge`, { method, params })
       .then((r) => r.data.result || {}),
 }

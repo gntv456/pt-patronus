@@ -16,8 +16,8 @@ import type { CloudTask } from '@/api/cloud'
 
 const passthrough = {
   name: 'passthrough',
-  setup(_props: unknown, ctx: { slots: Record<string, ((...args: any[]) => any) | undefined> }) {
-    return () => h('div', null, ctx.slots.default ? ctx.slots.default() : null)
+  setup(_props: unknown, ctx: { slots: import('vue').Slots }) {
+    return () => h('div', null, ctx.slots.default?.() ?? [])
   },
 }
 // 表格/下拉的具名插槽要 scoped 参数（row），桩直接调用会炸；它们不是被测对象，渲染空即可。
@@ -55,7 +55,7 @@ function mountTab(meta: Meta, list: CloudTask[]): string {
       fmtSize: () => '0 B',
       taskStatusFilter: '',
     }),
-  )
+ )
   app.use(createI18n({ legacy: false, locale: 'zh-CN', messages: { 'zh-CN': zhCN } }))
   for (const name of [
     'el-tabs',

@@ -36,7 +36,7 @@ interface WidgetSetting {
 }
 
 const widgets = computed<WidgetSetting[]>(() => {
-  const raw = (prefs.value as any)?.widgets
+  const raw = prefs.value?.widgets
   if (Array.isArray(raw) && raw.length) return raw
   return WIDGET_CATALOG.map((w) => ({ key: w.key, size: w.defaultSize }))
 })
@@ -74,24 +74,24 @@ function onDragStart(key: string) {
 }
 function onDrop(targetKey: string) {
   if (!dragKey || dragKey === targetKey) return
-  const list = [...visible.value.map((w) => w.key)]
-  const from = list.indexOf(dragKey)
-  const to = list.indexOf(targetKey)
+  const list = [...visible.value]
+  const from = list.findIndex((w) => w.key === dragKey)
+  const to = list.findIndex((w) => w.key === targetKey)
   if (from < 0 || to < 0) return
   list.splice(to, 0, list.splice(from, 1)[0])
   // 隐藏的保持原位追加
   const hidden = widgets.value.filter((w) => w.hidden)
-  persist([...list.map((k) => widgets.value.find((w) => w.key === k)!), ...hidden])
+  persist([...list, ...hidden])
   dragKey = ''
 }
 function moveWidget(key: string, dir: -1 | 1) {
-  const list = [...visible.value.map((w) => w.key)]
-  const i = list.indexOf(key)
+  const list = [...visible.value]
+  const i = list.findIndex((w) => w.key === key)
   const j = i + dir
   if (i < 0 || j < 0 || j >= list.length) return
   ;[list[i], list[j]] = [list[j], list[i]]
   const hidden = widgets.value.filter((w) => w.hidden)
-  persist([...list.map((k) => widgets.value.find((w) => w.key === k)!), ...hidden])
+  persist([...list, ...hidden])
 }
 
 function sizeClass(s: string) {

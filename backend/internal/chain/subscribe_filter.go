@@ -11,7 +11,6 @@ import (
 	"strings"
 
 	"github.com/hxpt/ptpatronus/internal/db/models"
-	"github.com/hxpt/ptpatronus/internal/filter"
 	"github.com/hxpt/ptpatronus/internal/site"
 	"github.com/hxpt/ptpatronus/internal/transfer"
 )
@@ -251,25 +250,4 @@ func filterByTitleMatch(torrents []site.Torrent, sub *models.Subscription, accep
 		out = append(out, t) // 接受集无该语言别名 → 放行不误杀
 	}
 	return out
-}
-
-// resolveFilterGroups 解析订阅应使用的规则组：
-//   - 洗版订阅优先 BestVersionFilterRuleGroups（允许更严格画质门槛），空则回退普通绑定；
-//   - 普通订阅用 FilterGroups，空则全局 SubscribeFilterRuleGroups。
-//
-// 空切片 = 不过滤（全部保留 PriOrder=0）。
-func resolveFilterGroups(eng *filter.Engine, sub *models.Subscription, bestVersion bool) []string {
-	if bestVersion {
-		if names, _ := eng.Store().GetBindings(filter.KeyBestVersionFilterRuleGroups); len(names) > 0 {
-			return names
-		}
-		// 洗版绑定未配 → 回退普通绑定（洗版门控仍按 PriOrder 拦截同级/更低版）。
-	}
-	if groups := parsePipeList(sub.FilterGroups); len(groups) > 0 {
-		return groups
-	}
-	if names, _ := eng.Store().GetBindings(filter.KeySubscribeFilterRuleGroups); len(names) > 0 {
-		return names
-	}
-	return nil
 }

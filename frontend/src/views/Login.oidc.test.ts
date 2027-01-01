@@ -37,11 +37,11 @@ vi.mock('@/api/system', () => ({
 
 const passthrough = {
   name: 'el-button',
-  setup(_props: unknown, ctx: { slots: Record<string, ((...args: any[]) => any) | undefined> }) {
-    return () => h('button', null, ctx.slots.default ? ctx.slots.default() : null)
+  setup(_props: unknown, ctx: { slots: import('vue').Slots }) {
+    return () => h('button', null, ctx.slots.default?.() ?? [])
   },
 }
-const nothing = { name: 'el-input', setup: () => () => h('input') }
+const nothing = { name: 'el-input', props: ['size'], setup: () => () => h('input') }
 const stubs = [passthrough, nothing]
 
 const apps: { unmount: () => void }[] = []
@@ -62,7 +62,7 @@ async function mountLogin(hash: string): Promise<HTMLElement> {
 }
 
 afterEach(() => {
-  while (apps.length) apps.pop()!.unmount()
+  while (apps.length) apps.pop()?.unmount()
   lastReplace = null
   route.hash = ''
   document.body.innerHTML = ''

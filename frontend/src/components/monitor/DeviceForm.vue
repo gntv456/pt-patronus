@@ -18,7 +18,12 @@ const { t } = useI18n()
 
 // DeviceForm — 新增/编辑监控目标对话框。按 type 动态展示连接字段；编辑时密码留空表示不改。
 const visible = defineModel<boolean>('visible', { default: false })
-const props = defineProps<{ target?: MonitorTarget | null; defaultType?: string; credentials?: OpsCredential[] }>()
+const props = defineProps<{
+  target?: MonitorTarget | null
+  defaultType?: string
+  startWithSsh?: boolean
+  credentials?: OpsCredential[]
+}>()
 const emit = defineEmits<{ submit: [TargetInput] }>()
 
 const form = ref<TargetInput>(blank())
@@ -26,9 +31,6 @@ const isEdit = computed(() => !!props.target)
 // 可选配置（HTTP 方法/进程名/脚本命令等）与 thresholds 序列化抽出为 composable（useDeviceOpsConfig）。
 const { opsConfig, thresholdCfg, loadOpsConfig, loadThresholds, buildThresholds } =
   useDeviceOpsConfig()
-
-
-
 
 watch(visible, (v) => {
   if (!v) return
@@ -61,13 +63,13 @@ watch(visible, (v) => {
     form.value = blank()
     if (props.defaultType) {
       form.value.type = props.defaultType
-      form.value.protocol = defaultProtocol(props.defaultType)
+      form.value.protocol = props.startWithSsh && props.defaultType === 'host' ? 'ssh' : defaultProtocol(props.defaultType)
       normalizeNasFields(form)
     }
     loadOpsConfig(form.value.thresholds)
     loadThresholds(form.value.thresholds)
   }
-})
+}, { immediate: true })
 
 // 切换类型时重置协议默认值
 watch(

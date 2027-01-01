@@ -161,7 +161,8 @@ class _LongPTDailyViewState extends State<LongPTDailyView> {
               child: _joining
                   ? const SizedBox(width: 28, height: 28, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 3))
                   : Column(mainAxisSize: MainAxisSize.min, children: [
-                      const Text('🎁', style: TextStyle(fontSize: 30)),
+                      if (MediaQuery.textScalerOf(context).scale(11) <= 13)
+                        const Text('🎁', style: TextStyle(fontSize: 30)),
                       const SizedBox(height: 4),
                       Text(_joined != null && _joined!.success ? '已参与' : '立即参与', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 13)),
                     ]),

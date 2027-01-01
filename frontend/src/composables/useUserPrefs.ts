@@ -14,7 +14,7 @@ interface SyncState {
   syncedAt: number
 }
 
-const prefCache: Record<string, Ref<Record<string, any> | null>> = {}
+const prefCache: Record<string, Ref<Record<string, unknown> | null>> = {}
 const syncState: Record<string, SyncState> = {}
 // 每域最近一次本地写入时间：loadFromServer 合并时用——晚于它启动的本地写入
 // 视为「本地比远端新」，整域保留本地值，防止用户刚改的偏好被加载中的旧远端
@@ -27,7 +27,7 @@ const dirtyKeys = new Set<string>()
 const pushFns: Record<string, () => void> = {}
 const pushWatched: Record<string, boolean> = {}
 
-function readLocal(key: string): Record<string, any> | null {
+function readLocal(key: string): Record<string, unknown> | null {
   try {
     const raw = localStorage.getItem(`pref.${key}`)
     return raw ? JSON.parse(raw) : null
@@ -36,7 +36,7 @@ function readLocal(key: string): Record<string, any> | null {
   }
 }
 
-function writeLocal(key: string, value: Record<string, any>) {
+function writeLocal(key: string, value: Record<string, unknown>) {
   try {
     localStorage.setItem(`pref.${key}`, JSON.stringify(value))
   } catch {
@@ -119,7 +119,7 @@ export function useUserPrefs(key: string) {
     }
   }
 
-  function update(patch: Record<string, any>) {
+  function update(patch: Record<string, unknown>) {
     prefs.value = { ...(prefs.value ?? {}), ...patch }
     localWrittenAt[key] = Date.now()
     writeLocal(key, prefs.value)
@@ -133,7 +133,7 @@ export function useUserPrefs(key: string) {
   }
 
   // 偏好整体引用（null=尚未初始化；调用方应传默认值兜底）
-  const safePrefs: Ref<Record<string, any>> = prefs as Ref<Record<string, any>>
+  const safePrefs = prefs as Ref<Record<string, unknown>>
 
   return { prefs: safePrefs, update, loadFromServer, pushToServer }
 }

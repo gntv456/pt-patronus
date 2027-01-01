@@ -7,6 +7,7 @@
 // 快捷工具：TOTP 两步验证码、AES-128/256 密钥、
 // 网络连通性测试（多目标 ping）、种子名称识别（转 /transfer 识别测试已有入口）。
 // 全部纯前端实现（TOTP 用 WebCrypto HMAC；AES 密钥 crypto.getRandomValues；连通性 fetch HEAD 计时）。
+import { requestError } from '@/utils/requestError'
 import { useI18n } from 'vue-i18n'
 import { ref, computed, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
@@ -119,12 +120,13 @@ async function probe(url: string): Promise<{ url: string; ok: boolean; ms: numbe
   try {
     await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(8000) })
     return { url, ok: true, ms: Math.round(performance.now() - t0) }
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     return {
       url,
       ok: false,
       ms: Math.round(performance.now() - t0),
-      err: e?.name === 'TimeoutError' ? t('dqt.timeout') : t('common.failed'),
+      err: e.name === 'TimeoutError' ? t('dqt.timeout') : t('common.failed'),
     }
   }
 }

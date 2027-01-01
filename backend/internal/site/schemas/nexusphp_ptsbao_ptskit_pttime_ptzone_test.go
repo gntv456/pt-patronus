@@ -10,7 +10,9 @@ import (
 	"testing"
 )
 
-func TestNexusPHPFetchPTSBaoPTSKITPTTimePTZoneUserInfoFromMigratedDefinitions(t *testing.T) {
+// ptskit 不在这张表里：站点 2026-12 由 NexusPHP 页面改为前后端分离（REST + 个人 API Token），
+// 定义已是 stageabove schema，用户信息由 TestStageAboveUserInfo 覆盖。
+func TestNexusPHPFetchPTSBaoPTTimePTZoneUserInfoFromMigratedDefinitions(t *testing.T) {
 	tests := []struct {
 		id           string
 		uid          string
@@ -44,23 +46,6 @@ func TestNexusPHPFetchPTSBaoPTSKITPTTimePTZoneUserInfoFromMigratedDefinitions(t 
 			seeding:      8,
 			seedingTiB:   2.25,
 			uploads:      3,
-			listPath:     "/getusertorrentlistajax.php",
-		},
-		{
-			id:           "ptskit",
-			uid:          "1202",
-			name:         "ptskit-user",
-			level:        "Elite User",
-			joinDate:     "2023-03-04",
-			uploadedTiB:  3,
-			downloadGiB:  768,
-			ratio:        4.5,
-			bonusLabel:   "魔力值",
-			bonus:        23456.75,
-			bonusPerHour: 32.25,
-			seeding:      9,
-			seedingTiB:   3.5,
-			uploads:      4,
 			listPath:     "/getusertorrentlistajax.php",
 		},
 		{

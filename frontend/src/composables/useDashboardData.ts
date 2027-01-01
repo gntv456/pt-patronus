@@ -5,7 +5,6 @@
 // 从 Dashboard.vue 抽出，供仪表盘及其子组件共享。
 import { ref, computed } from 'vue'
 import { i18n } from '@/i18n'
-import { ElMessage } from 'element-plus'
 import { dashboardApi, type DashboardOverview, type DashboardTrendPoint } from '@/api/dashboard'
 import { siteApi, type Site } from '@/api/site'
 
@@ -16,13 +15,15 @@ const trend = ref<DashboardTrendPoint[]>([])
 const trendDays = ref<7 | 30 | 90>(30)
 const trendMode = ref<TrendMode>('traffic')
 const trendLoading = ref(false)
+const trendError = ref('')
 const loading = ref(false)
 const loadError = ref('')
 const allSites = ref<Site[]>([])
 
 const initialLoading = computed(() => loading.value && !overview.value)
 
-// 趋势请求序号：load 与 changeTrendDays 并发时丢弃过期响应，避免旧天数趋势覆盖新选择。
+// 切换周期不应作废在途的总览请求，两个区块各自处理过期响应。
+let overviewSeq = 0
 let trendSeq = 0
 
 async function loadSites() {
@@ -36,35 +37,43 @@ async function loadSites() {
 async function load() {
   loading.value = true
   loadError.value = ''
-  const seq = ++trendSeq
+  const seq = ++overviewSeq
   try {
-    // overview/trend 为主数据（失败即报）；站点列表仅导出用，降级为空。
-    const [ov, tr] = await Promise.all([dashboardApi.overview(), dashboardApi.trend(trendDays.value)])
-    if (seq !== trendSeq) return
+    const ov = await dashboardApi.overview()
+    if (seq !== overviewSeq) return
     overview.value = ov
-    trend.value = tr
+    if (ov.site_count || ov.downloader_count) {
+      void loadTrend()
+      void loadSites()
+    } else {
+      allSites.value = []
+    }
   } catch (e: unknown) {
-    if (seq !== trendSeq) return
-    loadError.value = (e as Error).message || '仪表盘加载失败'
-    ElMessage.error(loadError.value)
+    if (seq !== overviewSeq) return
+    loadError.value = (e as Error).message || t('common.loadFailed')
   } finally {
-    if (seq === trendSeq) loading.value = false
+    if (seq === overviewSeq) loading.value = false
   }
-  void loadSites()
 }
 
 async function changeTrendDays(days: 7 | 30 | 90) {
-  if (trendDays.value === days || trendLoading.value) return
+  if (trendDays.value === days) return
   trendDays.value = days
+  if (!loading.value) await loadTrend()
+}
+
+async function loadTrend() {
   const seq = ++trendSeq
   trendLoading.value = true
+  trendError.value = ''
+  trend.value = []
   try {
-    const tr = await dashboardApi.trend(days)
+    const tr = await dashboardApi.trend(trendDays.value)
     if (seq !== trendSeq) return
     trend.value = tr
   } catch (e: unknown) {
     if (seq !== trendSeq) return
-    ElMessage.warning(`趋势加载失败：${(e as Error)?.message || t('opusedashboarddata.k1')}`)
+    trendError.value = (e as Error).message || t('common.loadFailed')
   } finally {
     if (seq === trendSeq) trendLoading.value = false
   }
@@ -108,7 +117,9 @@ const metricItems = computed(() => [
   },
   {
     label: '真实分享率',
-    value: (overview.value?.totals.true_ratio ?? 0) > 0 ? overview.value!.totals.true_ratio.toFixed(2) : '-',
+    value: overview.value && overview.value.totals.true_ratio > 0
+      ? overview.value.totals.true_ratio.toFixed(2)
+      : '-',
     change: '',
     tone: 'indigo',
   },
@@ -187,6 +198,8 @@ export function useDashboardData() {
     trendDays,
     trendMode,
     trendLoading,
+    trendError,
+    loadTrend,
     loading,
     loadError,
     allSites,

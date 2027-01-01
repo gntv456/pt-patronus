@@ -1,0 +1,89 @@
+# infinityhd - InfinityHD：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+# 该站启用了 Unit3D API 插件，列表走 JSON 接口；本项目按网页版抓取，未实测。
+
+aka:
+    - IHD
+description: InfinityHD 是一个 UNIT3D 架构的影视站（电影 / 剧集 / 动画 / 音乐），搜索走官方 JSON API。
+id: infinityhd
+level_requirements:
+    - id: 1
+      name: Flicker
+      privilege: 分享率低于 0.40 时锁定新下载，回到 0.40 以上解锁
+    - id: 2
+      name: Stardust
+      privilege: 基础用户组
+      ratio: 0.4
+    - id: 3
+      interval: P2W
+      name: Protostar
+      ratio: 0.5
+      seeding_time: P1W
+      uploaded: 100GiB
+    - id: 4
+      interval: P2M
+      name: Asteroid
+      ratio: 0.6
+      seeding_time: P2W
+    - id: 5
+      interval: P1M
+      name: Spark
+      privilege: 或月上传 5 条
+      ratio: 0.75
+      uploads: 50
+    - id: 6
+      interval: P3M
+      name: Moon
+      ratio: 0.75
+      seeding_time: P1M
+    - id: 7
+      interval: P2M
+      name: Beacon
+      privilege: 或月上传 10 条
+      ratio: 1
+      seeding_time: P2W
+      uploads: 75
+    - id: 8
+      interval: P4M
+      name: Planet
+      ratio: 1
+      seeding_time: P1M14D
+    - id: 9
+      interval: P3M
+      name: Flare
+      privilege: 或月上传 20 条
+      ratio: 1
+      seeding_time: P3W
+      uploads: 100
+    - id: 10
+      interval: P6M
+      name: Gas Giant
+      ratio: 1
+      seeding_time: P2M
+    - id: 11
+      interval: P4M
+      name: Nova
+      privilege: 或月上传 30 条
+      ratio: 1.5
+      seeding_time: P1M
+      uploads: 250
+    - id: 12
+      interval: P1Y
+      name: Black Hole
+      ratio: 1.5
+      seeding_time: P3M
+    - id: 13
+      interval: P9M
+      name: Supernova
+      privilege: 或月上传 50 条
+      ratio: 2
+      seeding_time: P2M
+      uploads: 500
+name: InfinityHD
+schema: unit3d
+tags:
+    - 影视
+    - 动漫
+    - 音乐
+timezone_offset: "+0000"
+urls:
+    - https://infinityhd.net/

@@ -39,6 +39,7 @@ withDefaults(
   gap: var(--space-2);
   padding: var(--space-8) var(--space-4);
   text-align: center;
+  overflow-wrap: anywhere;
 }
 .es-icon {
   display: inline-flex;
@@ -66,6 +67,29 @@ withDefaults(
 .es-actions {
   margin-top: var(--space-2);
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
   gap: var(--space-2);
+}
+.es-actions :deep(a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--pt-info-fg);
+}
+.es-actions :deep(.el-button) {
+  margin: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 32px;
+  white-space: normal;
+  line-height: 1.4;
+}
+@media (pointer: coarse) {
+  .es-actions :deep(.el-button) {
+    min-height: 44px;
+  }
 }
 </style>

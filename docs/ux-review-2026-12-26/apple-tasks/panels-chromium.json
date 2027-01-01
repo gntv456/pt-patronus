@@ -1,0 +1,1787 @@
+[
+  {
+    "id": "320-en-US",
+    "colorScheme": "dark",
+    "checks": [
+      {
+        "key": "cloud-active",
+        "pass": true
+      },
+      {
+        "key": "cloud-fit",
+        "pass": true
+      },
+      {
+        "key": "cloud-content",
+        "pass": true
+      },
+      {
+        "key": "drive-fits",
+        "pass": true
+      },
+      {
+        "key": "drive-interactive",
+        "pass": true
+      },
+      {
+        "key": "drive-closed",
+        "pass": true
+      },
+      {
+        "key": "click-rules",
+        "pass": true
+      },
+      {
+        "key": "strm-fits",
+        "pass": true
+      },
+      {
+        "key": "strm-interactive",
+        "pass": true
+      },
+      {
+        "key": "strm-closed",
+        "pass": true
+      },
+      {
+        "key": "click-records",
+        "pass": true
+      },
+      {
+        "key": "click-tasks",
+        "pass": true
+      },
+      {
+        "key": "nested-link",
+        "pass": true
+      },
+      {
+        "key": "legacy",
+        "pass": true
+      },
+      {
+        "key": "import-fits",
+        "pass": true
+      },
+      {
+        "key": "import-interactive",
+        "pass": true
+      },
+      {
+        "key": "import-closed",
+        "pass": true
+      },
+      {
+        "key": "filter",
+        "pass": true
+      },
+      {
+        "key": "click-custom",
+        "pass": true
+      },
+      {
+        "key": "rules-active",
+        "pass": true
+      },
+      {
+        "key": "rules-fit",
+        "pass": true
+      },
+      {
+        "key": "rules-content",
+        "pass": true
+      },
+      {
+        "key": "one-empty",
+        "pass": true
+      },
+      {
+        "key": "custom-fits",
+        "pass": true
+      },
+      {
+        "key": "custom-interactive",
+        "pass": true
+      },
+      {
+        "key": "custom-closed",
+        "pass": true
+      },
+      {
+        "key": "click-group",
+        "pass": true
+      },
+      {
+        "key": "group-fits",
+        "pass": true
+      },
+      {
+        "key": "group-interactive",
+        "pass": true
+      },
+      {
+        "key": "group-closed",
+        "pass": true
+      },
+      {
+        "key": "group-reload",
+        "pass": true
+      },
+      {
+        "key": "monitor-active",
+        "pass": true
+      },
+      {
+        "key": "monitor-fit",
+        "pass": true
+      },
+      {
+        "key": "monitor-content",
+        "pass": true
+      },
+      {
+        "key": "click-tcp",
+        "pass": true
+      },
+      {
+        "key": "click-process",
+        "pass": true
+      },
+      {
+        "key": "click-script",
+        "pass": true
+      },
+      {
+        "key": "alert-fits",
+        "pass": true
+      },
+      {
+        "key": "alert-interactive",
+        "pass": true
+      },
+      {
+        "key": "alert-closed",
+        "pass": true
+      },
+      {
+        "key": "click-nas",
+        "pass": true
+      },
+      {
+        "key": "click-camera",
+        "pass": true
+      },
+      {
+        "key": "click-script",
+        "pass": true
+      },
+      {
+        "key": "monitor-reload",
+        "pass": true
+      },
+      {
+        "key": "subscriptions-active",
+        "pass": true
+      },
+      {
+        "key": "subscriptions-fit",
+        "pass": true
+      },
+      {
+        "key": "subscriptions-content",
+        "pass": true
+      },
+      {
+        "key": "global-fits",
+        "pass": true
+      },
+      {
+        "key": "global-interactive",
+        "pass": true
+      },
+      {
+        "key": "global-closed",
+        "pass": true
+      },
+      {
+        "key": "click-rss",
+        "pass": true
+      },
+      {
+        "key": "rss-actions",
+        "pass": true
+      },
+      {
+        "key": "rss-fits",
+        "pass": true
+      },
+      {
+        "key": "rss-interactive",
+        "pass": true
+      },
+      {
+        "key": "rss-closed",
+        "pass": true
+      },
+      {
+        "key": "click-media",
+        "pass": true
+      },
+      {
+        "key": "query-preserved",
+        "pass": true
+      },
+      {
+        "key": "site-active",
+        "pass": true
+      },
+      {
+        "key": "site-fit",
+        "pass": true
+      },
+      {
+        "key": "site-content",
+        "pass": true
+      },
+      {
+        "key": "click-brushflow",
+        "pass": true
+      },
+      {
+        "key": "click-reseed",
+        "pass": true
+      },
+      {
+        "key": "click-freeleech",
+        "pass": true
+      },
+      {
+        "key": "click-savept",
+        "pass": true
+      },
+      {
+        "key": "click-assessment",
+        "pass": true
+      },
+      {
+        "key": "global-assess",
+        "pass": true
+      },
+      {
+        "key": "transfer-targets",
+        "pass": true
+      },
+      {
+        "key": "organize-fits",
+        "pass": true
+      },
+      {
+        "key": "organize-interactive",
+        "pass": true
+      },
+      {
+        "key": "organize-closed",
+        "pass": true
+      },
+      {
+        "key": "watch-fits",
+        "pass": true
+      },
+      {
+        "key": "watch-interactive",
+        "pass": true
+      },
+      {
+        "key": "watch-closed",
+        "pass": true
+      },
+      {
+        "key": "config-fits",
+        "pass": true
+      },
+      {
+        "key": "config-interactive",
+        "pass": true
+      },
+      {
+        "key": "config-closed",
+        "pass": true
+      },
+      {
+        "key": "pending-actions",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "measurements": {
+      "cloud": [
+        {
+          "key": "drives",
+          "active": true,
+          "visible": true,
+          "height": 44,
+          "width": 138
+        },
+        {
+          "key": "rules",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 138
+        },
+        {
+          "key": "records",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 138
+        },
+        {
+          "key": "tasks",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 138
+        }
+      ],
+      "rules": [
+        {
+          "key": "builtin",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 82.65625
+        },
+        {
+          "key": "custom",
+          "active": true,
+          "visible": true,
+          "height": 44,
+          "width": 82.671875
+        },
+        {
+          "key": "group",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 82.671875
+        }
+      ],
+      "emptyCopies": 1,
+      "monitor": [
+        {
+          "key": "http",
+          "active": true,
+          "visible": true,
+          "height": 44,
+          "width": 135
+        },
+        {
+          "key": "tcp",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 135
+        },
+        {
+          "key": "process",
+          "active": false,
+          "visible": true,
+          "height": 51.1875,
+          "width": 135
+        },
+        {
+          "key": "script",
+          "active": false,
+          "visible": true,
+          "height": 51.1875,
+          "width": 135
+        }
+      ],
+      "subscriptions": [
+        {
+          "key": "media",
+          "active": true,
+          "visible": true,
+          "height": 44,
+          "width": 140
+        },
+        {
+          "key": "rss",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 140
+        }
+      ],
+      "site": [
+        {
+          "key": "overview",
+          "active": true,
+          "visible": true,
+          "height": 51.1875,
+          "width": 91.328125
+        },
+        {
+          "key": "assessment",
+          "active": false,
+          "visible": true,
+          "height": 51.1875,
+          "width": 91.328125
+        },
+        {
+          "key": "brushflow",
+          "active": false,
+          "visible": true,
+          "height": 51.1875,
+          "width": 91.34375
+        },
+        {
+          "key": "reseed",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 91.328125
+        },
+        {
+          "key": "freeleech",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 91.328125
+        },
+        {
+          "key": "savept",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 91.34375
+        }
+      ],
+      "transferButtons": [
+        {
+          "label": "Manual organize",
+          "height": 44
+        },
+        {
+          "label": "Sweep fallback",
+          "height": 44
+        },
+        {
+          "label": "Organizer settings",
+          "height": 44
+        },
+        {
+          "label": "Directory watch",
+          "height": 44
+        },
+        {
+          "label": "Refresh",
+          "height": 44
+        }
+      ]
+    },
+    "dialogs": [
+      {
+        "name": "drive",
+        "width": 296,
+        "left": 12,
+        "right": 308,
+        "viewport": 320,
+        "clipped": 0,
+        "title": "+ Add drive",
+        "controls": 6
+      },
+      {
+        "name": "strm",
+        "width": 296,
+        "left": 12,
+        "right": 308,
+        "viewport": 320,
+        "clipped": 0,
+        "title": "+ Add rule",
+        "controls": 15
+      },
+      {
+        "name": "import",
+        "width": 296,
+        "left": 12,
+        "right": 308,
+        "viewport": 320,
+        "clipped": 0,
+        "title": "115 Tree Batch STRM",
+        "controls": 6
+      },
+      {
+        "name": "custom",
+        "width": 296,
+        "left": 12,
+        "right": 308,
+        "viewport": 320,
+        "clipped": 0,
+        "title": "New custom rule",
+        "controls": 10
+      },
+      {
+        "name": "group",
+        "width": 296,
+        "left": 12,
+        "right": 308,
+        "viewport": 320,
+        "clipped": 0,
+        "title": "New rule group",
+        "controls": 6
+      },
+      {
+        "name": "alert",
+        "width": 320,
+        "left": 0,
+        "right": 320,
+        "viewport": 320,
+        "clipped": 0,
+        "title": "Alert history",
+        "controls": 1
+      },
+      {
+        "name": "global",
+        "width": 296,
+        "left": 12,
+        "right": 308,
+        "viewport": 320,
+        "clipped": 0,
+        "title": "Global Subscription Defaults",
+        "controls": 6
+      },
+      {
+        "name": "rss",
+        "width": 296,
+        "left": 12,
+        "right": 308,
+        "viewport": 320,
+        "clipped": 0,
+        "title": "Add subscription",
+        "controls": 13
+      },
+      {
+        "name": "organize",
+        "width": 296,
+        "left": 12,
+        "right": 308,
+        "viewport": 320,
+        "clipped": 0,
+        "title": "Manual organize",
+        "controls": 5
+      },
+      {
+        "name": "watch",
+        "width": 296,
+        "left": 12,
+        "right": 308,
+        "viewport": 320,
+        "clipped": 0,
+        "title": "Directory watch",
+        "controls": 6
+      },
+      {
+        "name": "config",
+        "width": 296,
+        "left": 12,
+        "right": 308,
+        "viewport": 320,
+        "clipped": 0,
+        "title": "Organizer settings",
+        "controls": 26
+      }
+    ]
+  },
+  {
+    "id": "360-zh-CN",
+    "colorScheme": "light",
+    "checks": [
+      {
+        "key": "cloud-active",
+        "pass": true
+      },
+      {
+        "key": "cloud-fit",
+        "pass": true
+      },
+      {
+        "key": "cloud-content",
+        "pass": true
+      },
+      {
+        "key": "drive-fits",
+        "pass": true
+      },
+      {
+        "key": "drive-interactive",
+        "pass": true
+      },
+      {
+        "key": "drive-closed",
+        "pass": true
+      },
+      {
+        "key": "click-rules",
+        "pass": true
+      },
+      {
+        "key": "strm-fits",
+        "pass": true
+      },
+      {
+        "key": "strm-interactive",
+        "pass": true
+      },
+      {
+        "key": "strm-closed",
+        "pass": true
+      },
+      {
+        "key": "click-records",
+        "pass": true
+      },
+      {
+        "key": "click-tasks",
+        "pass": true
+      },
+      {
+        "key": "nested-link",
+        "pass": true
+      },
+      {
+        "key": "legacy",
+        "pass": true
+      },
+      {
+        "key": "import-fits",
+        "pass": true
+      },
+      {
+        "key": "import-interactive",
+        "pass": true
+      },
+      {
+        "key": "import-closed",
+        "pass": true
+      },
+      {
+        "key": "filter",
+        "pass": true
+      },
+      {
+        "key": "click-custom",
+        "pass": true
+      },
+      {
+        "key": "rules-active",
+        "pass": true
+      },
+      {
+        "key": "rules-fit",
+        "pass": true
+      },
+      {
+        "key": "rules-content",
+        "pass": true
+      },
+      {
+        "key": "one-empty",
+        "pass": true
+      },
+      {
+        "key": "custom-fits",
+        "pass": true
+      },
+      {
+        "key": "custom-interactive",
+        "pass": true
+      },
+      {
+        "key": "custom-closed",
+        "pass": true
+      },
+      {
+        "key": "click-group",
+        "pass": true
+      },
+      {
+        "key": "group-fits",
+        "pass": true
+      },
+      {
+        "key": "group-interactive",
+        "pass": true
+      },
+      {
+        "key": "group-closed",
+        "pass": true
+      },
+      {
+        "key": "group-reload",
+        "pass": true
+      },
+      {
+        "key": "monitor-active",
+        "pass": true
+      },
+      {
+        "key": "monitor-fit",
+        "pass": true
+      },
+      {
+        "key": "monitor-content",
+        "pass": true
+      },
+      {
+        "key": "click-tcp",
+        "pass": true
+      },
+      {
+        "key": "click-process",
+        "pass": true
+      },
+      {
+        "key": "click-script",
+        "pass": true
+      },
+      {
+        "key": "alert-fits",
+        "pass": true
+      },
+      {
+        "key": "alert-interactive",
+        "pass": true
+      },
+      {
+        "key": "alert-closed",
+        "pass": true
+      },
+      {
+        "key": "click-nas",
+        "pass": true
+      },
+      {
+        "key": "click-camera",
+        "pass": true
+      },
+      {
+        "key": "click-script",
+        "pass": true
+      },
+      {
+        "key": "monitor-reload",
+        "pass": true
+      },
+      {
+        "key": "subscriptions-active",
+        "pass": true
+      },
+      {
+        "key": "subscriptions-fit",
+        "pass": true
+      },
+      {
+        "key": "subscriptions-content",
+        "pass": true
+      },
+      {
+        "key": "global-fits",
+        "pass": true
+      },
+      {
+        "key": "global-interactive",
+        "pass": true
+      },
+      {
+        "key": "global-closed",
+        "pass": true
+      },
+      {
+        "key": "click-rss",
+        "pass": true
+      },
+      {
+        "key": "rss-actions",
+        "pass": true
+      },
+      {
+        "key": "rss-fits",
+        "pass": true
+      },
+      {
+        "key": "rss-interactive",
+        "pass": true
+      },
+      {
+        "key": "rss-closed",
+        "pass": true
+      },
+      {
+        "key": "click-media",
+        "pass": true
+      },
+      {
+        "key": "query-preserved",
+        "pass": true
+      },
+      {
+        "key": "site-active",
+        "pass": true
+      },
+      {
+        "key": "site-fit",
+        "pass": true
+      },
+      {
+        "key": "site-content",
+        "pass": true
+      },
+      {
+        "key": "click-brushflow",
+        "pass": true
+      },
+      {
+        "key": "click-reseed",
+        "pass": true
+      },
+      {
+        "key": "click-freeleech",
+        "pass": true
+      },
+      {
+        "key": "click-savept",
+        "pass": true
+      },
+      {
+        "key": "click-assessment",
+        "pass": true
+      },
+      {
+        "key": "global-assess",
+        "pass": true
+      },
+      {
+        "key": "transfer-targets",
+        "pass": true
+      },
+      {
+        "key": "organize-fits",
+        "pass": true
+      },
+      {
+        "key": "organize-interactive",
+        "pass": true
+      },
+      {
+        "key": "organize-closed",
+        "pass": true
+      },
+      {
+        "key": "watch-fits",
+        "pass": true
+      },
+      {
+        "key": "watch-interactive",
+        "pass": true
+      },
+      {
+        "key": "watch-closed",
+        "pass": true
+      },
+      {
+        "key": "config-fits",
+        "pass": true
+      },
+      {
+        "key": "config-interactive",
+        "pass": true
+      },
+      {
+        "key": "config-closed",
+        "pass": true
+      },
+      {
+        "key": "pending-actions",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "measurements": {
+      "cloud": [
+        {
+          "key": "drives",
+          "active": true,
+          "visible": true,
+          "height": 44,
+          "width": 158
+        },
+        {
+          "key": "rules",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 158
+        },
+        {
+          "key": "records",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 158
+        },
+        {
+          "key": "tasks",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 158
+        }
+      ],
+      "rules": [
+        {
+          "key": "builtin",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 96
+        },
+        {
+          "key": "custom",
+          "active": true,
+          "visible": true,
+          "height": 44,
+          "width": 96
+        },
+        {
+          "key": "group",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 96
+        }
+      ],
+      "emptyCopies": 1,
+      "monitor": [
+        {
+          "key": "http",
+          "active": true,
+          "visible": true,
+          "height": 44,
+          "width": 155
+        },
+        {
+          "key": "tcp",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 155
+        },
+        {
+          "key": "process",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 155
+        },
+        {
+          "key": "script",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 155
+        }
+      ],
+      "subscriptions": [
+        {
+          "key": "media",
+          "active": true,
+          "visible": true,
+          "height": 44,
+          "width": 160
+        },
+        {
+          "key": "rss",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 160
+        }
+      ],
+      "site": [
+        {
+          "key": "overview",
+          "active": true,
+          "visible": true,
+          "height": 44,
+          "width": 104.65625
+        },
+        {
+          "key": "assessment",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 104.671875
+        },
+        {
+          "key": "brushflow",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 104.65625
+        },
+        {
+          "key": "reseed",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 104.65625
+        },
+        {
+          "key": "freeleech",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 104.671875
+        },
+        {
+          "key": "savept",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 104.65625
+        }
+      ],
+      "transferButtons": [
+        {
+          "label": "手动整理",
+          "height": 44
+        },
+        {
+          "label": "扫描兜底",
+          "height": 44
+        },
+        {
+          "label": "整理设置",
+          "height": 44
+        },
+        {
+          "label": "目录监视",
+          "height": 44
+        },
+        {
+          "label": "刷新",
+          "height": 44
+        }
+      ]
+    },
+    "dialogs": [
+      {
+        "name": "drive",
+        "width": 336,
+        "left": 12,
+        "right": 348,
+        "viewport": 360,
+        "clipped": 0,
+        "title": "+ 添加网盘",
+        "controls": 6
+      },
+      {
+        "name": "strm",
+        "width": 336,
+        "left": 12,
+        "right": 348,
+        "viewport": 360,
+        "clipped": 0,
+        "title": "+ 添加规则",
+        "controls": 15
+      },
+      {
+        "name": "import",
+        "width": 336,
+        "left": 12,
+        "right": 348,
+        "viewport": 360,
+        "clipped": 0,
+        "title": "115 目录树批量生成 STRM",
+        "controls": 6
+      },
+      {
+        "name": "custom",
+        "width": 336,
+        "left": 12,
+        "right": 348,
+        "viewport": 360,
+        "clipped": 0,
+        "title": "新建自定义规则",
+        "controls": 10
+      },
+      {
+        "name": "group",
+        "width": 336,
+        "left": 12,
+        "right": 348,
+        "viewport": 360,
+        "clipped": 0,
+        "title": "新建规则组",
+        "controls": 6
+      },
+      {
+        "name": "alert",
+        "width": 360,
+        "left": 0,
+        "right": 360,
+        "viewport": 360,
+        "clipped": 0,
+        "title": "告警记录",
+        "controls": 1
+      },
+      {
+        "name": "global",
+        "width": 336,
+        "left": 12,
+        "right": 348,
+        "viewport": 360,
+        "clipped": 0,
+        "title": "全局订阅默认设置",
+        "controls": 6
+      },
+      {
+        "name": "rss",
+        "width": 336,
+        "left": 12,
+        "right": 348,
+        "viewport": 360,
+        "clipped": 0,
+        "title": "添加订阅",
+        "controls": 13
+      },
+      {
+        "name": "organize",
+        "width": 336,
+        "left": 12,
+        "right": 348,
+        "viewport": 360,
+        "clipped": 0,
+        "title": "手动整理",
+        "controls": 5
+      },
+      {
+        "name": "watch",
+        "width": 336,
+        "left": 12,
+        "right": 348,
+        "viewport": 360,
+        "clipped": 0,
+        "title": "目录监视",
+        "controls": 6
+      },
+      {
+        "name": "config",
+        "width": 336,
+        "left": 12,
+        "right": 348,
+        "viewport": 360,
+        "clipped": 0,
+        "title": "整理设置",
+        "controls": 26
+      }
+    ]
+  },
+  {
+    "id": "1360-zh-CN",
+    "colorScheme": "light",
+    "checks": [
+      {
+        "key": "cloud-active",
+        "pass": true
+      },
+      {
+        "key": "cloud-fit",
+        "pass": true
+      },
+      {
+        "key": "cloud-content",
+        "pass": true
+      },
+      {
+        "key": "drive-fits",
+        "pass": true
+      },
+      {
+        "key": "drive-interactive",
+        "pass": true
+      },
+      {
+        "key": "drive-closed",
+        "pass": true
+      },
+      {
+        "key": "click-rules",
+        "pass": true
+      },
+      {
+        "key": "strm-fits",
+        "pass": true
+      },
+      {
+        "key": "strm-interactive",
+        "pass": true
+      },
+      {
+        "key": "strm-closed",
+        "pass": true
+      },
+      {
+        "key": "click-records",
+        "pass": true
+      },
+      {
+        "key": "click-tasks",
+        "pass": true
+      },
+      {
+        "key": "nested-link",
+        "pass": true
+      },
+      {
+        "key": "legacy",
+        "pass": true
+      },
+      {
+        "key": "import-fits",
+        "pass": true
+      },
+      {
+        "key": "import-interactive",
+        "pass": true
+      },
+      {
+        "key": "import-closed",
+        "pass": true
+      },
+      {
+        "key": "filter",
+        "pass": true
+      },
+      {
+        "key": "click-custom",
+        "pass": true
+      },
+      {
+        "key": "rules-active",
+        "pass": true
+      },
+      {
+        "key": "rules-fit",
+        "pass": true
+      },
+      {
+        "key": "rules-content",
+        "pass": true
+      },
+      {
+        "key": "one-empty",
+        "pass": true
+      },
+      {
+        "key": "custom-fits",
+        "pass": true
+      },
+      {
+        "key": "custom-interactive",
+        "pass": true
+      },
+      {
+        "key": "custom-closed",
+        "pass": true
+      },
+      {
+        "key": "click-group",
+        "pass": true
+      },
+      {
+        "key": "group-fits",
+        "pass": true
+      },
+      {
+        "key": "group-interactive",
+        "pass": true
+      },
+      {
+        "key": "group-closed",
+        "pass": true
+      },
+      {
+        "key": "group-reload",
+        "pass": true
+      },
+      {
+        "key": "monitor-active",
+        "pass": true
+      },
+      {
+        "key": "monitor-fit",
+        "pass": true
+      },
+      {
+        "key": "monitor-content",
+        "pass": true
+      },
+      {
+        "key": "click-tcp",
+        "pass": true
+      },
+      {
+        "key": "click-process",
+        "pass": true
+      },
+      {
+        "key": "click-script",
+        "pass": true
+      },
+      {
+        "key": "alert-fits",
+        "pass": true
+      },
+      {
+        "key": "alert-interactive",
+        "pass": true
+      },
+      {
+        "key": "alert-closed",
+        "pass": true
+      },
+      {
+        "key": "click-nas",
+        "pass": true
+      },
+      {
+        "key": "click-camera",
+        "pass": true
+      },
+      {
+        "key": "click-script",
+        "pass": true
+      },
+      {
+        "key": "monitor-reload",
+        "pass": true
+      },
+      {
+        "key": "subscriptions-active",
+        "pass": true
+      },
+      {
+        "key": "subscriptions-fit",
+        "pass": true
+      },
+      {
+        "key": "subscriptions-content",
+        "pass": true
+      },
+      {
+        "key": "global-fits",
+        "pass": true
+      },
+      {
+        "key": "global-interactive",
+        "pass": true
+      },
+      {
+        "key": "global-closed",
+        "pass": true
+      },
+      {
+        "key": "click-rss",
+        "pass": true
+      },
+      {
+        "key": "rss-actions",
+        "pass": true
+      },
+      {
+        "key": "rss-fits",
+        "pass": true
+      },
+      {
+        "key": "rss-interactive",
+        "pass": true
+      },
+      {
+        "key": "rss-closed",
+        "pass": true
+      },
+      {
+        "key": "click-media",
+        "pass": true
+      },
+      {
+        "key": "query-preserved",
+        "pass": true
+      },
+      {
+        "key": "site-active",
+        "pass": true
+      },
+      {
+        "key": "site-fit",
+        "pass": true
+      },
+      {
+        "key": "site-content",
+        "pass": true
+      },
+      {
+        "key": "click-brushflow",
+        "pass": true
+      },
+      {
+        "key": "click-reseed",
+        "pass": true
+      },
+      {
+        "key": "click-freeleech",
+        "pass": true
+      },
+      {
+        "key": "click-savept",
+        "pass": true
+      },
+      {
+        "key": "click-assessment",
+        "pass": true
+      },
+      {
+        "key": "global-assess",
+        "pass": true
+      },
+      {
+        "key": "transfer-targets",
+        "pass": true
+      },
+      {
+        "key": "organize-fits",
+        "pass": true
+      },
+      {
+        "key": "organize-interactive",
+        "pass": true
+      },
+      {
+        "key": "organize-closed",
+        "pass": true
+      },
+      {
+        "key": "watch-fits",
+        "pass": true
+      },
+      {
+        "key": "watch-interactive",
+        "pass": true
+      },
+      {
+        "key": "watch-closed",
+        "pass": true
+      },
+      {
+        "key": "config-fits",
+        "pass": true
+      },
+      {
+        "key": "config-interactive",
+        "pass": true
+      },
+      {
+        "key": "config-closed",
+        "pass": true
+      },
+      {
+        "key": "pending-actions",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "measurements": {
+      "cloud": [
+        {
+          "key": "drives",
+          "active": true,
+          "visible": true,
+          "height": 44,
+          "width": 44
+        },
+        {
+          "key": "rules",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 92.859375
+        },
+        {
+          "key": "records",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 92.859375
+        },
+        {
+          "key": "tasks",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 68
+        }
+      ],
+      "rules": [
+        {
+          "key": "builtin",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 68
+        },
+        {
+          "key": "custom",
+          "active": true,
+          "visible": true,
+          "height": 44,
+          "width": 94
+        },
+        {
+          "key": "group",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 54
+        }
+      ],
+      "emptyCopies": 1,
+      "monitor": [
+        {
+          "key": "http",
+          "active": true,
+          "visible": true,
+          "height": 44,
+          "width": 93.390625
+        },
+        {
+          "key": "tcp",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 105.390625
+        },
+        {
+          "key": "process",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 105.390625
+        },
+        {
+          "key": "script",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 93.390625
+        }
+      ],
+      "subscriptions": [
+        {
+          "key": "media",
+          "active": true,
+          "visible": true,
+          "height": 44,
+          "width": 68
+        },
+        {
+          "key": "rss",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 44
+        }
+      ],
+      "site": [
+        {
+          "key": "overview",
+          "active": true,
+          "visible": true,
+          "height": 44,
+          "width": 44
+        },
+        {
+          "key": "assessment",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 83.390625
+        },
+        {
+          "key": "brushflow",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 52
+        },
+        {
+          "key": "reseed",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 52
+        },
+        {
+          "key": "freeleech",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 52
+        },
+        {
+          "key": "savept",
+          "active": false,
+          "visible": true,
+          "height": 44,
+          "width": 44
+        }
+      ],
+      "transferButtons": [
+        {
+          "label": "手动整理",
+          "height": 32
+        },
+        {
+          "label": "扫描兜底",
+          "height": 32
+        },
+        {
+          "label": "整理设置",
+          "height": 32
+        },
+        {
+          "label": "目录监视",
+          "height": 32
+        },
+        {
+          "label": "刷新",
+          "height": 32
+        }
+      ]
+    },
+    "dialogs": [
+      {
+        "name": "drive",
+        "width": 560,
+        "left": 400,
+        "right": 960,
+        "viewport": 1360,
+        "clipped": 0,
+        "title": "+ 添加网盘",
+        "controls": 6
+      },
+      {
+        "name": "strm",
+        "width": 600,
+        "left": 380,
+        "right": 980,
+        "viewport": 1360,
+        "clipped": 0,
+        "title": "+ 添加规则",
+        "controls": 15
+      },
+      {
+        "name": "import",
+        "width": 640,
+        "left": 360,
+        "right": 1000,
+        "viewport": 1360,
+        "clipped": 0,
+        "title": "115 目录树批量生成 STRM",
+        "controls": 6
+      },
+      {
+        "name": "custom",
+        "width": 560,
+        "left": 400,
+        "right": 960,
+        "viewport": 1360,
+        "clipped": 0,
+        "title": "新建自定义规则",
+        "controls": 10
+      },
+      {
+        "name": "group",
+        "width": 560,
+        "left": 400,
+        "right": 960,
+        "viewport": 1360,
+        "clipped": 0,
+        "title": "新建规则组",
+        "controls": 6
+      },
+      {
+        "name": "alert",
+        "width": 420,
+        "left": 940,
+        "right": 1360,
+        "viewport": 1360,
+        "clipped": 0,
+        "title": "告警记录",
+        "controls": 1
+      },
+      {
+        "name": "global",
+        "width": 540,
+        "left": 410,
+        "right": 950,
+        "viewport": 1360,
+        "clipped": 0,
+        "title": "全局订阅默认设置",
+        "controls": 6
+      },
+      {
+        "name": "rss",
+        "width": 560,
+        "left": 400,
+        "right": 960,
+        "viewport": 1360,
+        "clipped": 0,
+        "title": "添加订阅",
+        "controls": 13
+      },
+      {
+        "name": "organize",
+        "width": 640,
+        "left": 360,
+        "right": 1000,
+        "viewport": 1360,
+        "clipped": 0,
+        "title": "手动整理",
+        "controls": 5
+      },
+      {
+        "name": "watch",
+        "width": 520,
+        "left": 420,
+        "right": 940,
+        "viewport": 1360,
+        "clipped": 0,
+        "title": "目录监视",
+        "controls": 6
+      },
+      {
+        "name": "config",
+        "width": 760,
+        "left": 300,
+        "right": 1060,
+        "viewport": 1360,
+        "clipped": 0,
+        "title": "整理设置",
+        "controls": 26
+      }
+    ]
+  }
+]

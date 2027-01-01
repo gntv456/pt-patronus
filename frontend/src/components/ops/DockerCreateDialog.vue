@@ -4,6 +4,7 @@
 -->
 
 <script setup lang="ts">
+import { requestError } from '@/utils/requestError'
 import { useI18n } from 'vue-i18n'
 import { ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -89,7 +90,8 @@ async function submit() {
       emit('update:visible', false)
       emit('created')
     }
-  } catch (e: any) {
+  } catch (reason: unknown) {
+    const e = requestError(reason)
     ElMessage.error(e.message)
   } finally {
     loading.value = false

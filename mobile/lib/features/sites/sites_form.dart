@@ -68,13 +68,27 @@ mixin SitesFormMixin on SitesCheckinMixin {
         builder: (fctx, setSt) {
           final isMteam = selected.schema == 'mteam';
           final isFlux = selected.schema == 'fluxtorrent';
-          final isApiKeySite = isMteam || selected.schema == 'yemapt' || isFlux;
+          final isStageAbove = selected.schema == 'stageabove';
+          final isCbg = selected.schema == 'cbg';
+          final isBitporn = selected.schema == 'bitporn';
+          final isApiKeySite = isMteam ||
+              isFlux ||
+              isStageAbove ||
+              isCbg ||
+              isBitporn ||
+              selected.schema == 'yemapt';
           final apiKeyHint = isEdit
               ? '留空不修改'
               : (isMteam
                     ? 'M-Team x-api-key（控制台 → 实验室 → 存储令牌）'
                     : isFlux
                     ? 'FluxTorrent API Token（fxo_ 开头，网页端 我的 → API Token 签发）'
+                    : isStageAbove
+                    ? 'StageAbove API Token（sta_ 开头，站点 个人资料 → API Token 签发）'
+                    : isCbg
+                    ? '藏宝阁 API Token（个人主页 → 安全设置 → API Token 创建）'
+                    : isBitporn
+                    ? 'BitPorn API Token（选填，Settings → API token 生成；留空用 Cookie）'
                     : 'YemaPT API Auth Key（个人面板 → 详情 → 安全设定）');
           return Padding(
             padding: EdgeInsets.only(
@@ -168,17 +182,34 @@ mixin SitesFormMixin on SitesCheckinMixin {
                         ),
                       ),
                     ],
+                    // BitPorn：Token 选填、Cookie 兜底，双通道都要能填
+                    if (isBitporn) ...[
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: cookieCtrl,
+                        maxLines: 3,
+                        decoration: InputDecoration(
+                          labelText: 'Cookie',
+                          hintText: isEdit
+                              ? '留空不修改'
+                              : '粘贴浏览器 Cookie（API Token 留空时的兜底通道）',
+                        ),
+                      ),
+                    ],
                   ] else ...[
                     const SizedBox(height: 12),
                     TextField(
                       controller: cookieCtrl,
                       maxLines: 3,
-                      decoration: InputDecoration(
-                        labelText: 'Cookie',
-                        hintText: isEdit
-                            ? '留空不修改（或用「登录」WebView 自动取）'
-                            : '粘贴站点 cookie（k=v; k2=v2），也可稍后用「登录」自动取',
-                      ),
+                        decoration: InputDecoration(
+                          labelText: 'Cookie',
+                          hintText: isEdit
+                              ? '留空不修改（或用「登录」WebView 自动取）'
+                              : selected.id == 'myanonamouse'
+                              ? 'MAM mam_id 会话值（Preferences → Security 生成，'
+                                  '可粘整段 Cookie）'
+                              : '粘贴站点 cookie（k=v; k2=v2），也可稍后用「登录」自动取',
+                        ),
                     ),
                     const SizedBox(height: 12),
                     TextField(
@@ -237,9 +268,23 @@ mixin SitesFormMixin on SitesCheckinMixin {
     }
     final isMteam = selected.schema == 'mteam';
     final isFlux = selected.schema == 'fluxtorrent';
-    final isApiKeySite = isMteam || selected.schema == 'yemapt' || isFlux;
+    final isBitporn = selected.schema == 'bitporn';
+    final isApiKeySite =
+        isMteam ||
+        isFlux ||
+        selected.schema == 'yemapt' ||
+        selected.schema == 'stageabove' ||
+        selected.schema == 'cbg' ||
+        isBitporn;
     if (!isEdit && isApiKeySite && keyCtrl.text.trim().isEmpty) {
       _toast('${selected.name}需填写 API Key');
+      return;
+    }
+    if (!isEdit &&
+        isBitporn &&
+        keyCtrl.text.trim().isEmpty &&
+        cookieCtrl.text.trim().isEmpty) {
+      _toast('BitPorn 需填 API Token 或 Cookie 至少一项');
       return;
     }
     try {
@@ -255,7 +300,8 @@ mixin SitesFormMixin on SitesCheckinMixin {
           passkey: isFlux && passkeyCtrl.text.trim().isNotEmpty
               ? passkeyCtrl.text.trim()
               : null,
-          cookie: !isApiKeySite && cookieCtrl.text.trim().isNotEmpty
+          cookie: (!isApiKeySite || isBitporn) &&
+              cookieCtrl.text.trim().isNotEmpty
               ? cookieCtrl.text.trim()
               : null,
           username: !isApiKeySite && userCtrl.text.trim().isNotEmpty
@@ -277,7 +323,8 @@ mixin SitesFormMixin on SitesCheckinMixin {
           passkey: isFlux && passkeyCtrl.text.trim().isNotEmpty
               ? passkeyCtrl.text.trim()
               : null,
-          cookie: !isApiKeySite && cookieCtrl.text.trim().isNotEmpty
+          cookie: (!isApiKeySite || isBitporn) &&
+              cookieCtrl.text.trim().isNotEmpty
               ? cookieCtrl.text.trim()
               : null,
           username: !isApiKeySite && userCtrl.text.trim().isNotEmpty

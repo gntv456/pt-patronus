@@ -6,6 +6,7 @@
 // 「本机」按钮在 localAvailable=false 时是 disabled 的，探测又只在挂载发一次 ⇒ 按下 Docker 之后
 // 按钮永远灰着，只能整页刷新。这里在真组件里跑一个前后 A/B：同一个布尔量（按钮 disabled）
 // 从 true 变 false，且那句后端给的 DOCKER_HOST 出路先上屏、解锁后消失。
+import SptIcon from '@/components/SptIcon.vue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createApp, h, nextTick } from 'vue'
 import { createI18n } from 'vue-i18n'
@@ -23,6 +24,8 @@ const state = vi.hoisted(() => ({
   localList: { containers: [], images: [], volumes: [], networks: [] } as Record<string, unknown>,
 }))
 
+// 此处验证引擎切换，终端抽屉无需初始化 jsdom 不支持的 Canvas。
+vi.mock('./DockerExecTerminal.vue', () => ({ default: { render: () => null } }))
 vi.mock('@/api/docker', () => {
   const api = new Proxy({} as Record<string, unknown>, {
     get(_t, key: string) {
@@ -74,6 +77,7 @@ async function mountPanel(): Promise<HTMLElement> {
   app.use(i18n)
   app.use(ElementPlus)
   app.directive('a11y-button', a11yButton)
+  app.component('SptIcon', SptIcon)
   app.mount(el)
   await flush()
   return el

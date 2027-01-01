@@ -1,4 +1,6 @@
 # schema: nexusphp。selectors/user_info 若未列出则由 EnsureDefaults 自填校准默认。
+# 2027-01-01 修正行选择器：原 tr:not(:last) 是浏览器端写法，本项目的选择器引擎
+# 编译不过，搜索恒为空；改为等价的 :not(:first-child):not(:last-child)（去表头行和末行）。
 aka:
     - 北洋园
 categories:
@@ -148,7 +150,7 @@ name: 北洋园PT
 schema: nexusphp
 selectors:
     rows:
-        selector: table.torrents:last > tbody > tr:not(:last)
+        selector: table.torrents:last > tbody > tr:not(:first-child):not(:last-child)
 tags:
     - 教育网
     - 影视

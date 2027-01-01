@@ -4,14 +4,15 @@
 -->
 
 <script setup lang="ts">
-import { useRoute } from 'vue-router'
+import { useSiteScope } from '@/composables/useSiteScope'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { safeUrl } from '@/utils/safeUrl'
 import { friendlySiteError, SITE_ERROR_GENERIC } from '@/utils/siteError'
 import { ElMessage } from 'element-plus'
 import { freeleechApi, type FreeleechResult, type FreeleechStatus } from '@/api/freeleech'
-import EmptyState from '@/components/EmptyState.vue'
+import SiteResultsEmpty from '@/components/SiteResultsEmpty.vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 import SiteFilterDialog from '@/components/SiteFilterDialog.vue'
 
 const { t } = useI18n()
@@ -25,7 +26,8 @@ function displayError(raw?: string): string {
     : mapped
 }
 const results = ref<FreeleechResult[]>([])
-const loading = ref(false)
+const loading = ref(true)
+const loadFailed = ref(false)
 const syncingId = ref<number | null>(null)
 
 // 站点的归类状态（汇总与筛选共用同一判定，避免两处分类逻辑漂移）：
@@ -81,20 +83,14 @@ const summary = computed(() => {
 // 顶层筛选：点 chip 按状态过滤站点卡片；再点同一个 = 取消（回 all）。
 const filter = ref<FilterKey>('all')
 // 站点筛选：空=全部，非空=仅选中站点（多选，纯前端筛选）。UI 用 SiteFilterDialog 组件。
-const route = useRoute()
-function parseSiteIdsFromQuery(): number[] {
-  const raw = route.query.site_id
-  const parts = Array.isArray(raw) ? raw : raw != null && raw !== '' ? [raw] : []
-  return parts.map((x) => Number(x)).filter((n) => Number.isFinite(n) && n > 0)
-}
-const selectedSiteIds = ref<number[]>(parseSiteIdsFromQuery())
+const { route, selectedSiteIds } = useSiteScope()
 const focusFromQuery = computed(() => selectedSiteIds.value.length === 1)
 const focusLabel = computed(() => {
   if (!focusFromQuery.value) return ''
   const id = selectedSiteIds.value[0]
   const fromCard = results.value.find((r) => r.site_id === id)?.site_name
   const q = route.query.site_name
-  return fromCard || (typeof q === 'string' ? q : '') || `site_id=${id}`
+  return fromCard || (typeof q === 'string' ? q : '') || t('nextStep.siteNumber', { id })
 })
 const sites = computed(() => {
   const m = new Map<number, string>()
@@ -152,6 +148,7 @@ async function load(refresh = false) {
   const ac = new AbortController()
   abortCtrl = ac
   loading.value = true
+  loadFailed.value = false
   results.value = [] // 清空，逐站重新填充（缓存命中的站秒级到达，几乎不闪）
   try {
     await freeleechApi.streamAll(
@@ -163,9 +160,9 @@ async function load(refresh = false) {
       },
       ac.signal,
     )
-  } catch (e: unknown) {
+  } catch {
     if (ac.signal.aborted) return // 切页/重载中断，静默
-    ElMessage.error((e as Error).message || t('freeleech.loadFailed'))
+    loadFailed.value = true
   } finally {
     if (abortCtrl === ac) {
       loading.value = false
@@ -205,17 +202,18 @@ onUnmounted(() => abortCtrl?.abort())
 </script>
 
 <template>
-  <div class="page">
+  <div class="page site-results">
     <div class="head">
       <h2 class="title">{{ t('freeleech.title') }}</h2>
       <div class="head-tools">
-        <SiteFilterDialog v-model="selectedSiteIds" :sites="sites" :title="t('freeleech.siteFilterTitle')" />
+        <SiteFilterDialog v-if="sites.length || selectedSiteIds.length"
+          v-model="selectedSiteIds" :sites="sites" :title="t('freeleech.siteFilterTitle')" />
         <el-button :loading="loading" @click="load(true)">{{ t('announcements.refreshAll') }}</el-button>
       </div>
     </div>
 
     <!-- 汇总筛选条（点 tile 按状态过滤；再点取消）-->
-    <div class="summary solid-card">
+    <div v-if="results.length" class="summary solid-card">
       <div
         v-a11y-button
         v-for="tile in tiles"
@@ -241,20 +239,13 @@ onUnmounted(() => abortCtrl?.abort())
       :title="t('assessment.focusTitle', { name: focusLabel })"
     />
 
-    <EmptyState
-      v-if="!results.length && !loading"
-      
-      :title="t('announcements.emptyTitle')"
-      :description="t('freeleech.emptyDesc')"
+    <LoadFailure v-if="loadFailed" :title="t('freeleech.loadFailed')"
+      @retry="load(true)" />
+    <SiteResultsEmpty v-else-if="!loading && !filteredResults.length"
+      :title="t('nextStep.freeleech')"
+      :filtered="!!selectedSiteIds.length || filter !== 'all'"
+      @reset="selectedSiteIds = []; filter = 'all'"
     />
-    <EmptyState
-      v-else-if="!filteredResults.length"
-      
-      :title="t('assessment.emptyFilterTitle')"
-      :description="t('freeleech.emptyFilterDesc')"
-    >
-      <el-button @click="filter = 'all'">{{ t('freeleech.showAll') }}</el-button>
-    </EmptyState>
 
     <div class="cards">
       <div v-for="r in filteredResults" :key="r.site_id" class="site-card solid-card">

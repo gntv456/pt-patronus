@@ -47,29 +47,29 @@ const HTTP_TARGET = {
 const elButton = {
   name: 'el-button',
   inheritAttrs: false, // 否则 attrs 里的 onClick 还会透传一次，点一下等于点两下
-  setup(_p: unknown, ctx: { slots: Record<string, ((...args: any[]) => any) | undefined>; attrs: any }) {
-    return () => h('button', { onClick: (e: any) => ctx.attrs.onClick?.(e) }, ctx.slots.default?.())
+  setup(_p: unknown, ctx: import('vue').SetupContext) {
+    return () => h('button', { onClick: (e: MouseEvent) => { if (typeof ctx.attrs.onClick === 'function') ctx.attrs.onClick(e) } }, ctx.slots.default?.() ?? [])
   },
 }
 // el-dialog 桩：默认槽 + footer 槽都要渲染（保存按钮在 footer 里）
 const elDialog = {
   name: 'el-dialog',
-  setup(_p: unknown, ctx: { slots: Record<string, ((...args: any[]) => any) | undefined> }) {
+  setup(_p: unknown, ctx: { slots: import('vue').Slots }) {
     return () => h('div', [ctx.slots.default?.(), ctx.slots.footer?.()])
   },
 }
 const passThrough = (name: string): Component => ({
   name,
   inheritAttrs: false,
-  setup(_p: unknown, ctx: { slots: Record<string, ((...args: any[]) => any) | undefined> }) {
-    return () => h('div', ctx.slots.default?.())
+  setup(_p: unknown, ctx: { slots: import('vue').Slots }) {
+    return () => h('div', ctx.slots.default?.() ?? [])
   },
 })
 // el-form-item 桩：真实组件会把 label 渲染出来，桩也得渲染，否则断言只看得到控件看不到名字
 const elFormItem = {
   name: 'el-form-item',
   inheritAttrs: false,
-  setup(_p: unknown, ctx: { slots: Record<string, ((...args: any[]) => any) | undefined>; attrs: any }) {
+  setup(_p: unknown, ctx: import('vue').SetupContext) {
     return () => h('div', [String(ctx.attrs.label ?? ''), ctx.slots.default?.()])
   },
 }
@@ -79,24 +79,24 @@ const elInputNumber = {
   inheritAttrs: false,
   props: ['modelValue'],
   emits: ['update:modelValue'],
-  setup(props: any, ctx: { attrs: any; emit: (name: string, ...args: any[]) => void }) {
+  setup(props: { modelValue?: unknown }, ctx: import('vue').SetupContext) {
     return () =>
       h('input', {
         value: String(props.modelValue ?? ''),
-        onInput: (e: any) => ctx.emit('update:modelValue', Number(e.target.value)),
+        onInput: (e: Event) => ctx.emit('update:modelValue', Number((e.target as HTMLInputElement).value)),
       })
   },
 }
 
 const apps: { unmount: () => void }[] = []
 const hosts: HTMLElement[] = []
-const submitted: any[] = []
+const submitted: import('@/api/monitor').TargetInput[] = []
 
 // 对话框靠 visible 的 false→true 变化才初始化表单（watch(visible)），所以先以关闭态挂载，
 // 再翻成打开，模拟「用户点编辑打开对话框」。
 const open = ref(false)
 
-function mountForm(target: any) {
+function mountForm(target: import('@/api/monitor').MonitorTarget) {
   const host = document.createElement('div')
   document.body.appendChild(host)
   hosts.push(host)
@@ -111,18 +111,18 @@ function mountForm(target: any) {
               open.value = v
             },
             target,
-            onSubmit: (p: any) => submitted.push(p),
+            onSubmit: (p) => submitted.push(p),
           })
       },
     }),
-  )
+ )
   app.use(createI18n({ legacy: false, locale: 'zh-CN', messages: { 'zh-CN': zhCN } }))
-  app.component('ElDialog', elDialog as any)
-  app.component('ElButton', elButton as any)
-  app.component('ElInputNumber', elInputNumber as any)
-  app.component('ElFormItem', elFormItem as any)
+  app.component('ElDialog', elDialog)
+  app.component('ElButton', elButton)
+  app.component('ElInputNumber', elInputNumber)
+  app.component('ElFormItem', elFormItem)
   for (const n of ['ElForm', 'ElSelect', 'ElOption', 'ElSwitch', 'ElInput', 'ElCheckbox'])
-    app.component(n, passThrough(n) as any)
+    app.component(n, passThrough(n))
   app.mount(host)
   apps.push(app)
   open.value = true
@@ -130,8 +130,8 @@ function mountForm(target: any) {
 }
 
 afterEach(() => {
-  while (apps.length) apps.pop()!.unmount()
-  while (hosts.length) hosts.pop()!.remove()
+  while (apps.length) apps.pop()?.unmount()
+  while (hosts.length) hosts.pop()?.remove()
   submitted.length = 0
 })
 
@@ -181,8 +181,8 @@ describe('设备表单阈值分组（挂载级）', () => {
     await nextTick()
     const sent = submitted[submitted.length - 1]
     expect(sent, '必须真的 emit submit').toBeTruthy()
-    expect(JSON.parse(sent.thresholds).cpu_usage).toBe(62)
-    expect(JSON.parse(sent.thresholds).offline).toBe(false)
+    expect(JSON.parse(sent.thresholds ?? '{}').cpu_usage).toBe(62)
+    expect(JSON.parse(sent.thresholds ?? '{}').offline).toBe(false)
   })
 
   it('网站监控不渲染阈值分组（按类型收口）', async () => {

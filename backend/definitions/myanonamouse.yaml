@@ -1,4 +1,11 @@
-# schema: tbdev。已接入通用/专用适配器，待真实站点校准。
+# schema: tbdev（GenericJSON 命名实例）。MAM 规则 1.7：自动化仅限官方 API
+# （loadSearchJSONbasic.php 与 /jsonLoad.php），认证用 Preferences → Security
+# 生成的 mam_id 会话 Cookie（IP/ASN 锁定），普通浏览器登录态不能用于 API。
+# Cookie 列填法：粘 mam_id 的值，或粘整段 Cookie（含 "Cookie:" 前缀、其他键
+# 均可），chain 层凭据归一提取出 mam_id 后按 "mam_id=<值>" 注入请求头。
+# /jsonLoad.php?snatch_summary&notif 新契约把做种/上传聚合嵌在 snatch_summary
+# 子对象下（{"seedUnsat":{"count":n,"size":n},…}，兼容旧顶层平铺键）：Go 侧
+# myanonamouseLoadMap 优先子对象、缺失回退顶层。不再抓取 HTML 资料页。
 
 aka:
     - MAM
@@ -51,8 +58,12 @@ selectors:
             selector: tags
         time:
             selector: added
+        # API 文档字段为 title，旧响应示例为 name；数字标题（如 1984）由引擎
+        # jsonStringify 原样转字符串。列表按序回退，首个非空胜出。
         title:
-            selector: title
+            selectors:
+                - title
+                - name
     rows:
         selector: data
 tags:
@@ -74,14 +85,20 @@ user_info:
                 selector: ratio
             bonus:
                 selector: seedbonus
+            # uploaded/downloaded 新契约可能是纯数字字节（parse_size 直接收数字串）
+            # 或大小字符串；selectors 按序回退，uploaded_bytes/downloaded_bytes 优先。
             uploaded:
                 filters:
                     - name: parse_size
-                selector: uploaded_bytes
+                selectors:
+                    - uploaded_bytes
+                    - uploaded
             downloaded:
                 filters:
                     - name: parse_size
-                selector: downloaded_bytes
+                selectors:
+                    - downloaded_bytes
+                    - downloaded
             level:
                 selector: classname
             last_access_at:
@@ -100,28 +117,3 @@ user_info:
                 filters:
                     - name: myanonamouse_uploads
                 selector: :self
-        - path: /u/{id}
-          fields:
-            join_date:
-                filters:
-                    - args: " (:::0"
-                      name: split
-                    - name: parse_time
-                selector: "td.rowhead:contains('Join'):contains('date') + td"
-            bonus_per_hour:
-                filters:
-                    - args: worth\s+([\d.]+)\s+per hour
-                      name: regexp
-                selector: "td.rowhead:contains('Points earning') + td"
-            true_uploaded:
-                filters:
-                    - name: parse_size
-                selector: "td.rowhead:contains('Real Uploaded') + td"
-            true_downloaded:
-                filters:
-                    - name: parse_size
-                selector: "td.rowhead:contains('Real Downloaded') + td"
-            true_ratio:
-                filters:
-                    - name: parse_number
-                selector: "td.rowhead:contains('Real share ratio') + td"

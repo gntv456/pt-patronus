@@ -1,0 +1,32 @@
+[
+  {
+    "width": 360,
+    "opened": [
+      "webhooks",
+      "new-webhook",
+      "templates",
+      "execute",
+      "deploy",
+      "credentials",
+      "new-credentials",
+      "configs",
+      "new-configs"
+    ],
+    "errors": []
+  },
+  {
+    "width": 1360,
+    "opened": [
+      "webhooks",
+      "new-webhook",
+      "templates",
+      "execute",
+      "deploy",
+      "credentials",
+      "new-credentials",
+      "configs",
+      "new-configs"
+    ],
+    "errors": []
+  }
+]

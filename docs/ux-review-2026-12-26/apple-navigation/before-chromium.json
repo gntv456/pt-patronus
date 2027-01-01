@@ -1,0 +1,1406 @@
+[
+  {
+    "id": "1360-zh-CN-1",
+    "height": 900,
+    "colorScheme": "light",
+    "checks": {
+      "coreFirstScreen": false,
+      "settingsPinned": false,
+      "allReachable": false,
+      "directMatch": false,
+      "backupSelected": false,
+      "opensSiteForm": false,
+      "specificDrawer": false,
+      "missingSafe": true,
+      "missingFeedback": false
+    },
+    "errors": [],
+    "links": [
+      {
+        "path": "/dashboard",
+        "top": 167,
+        "height": 40,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/search",
+        "top": 211,
+        "height": 40,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/recommend",
+        "top": 255,
+        "height": 40,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/subscriptions",
+        "top": 299,
+        "height": 40,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/sites",
+        "top": 343,
+        "height": 40,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/transfer",
+        "top": 387,
+        "height": 40,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/notices",
+        "top": 471,
+        "height": 40,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/messages",
+        "top": 515,
+        "height": 40,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/announcements",
+        "top": 559,
+        "height": 40,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/site-requests",
+        "top": 603,
+        "height": 40,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/rss",
+        "top": 647,
+        "height": 40,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/reseed",
+        "top": 731,
+        "height": 40,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/brushflow",
+        "top": 775,
+        "height": 40,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/assessment",
+        "top": 819,
+        "height": 40,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/freeleech",
+        "top": 863,
+        "height": 40,
+        "scrollNeeded": 32
+      },
+      {
+        "path": "/savept",
+        "top": 907,
+        "height": 40,
+        "scrollNeeded": 76
+      },
+      {
+        "path": "/adapter-health",
+        "top": 951,
+        "height": 40,
+        "scrollNeeded": 120
+      },
+      {
+        "path": "/contract",
+        "top": 995,
+        "height": 40,
+        "scrollNeeded": 164
+      },
+      {
+        "path": "/filter-rules",
+        "top": 1039,
+        "height": 40,
+        "scrollNeeded": 208
+      },
+      {
+        "path": "/entertainment",
+        "top": 1123,
+        "height": 40,
+        "scrollNeeded": 292
+      },
+      {
+        "path": "/medal-wall",
+        "top": 1167,
+        "height": 40,
+        "scrollNeeded": 336
+      },
+      {
+        "path": "/harem",
+        "top": 1211,
+        "height": 40,
+        "scrollNeeded": 380
+      },
+      {
+        "path": "/downloaders",
+        "top": 1295,
+        "height": 40,
+        "scrollNeeded": 464
+      },
+      {
+        "path": "/mediaserver",
+        "top": 1339,
+        "height": 40,
+        "scrollNeeded": 508
+      },
+      {
+        "path": "/files",
+        "top": 1383,
+        "height": 40,
+        "scrollNeeded": 552
+      },
+      {
+        "path": "/nas-server",
+        "top": 1427,
+        "height": 40,
+        "scrollNeeded": 596
+      },
+      {
+        "path": "/ops-center",
+        "top": 1471,
+        "height": 40,
+        "scrollNeeded": 640
+      },
+      {
+        "path": "/cloud",
+        "top": 1515,
+        "height": 40,
+        "scrollNeeded": 684
+      },
+      {
+        "path": "/subtitle",
+        "top": 1559,
+        "height": 40,
+        "scrollNeeded": 728
+      },
+      {
+        "path": "/trakt",
+        "top": 1603,
+        "height": 40,
+        "scrollNeeded": 772
+      },
+      {
+        "path": "/mediaquality",
+        "top": 1647,
+        "height": 40,
+        "scrollNeeded": 816
+      },
+      {
+        "path": "/backup",
+        "top": 1691,
+        "height": 40,
+        "scrollNeeded": 860
+      },
+      {
+        "path": "/doctor",
+        "top": 1735,
+        "height": 40,
+        "scrollNeeded": 904
+      },
+      {
+        "path": "/workflow",
+        "top": 1819,
+        "height": 40,
+        "scrollNeeded": 988
+      },
+      {
+        "path": "/plugins",
+        "top": 1863,
+        "height": 40,
+        "scrollNeeded": 1032
+      }
+    ],
+    "downloaderRank": 23,
+    "settingsClicks": 2,
+    "matches": [],
+    "current": [],
+    "addDirect": false
+  },
+  {
+    "id": "360-zh-CN-1",
+    "height": 800,
+    "colorScheme": "light",
+    "checks": {
+      "coreFirstScreen": false,
+      "settingsPinned": false,
+      "allReachable": false,
+      "directMatch": false,
+      "backupSelected": false,
+      "opensSiteForm": false,
+      "specificDrawer": false,
+      "missingSafe": true,
+      "missingFeedback": false
+    },
+    "errors": [],
+    "links": [
+      {
+        "path": "/dashboard",
+        "top": 179,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/search",
+        "top": 227,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/recommend",
+        "top": 275,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/subscriptions",
+        "top": 323,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/sites",
+        "top": 371,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/transfer",
+        "top": 419,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/notices",
+        "top": 519,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/messages",
+        "top": 567,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/announcements",
+        "top": 615,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/site-requests",
+        "top": 663,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/rss",
+        "top": 711,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/reseed",
+        "top": 811,
+        "height": 44,
+        "scrollNeeded": 76
+      },
+      {
+        "path": "/brushflow",
+        "top": 859,
+        "height": 44,
+        "scrollNeeded": 124
+      },
+      {
+        "path": "/assessment",
+        "top": 907,
+        "height": 44,
+        "scrollNeeded": 172
+      },
+      {
+        "path": "/freeleech",
+        "top": 955,
+        "height": 44,
+        "scrollNeeded": 220
+      },
+      {
+        "path": "/savept",
+        "top": 1003,
+        "height": 44,
+        "scrollNeeded": 268
+      },
+      {
+        "path": "/adapter-health",
+        "top": 1051,
+        "height": 44,
+        "scrollNeeded": 316
+      },
+      {
+        "path": "/contract",
+        "top": 1099,
+        "height": 44,
+        "scrollNeeded": 364
+      },
+      {
+        "path": "/filter-rules",
+        "top": 1147,
+        "height": 44,
+        "scrollNeeded": 412
+      },
+      {
+        "path": "/entertainment",
+        "top": 1247,
+        "height": 44,
+        "scrollNeeded": 512
+      },
+      {
+        "path": "/medal-wall",
+        "top": 1295,
+        "height": 44,
+        "scrollNeeded": 560
+      },
+      {
+        "path": "/harem",
+        "top": 1343,
+        "height": 44,
+        "scrollNeeded": 608
+      },
+      {
+        "path": "/downloaders",
+        "top": 1443,
+        "height": 44,
+        "scrollNeeded": 708
+      },
+      {
+        "path": "/mediaserver",
+        "top": 1491,
+        "height": 44,
+        "scrollNeeded": 756
+      },
+      {
+        "path": "/files",
+        "top": 1539,
+        "height": 44,
+        "scrollNeeded": 804
+      },
+      {
+        "path": "/nas-server",
+        "top": 1587,
+        "height": 44,
+        "scrollNeeded": 852
+      },
+      {
+        "path": "/ops-center",
+        "top": 1635,
+        "height": 44,
+        "scrollNeeded": 900
+      },
+      {
+        "path": "/cloud",
+        "top": 1683,
+        "height": 44,
+        "scrollNeeded": 948
+      },
+      {
+        "path": "/subtitle",
+        "top": 1731,
+        "height": 44,
+        "scrollNeeded": 996
+      },
+      {
+        "path": "/trakt",
+        "top": 1779,
+        "height": 44,
+        "scrollNeeded": 1044
+      },
+      {
+        "path": "/mediaquality",
+        "top": 1827,
+        "height": 44,
+        "scrollNeeded": 1092
+      },
+      {
+        "path": "/backup",
+        "top": 1875,
+        "height": 44,
+        "scrollNeeded": 1140
+      },
+      {
+        "path": "/doctor",
+        "top": 1923,
+        "height": 44,
+        "scrollNeeded": 1188
+      },
+      {
+        "path": "/workflow",
+        "top": 2023,
+        "height": 44,
+        "scrollNeeded": 1288
+      },
+      {
+        "path": "/plugins",
+        "top": 2071,
+        "height": 44,
+        "scrollNeeded": 1336
+      }
+    ],
+    "downloaderRank": 23,
+    "settingsClicks": 2,
+    "matches": [],
+    "current": [],
+    "addDirect": false
+  },
+  {
+    "id": "320-zh-CN-1",
+    "height": 568,
+    "colorScheme": "dark",
+    "checks": {
+      "coreFirstScreen": false,
+      "settingsPinned": false,
+      "allReachable": false,
+      "directMatch": false,
+      "backupSelected": false,
+      "opensSiteForm": false,
+      "specificDrawer": false,
+      "missingSafe": true,
+      "missingFeedback": false
+    },
+    "errors": [],
+    "links": [
+      {
+        "path": "/dashboard",
+        "top": 179,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/search",
+        "top": 227,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/recommend",
+        "top": 275,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/subscriptions",
+        "top": 323,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/sites",
+        "top": 371,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/transfer",
+        "top": 419,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/notices",
+        "top": 519,
+        "height": 44,
+        "scrollNeeded": 16
+      },
+      {
+        "path": "/messages",
+        "top": 567,
+        "height": 44,
+        "scrollNeeded": 64
+      },
+      {
+        "path": "/announcements",
+        "top": 615,
+        "height": 44,
+        "scrollNeeded": 112
+      },
+      {
+        "path": "/site-requests",
+        "top": 663,
+        "height": 44,
+        "scrollNeeded": 160
+      },
+      {
+        "path": "/rss",
+        "top": 711,
+        "height": 44,
+        "scrollNeeded": 208
+      },
+      {
+        "path": "/reseed",
+        "top": 811,
+        "height": 44,
+        "scrollNeeded": 308
+      },
+      {
+        "path": "/brushflow",
+        "top": 859,
+        "height": 44,
+        "scrollNeeded": 356
+      },
+      {
+        "path": "/assessment",
+        "top": 907,
+        "height": 44,
+        "scrollNeeded": 404
+      },
+      {
+        "path": "/freeleech",
+        "top": 955,
+        "height": 44,
+        "scrollNeeded": 452
+      },
+      {
+        "path": "/savept",
+        "top": 1003,
+        "height": 44,
+        "scrollNeeded": 500
+      },
+      {
+        "path": "/adapter-health",
+        "top": 1051,
+        "height": 44,
+        "scrollNeeded": 548
+      },
+      {
+        "path": "/contract",
+        "top": 1099,
+        "height": 44,
+        "scrollNeeded": 596
+      },
+      {
+        "path": "/filter-rules",
+        "top": 1147,
+        "height": 44,
+        "scrollNeeded": 644
+      },
+      {
+        "path": "/entertainment",
+        "top": 1247,
+        "height": 44,
+        "scrollNeeded": 744
+      },
+      {
+        "path": "/medal-wall",
+        "top": 1295,
+        "height": 44,
+        "scrollNeeded": 792
+      },
+      {
+        "path": "/harem",
+        "top": 1343,
+        "height": 44,
+        "scrollNeeded": 840
+      },
+      {
+        "path": "/downloaders",
+        "top": 1443,
+        "height": 44,
+        "scrollNeeded": 940
+      },
+      {
+        "path": "/mediaserver",
+        "top": 1491,
+        "height": 44,
+        "scrollNeeded": 988
+      },
+      {
+        "path": "/files",
+        "top": 1539,
+        "height": 44,
+        "scrollNeeded": 1036
+      },
+      {
+        "path": "/nas-server",
+        "top": 1587,
+        "height": 44,
+        "scrollNeeded": 1084
+      },
+      {
+        "path": "/ops-center",
+        "top": 1635,
+        "height": 44,
+        "scrollNeeded": 1132
+      },
+      {
+        "path": "/cloud",
+        "top": 1683,
+        "height": 44,
+        "scrollNeeded": 1180
+      },
+      {
+        "path": "/subtitle",
+        "top": 1731,
+        "height": 44,
+        "scrollNeeded": 1228
+      },
+      {
+        "path": "/trakt",
+        "top": 1779,
+        "height": 44,
+        "scrollNeeded": 1276
+      },
+      {
+        "path": "/mediaquality",
+        "top": 1827,
+        "height": 44,
+        "scrollNeeded": 1324
+      },
+      {
+        "path": "/backup",
+        "top": 1875,
+        "height": 44,
+        "scrollNeeded": 1372
+      },
+      {
+        "path": "/doctor",
+        "top": 1923,
+        "height": 44,
+        "scrollNeeded": 1420
+      },
+      {
+        "path": "/workflow",
+        "top": 2023,
+        "height": 44,
+        "scrollNeeded": 1520
+      },
+      {
+        "path": "/plugins",
+        "top": 2071,
+        "height": 44,
+        "scrollNeeded": 1568
+      }
+    ],
+    "downloaderRank": 23,
+    "settingsClicks": 2,
+    "matches": [],
+    "current": [],
+    "addDirect": false
+  },
+  {
+    "id": "390-en-US-1",
+    "height": 844,
+    "colorScheme": "dark",
+    "checks": {
+      "coreFirstScreen": false,
+      "settingsPinned": false,
+      "allReachable": false,
+      "directMatch": false,
+      "backupSelected": false,
+      "opensSiteForm": false,
+      "specificDrawer": false,
+      "missingSafe": true,
+      "missingFeedback": false
+    },
+    "errors": [],
+    "links": [
+      {
+        "path": "/dashboard",
+        "top": 179,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/search",
+        "top": 227,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/recommend",
+        "top": 275,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/subscriptions",
+        "top": 323,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/sites",
+        "top": 371,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/transfer",
+        "top": 419,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/notices",
+        "top": 519,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/messages",
+        "top": 567,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/announcements",
+        "top": 615,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/site-requests",
+        "top": 663,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/rss",
+        "top": 711,
+        "height": 44,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/reseed",
+        "top": 811,
+        "height": 44,
+        "scrollNeeded": 32
+      },
+      {
+        "path": "/brushflow",
+        "top": 859,
+        "height": 44,
+        "scrollNeeded": 80
+      },
+      {
+        "path": "/assessment",
+        "top": 907,
+        "height": 44,
+        "scrollNeeded": 128
+      },
+      {
+        "path": "/freeleech",
+        "top": 955,
+        "height": 44,
+        "scrollNeeded": 176
+      },
+      {
+        "path": "/savept",
+        "top": 1003,
+        "height": 44,
+        "scrollNeeded": 224
+      },
+      {
+        "path": "/adapter-health",
+        "top": 1051,
+        "height": 44,
+        "scrollNeeded": 272
+      },
+      {
+        "path": "/contract",
+        "top": 1099,
+        "height": 44,
+        "scrollNeeded": 320
+      },
+      {
+        "path": "/filter-rules",
+        "top": 1147,
+        "height": 44,
+        "scrollNeeded": 368
+      },
+      {
+        "path": "/entertainment",
+        "top": 1247,
+        "height": 44,
+        "scrollNeeded": 468
+      },
+      {
+        "path": "/medal-wall",
+        "top": 1295,
+        "height": 44,
+        "scrollNeeded": 516
+      },
+      {
+        "path": "/harem",
+        "top": 1343,
+        "height": 44,
+        "scrollNeeded": 564
+      },
+      {
+        "path": "/downloaders",
+        "top": 1443,
+        "height": 44,
+        "scrollNeeded": 664
+      },
+      {
+        "path": "/mediaserver",
+        "top": 1491,
+        "height": 44,
+        "scrollNeeded": 712
+      },
+      {
+        "path": "/files",
+        "top": 1539,
+        "height": 44,
+        "scrollNeeded": 760
+      },
+      {
+        "path": "/nas-server",
+        "top": 1587,
+        "height": 44,
+        "scrollNeeded": 808
+      },
+      {
+        "path": "/ops-center",
+        "top": 1635,
+        "height": 44,
+        "scrollNeeded": 856
+      },
+      {
+        "path": "/cloud",
+        "top": 1683,
+        "height": 44,
+        "scrollNeeded": 904
+      },
+      {
+        "path": "/subtitle",
+        "top": 1731,
+        "height": 44,
+        "scrollNeeded": 952
+      },
+      {
+        "path": "/trakt",
+        "top": 1779,
+        "height": 44,
+        "scrollNeeded": 1000
+      },
+      {
+        "path": "/mediaquality",
+        "top": 1827,
+        "height": 44,
+        "scrollNeeded": 1048
+      },
+      {
+        "path": "/backup",
+        "top": 1875,
+        "height": 44,
+        "scrollNeeded": 1096
+      },
+      {
+        "path": "/doctor",
+        "top": 1923,
+        "height": 44,
+        "scrollNeeded": 1144
+      },
+      {
+        "path": "/workflow",
+        "top": 2023,
+        "height": 44,
+        "scrollNeeded": 1244
+      },
+      {
+        "path": "/plugins",
+        "top": 2071,
+        "height": 44,
+        "scrollNeeded": 1292
+      }
+    ],
+    "downloaderRank": 23,
+    "settingsClicks": 2,
+    "matches": [],
+    "current": [],
+    "addDirect": false
+  },
+  {
+    "id": "768-en-US-1",
+    "height": 680,
+    "colorScheme": "light",
+    "checks": {
+      "coreFirstScreen": false,
+      "settingsPinned": false,
+      "allReachable": false,
+      "directMatch": false,
+      "backupSelected": false,
+      "opensSiteForm": false,
+      "specificDrawer": false,
+      "missingSafe": true,
+      "missingFeedback": false
+    },
+    "errors": [],
+    "links": [
+      {
+        "path": "/dashboard",
+        "top": 91,
+        "height": 48,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/search",
+        "top": 143,
+        "height": 48,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/recommend",
+        "top": 195,
+        "height": 48,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/subscriptions",
+        "top": 247,
+        "height": 48,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/sites",
+        "top": 299,
+        "height": 48,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/transfer",
+        "top": 351,
+        "height": 48,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/notices",
+        "top": 407,
+        "height": 48,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/messages",
+        "top": 459,
+        "height": 48,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/announcements",
+        "top": 511,
+        "height": 48,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/site-requests",
+        "top": 563,
+        "height": 48,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/rss",
+        "top": 615,
+        "height": 48,
+        "scrollNeeded": 12
+      },
+      {
+        "path": "/reseed",
+        "top": 671,
+        "height": 48,
+        "scrollNeeded": 68
+      },
+      {
+        "path": "/brushflow",
+        "top": 723,
+        "height": 48,
+        "scrollNeeded": 120
+      },
+      {
+        "path": "/assessment",
+        "top": 775,
+        "height": 48,
+        "scrollNeeded": 172
+      },
+      {
+        "path": "/freeleech",
+        "top": 827,
+        "height": 48,
+        "scrollNeeded": 224
+      },
+      {
+        "path": "/savept",
+        "top": 879,
+        "height": 48,
+        "scrollNeeded": 276
+      },
+      {
+        "path": "/adapter-health",
+        "top": 931,
+        "height": 48,
+        "scrollNeeded": 328
+      },
+      {
+        "path": "/contract",
+        "top": 983,
+        "height": 48,
+        "scrollNeeded": 380
+      },
+      {
+        "path": "/filter-rules",
+        "top": 1035,
+        "height": 48,
+        "scrollNeeded": 432
+      },
+      {
+        "path": "/entertainment",
+        "top": 1091,
+        "height": 48,
+        "scrollNeeded": 488
+      },
+      {
+        "path": "/medal-wall",
+        "top": 1143,
+        "height": 48,
+        "scrollNeeded": 540
+      },
+      {
+        "path": "/harem",
+        "top": 1195,
+        "height": 48,
+        "scrollNeeded": 592
+      },
+      {
+        "path": "/downloaders",
+        "top": 1251,
+        "height": 48,
+        "scrollNeeded": 648
+      },
+      {
+        "path": "/mediaserver",
+        "top": 1303,
+        "height": 48,
+        "scrollNeeded": 700
+      },
+      {
+        "path": "/files",
+        "top": 1355,
+        "height": 48,
+        "scrollNeeded": 752
+      },
+      {
+        "path": "/nas-server",
+        "top": 1407,
+        "height": 48,
+        "scrollNeeded": 804
+      },
+      {
+        "path": "/ops-center",
+        "top": 1459,
+        "height": 48,
+        "scrollNeeded": 856
+      },
+      {
+        "path": "/cloud",
+        "top": 1511,
+        "height": 48,
+        "scrollNeeded": 908
+      },
+      {
+        "path": "/subtitle",
+        "top": 1563,
+        "height": 48,
+        "scrollNeeded": 960
+      },
+      {
+        "path": "/trakt",
+        "top": 1615,
+        "height": 48,
+        "scrollNeeded": 1012
+      },
+      {
+        "path": "/mediaquality",
+        "top": 1667,
+        "height": 48,
+        "scrollNeeded": 1064
+      },
+      {
+        "path": "/backup",
+        "top": 1719,
+        "height": 48,
+        "scrollNeeded": 1116
+      },
+      {
+        "path": "/doctor",
+        "top": 1771,
+        "height": 48,
+        "scrollNeeded": 1168
+      },
+      {
+        "path": "/workflow",
+        "top": 1827,
+        "height": 48,
+        "scrollNeeded": 1224
+      },
+      {
+        "path": "/plugins",
+        "top": 1879,
+        "height": 48,
+        "scrollNeeded": 1276
+      }
+    ],
+    "downloaderRank": 23,
+    "settingsClicks": 2,
+    "matches": [],
+    "current": [],
+    "addDirect": false
+  },
+  {
+    "id": "360-en-US-2",
+    "height": 800,
+    "colorScheme": "dark",
+    "checks": {
+      "coreFirstScreen": true,
+      "settingsPinned": false,
+      "allReachable": false,
+      "directMatch": false,
+      "backupSelected": false,
+      "opensSiteForm": false,
+      "specificDrawer": false,
+      "missingSafe": true,
+      "missingFeedback": false
+    },
+    "errors": [],
+    "links": [
+      {
+        "path": "/dashboard",
+        "top": 242,
+        "height": 58,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/search",
+        "top": 304,
+        "height": 58,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/recommend",
+        "top": 366,
+        "height": 58,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/subscriptions",
+        "top": 428,
+        "height": 106,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/sites",
+        "top": 538,
+        "height": 58,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/transfer",
+        "top": 600,
+        "height": 58,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/notices",
+        "top": 714,
+        "height": 58,
+        "scrollNeeded": 0
+      },
+      {
+        "path": "/messages",
+        "top": 776,
+        "height": 58,
+        "scrollNeeded": 55
+      },
+      {
+        "path": "/announcements",
+        "top": 838,
+        "height": 106,
+        "scrollNeeded": 165
+      },
+      {
+        "path": "/site-requests",
+        "top": 948,
+        "height": 58,
+        "scrollNeeded": 227
+      },
+      {
+        "path": "/rss",
+        "top": 1010,
+        "height": 58,
+        "scrollNeeded": 289
+      },
+      {
+        "path": "/reseed",
+        "top": 1124,
+        "height": 58,
+        "scrollNeeded": 403
+      },
+      {
+        "path": "/brushflow",
+        "top": 1186,
+        "height": 58,
+        "scrollNeeded": 465
+      },
+      {
+        "path": "/assessment",
+        "top": 1248,
+        "height": 58,
+        "scrollNeeded": 527
+      },
+      {
+        "path": "/freeleech",
+        "top": 1310,
+        "height": 58,
+        "scrollNeeded": 589
+      },
+      {
+        "path": "/savept",
+        "top": 1372,
+        "height": 58,
+        "scrollNeeded": 651
+      },
+      {
+        "path": "/adapter-health",
+        "top": 1434,
+        "height": 106,
+        "scrollNeeded": 761
+      },
+      {
+        "path": "/contract",
+        "top": 1544,
+        "height": 106,
+        "scrollNeeded": 871
+      },
+      {
+        "path": "/filter-rules",
+        "top": 1654,
+        "height": 58,
+        "scrollNeeded": 933
+      },
+      {
+        "path": "/entertainment",
+        "top": 1768,
+        "height": 58,
+        "scrollNeeded": 1047
+      },
+      {
+        "path": "/medal-wall",
+        "top": 1830,
+        "height": 58,
+        "scrollNeeded": 1109
+      },
+      {
+        "path": "/harem",
+        "top": 1892,
+        "height": 58,
+        "scrollNeeded": 1171
+      },
+      {
+        "path": "/downloaders",
+        "top": 2006,
+        "height": 58,
+        "scrollNeeded": 1285
+      },
+      {
+        "path": "/mediaserver",
+        "top": 2068,
+        "height": 106,
+        "scrollNeeded": 1395
+      },
+      {
+        "path": "/files",
+        "top": 2178,
+        "height": 58,
+        "scrollNeeded": 1457
+      },
+      {
+        "path": "/nas-server",
+        "top": 2240,
+        "height": 58,
+        "scrollNeeded": 1519
+      },
+      {
+        "path": "/ops-center",
+        "top": 2302,
+        "height": 58,
+        "scrollNeeded": 1581
+      },
+      {
+        "path": "/cloud",
+        "top": 2364,
+        "height": 106,
+        "scrollNeeded": 1691
+      },
+      {
+        "path": "/subtitle",
+        "top": 2474,
+        "height": 58,
+        "scrollNeeded": 1753
+      },
+      {
+        "path": "/trakt",
+        "top": 2536,
+        "height": 58,
+        "scrollNeeded": 1815
+      },
+      {
+        "path": "/mediaquality",
+        "top": 2598,
+        "height": 106,
+        "scrollNeeded": 1925
+      },
+      {
+        "path": "/backup",
+        "top": 2708,
+        "height": 58,
+        "scrollNeeded": 1987
+      },
+      {
+        "path": "/doctor",
+        "top": 2770,
+        "height": 58,
+        "scrollNeeded": 2049
+      },
+      {
+        "path": "/workflow",
+        "top": 2884,
+        "height": 58,
+        "scrollNeeded": 2163
+      },
+      {
+        "path": "/plugins",
+        "top": 2946,
+        "height": 58,
+        "scrollNeeded": 2225
+      }
+    ],
+    "downloaderRank": 23,
+    "settingsClicks": 2,
+    "matches": [],
+    "current": [],
+    "addDirect": false
+  }
+]

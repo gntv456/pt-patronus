@@ -3,6 +3,7 @@
 
 // 云盘挂载 CRUD + 连接测试/配额查询子状态簇。
 // 从 Cloud.vue 迁出;t 经注入保持 i18n 上下文。
+import { requestError } from '@/utils/requestError'
 import { ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { cloudApi, type CloudDrive, type DriveInput } from '@/api/cloud'
@@ -14,6 +15,7 @@ function defaultDrive(): DriveInput {
 export function useCloudDrives(t: (k: string, v?: Record<string, unknown>) => string) {
   const drives = ref<CloudDrive[]>([])
   const loading = ref(false)
+  const driveError = ref(false)
   const showDriveForm = ref(false)
   const editingDrive = ref<CloudDrive | null>(null)
   const driveForm = ref<DriveInput>(defaultDrive())
@@ -26,8 +28,11 @@ export function useCloudDrives(t: (k: string, v?: Record<string, unknown>) => st
     loading.value = true
     try {
       drives.value = await cloudApi.listDrives()
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('cloud.loadDrivesFailed'))
+      driveError.value = false
+    } catch (reason: unknown) {
+      driveError.value = true
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('cloud.loadDrivesFailed'))
     } finally {
       loading.value = false
     }
@@ -64,8 +69,9 @@ export function useCloudDrives(t: (k: string, v?: Record<string, unknown>) => st
       }
       showDriveForm.value = false
       await loadDrives()
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('common.saveFailed'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('common.saveFailed'))
     } finally {
       driveSaving.value = false
     }
@@ -81,8 +87,9 @@ export function useCloudDrives(t: (k: string, v?: Record<string, unknown>) => st
       await cloudApi.removeDrive(d.id)
       ElMessage.success(t('common.deleted'))
       await loadDrives()
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('common.deleteFailed'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('common.deleteFailed'))
     }
   }
 
@@ -93,8 +100,9 @@ export function useCloudDrives(t: (k: string, v?: Record<string, unknown>) => st
       r.ok
         ? ElMessage.success(`${d.name}：${r.info || t('mediaserver.connOk')}`)
         : ElMessage.warning(r.error || t('mediaserver.connFailed'))
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('common.requestFailed'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('common.requestFailed'))
     } finally {
       testing.value = null
     }
@@ -103,13 +111,15 @@ export function useCloudDrives(t: (k: string, v?: Record<string, unknown>) => st
   async function loadQuota(d: CloudDrive) {
     try {
       quotas.value[d.id] = await cloudApi.quota(d.id)
-    } catch (e: any) {
-      ElMessage.error(e?.message || t('cloud.quotaFailed'))
+    } catch (reason: unknown) {
+      const e = requestError(reason)
+      ElMessage.error(e.message || t('cloud.quotaFailed'))
     }
   }
 
   return {
     drives,
+    driveError,
     loading,
     showDriveForm,
     editingDrive,

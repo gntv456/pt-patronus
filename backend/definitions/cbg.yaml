@@ -1,4 +1,9 @@
-# schema: nexusphp。selectors/user_info 若未列出则由 EnsureDefaults 自填校准默认。
+# cbg - 藏宝阁：2027-01 由 NexusPHP 页面迁到自研系统，走 cbg 适配器（与 M-Team 同款
+# mTorrent JSON API，见 internal/site/schemas/cbg.go）。凭据只认个人 API Token：
+# 站点「个人主页 → 安全设置 → API Token」创建后填到站点的 API Key 列（x-api-key 请求头），
+# 无 cookie 通道。API 在 api.cangbao.ge（适配器按主机第一段自动推导），请求全 POST；
+# .torrent 直链由 genDlToken 现签现用，chain 侧分流取种。search_categories 把引擎
+# 媒体类型 movie/tv/music 映到站点分类 401/402/409，作为请求体 categories 筛选。
 
 aka:
     - 藏宝阁
@@ -28,210 +33,93 @@ categories:
 description: 开启藏宝阁，解锁你的光影世界，分享每一份热爱！
 id: cbg
 level_requirements:
-    - name: 寻宝学徒
-      privilege: 新用户的默认级别
-    - downloaded: 50GB
-      id: 1
-      interval: P4W
-      name: 初入江湖
-      privilege: 发布种子需要审核。
+    - id: 0
+      name: 待改善
+      name_aka:
+          - Peasant
+      privilege: 分享率过低，需改善。
+    - id: 1
+      name: 新手
+      name_aka:
+          - User
+      privilege: 新用户的默认级别。
+    - id: 2
+      interval: P2W
+      name: 进阶用户
+      name_aka:
+          - Power User
+      privilege: 首次升级得到1个邀请名额。
       ratio: 1.05
-      seeding_bonus: 30000
-    - downloaded: 120GB
-      id: 2
-      interval: P8W
-      name: 熟练巧匠
-      privilege: 得到1个邀请名额
-      ratio: 1.55
-      seeding_bonus: 80000
-    - downloaded: 300GB
-      id: 3
-      interval: P16W
-      name: 慧眼识珍
-      privilege: 得到2个邀请名额，可以在做种/下载/发布的时候选择匿名模式。
-      ratio: 2.05
-      seeding_bonus: 150000
-    - downloaded: 500GB
-      id: 4
-      interval: P28W
-      name: 护阁精英
-      privilege: 可以查看普通日志。
-      ratio: 2.55
-      seeding_bonus: 250000
-    - downloaded: 750GB
-      id: 5
-      interval: P40W
-      name: 传法执事
-      privilege: 得到3个邀请名额，可以查看其它用户的评论、帖子历史。
-      ratio: 3.05
-      seeding_bonus: 400000
-    - downloaded: 1TB
-      id: 6
-      interval: P56W
-      name: 藏经长老
-      privilege: 可以更新过期的外部信息。
-      ratio: 3.55
-      seeding_bonus: 600000
-    - downloaded: 1.5TB
-      id: 7
-      interval: P76W
-      name: 镇阁宗师
-      privilege: 得到5个邀请名额。
-      ratio: 4.05
-      seeding_bonus: 900000
-    - downloaded: 3TB
-      id: 8
-      interval: P100W
+      uploaded: 50GB
+    - id: 3
+      interval: P6W
+      name: 资深用户
+      name_aka:
+          - Elite
+      privilege: 首次升级得到1个邀请名额。
+      ratio: 1.2
+      uploaded: 250GB
+    - id: 4
+      interval: P12W
+      name: 精英用户
+      name_aka:
+          - Crazy
+      privilege: 首次升级得到2个邀请名额。
+      ratio: 1.5
+      uploaded: 1TB
+    - id: 5
+      interval: P26W
+      name: 核心用户
+      name_aka:
+          - Insane
+      privilege: 首次升级得到2个邀请名额。
+      ratio: 2
+      uploaded: 2.5TB
+    - id: 6
+      interval: P52W
+      name: 元老用户
+      name_aka:
+          - Veteran
+      privilege: 首次升级得到3个邀请名额。
+      ratio: 2.5
+      uploaded: 5TB
+    - id: 7
+      interval: P78W
+      name: 长老用户
+      name_aka:
+          - Extreme
+      privilege: 首次升级得到3个邀请名额。
+      ratio: 3
+      uploaded: 8TB
+    - id: 8
+      interval: P104W
+      name: 宗师用户
+      name_aka:
+          - Ultimate
+      privilege: 首次升级得到5个邀请名额。
+      ratio: 4
+      uploaded: 12TB
+    - id: 9
+      interval: P156W
       is_kept: true
       name: 殿堂尊者
-      privilege: 得到10个邀请名额,殿堂尊者及以上用户会永远保留账号。
-      ratio: 4.55
-      seeding_bonus: 1500000
+      name_aka:
+          - Nexus Master
+      privilege: 首次升级得到5个邀请名额。
+      ratio: 5
+      uploaded: 20TB
 name: 藏宝阁
-schema: nexusphp
+schema: cbg
+search_categories:
+    movie:
+        - "401"
+    music:
+        - "409"
+    tv:
+        - "402"
 tags:
     - 综合
     - 影视
 timezone_offset: "+0800"
 urls:
     - https://cangbao.ge/
-user_info:
-    path: index.php
-    user_torrent_list_api: "/getusertorrentlistajax.php?userid={id}&type={type}"
-    fields:
-        id:
-            attr: href
-            filters:
-                - name: queryparam
-                  args: id
-            selectors:
-                - "#info_block a[href*='userdetails.php'][href*='id=']:first"
-                - "a[href*='userdetails.php'][class*='User_Name']:first"
-                - "a[href*='userdetails.php'][class*='Name']:first"
-                - "a[href*='userdetails.php']:first"
-        name:
-            selectors:
-                - "#info_block a[href*='userdetails.php'][href*='id=']:first"
-                - "a[href*='userdetails.php'][class*='User_Name']:first"
-                - "a[href*='userdetails.php'][class*='Name']:first"
-                - "a[href*='userdetails.php']:first"
-        uploaded:
-            filters:
-                - name: regexp
-                  args: '(?i)(?:上传量|上傳量|Uploaded)[\s\S]{0,160}?([\d.,]+\s*(?:[KMGTPE]i?B|Bytes|B))'
-                - name: parse_size
-            selectors:
-                - "td.rowhead:contains('传输') + td"
-                - "td.rowhead:contains('傳送') + td"
-                - "td.rowhead:contains('Transfers') + td"
-                - "span.medium"
-                - "#info_block"
-        downloaded:
-            filters:
-                - name: regexp
-                  args: '(?i)(?:下载量|下載量|Downloaded)[\s\S]{0,160}?([\d.,]+\s*(?:[KMGTPE]i?B|Bytes|B))'
-                - name: parse_size
-            selectors:
-                - "td.rowhead:contains('传输') + td"
-                - "td.rowhead:contains('傳送') + td"
-                - "td.rowhead:contains('Transfers') + td"
-                - "span.medium"
-                - "#info_block"
-        ratio:
-            filters:
-                - name: regexp
-                  args: '(?i)(?:分享率|Ratio)[\s\S]{0,120}?([\d.]+|无限|無限|Inf\.?|Infinity)'
-                - name: replace
-                  args: 无限:::9999
-                - name: replace
-                  args: 無限:::9999
-                - name: replace
-                  args: Infinity:::9999
-                - name: replace
-                  args: Inf.:::9999
-            selectors:
-                - "td.rowhead:contains('传输') + td"
-                - "span.medium"
-                - "#info_block"
-        seeding:
-            filters:
-                - name: regexp
-                  args: '(?i)(?:当前活动|当前做种|Torrents seeding|Current Activity)[^0-9]{0,120}(\d+)'
-            selectors:
-                - "#info_block span.medium"
-                - "span.medium"
-                - "#info_block"
-        bonus:
-            filters:
-                - name: regexp
-                  args: '(?i)(?:魔力值|Karma Points)[\s\S]{0,120}?([\d.,]+)'
-                - name: parse_number
-            selectors:
-                - "td.rowhead:contains('魔力值') + td"
-                - "td.rowhead:contains('Karma Points') + td"
-                - "span.medium"
-                - "#info_block"
-    detail_fields:
-        uploaded:
-            filters:
-                - name: regexp
-                  args: '(?i)(?:上传量|上傳量|Uploaded)[\s\S]{0,160}?([\d.,]+\s*(?:[KMGTPE]i?B|Bytes|B))'
-                - name: parse_size
-            selectors:
-                - "td.rowhead:contains('传输') + td"
-                - "td.rowhead:contains('傳送') + td"
-                - "td.rowhead:contains('Transfers') + td"
-        downloaded:
-            filters:
-                - name: regexp
-                  args: '(?i)(?:下载量|下載量|Downloaded)[\s\S]{0,160}?([\d.,]+\s*(?:[KMGTPE]i?B|Bytes|B))'
-                - name: parse_size
-            selectors:
-                - "td.rowhead:contains('传输') + td"
-                - "td.rowhead:contains('傳送') + td"
-                - "td.rowhead:contains('Transfers') + td"
-        ratio:
-            filters:
-                - name: regexp
-                  args: '(?i)(?:分享率|Ratio)[\s\S]{0,120}?([\d.]+|无限|無限|Inf\.?|Infinity)'
-                - name: replace
-                  args: 无限:::9999
-                - name: replace
-                  args: 無限:::9999
-                - name: replace
-                  args: Infinity:::9999
-                - name: replace
-                  args: Inf.:::9999
-            selectors:
-                - "td.rowhead:contains('传输') + td"
-        level:
-            attr: title
-            selectors:
-                - "td.rowhead:contains('等级') + td > img"
-                - "td.rowhead:contains('等級') + td > img"
-                - "td.rowhead:contains('Class') + td > img"
-        join_date:
-            filters:
-                - name: regexp
-                  args: '(\d{4}[-/]\d{1,2}[-/]\d{1,2})'
-            selectors:
-                - "td.rowhead:contains('加入日期') + td"
-                - "td.rowhead:contains('Join'):contains('date') + td"
-        bonus:
-            filters:
-                - name: parse_number
-            selectors:
-                - "td.rowhead:contains('魔力值') + td"
-                - "td.rowhead:contains('Karma Points') + td"
-    pages:
-        - path: mybonus.php
-          fields:
-              bonus_per_hour:
-                  filters:
-                      - name: parse_number
-                  selectors:
-                      - "td[rowspan]"
-                      - "table tr:contains('基本奖励') td:last-child"
-                      - "table tr:contains('基礎獎勵') td:last-child"
-                      - "td:contains('基本奖励') ~ td:last-child"
-                      - "td:contains('基礎獎勵') ~ td:last-child"

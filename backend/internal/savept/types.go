@@ -140,11 +140,12 @@ type SaveptSummary struct {
 
 // Result 是一次监护室抓取 + 匹配的完整结果。
 type Result struct {
-	Summary   SaveptSummary    `json:"summary"`
-	Alerts    []SaveptAlert    `json:"alerts"`
-	Cards     []SaveptSiteCard `json:"cards"`
-	FetchedAt time.Time        `json:"fetched_at"`
-	Cached    bool             `json:"cached"`
-	Stale     bool             `json:"stale"`            // 降级：抓取失败时返回的缓存快照（可能已过期）
-	Notice    string           `json:"notice,omitempty"` // 降级/提示文案（如 CF 拦截）
+	Summary     SaveptSummary    `json:"summary"`
+	Alerts      []SaveptAlert    `json:"alerts"`
+	Cards       []SaveptSiteCard `json:"cards"`
+	FetchedAt   time.Time        `json:"fetched_at,omitzero"`
+	CatalogOnly bool             `json:"catalog_only,omitempty"`
+	Cached      bool             `json:"cached"`
+	Stale       bool             `json:"stale"`            // 上游不可用，返回旧快照
+	Notice      string           `json:"notice,omitempty"` // 降级/提示文案（如 CF 拦截）
 }

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 The PTPatronus Authors
 
 import { computed, ref, onMounted, onUnmounted, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { useWs } from '@/composables/useWs'
 import {
@@ -15,26 +15,18 @@ import {
   pushRecent,
 } from '@/composables/useNavPrefs'
 import type { PaletteItem } from '@/components/CommandPalette.vue'
-import { navGroups, paletteOnly, navDesc, navAliases, type NavItem } from '@/layouts/navConfig'
+import { useSettingsDirectory } from './useSettingsDirectory'
+import { useTaskDirectory } from './useTaskDirectory'
+import { navGroups as groups, paletteOnly, navDesc, navAliases, type NavItem } from '@/layouts/navConfig'
 import { useI18n } from 'vue-i18n'
 import { useNotices } from '@/composables/useNotices'
 import { useNavBadges } from '@/composables/useNavBadges'
 import { useUiPrefs, nextThemeMode } from '@/composables/useUiPrefs'
 import { useFeedback } from '@/composables/useFeedback'
 
-// paletteOnly 分组的中文标题 → locale key 映射（navConfig 数据保持纯数据，不 import i18n）
-const PALETTE_GROUP_KEYS: Record<string, string> = {
-  内容获取: 'content',
-  基础设施: 'infra',
-}
-function groupKeyOf(rawGroup: string): string {
-  return PALETTE_GROUP_KEYS[rawGroup] ?? ''
-}
-
 export function useMainLayout() {
   const { t } = useI18n()
   const router = useRouter()
-  const route = useRoute()
   const auth = useAuthStore()
   const { connect, disconnect } = useWs()
   const { unread: noticeUnread, urgentUnread: noticeUrgent, load: loadNotices } = useNotices()
@@ -53,11 +45,10 @@ export function useMainLayout() {
   const feedback = useFeedback()
 
   function syncCollapsed() {
-    isMobile.value = window.innerWidth <= 720
-    if (isMobile.value) {
-      mobileNavOpen.value = false
-      return
-    }
+    const compact = window.innerWidth <= 720
+    if (isMobile.value !== compact) mobileNavOpen.value = false
+    isMobile.value = compact
+    if (compact) return
     if (window.innerWidth < 900 && !collapsed.value) collapsed.value = true
   }
   watch(
@@ -79,9 +70,19 @@ export function useMainLayout() {
     window.removeEventListener('resize', syncCollapsed)
   })
 
+  const { current, entries, canSeeTab } = useSettingsDirectory()
+  const tasks = useTaskDirectory(() => { passwordDialogOpen.value = true })
+  const navGroups = computed(() => groups.map(group => ({
+    ...group, items: group.items.filter(item => canSeeTab(item.name)),
+  })))
   const flatNav = computed(() => [
-    ...navGroups.flatMap((g) => g.items.map((it) => ({ ...it, group: g.title, sidebar: true }))),
-    ...paletteOnly.map((it) => ({ ...it, sidebar: false })),
+    ...navGroups.value.flatMap(g => g.items.map(it => ({
+      ...it, group: g.title, key: g.key, sidebar: true,
+    }))),
+    ...paletteOnly.map(it => ({
+      ...it, key: navGroups.value.find(g => g.title === it.group)?.key,
+      sidebar: false,
+    })),
   ])
 
   const itemByName = computed(() => {
@@ -114,7 +115,9 @@ export function useMainLayout() {
     const prev = [...favorites.value]
     const ok = await feedback.confirm({
       title: t('nav.clearFavorites'),
-      detail: '确定清空全部收藏？侧栏收藏区将不再显示这些入口，可在 8 秒内撤销。',
+      detail: t('ml.clearConfirm'),
+      confirmText: t('nav.clearFavorites'),
+      cancelText: t('common.cancel'),
       danger: true,
     })
     if (!ok) return
@@ -127,7 +130,7 @@ export function useMainLayout() {
   }
 
   watch(
-    () => route.name,
+    () => current.value,
     (name) => {
       if (typeof name === 'string') recent.value = pushRecent(name)
     },
@@ -138,13 +141,15 @@ export function useMainLayout() {
     () => favorites.value.map((n) => itemByName.value.get(n)).filter(Boolean) as (NavItem & { group: string })[],
   )
 
-  // 命令面板：空查询默认只列侧栏之外的入口；输入查询时全量 fuzzy（含侧栏项）。
+  // 只记录范围内的页面名，不把输入过的关键词存入最近访问。
   const paletteItems = computed<PaletteItem[]>(() => {
-    const base: PaletteItem[] = flatNav.value.map((it) => ({
+    // 搜索工作台同时出现在侧栏和快捷入口，只保留一个结果。
+    const pages = flatNav.value.filter(it => it.name !== 'search')
+    const base: PaletteItem[] = pages.map((it) => ({
       name: it.name,
       label: t('nav.items.' + it.name, it.label),
       icon: it.icon,
-      group: t('nav.groups.' + groupKeyOf(it.group), it.group),
+      group: it.key ? t('nav.groups.' + it.key) : it.group,
       desc: t('nav.desc.' + it.name, navDesc[it.name] ?? ''),
       aliases: navAliases[it.name],
       sidebar: it.sidebar === true,
@@ -175,17 +180,43 @@ export function useMainLayout() {
         aliases: navAliases.settings,
       },
     )
-    return base
+    for (const entry of entries.value) {
+      const page = base.find(item => item.name === entry.name)
+      if (page) {
+        page.aliases = [
+          ...(page.aliases ?? []), entry.label, ...(entry.aliases ?? []),
+        ]
+      } else base.push({ ...entry, sidebar: true })
+    }
+    for (const [name, label, icon, alias] of [
+      ['sites', 'addSite', 'sites', '添加站点'],
+      ['downloaders', 'addDownloader', 'downloaders', '添加下载器'],
+    ]) {
+      base.push({
+        name: `add-${name}`, label: t(`dashboard.${label}`), icon,
+        aliases: [alias, alias.replace('添加', '新增'), `add ${name.slice(0, -1)}`],
+        action: () => {
+          const route = router.currentRoute.value
+          const query = route.name === name ? route.query : {}
+          void router.push({ name, query: { ...query, create: '1' } })
+        },
+      })
+    }
+    return [...base, ...tasks.value]
   })
 
   function toggleTheme() {
     // 三态循环 auto → light → dark → auto；apply() 依系统外观算实际明暗并同步服务端。
-    setUiPrefs({ theme: nextThemeMode(uiPrefs.value?.theme ?? 'auto') })
+    const mode = uiPrefs.value?.theme
+    const theme = mode === 'light' || mode === 'dark' ? mode : 'auto'
+    setUiPrefs({ theme: nextThemeMode(theme) })
   }
   async function logout() {
     const ok = await feedback.confirm({
       title: t('ml.logout'),
-      detail: '确定退出当前账号？退出后需重新登录才能继续操作。',
+      detail: t('ml.logoutConfirm'),
+      confirmText: t('ml.logout'),
+      cancelText: t('common.cancel'),
       danger: true,
     })
     if (!ok) return
@@ -211,7 +242,7 @@ export function useMainLayout() {
 
   return {
     router,
-    route,
+    current,
     auth,
     collapsed,
     isMobile,
@@ -223,7 +254,7 @@ export function useMainLayout() {
     navDesc,
     favoriteItems,
     paletteItems,
-    recent,
+    recent: computed(() => recent.value.filter(name => name !== current.value).slice(0, 3)),
     collapsedGroups,
     favorites,
     noticeUnread,

@@ -1,0 +1,19 @@
+# racing4everyone - Racing4Everyone：Unit3D 站，新增定义，走 Unit3D 通用适配器，未做登录态实测。
+
+aka:
+    - R4E
+description: Racing4Everyone（R4E）是一个专注于赛车运动的私有站点，提供赛事/影视资源。
+id: racing4everyone
+name: Racing4Everyone
+schema: unit3d
+selectors:
+    rows:
+        selectors:
+            - table.data-table > tbody > tr
+            - div.torrent-search--list__results > table > tbody > tr
+            - div.table-responsive table > tbody > tr
+tags:
+    - 体育
+    - 影视
+urls:
+    - https://racing4everyone.eu/

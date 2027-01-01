@@ -25,7 +25,9 @@ async function refresh() {
     state.value = await entertainmentApi.cbgSlotState(props.siteId, props.game)
   } catch (e: unknown) {
     const msg = (e as { response?: { data?: { error?: string } } })?.response?.data?.error
-    ElMessage.error(msg || '状态获取失败')
+    ElMessage.error({
+      message: msg || t('common.loadFailed'), grouping: true,
+    })
   }
 }
 
@@ -112,7 +114,13 @@ onMounted(refresh)
 .sec-title { font-weight: 700; margin-bottom: 10px; }
 .slot-zone { display: flex; flex-direction: column; align-items: center; gap: 18px; }
 .machine { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px; background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-panel); box-shadow: var(--shadow-card); }
-.reel-row { display: flex; gap: 14px; }
+.machine { max-width: 100%; }
+.reel-row { display: flex; gap: 14px; max-width: 100%; }
+@media (max-width: 400px) {
+  .machine { padding: 10px; }
+  .reel-row { gap: 8px; }
+  .slot-zone .el-button { min-height: 44px; }
+}
 .reel { width: 84px; height: 110px; border-radius: 10px; background: var(--color-surface); border: 1px solid var(--color-border-strong); display: flex; align-items: center; justify-content: center; font-size: 56px; font-weight: 900; color: var(--color-text); font-variant-numeric: tabular-nums; }
 .reel.rolling { animation: blur .18s 3; }
 @keyframes blur { 0%,100% { filter: blur(0.5px); } 50% { filter: blur(1.5px); } }

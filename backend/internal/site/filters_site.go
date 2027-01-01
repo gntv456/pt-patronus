@@ -175,24 +175,60 @@ func pterUploadSearchCount(raw string) int {
 	return rows.Length() - 1
 }
 
+// myanonamouseLoadItem 是 snatch_summary 单条聚合。上游按 Number(value) 处理
+// count/size：数字字面量与数字字符串都收，故用 RawMessage 延迟解析——某个字段
+// 是字符串时整条解码不会失败。
 type myanonamouseLoadItem struct {
-	Count int         `json:"count"`
-	Size  json.Number `json:"size"`
+	Count json.RawMessage `json:"count"`
+	Size  json.RawMessage `json:"size"`
 }
 
+// mamRawNumber 对应上游 Number(value ?? 0) 语义：JSON 数字/数字字符串 → 数值，
+// 其余（缺键、null、非数字文本）→ 0。整数优先走 Int64，避免大字节经 float64
+// 掉精度。
+func mamRawNumber(raw json.RawMessage) float64 {
+	var v any
+	dec := json.NewDecoder(strings.NewReader(string(raw)))
+	dec.UseNumber()
+	if err := dec.Decode(&v); err != nil {
+		return 0
+	}
+	switch x := v.(type) {
+	case json.Number:
+		if i, err := x.Int64(); err == nil {
+			return float64(i)
+		}
+		if f, err := x.Float64(); err == nil {
+			return f
+		}
+	case string:
+		if f, err := strconv.ParseFloat(strings.TrimSpace(x), 64); err == nil {
+			return f
+		}
+	}
+	return 0
+}
+
+// myanonamouseLoadMap 解析 /jsonLoad.php?snatch_summary&notif 响应里的聚合键。
+// 上游新契约把 seedUnsat 等聚合嵌在 snatch_summary 子对象下，旧响应平铺在顶层；
+// 子对象存在且是 JSON 对象（null/非对象不算，与上游 getSnatchSummary 判型一致）
+// 时优先采用子对象，否则回退顶层，保住旧形状响应与既有调用方。
 func myanonamouseLoadMap(raw string) map[string]myanonamouseLoadItem {
 	var nodes map[string]json.RawMessage
 	dec := json.NewDecoder(strings.NewReader(raw))
-	dec.UseNumber()
 	if err := dec.Decode(&nodes); err != nil {
 		return nil
+	}
+	if sub, ok := nodes["snatch_summary"]; ok {
+		var nested map[string]json.RawMessage
+		if err := json.Unmarshal(sub, &nested); err == nil && nested != nil {
+			nodes = nested
+		}
 	}
 	out := make(map[string]myanonamouseLoadItem, len(nodes))
 	for key, body := range nodes {
 		var item myanonamouseLoadItem
-		dec := json.NewDecoder(strings.NewReader(string(body)))
-		dec.UseNumber()
-		if err := dec.Decode(&item); err != nil {
+		if err := json.Unmarshal(body, &item); err != nil {
 			continue
 		}
 		out[key] = item
@@ -202,22 +238,51 @@ func myanonamouseLoadMap(raw string) map[string]myanonamouseLoadItem {
 
 func myanonamouseCountSum(raw string, keys ...string) int {
 	items := myanonamouseLoadMap(raw)
-	var total int
+	var total float64
 	for _, key := range keys {
-		total += items[key].Count
+		total += mamRawNumber(items[key].Count)
 	}
-	return total
+	return int(total)
 }
 
 func myanonamouseSizeSum(raw string, keys ...string) int64 {
 	items := myanonamouseLoadMap(raw)
-	var total int64
+	var total float64
 	for _, key := range keys {
-		if size, err := items[key].Size.Int64(); err == nil {
-			total += size
+		total += mamRawNumber(items[key].Size)
+	}
+	return int64(total)
+}
+
+// myanonamouseMessagesSum 对应上游 sumNotifs：notifs 对象各键值（数字或数字
+// 字符串）求和，嵌套对象/布尔等非数值键跳过；坏 JSON 或非对象 → 0。
+func myanonamouseMessagesSum(raw string) int {
+	var node any
+	dec := json.NewDecoder(strings.NewReader(raw))
+	dec.UseNumber()
+	if err := dec.Decode(&node); err != nil {
+		return 0
+	}
+	obj, ok := node.(map[string]any)
+	if !ok {
+		return 0
+	}
+	var total float64
+	for _, v := range obj {
+		switch x := v.(type) {
+		case json.Number:
+			if i, err := x.Int64(); err == nil {
+				total += float64(i)
+			} else if f, ferr := x.Float64(); ferr == nil {
+				total += f
+			}
+		case string:
+			if f, err := strconv.ParseFloat(strings.TrimSpace(x), 64); err == nil {
+				total += f
+			}
 		}
 	}
-	return total
+	return int(total)
 }
 
 // relativeTimeTokenRe 英文相对时间片段：N min(s)/hour(s)/day(s)/week(s)。

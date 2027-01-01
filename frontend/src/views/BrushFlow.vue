@@ -4,11 +4,15 @@
 -->
 
 <script setup lang="ts">
+import LoadFailure from '@/components/LoadFailure.vue'
+import { requestError } from '@/utils/requestError'
+import { fmtBytes } from '@/utils/format'
+import { useBrushflowHistory } from '@/composables/useBrushflowHistory'
 import { ref, computed, onMounted } from 'vue'
 import BrushFlowFormDialog from '@/components/brushflow/BrushFlowFormDialog.vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
-import { brushflowApi, type BrushFlowTask, type BrushFlowSeed } from '@/api/brushflow'
+import { brushflowApi, type BrushFlowTask } from '@/api/brushflow'
 import { siteApi } from '@/api/site'
 import { downloaderApi } from '@/api/downloader'
 import { filterApi } from '@/api/filter'
@@ -36,6 +40,7 @@ const focusSiteName = computed(() => {
 const sites = ref<{ id: number; name: string }[]>([])
 const downloaders = ref<{ id: number; name: string }[]>([])
 const filterGroups = ref<string[]>([])
+const loadError = ref('')
 const loading = ref(false)
 
 async function load() {
@@ -50,14 +55,17 @@ async function load() {
     tasks.value = ts
     sites.value = ss.map((s) => ({ id: s.id, name: s.name }))
     downloaders.value = ds.map((d) => ({ id: d.id, name: d.name }))
-  } catch (e: any) {
-    ElMessage.error(e?.userMessage || e?.message || t('common.loadFailed'))
+    loadError.value = ''
+  } catch (reason: unknown) {
+    const err = requestError(reason)
+    loadError.value = err.userMessage || err.message || t('common.loadFailed')
   } finally {
     loading.value = false
   }
 }
 
 const showForm = ref(false)
+const saving = ref(false)
 const editing = ref<BrushFlowTask | null>(null)
 const form = ref<Partial<BrushFlowTask>>(defaultForm())
 
@@ -130,10 +138,14 @@ const filterGroupArray = computed<string[]>({
 })
 
 async function save() {
-  if (!form.value.name || !form.value.site_id || !form.value.downloader_id) {
+  if (saving.value) return
+  const name = form.value.name?.trim()
+  if (!name || !form.value.site_id || !form.value.downloader_id) {
     ElMessage.warning(t('brushflow.nameSiteDlRequired'))
     return
   }
+  saving.value = true
+  form.value.name = name
   try {
     if (editing.value) {
       await brushflowApi.update(editing.value.id, form.value)
@@ -144,8 +156,11 @@ async function save() {
     }
     showForm.value = false
     await load()
-  } catch (e: any) {
-    ElMessage.error(e?.userMessage || e?.message || t('common.saveFailed'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.userMessage || e.message || t('common.saveFailed'))
+  } finally {
+    saving.value = false
   }
 }
 
@@ -161,17 +176,24 @@ async function remove(task: BrushFlowTask) {
     await brushflowApi.remove(task.id)
     ElMessage.success(t('common.deleted'))
     await load()
-  } catch (e: any) {
-    ElMessage.error(e?.userMessage || e?.message || t('common.deleteFailed'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.userMessage || e.message || t('common.deleteFailed'))
   }
 }
 
+const toggling = ref(new Set<number>())
 async function toggle(task: BrushFlowTask, val: boolean) {
+  if (toggling.value.has(task.id)) return
+  toggling.value.add(task.id)
   try {
-    await brushflowApi.update(task.id, { ...task, enabled: val })
+    await brushflowApi.update(task.id, { enabled: val })
     task.enabled = val
-  } catch (e: any) {
-    ElMessage.error(e?.userMessage || e?.message || t('common.saveFailed'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.userMessage || e.message || t('common.saveFailed'))
+  } finally {
+    toggling.value.delete(task.id)
   }
 }
 
@@ -181,61 +203,43 @@ async function runAction(task: BrushFlowTask, kind: 'select' | 'sweep') {
   if (running.value) return
   running.value = key
   try {
+    if (kind === 'sweep' && task.delete_files) {
+      try {
+        await ElMessageBox.confirm(
+          t('brushflow.sweepFiles', { name: task.name }),
+          t('brushflow.sweep'),
+          {
+            type: 'warning',
+            confirmButtonText: t('brushflow.sweep'),
+            cancelButtonText: t('common.cancel'),
+          },
+        )
+      } catch {
+        return
+      }
+    }
     const fn = kind === 'select' ? brushflowApi.select : brushflowApi.sweep
     await fn(task.id)
     ElMessage.success(kind === 'select' ? t('brushflow.selectDone') : t('brushflow.sweepDone'))
     await load()
-  } catch (e: any) {
-    ElMessage.error(e?.userMessage || e?.message || t('common.actionFailed'))
+  } catch (reason: unknown) {
+    const e = requestError(reason)
+    ElMessage.error(e.userMessage || e.message || t('common.actionFailed'))
   } finally {
     running.value = null
   }
 }
 
-const showSeeds = ref(false)
-const seeds = ref<BrushFlowSeed[]>([])
-// 种子历史单页 500 条封顶：被截断时说出来，否则更早加入的种子在界面上凭空消失。
-const seedWindow = ref<{ shown: number; total?: number; truncated: boolean }>({
-  shown: 0,
-  total: undefined,
-  truncated: false,
-})
-const seedsLoading = ref(false)
-const seedsTask = ref('')
-
-async function openSeeds(task: BrushFlowTask) {
-  seedsTask.value = task.name
-  showSeeds.value = true
-  seedsLoading.value = true
-  try {
-    const page = await brushflowApi.seeds(task.id)
-    seeds.value = page.seeds
-    seedWindow.value = { shown: page.seeds.length, total: page.total, truncated: page.truncated }
-  } catch (e: any) {
-    seeds.value = []
-    seedWindow.value = { shown: 0, total: undefined, truncated: false }
-    ElMessage.error(e?.userMessage || e?.message || t('common.loadFailed'))
-  } finally {
-    seedsLoading.value = false
-  }
-}
+const {
+  showSeeds, seeds, seedWindow, seedsLoading, seedsError,
+  seedsTask, openSeeds, loadSeeds,
+} = useBrushflowHistory()
 
 function siteName(id: number) {
   return sites.value.find((s) => s.id === id)?.name || `#${id}`
 }
 function dlName(id: number) {
   return downloaders.value.find((d) => d.id === id)?.name || `#${id}`
-}
-function fmtBytes(n: number) {
-  if (!n) return '0'
-  const u = ['B', 'KB', 'MB', 'GB', 'TB']
-  let i = 0
-  let v = n
-  while (v >= 1024 && i < u.length - 1) {
-    v /= 1024
-    i++
-  }
-  return `${v.toFixed(1)} ${u[i]}`
 }
 
 onMounted(() => {
@@ -268,6 +272,8 @@ onMounted(() => {
 
     <!-- 首屏骨架（W3）：任务卡结构已知（图标+标题+三列统计），骨架屏比转圈更
          传达「内容即将就位」；glass.css 的 .pt-skeleton 此前零使用。 -->
+    <LoadFailure v-if="loadError && !loading"
+      :title="t('common.loadFailed')" :detail="loadError" @retry="load" />
     <div v-if="loading && !displayTasks.length" class="grid" aria-busy="true">
       <div v-for="i in 4" :key="'sk' + i" class="solid-card card sk-card">
         <div class="card-head">
@@ -294,7 +300,11 @@ onMounted(() => {
             <div class="name">{{ task.name }}</div>
             <div class="meta">{{ siteName(task.site_id) }} → {{ dlName(task.downloader_id) }}</div>
           </div>
-          <el-switch :model-value="task.enabled" @update:model-value="(v: any) => toggle(task, !!v)" />
+          <el-switch
+            :model-value="task.enabled" :loading="toggling.has(task.id)"
+            :aria-label="`${task.name} ${t('rss.f.enabled')}`"
+            @update:model-value="(v) => toggle(task, !!v)"
+          />
         </div>
 
         <div class="stats">
@@ -312,22 +322,27 @@ onMounted(() => {
           </div>
         </div>
 
+        <div v-if="task.delete_files" class="err">
+          {{ t('brushflow.f.removeFiles') }}
+        </div>
         <div v-if="task.last_error" class="err"><SptIcon name="alert-triangle" :size="14" aria-hidden="true" /> {{ task.last_error }}</div>
 
         <div class="actions">
-          <el-button size="small" :loading="running === `${task.id}:select`" @click="runAction(task, 'select')">{{
-            t('brushflow.select')
-          }}</el-button>
-          <el-button size="small" :loading="running === `${task.id}:sweep`" @click="runAction(task, 'sweep')">{{
-            t('brushflow.sweep')
-          }}</el-button>
+          <el-button size="small" :loading="running === `${task.id}:select`"
+            :disabled="!!running" @click="runAction(task, 'select')">
+            {{ t('brushflow.select') }}
+          </el-button>
+          <el-button size="small" :loading="running === `${task.id}:sweep`"
+            :disabled="!!running" @click="runAction(task, 'sweep')">
+            {{ t('brushflow.sweep') }}
+          </el-button>
           <el-button size="small" @click="openSeeds(task)">{{ t('brushflow.history') }}</el-button>
           <el-button size="small" @click="openEdit(task)">{{ t('common.edit') }}</el-button>
           <el-button size="small" type="danger" plain class="danger-action" :aria-label="t('common.delete') + ' ' + task.name" @click="remove(task)">{{ t('common.delete') }}</el-button>
         </div>
       </div>
       <EmptyState
-        v-if="!displayTasks.length && !loading"
+        v-if="!displayTasks.length && !loading && !loadError"
         :title="focusSiteId ? t('brushflow.emptySiteTitle') : t('brushflow.emptyTitle')"
         :description="focusSiteId ? t('brushflow.emptySiteDesc') : t('brushflow.emptyDesc')"
       >
@@ -339,6 +354,7 @@ onMounted(() => {
       v-model:visible="showForm"
       :form="form"
       :editing="!!editing"
+      :saving="saving"
       :sites="sites"
       :downloaders="downloaders"
       :filter-groups="filterGroups"
@@ -347,8 +363,15 @@ onMounted(() => {
       @update:filter-group-array="(v: any) => (filterGroupArray = v)"
     />
 
-    <el-dialog v-model="showSeeds" :title="t('brushflow.seedsTitle', { name: seedsTask })" width="min(640px, 92vw)" top="8vh">
-      <div v-loading="seedsLoading">
+    <el-dialog
+      v-model="showSeeds" :title="t('brushflow.seedsTitle', { name: seedsTask })"
+      width="min(640px, 92vw)" top="8vh"
+    >
+      <LoadFailure
+        v-if="seedsError" :title="t('common.loadFailed')"
+        :detail="seedsError" @retry="loadSeeds"
+      />
+      <div v-else v-loading="seedsLoading">
         <div v-if="seedWindow.truncated" class="seed-note">
           {{
             seedWindow.total == null

@@ -86,7 +86,7 @@ class SearchApi {
     if (siteIds.isNotEmpty) {
       qs += '&site_ids=${siteIds.join(',')}';
     }
-    final r = await _api.post('/search?$qs', {});
+    final r = await _api.postLong('/search?$qs', {});
     final list = (r['results'] as List?) ?? const [];
     return list
         .map((e) => SiteSearchResult.fromJson(e as Map<String, dynamic>))

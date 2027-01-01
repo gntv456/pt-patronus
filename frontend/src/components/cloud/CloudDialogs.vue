@@ -6,6 +6,7 @@
 <script setup lang="ts">
 // Cloud.vue 的对话框组：115 扫码授权/目录树导入/网盘表单/规则表单/浏览 picker。
 // （从 Cloud.vue 拆出；仅展示与转发，全部状态经 defineModel 双向绑定、动作经 emit 上抛。）
+import LoadFailure from '@/components/LoadFailure.vue'
 import { useI18n } from 'vue-i18n'
 import { TYPE_LABEL, type DriveInput, type RuleInput } from '@/api/cloud'
 
@@ -27,9 +28,12 @@ withDefaults(
     authStarting: boolean
     authPolling: boolean
     drives: { id: number; name: string; type: string }[]
-    browseFiles: { path: string; is_dir: boolean; name: string; size?: number }[]
+    browseFiles: import('@/api/cloud').CloudFile[]
     browsePath: string
     browseLoading: boolean
+    browseFailed: boolean
+    picking: boolean
+    organizing: boolean
     importing: boolean
     qrImage: (qr: string) => string
     editingDrive: unknown
@@ -39,7 +43,7 @@ withDefaults(
     loading: boolean
     driveSaving: boolean
     ruleSaving: boolean
-    fmtSize: (...args: any[]) => string
+    fmtSize: (size: number) => string
   }>(),
   { drives: () => [], browseFiles: () => [] },
 )
@@ -57,7 +61,9 @@ const emit = defineEmits<{
   saveRule: []
   startBrowse: [fn: () => void]
   browseUp: []
-  enterDir: [f: any]
+  retryBrowse: []
+  organize: []
+  enterDir: [f: import('@/api/cloud').CloudFile]
   pickDir: []
   ruleBrowse: []
   doMkdir: []
@@ -71,7 +77,7 @@ const { t } = useI18n()
 <template>
     <!-- 115 开放平台扫码授权 -->
     <el-dialog
-      class="pt-dialog"
+      class="pt-dialog stacked-fields"
       append-to-body
       align-center
       :model-value="showAuth115"
@@ -98,7 +104,7 @@ const { t } = useI18n()
 
     <!-- 115 目录树批量导入 -->
     <el-dialog
-      class="pt-dialog"
+      class="pt-dialog stacked-fields"
       append-to-body
       align-center
       :model-value="showImportTree"
@@ -138,7 +144,7 @@ const { t } = useI18n()
 
     <!-- 网盘表单 -->
     <el-dialog
-      class="pt-dialog"
+      class="pt-dialog stacked-fields"
       append-to-body
       align-center
       :model-value="showDriveForm"
@@ -186,7 +192,7 @@ const { t } = useI18n()
 
     <!-- 规则表单 -->
     <el-dialog
-      class="pt-dialog"
+      class="pt-dialog stacked-fields"
       append-to-body
       align-center
       :model-value="showRuleForm"
@@ -253,7 +259,7 @@ const { t } = useI18n()
 
     <!-- 浏览 -->
     <el-dialog
-      class="pt-dialog"
+      class="pt-dialog stacked-fields"
       append-to-body
       align-center
       :model-value="showBrowse"
@@ -261,7 +267,7 @@ const { t } = useI18n()
       :title="t('cloud.browseTitle', { name: browseDrive?.name ?? '' })"
       width="640px"
     >
-      <div class="tab-toolbar" style="margin-bottom: 8px">
+      <div v-if="!picking" class="tab-toolbar" style="margin-bottom: 8px">
         <el-button size="small" @click="emit('doMkdir')">{{ t('filemanager.newFolder') }}</el-button>
         <el-button size="small" @click="emit('doOffline')">{{ t('cloud.offline') }}</el-button>
         <el-button size="small" @click="emit('doShareSave')">{{ t('cloud.shareSave') }}</el-button>
@@ -270,7 +276,12 @@ const { t } = useI18n()
         <el-button size="small" :disabled="browsePath === '/'" @click="emit('browseUp')">{{ t('cloud.up') }}</el-button>
         <span class="browse-path">{{ browsePath }}</span>
       </div>
-      <div v-loading="browseLoading" class="browse-list">
+      <LoadFailure
+        v-if="browseFailed"
+        :title="t('opuseclouddrivebrowse.k1')"
+        @retry="emit('retryBrowse')"
+      />
+      <div v-else v-loading="browseLoading" class="browse-list">
         <div
           v-a11y-button
           v-for="f in browseFiles.filter((x) => x.is_dir)"
@@ -289,8 +300,17 @@ const { t } = useI18n()
         </div>
       </div>
       <template #footer>
-        <el-button @click="emit('update:showBrowse', false)">{{ t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="emit('pickDir')">{{ t('cloud.useThisDir') }}</el-button>
+        <el-button @click="emit('update:showBrowse', false)">{{
+          picking ? t('common.cancel') : t('common.close')
+        }}</el-button>
+        <el-button v-if="!picking" :loading="organizing"
+          :disabled="browseFailed || browseLoading" @click="emit('organize')">
+          {{ t('cloud.organize') }}
+        </el-button>
+        <el-button v-else type="primary" :disabled="browseFailed || browseLoading"
+          @click="emit('pickDir')">{{ t('cloud.useThisDir') }}</el-button>
       </template>
     </el-dialog>
 </template>
+
+<style scoped src="../../views/Cloud.css"></style>

@@ -6,11 +6,13 @@
 <script setup lang="ts">
 // Cloud.vue 的「STRM 记录」与「云端任务队列」两个 tab（从 Cloud.vue 拆出；行为不变）。
 import { Refresh } from '@element-plus/icons-vue'
+import LoadFailure from '@/components/LoadFailure.vue'
 import { useI18n } from 'vue-i18n'
 import { TASK_KIND_LABEL, TASK_STATUS_LABEL, type StrmRecord, type CloudTask } from '@/api/cloud'
 
 defineProps<{
   records: StrmRecord[]
+  failed?: boolean
   tasks: CloudTask[]
   tasksMeta: { total?: number; limit: number; truncated: boolean }
   loading: boolean
@@ -18,7 +20,7 @@ defineProps<{
   fmtSize: (n?: number) => string
 }>()
 
-defineModel<string>('taskStatusFilter', { default: '' })
+const taskStatusFilter = defineModel<string>('taskStatusFilter', { default: '' })
 
 const emit = defineEmits<{
   removeRecord: [r: StrmRecord]
@@ -68,15 +70,18 @@ const { t } = useI18n()
   <!-- 云端任务队列 -->
   <el-tab-pane :label="t('cloud.tabTasks')" name="tasks">
     <div class="tab-toolbar">
-      <el-select :model-value="taskStatusFilter" size="small" style="width: 120px" @change="emit('loadTasks')">
+      <el-select v-model="taskStatusFilter" :aria-label="t('cloud.status')"
+        size="small" style="width: 120px" @change="emit('loadTasks')">
         <el-option :label="t('cloud.all')" value="" />
         <el-option :label="t('cloud.stPending')" value="pending" />
         <el-option :label="t('cloud.stRunning')" value="running" />
         <el-option :label="t('cloud.stSuccess')" value="success" />
         <el-option :label="t('cloud.stFailed')" value="failed" />
       </el-select>
-      <el-button size="small" :icon="Refresh" @click="emit('loadTasks')">{{ t('common.refresh') }}</el-button>
-      <el-button size="small" type="primary" @click="emit('showImportTree')">{{ t('cloud.importTree') }}</el-button>
+      <el-button size="small" :icon="Refresh"
+        @click="emit('loadTasks')">{{ t('common.refresh') }}</el-button>
+      <el-button size="small" type="primary"
+        @click="emit('showImportTree')">{{ t('cloud.importTree') }}</el-button>
     </div>
     <div v-if="tasksMeta.truncated" class="tasks-note">
       {{
@@ -85,7 +90,13 @@ const { t } = useI18n()
           : t('cloud.tasksTruncated', { n: tasks.length, total: tasksMeta.total })
       }}
     </div>
-    <el-table :data="tasks" size="small" :empty-text="t('cloud.tasksEmpty')">
+    <LoadFailure
+      v-if="failed"
+      :title="t('common.loadFailed')"
+      @retry="emit('loadTasks')"
+    />
+    <el-table v-else :data="tasks" size="small"
+      :empty-text="t('cloud.tasksEmpty')">
       <el-table-column :label="t('cloud.kind')" width="100">
         <template #default="{ row }">{{ TASK_KIND_LABEL[(row as CloudTask).kind] || row.kind }}</template>
       </el-table-column>

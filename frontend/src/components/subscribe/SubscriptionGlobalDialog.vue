@@ -36,7 +36,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-                <el-dialog
+        <el-dialog
           :model-value="open"
           @update:model-value="emit('update:open', $event)"
           :title="t('subscriptions.globalTitle')"
@@ -52,6 +52,7 @@ const { t } = useI18n()
             <span class="small gd-label">{{ t('subscriptions.resolution') }}</span>
             <el-input
               v-model="form.resolution"
+              :aria-label="t('subscriptions.resolution')"
               size="small"
               style="width: 160px"
               :placeholder="t('subscriptions.unlimited')"
@@ -60,23 +61,27 @@ const { t } = useI18n()
           </div>
           <div class="gd-row">
             <span class="small gd-label">{{ t('subscriptions.ratingGuard') }}</span>
-            <el-switch v-model="form.enable_rating_guard" size="small" />
+            <el-switch v-model="form.enable_rating_guard"
+              :aria-label="t('subscriptions.ratingGuard')" size="small" />
             <span class="small text-muted">{{ t('subscriptions.globalRatingHint') }}</span>
           </div>
           <div class="gd-row">
             <span class="small gd-label">{{ t('subscriptions.bestVersion') }}</span>
-            <el-switch v-model="form.best_version" size="small" />
+            <el-switch v-model="form.best_version"
+              :aria-label="t('subscriptions.bestVersion')" size="small" />
             <span class="small text-muted">{{ t('subscriptions.globalBestHint') }}</span>
           </div>
           <div class="gd-row">
             <span class="small gd-label">{{ t('subscriptions.officialOnly') }}</span>
-            <el-switch v-model="form.official_only" size="small" />
+            <el-switch v-model="form.official_only"
+              :aria-label="t('subscriptions.officialOnly')" size="small" />
             <span class="small text-muted">{{ t('subscriptions.globalOfficialHint') }}</span>
           </div>
           <div class="gd-row">
             <span class="small gd-label">{{ t('subscriptions.promoTypes') }}</span>
             <el-select
               v-model="form.promo_types"
+              :aria-label="t('subscriptions.promoTypes')"
               multiple
               collapse-tags
               collapse-tags-tooltip
@@ -110,3 +115,38 @@ const { t } = useI18n()
           </template>
         </el-dialog>
 </template>
+
+<style scoped>
+.gd-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: center;
+  border-top: 1px solid var(--color-border);
+  padding: 10px 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.gd-label {
+  font-weight: 600;
+}
+.gd-row .text-muted {
+  grid-column: 1 / -1;
+  font-size: var(--fs-sm);
+}
+.gd-row :deep(.scope-filter-btn) {
+  margin: 0;
+  min-width: 44px;
+}
+.gd-row .el-switch {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+}
+@media (max-width: 520px) {
+  .gd-row :is(.el-input, .el-select) {
+    grid-column: 1 / -1;
+    width: 100% !important;
+  }
+}
+</style>

@@ -88,6 +88,7 @@ export async function localLogin(server, { username, password }) {
     err.status = resp.status
     throw err
   }
+  if (typeof body?.token !== 'string' || !body.token) throw new Error('服务器未返回登录令牌，请检查服务器地址')
   const user = body.user || {}
   await saveSession({ hxptCookie: '', token: body.token, user, hxptCreds: { username, password } })
   return { token: body.token, user }
@@ -173,7 +174,7 @@ export async function searchTorrents(cfg, keyword, category = '') {
 // 每站完成推一帧 event:batch {results:[{site_name, torrents, error}]}，结束推 event:done。
 // onBatch 逐站回调（搜出一个显示一个），返回 promise 在 done/错误时 resolve。
 // 401 时先续期（refresh → 本地凭据重登）再重放一次（SSE 长连接无法中途续，整条重来）。
-export function searchTorrentsStream(cfgIn, keyword, onBatch, category = '') {
+export function searchTorrentsStream(cfgIn, keyword, onBatch, category = '', signal) {
   return new Promise((resolve) => {
     const q = new URLSearchParams({ keyword })
     if (category) q.set('category', category)
@@ -182,6 +183,7 @@ export function searchTorrentsStream(cfgIn, keyword, onBatch, category = '') {
       try {
         resp = await fetch(`${baseUrl(cfg)}/api/v1/search/stream?${q}`, {
           headers: cfg.token ? { Authorization: `Bearer ${cfg.token}` } : {},
+          signal,
         })
       } catch (e) {
         resolve({ error: e.message })
@@ -203,11 +205,14 @@ export function searchTorrentsStream(cfgIn, keyword, onBatch, category = '') {
       const reader = resp.body.getReader()
       const dec = new TextDecoder()
       let buf = ''
-      let done = false
-      while (!done) {
+      while (true) {
         const { value, done: rDone } = await reader.read()
-        if (rDone) break
+        if (rDone) {
+          resolve({ error: '搜索连接提前中断，请重试' })
+          return
+        }
         buf += dec.decode(value, { stream: true })
+        buf = buf.replace(/\r\n/g, '\n')
         // SSE 帧以空行分隔；每帧形如 "event: xxx\ndata: {json}"。
         let idx
         while ((idx = buf.indexOf('\n\n')) !== -1) {
@@ -225,19 +230,20 @@ export function searchTorrentsStream(cfgIn, keyword, onBatch, category = '') {
           if (event === 'batch' && parsed.results) {
             for (const g of parsed.results) onBatch(g)
           } else if (event === 'done') {
-            done = true
+            resolve(parsed.list_error ? { error: `站点清单读取失败：${parsed.list_error}` } : {})
+            reader.cancel().catch(() => {})
+            return
           }
         }
       }
-      resolve({})
     }
     run(cfgIn, false).catch((e) => resolve({ error: e.message }))
   })
 }
 
 // 影视搜索（找 TMDB/豆瓣条目 → 一键订阅用）：GET /api/v1/media/search?keyword=
-export async function searchMedia(cfg, keyword) {
-  const data = await api(cfg, `/api/v1/media/search?keyword=${encodeURIComponent(keyword)}&type=video`)
+export async function searchMedia(cfg, keyword, signal) {
+  const data = await api(cfg, `/api/v1/media/search?keyword=${encodeURIComponent(keyword)}&type=video`, { signal })
   return data.results || []
 }
 
@@ -246,11 +252,12 @@ export async function createSubscription(cfg, item) {
   return api(cfg, '/api/v1/subscriptions', {
     method: 'POST',
     body: JSON.stringify({
-      title: item.title,
+      title: item.title || item.name,
       year: item.year || 0,
       type: item.type,
       source: item.source,
       source_id: item.source_id,
+      poster_url: item.poster_url,
     }),
   })
 }

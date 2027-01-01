@@ -5,7 +5,7 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { ref, onMounted, computed } from 'vue'
+import { ref, computed } from 'vue'
 import { entertainmentApi, type BlackjackResult } from '@/api/entertainment'
 
 // 二十一点状态机（批3）：new/hit/stand/double，渲染牌面与结果。
@@ -15,7 +15,9 @@ const props = defineProps<{ siteId: number; game: string; name: string }>()
 const state = ref<BlackjackResult | null>(null)
 const acting = ref(false)
 
-const finished = computed(() => state.value?.stage === 'finished')
+const canStart = computed(
+  () => !state.value || state.value.stage === 'finished',
+)
 
 async function act(action: string) {
   if (acting.value) return
@@ -50,8 +52,6 @@ const resultText = computed(() => {
       return ''
   }
 })
-
-onMounted(() => act('new'))
 </script>
 
 <template>
@@ -83,10 +83,10 @@ onMounted(() => act('new'))
     </section>
 
     <section class="solid-card section ops">
-      <button class="op" :disabled="acting || !finished" @click="act('new')">{{ t('bj.newRound') }}</button>
-      <button class="op hit" :disabled="acting || finished" @click="act('hit')">{{ t('bj.hit') }}</button>
-      <button class="op stand" :disabled="acting || finished" @click="act('stand')">{{ t('bj.stand') }}</button>
-      <button class="op double" :disabled="acting || finished" @click="act('double')">{{ t('bj.double') }}</button>
+      <button class="op" :disabled="acting || !canStart" @click="act('new')">{{ t('bj.newRound') }}</button>
+      <button class="op hit" :disabled="acting || canStart" @click="act('hit')">{{ t('bj.hit') }}</button>
+      <button class="op stand" :disabled="acting || canStart" @click="act('stand')">{{ t('bj.stand') }}</button>
+      <button class="op double" :disabled="acting || canStart" @click="act('double')">{{ t('bj.double') }}</button>
     </section>
   </div>
 </template>

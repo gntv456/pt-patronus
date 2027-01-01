@@ -1,0 +1,31 @@
+# dabaojian - 大宝剑：NexusPHP 站，新增定义，走 NexusPHP 通用适配器，未做登录态实测。
+
+aka:
+    - 大保健
+categories:
+    - id: "401"
+      name: Movies/电影
+    - id: "406"
+      name: Music Videos/音乐视频
+    - id: "407"
+      name: Sports/体育
+    - id: "404"
+      name: Documentaries/纪录片
+    - id: "405"
+      name: Animations/动漫
+    - id: "402"
+      name: TV Series/连续剧
+    - id: "403"
+      name: TV Shows/综艺
+    - id: "412"
+      name: Short Play/短剧
+description: 大宝剑是一个中文私有站点，提供电影/剧集/综艺/动漫/纪录片/短剧资源。
+id: dabaojian
+name: 大宝剑
+schema: nexusphp
+tags:
+    - 影视
+    - 综合
+timezone_offset: "+0800"
+urls:
+    - https://pt.525968.xyz/

@@ -6,6 +6,7 @@
 // 这里挂真 FileManager.vue 走真交互链：行内「移动」→ 对话框「移动到此处」→ doMoveCopy 的同名预检
 // ⇒ 断言 document.body 上真的渲染出那句话（ElMessageBox 是 append-to-body 的遮罩，
 // 读组件根拿不到），并盯住「取消就不许动、同意才继续」。
+import SptIcon from '@/components/SptIcon.vue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createApp, h, nextTick } from 'vue'
 import { createI18n } from 'vue-i18n'
@@ -87,6 +88,7 @@ async function mountView(): Promise<HTMLElement> {
   // 那样用例只会红在「找不到按钮」，红得没道理。
   useAuthStore().user = { id: 1, username: 'admin', is_admin: true } as never
   app.directive('a11y-button', a11yButton)
+  app.component('SptIcon', SptIcon)
   app.mount(el)
   await settle()
   return el

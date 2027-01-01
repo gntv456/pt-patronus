@@ -46,20 +46,6 @@ var bitPornRankSlugMap = map[string]string{
 	"seeder": "Seeder", "archivist": "Archivist", "bitpornmaster": "BitPornMaster",
 }
 
-// bitPornMineState 一条种子在本人客户端里的状态（TS ETorrentStatus 口径）。
-type bitPornMineState struct {
-	Status   string
-	Progress int
-}
-
-// bitPornMineStatusMap 照译 MINE_STATUS_MAP（引擎暂无落位字段，见报告取舍）。
-var bitPornMineStatusMap = map[string]bitPornMineState{
-	"seeding":  {Status: "seeding", Progress: 100},
-	"leeching": {Status: "downloading", Progress: 0},
-	"done":     {Status: "completed", Progress: 100},
-	"partial":  {Status: "inactive", Progress: 0},
-}
-
 // bitPornNumericRe 下载链接按数值 id 补全的判据（TS /^\d+$/ 口径）。
 var bitPornNumericRe = regexp.MustCompile(`^\d+$`)
 

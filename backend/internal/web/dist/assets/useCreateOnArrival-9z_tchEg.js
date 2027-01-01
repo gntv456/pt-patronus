@@ -1,0 +1,1 @@
+import{w as o,a4 as s,ab as n}from"./vue-CTtKnO6B.js";function m(a){const e=s(),u=n(),r=e.name;o(()=>e.query.create,()=>{if(e.name!==r||e.query.create!=="1")return;const{create:c,...t}=e.query;r==="downloaders"&&delete t.dl,u.replace({query:t,hash:e.hash}),a()},{immediate:!0})}export{m as u};

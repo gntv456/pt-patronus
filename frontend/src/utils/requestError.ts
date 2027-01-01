@@ -5,7 +5,8 @@
 export function requestError(reason: unknown) {
   const text = (value: unknown) => typeof value === 'string' ? value : ''
   const obj = (value: unknown): Record<string, unknown> =>
-    value !== null && typeof value === 'object' ? value as Record<string, unknown> : {}
+    value !== null && typeof value === 'object'
+      ? value as Record<string, unknown> : {}
   const err = obj(reason)
   const data = obj(obj(err.response).data)
   return {

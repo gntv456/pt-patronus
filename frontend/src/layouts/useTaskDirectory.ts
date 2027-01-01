@@ -23,7 +23,8 @@ export function useTaskDirectory(changePassword: () => void) {
   const { canSeeTab } = useAdminTabs(['market'])
   return computed(() => {
     function destination(
-      name: string, label: string, icon: string, aliases: string[], query: Record<string, string>,
+      name: string, label: string, icon: string, aliases: string[],
+      query: Record<string, string>,
     ): PaletteItem {
       return {
         name: `${name}-${query.tab ?? query.view}`, label, icon, aliases,
@@ -47,19 +48,24 @@ export function useTaskDirectory(changePassword: () => void) {
       destination('subscriptions', t('cpa.rss'), 'rss',
         ['RSS 订阅', 'RSS订阅', 'RSS subscriptions'], { tab: 'rss' }),
       {
-        name: 'entertainment-overview', label: t('nav.items.entertainment-overview'),
-        aliases: ['娱乐总览', 'entertainment overview'], icon: 'entertainment', sidebar: true,
+        name: 'entertainment-overview',
+        label: t('nav.items.entertainment-overview'),
+        aliases: ['娱乐总览', 'entertainment overview'], icon: 'entertainment',
+        sidebar: true,
       },
       {
-        name: 'change-password', label: t('ml.changePassword'), desc: t('ml.account'),
+        name: 'change-password', label: t('ml.changePassword'),
+        desc: t('ml.account'),
         aliases: ['修改密码', '改密码', '更改密码', 'change password'], icon: 'user',
         sidebar: true, action: changePassword,
       },
     )
-    // Reusing an already open editor with another ID would bypass its unsaved-changes guard.
+    // Reusing an already open editor with another ID would bypass
+    // its unsaved-changes guard.
     if (route.name !== 'workflow-editor') {
       items.push({
-        name: 'workflow-editor', label: t('wfe.newWf'), desc: t('nav.items.workflow'),
+        name: 'workflow-editor', label: t('wfe.newWf'),
+        desc: t('nav.items.workflow'),
         aliases: ['新建工作流', '创建工作流', 'new workflow', 'create workflow'],
         icon: 'workflow', sidebar: true,
       })

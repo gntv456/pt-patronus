@@ -12,7 +12,9 @@ export function useBrushflowHistory() {
   const showSeeds = ref(false)
   const seeds = ref<BrushFlowSeed[]>([])
   // 种子历史单页 500 条封顶：被截断时说出来，否则更早加入的种子在界面上凭空消失。
-  const seedWindow = ref<{ shown: number; total?: number; truncated: boolean }>({
+  const seedWindow = ref<{
+    shown: number; total?: number; truncated: boolean
+  }>({
     shown: 0,
     total: undefined,
     truncated: false,

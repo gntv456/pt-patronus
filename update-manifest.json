@@ -1,13 +1,13 @@
 {
-  "latestVersion": "1.03.35",
+  "latestVersion": "1.03.36",
   "minVersion": "0.60.00",
-  "releaseName": "界面按 Apple 规范复核：入口补齐与三处真缺陷修复",
-  "releaseNotes": "1.03.35：按 Apple 设计规范把全部界面复核了一遍，修掉三个真实缺陷。① 网页版左侧栏有 9 个入口只藏在命令面板里，不知道关键词就永远点不到，现已按内容归回可见分组，同时修掉三对同屏重复图标；② 手机端补齐「求种」「适配器健康」「运维」三个页面，与网页版对齐；③ 修「保存后端地址后停在配置页、必须重启才进得去」，以及 AI 助手输入框点击区域过小（34dp→50dp）。另外适配器健康页不再把英文报错原文贴在卡片上，改成先说人话（如「域名解析失败：确认站点域名是否变更，或检查 DNS / 代理设置」）。升级后无需改动配置；已登录的账号不受影响。",
+  "releaseName": "站点适配升级：拾刻 / 藏宝阁 / BitPorn 迁移新接口",
+  "releaseNotes": "1.03.36：站点适配大版本。① 拾刻（PTSKIT）改走全新 API，需要把站点地址改成 www.stageabove.top，并在 API Key 里填站点「个人资料 → API Token」签发的 sta_ 令牌，旧 Cookie 不再生效；② 藏宝阁改走官方 API，在 API Key 里填「个人主页 → 安全设置 → API Token」创建的令牌；③ MyAnonamouse 按站点规则需要在 Cookie 里填 mam_id 会话值（Preferences → Security 生成，可粘整段 Cookie）；④ BitPorn 支持可选 API Token，Cookie 仍可用。⑤ 站点定义库更新到 353 份：新增 38 个站点，28 个站等级表与 5 个站分类对齐上游，合并彩虹岛/猫站/春天三对同域重复定义。另外修复登录限流误报停机、下载器加载失败显示零值、娱乐与监护室读取失败无提示三处问题；版本检查会拒绝与更新清单不一致的镜像。",
   "isForced": false,
-  "publishedAt": "2026-12-20T12:00:00+08:00",
+  "publishedAt": "2027-01-02T12:00:00+08:00",
   "targets": {
     "docker": {
-      "image": "ghcr.io/gntv456/pt-patronus:1.03.35",
+      "image": "ghcr.io/gntv456/pt-patronus:1.03.36",
       "instructions": "docker compose pull && docker compose up -d"
     },
     "android": {

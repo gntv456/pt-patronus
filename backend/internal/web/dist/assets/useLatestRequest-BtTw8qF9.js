@@ -1,0 +1,1 @@
+import{r as i}from"./vue-CTtKnO6B.js";function l(){const t=i(!1);let e=0;async function a(o){const s=++e;t.value=!0;const n=()=>s!==e;try{const r=await o();return n()?void 0:r}catch(r){if(n())return;throw r}finally{n()||(t.value=!1)}}function u(){e++,t.value=!1}return{running:t,run:a,invalidate:u}}export{l as u};

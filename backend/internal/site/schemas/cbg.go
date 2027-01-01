@@ -225,10 +225,8 @@ func cbgDiscountFactors(discount string) (down, up float64) {
 }
 
 // parseCbgTorrent 一条搜索行 → Torrent。详情页是 SPA hash 路由 <origin>#/detail/<id>；
-// 下载直链不落地（genDlToken 现签现用），DownloadURL 填 /detail/<id> 路径占位：
-// 推种/订阅/刷流链按非空 URL 起步，chain 分流取 id 现签直链；不用 hash 锚点是
-// 为了订阅去重按 fragment 归一后仍逐种子唯一。封面/评论/作者契约里有、
-// site.Torrent 无对应字段，不落。
+// 下载直链不落地（genDlToken 现签现用），DownloadURL 填 /detail/<id> 路径占位（推种/
+// 订阅/刷流链按非空 URL 起步，chain 取 id 现签；不用 hash 锚点保订阅去重唯一）。
 func parseCbgTorrent(it map[string]any, baseURL string) site.Torrent {
 	status, _ := it["status"].(map[string]any)
 	id := strings.TrimSpace(getString(it, "id"))
@@ -237,20 +235,18 @@ func parseCbgTorrent(it map[string]any, baseURL string) site.Torrent {
 	if name, ok := cbgCategoryNames[strings.TrimSpace(cat)]; ok {
 		cat = name
 	}
-	origin := cbgOrigin(baseURL)
 	t := site.Torrent{
-		ID:        id,
-		Title:     getString(it, "name"),
-		SubTitle:  getString(it, "smallDescr"),
-		Time:      getString(it, "createdDate"),
-		Category:  cat,
-		Size:      site.FormatBytes(toInt64(it["size"])),
-		Seeders:   int(toInt64(getAny(status, "seeders"))),
-		Leechers:  int(toInt64(getAny(status, "leechers"))),
-		Completed: int(toInt64(getAny(status, "timesCompleted"))),
-		// 占位链路见 fetchCbgTorrentFile（chain/site_torrent_apidl.go）。
-		DownloadURL: origin + "/detail/" + id,
-		DetailURL:   origin + "#/detail/" + id,
+		ID:          id,
+		Title:       getString(it, "name"),
+		SubTitle:    getString(it, "smallDescr"),
+		Time:        getString(it, "createdDate"),
+		Category:    cat,
+		Size:        site.FormatBytes(toInt64(it["size"])),
+		Seeders:     int(toInt64(getAny(status, "seeders"))),
+		Leechers:    int(toInt64(getAny(status, "leechers"))),
+		Completed:   int(toInt64(getAny(status, "timesCompleted"))),
+		DownloadURL: cbgOrigin(baseURL) + "/detail/" + id,
+		DetailURL:   cbgOrigin(baseURL) + "#/detail/" + id,
 	}
 	t.DownloadVolumeFactor, t.UploadVolumeFactor =
 		cbgDiscountFactors(getString(status, "discount"))
@@ -392,8 +388,7 @@ func (c *Cbg) GenDlToken(ctx context.Context, baseURL, apiKey,
 	return dlURL, nil
 }
 
-// cbgTorrentIDRe 契约 extractTorrentIdFromUrl：#/detail/、/detail/ 与旧 NexusPHP
-// details.php?id= 三种形态。CbgTorrentIDFromURL 供 chain 分流取 id 调 genDlToken。
+// cbgTorrentIDRe 契约 extractTorrentIdFromUrl 的三种 URL 形态，供 chain 取 id 现签。
 var cbgTorrentIDRe = regexp.MustCompile(
 	`(?:#/detail/|/detail/|details\.php\?id=)(\d+)`)
 

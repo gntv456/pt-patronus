@@ -63,7 +63,8 @@ func apiTorrentFetcherFor(def *site.SiteMetadata) apiTorrentFetch {
 }
 
 // cbgDetailIDRe 从下载占位 URL 提种子 id（站点详情页 /#/detail/{id} 或旧 details.php）。
-var cbgDetailIDRe = regexp.MustCompile(`(?:#/detail/|/detail/|details\.php\?id=)(\d+)`)
+var cbgDetailIDRe = regexp.MustCompile(
+	`(?:#/detail/|/detail/|details\.php\?id=)(\d+)`)
 
 // fetchCbgTorrentFile 藏宝阁下载：POST /api/torrent/genDlToken 现签直链（x-api-key +
 // multipart id），再 GET 直链取种子字节。占位 URL 是站点域详情锚点，同站守卫已过；
@@ -87,14 +88,16 @@ func fetchCbgTorrentFile(ctx context.Context, c *SiteChain,
 	w := multipart.NewWriter(&buf)
 	_ = w.WriteField("id", m[1])
 	_ = w.Close()
-	resp, err := c.hc.Do(ctx, "POST", apiBase+"/api/torrent/genDlToken", buf.Bytes(),
+	genURL := apiBase + "/api/torrent/genDlToken"
+	resp, err := c.hc.Do(ctx, "POST", genURL, buf.Bytes(),
 		map[string]string{
 			"Content-Type": w.FormDataContentType(),
 			"x-api-key":    token,
 			"origin":       baseURL,
 		}, "", true)
 	if err != nil {
-		return nil, "", fmt.Errorf("cbg genDlToken: %s", sanitizeURLSecrets(err.Error()))
+		return nil, "", fmt.Errorf("cbg genDlToken: %s",
+			sanitizeURLSecrets(err.Error()))
 	}
 	if resp.StatusCode == 401 || resp.StatusCode == 403 {
 		return nil, "", site.ErrNotLoggedIn
@@ -118,7 +121,8 @@ func fetchCbgTorrentFile(ctx context.Context, c *SiteChain,
 	}
 	dlResp, derr := c.hc.Get(ctx, link, "", true)
 	if derr != nil {
-		return nil, "", fmt.Errorf("fetch torrent: %s", sanitizeURLSecrets(derr.Error()))
+		return nil, "", fmt.Errorf("fetch torrent: %s",
+			sanitizeURLSecrets(derr.Error()))
 	}
 	if dlResp.StatusCode == 401 || dlResp.StatusCode == 403 {
 		return nil, "", site.ErrNotLoggedIn
@@ -168,7 +172,8 @@ func fetchBitPornTorrentFile(ctx context.Context, c *SiteChain,
 	}
 	resp, err := c.hc.GetWithHeaders(ctx, downloadURL, cookie, headers, true)
 	if err != nil {
-		return nil, "", fmt.Errorf("fetch torrent: %s", sanitizeURLSecrets(err.Error()))
+		return nil, "", fmt.Errorf("fetch torrent: %s",
+			sanitizeURLSecrets(err.Error()))
 	}
 	if resp.StatusCode == 401 || resp.StatusCode == 403 {
 		return nil, "", site.ErrNotLoggedIn

@@ -1,0 +1,1 @@
+function a(o){const e=t=>typeof t=="string"?t:"",s=t=>t!==null&&typeof t=="object"?t:{},r=s(o),n=s(s(r.response).data);return{name:e(r.name),message:e(r.message)||e(o),userMessage:e(r.userMessage),output:e(n.output),error:e(n.error)}}export{a as r};

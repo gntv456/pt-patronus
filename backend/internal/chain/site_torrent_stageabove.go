@@ -3,8 +3,9 @@
 
 package chain
 
-// stageabove（戏台之上）.torrent 下载分流 —— 与 site_torrent_piggo.go 同形（行数门禁 400）。
-// 适配器契约见 internal/site/schemas/stageabove.go；凭据为个人 API Token（site_credential.go）。
+// stageabove（戏台之上）.torrent 下载分流 —— 与 site_torrent_piggo.go 同形
+// （行数门禁 400）。适配器契约见 internal/site/schemas/stageabove.go；
+// 凭据为个人 API Token（site_credential.go）。
 
 import (
 	"context"
@@ -15,7 +16,8 @@ import (
 )
 
 // fetchStageAboveTorrentFile 带 Bearer Token GET 下载地址（同站守卫已在上游校验）。
-// 401/403 归一为未登录；非种子字节交给 classifyAndConfirm 判定，不静默当成功。
+// 401/403 归一为未登录；非种子字节交给 classifyAndConfirm 判定，
+// 不静默当成功。
 func (c *SiteChain) fetchStageAboveTorrentFile(ctx context.Context, baseURL,
 	downloadURL, cred string) ([]byte, string, error) {
 	token, err := schemas.StageAboveToken(cred)
@@ -26,7 +28,8 @@ func (c *SiteChain) fetchStageAboveTorrentFile(ctx context.Context, baseURL,
 		"Authorization": "Bearer " + token,
 	}, true)
 	if err != nil {
-		return nil, "", fmt.Errorf("fetch torrent: %s", sanitizeURLSecrets(err.Error()))
+		return nil, "", fmt.Errorf("fetch torrent: %s",
+			sanitizeURLSecrets(err.Error()))
 	}
 	if resp.StatusCode == 401 || resp.StatusCode == 403 {
 		return nil, "", site.ErrNotLoggedIn

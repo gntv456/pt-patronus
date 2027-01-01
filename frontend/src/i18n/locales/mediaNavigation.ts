@@ -6,7 +6,8 @@ export default {
       sourceDetails: '查看原因',
       filters: {
         movie: '热映电影', coming: '即将上映', tv: '剧集', anime: '动漫',
-        duanju: '短剧', topMovie: '电影 Top250', topTv: '剧集 Top250', weekly: '一周口碑榜',
+        duanju: '短剧', topMovie: '电影 Top250', topTv: '剧集 Top250',
+        weekly: '一周口碑榜',
       },
     },
     mediadetail: {
@@ -20,7 +21,8 @@ export default {
       partialSources: 'Sources unavailable: {n}. Results may be incomplete.',
       sourceDetails: 'View details',
       filters: {
-        movie: 'Now playing', coming: 'Coming soon', tv: 'TV shows', anime: 'Anime',
+        movie: 'Now playing', coming: 'Coming soon', tv: 'TV shows',
+        anime: 'Anime',
         duanju: 'Short dramas', topMovie: 'Top 250 movies',
         topTv: 'Top 250 shows', weekly: 'Weekly picks',
       },

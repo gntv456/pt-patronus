@@ -92,7 +92,10 @@ export function useSettingsDirectory() {
     ),
     {
       name: 'settings-about', label: t('cpa.about'), icon: 'settings',
-      aliases: ['关于', '版本', '浏览器扩展', '下载扩展', 'about', 'version', 'browser extension'],
+      aliases: [
+        '关于', '版本', '浏览器扩展', '下载扩展',
+        'about', 'version', 'browser extension',
+      ],
       desc: `${t('settings.title')} · ${t('settings.sections.general')}`,
       action: () => {
         if (route.name === 'settings' && panel.value.about) {
@@ -100,7 +103,11 @@ export function useSettingsDirectory() {
           return
         }
         const query = route.name === 'settings' ? route.query : {}
-        void router.push({ name: 'settings', query: { ...query, section: 'general', tab: 'general' }, hash: '#about' })
+        void router.push({
+          name: 'settings',
+          query: { ...query, section: 'general', tab: 'general' },
+          hash: '#about',
+        })
       },
     },
     ...subpanels.filter(([, tab]) => canSeeTab(tab)).map(
